@@ -622,6 +622,11 @@ rus_create_naval_variants = {
 
 
 
+
+
+
+
+
 # Кампании (генерируется tools/campaigns.py)
 rus_campaign_reset = {
 	rus_campaign_events_reset = yes

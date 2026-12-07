@@ -122,23 +122,24 @@ rus_parliament_category = {
 
 	rus_law_land_reform = {
 		icon = generic_political_discourse
-		cost = 75
-		fire_only_once = yes
+		cost = 50
+		days_re_enable = 90
 		visible = {
 			rus_parliament_active = yes
-		}
-		available = {
-			rus_has_majority = yes
+			has_idea = rus_unfinished_land_reform
 		}
 		complete_effect = {
-			remove_ideas = rus_unfinished_land_reform
-			add_stability = 0.05
-			add_popularity = { ideology = democratic popularity = 0.03 }
-			add_popularity = { ideology = communism popularity = -0.03 }
-			add_to_variable = { rus_kadet_share = -0.05 }
-			add_to_variable = { rus_agrarian_share = 0.05 }
-			clamp_variable = { var = rus_kadet_share min = 0.1 max = 0.9 }
-			clamp_variable = { var = rus_agrarian_share min = 0.1 max = 0.9 }
+			custom_effect_tooltip = rus_land_vote_tt
+			if = {
+				limit = {
+					check_variable = { rus_gov_duma > 225 }
+					check_variable = { rus_gov_gos > 75 }
+				}
+				country_event = { id = rus_land.1 hours = 6 }
+			}
+			else = {
+				country_event = { id = rus_land.2 hours = 6 }
+			}
 		}
 		ai_will_do = { factor = 1 }
 	}

@@ -32,6 +32,13 @@ STEPS = {
  "RUS_supply_service":        [("rus_ad_supply", -0.05), ("rus_ad_train", -0.10)],
  "RUS_training_camps":        [("rus_ad_train", -0.15), ("rus_ad_cmd", 0.10)],
  "RUS_mechanized_army":       [("rus_ad_atk", 0.03)],
+ # гражданская война (частично снимают дезорганизацию; лишнее обрезается до нуля)
+ "RUS_CW_army_council":       [("rus_ad_cmd", 0.05)],
+ "RUS_CW_officer_mobilization": [("rus_ad_org", 0.03), ("rus_ad_fas", -0.01)],
+ "RUS_CW_railway_troops":     [("rus_ad_supply", -0.03)],
+ "RUS_CW_supply_lines":       [("rus_ad_supply", -0.02), ("rus_ad_train", -0.05)],
+ "RUS_CW_victory_doctrine":   [("rus_ad_atk", 0.03), ("rus_ad_def", 0.03)],
+ "RUS_CW_field_aviation":     [("rus_ao_atk", 0.05)],
  # авиация
  "RUS_air_force":             [("rus_ao_atk", 0.05)],
  "RUS_fighter_program":       [("rus_ao_def", 0.05)],

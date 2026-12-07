@@ -3,13 +3,16 @@
 shared_focus = {
 	id = RUS_K37_cabinet
 	icon = GFX_goal_generic_political_pressure
-	x = 47
-	y = 0
+	x = 3
+	y = 14
 	cost = 1
+	allow_branch = {
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+	}
 	available = {
 			has_country_flag = rus_won_1937_kadets
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -22,14 +25,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_K37_rule_of_law
 	icon = GFX_goal_generic_political_pressure
-	x = 46
-	y = 1
+	x = 2
+	y = 15
 	cost = 7
 	prerequisite = { focus = RUS_K37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_kadets
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -42,14 +45,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_K37_property
 	icon = GFX_goal_generic_trade
-	x = 48
-	y = 1
+	x = 4
+	y = 15
 	cost = 7
 	prerequisite = { focus = RUS_K37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_kadets
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -66,15 +69,15 @@ shared_focus = {
 shared_focus = {
 	id = RUS_K37_civil_service
 	icon = GFX_goal_generic_political_pressure
-	x = 47
-	y = 2
+	x = 3
+	y = 16
 	cost = 7
 	prerequisite = { focus = RUS_K37_rule_of_law }
 	prerequisite = { focus = RUS_K37_property }
 	available = {
 			has_country_flag = rus_won_1937_kadets
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -87,14 +90,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_K37_liberal_russia
 	icon = GFX_goal_support_democracy
-	x = 47
-	y = 3
+	x = 3
+	y = 17
 	cost = 7
 	prerequisite = { focus = RUS_K37_civil_service }
 	available = {
 			has_country_flag = rus_won_1937_kadets
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -106,13 +109,16 @@ shared_focus = {
 shared_focus = {
 	id = RUS_K41_cabinet
 	icon = GFX_goal_generic_political_pressure
-	x = 47
-	y = 5
+	x = 3
+	y = 19
 	cost = 1
+	allow_branch = {
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+	}
 	available = {
 			has_country_flag = rus_won_1941_kadets
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -124,14 +130,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_K41_stock_exchange
 	icon = GFX_goal_generic_trade
-	x = 46
-	y = 6
+	x = 2
+	y = 20
 	cost = 7
 	prerequisite = { focus = RUS_K41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_kadets
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -147,14 +153,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_K41_universities
 	icon = GFX_goal_generic_scientific_exchange
-	x = 48
-	y = 6
+	x = 4
+	y = 20
 	cost = 7
 	prerequisite = { focus = RUS_K41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_kadets
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -166,15 +172,15 @@ shared_focus = {
 shared_focus = {
 	id = RUS_K41_allied_credits
 	icon = GFX_goal_generic_construct_mil_factory
-	x = 47
-	y = 7
+	x = 3
+	y = 21
 	cost = 7
 	prerequisite = { focus = RUS_K41_stock_exchange }
 	prerequisite = { focus = RUS_K41_universities }
 	available = {
 			has_country_flag = rus_won_1941_kadets
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -190,14 +196,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_K41_modern_state
 	icon = GFX_goal_support_democracy
-	x = 47
-	y = 8
+	x = 3
+	y = 22
 	cost = 7
 	prerequisite = { focus = RUS_K41_allied_credits }
 	available = {
 			has_country_flag = rus_won_1941_kadets
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -209,13 +215,16 @@ shared_focus = {
 shared_focus = {
 	id = RUS_K45_cabinet
 	icon = GFX_goal_generic_political_pressure
-	x = 47
-	y = 10
+	x = 3
+	y = 24
 	cost = 1
+	allow_branch = {
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+	}
 	available = {
 			has_country_flag = rus_won_1945_kadets
 			date > 1945.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -227,14 +236,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_K45_reconstruction
 	icon = GFX_goal_generic_construct_civ_factory
-	x = 47
-	y = 11
+	x = 3
+	y = 25
 	cost = 7
 	prerequisite = { focus = RUS_K45_cabinet }
 	available = {
 			has_country_flag = rus_won_1945_kadets
 			date > 1945.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -258,14 +267,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_K45_european_russia
 	icon = GFX_goal_support_democracy
-	x = 47
-	y = 12
+	x = 3
+	y = 26
 	cost = 7
 	prerequisite = { focus = RUS_K45_reconstruction }
 	available = {
 			has_country_flag = rus_won_1945_kadets
 			date > 1945.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -277,13 +286,16 @@ shared_focus = {
 shared_focus = {
 	id = RUS_E37_cabinet
 	icon = GFX_goal_generic_political_pressure
-	x = 52
-	y = 0
+	x = 9
+	y = 14
 	cost = 1
+	allow_branch = {
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+	}
 	available = {
 			has_country_flag = rus_won_1937_esers
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -296,14 +308,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_E37_black_repartition
 	icon = GFX_goal_generic_construct_infrastructure
-	x = 51
-	y = 1
+	x = 8
+	y = 15
 	cost = 10
 	prerequisite = { focus = RUS_E37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_esers
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -317,14 +329,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_E37_zemstvo
 	icon = GFX_goal_generic_national_unity
-	x = 53
-	y = 1
+	x = 10
+	y = 15
 	cost = 7
 	prerequisite = { focus = RUS_E37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_esers
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -337,15 +349,15 @@ shared_focus = {
 shared_focus = {
 	id = RUS_E37_cooperatives
 	icon = GFX_goal_generic_construct_civ_factory
-	x = 52
-	y = 2
+	x = 9
+	y = 16
 	cost = 7
 	prerequisite = { focus = RUS_E37_black_repartition }
 	prerequisite = { focus = RUS_E37_zemstvo }
 	available = {
 			has_country_flag = rus_won_1937_esers
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -369,14 +381,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_E37_peoples_republic
 	icon = GFX_goal_support_democracy
-	x = 52
-	y = 3
+	x = 9
+	y = 17
 	cost = 7
 	prerequisite = { focus = RUS_E37_cooperatives }
 	available = {
 			has_country_flag = rus_won_1937_esers
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -388,13 +400,16 @@ shared_focus = {
 shared_focus = {
 	id = RUS_E41_cabinet
 	icon = GFX_goal_generic_political_pressure
-	x = 52
-	y = 5
+	x = 9
+	y = 19
 	cost = 1
+	allow_branch = {
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+	}
 	available = {
 			has_country_flag = rus_won_1941_esers
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -406,14 +421,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_E41_labor_code
 	icon = GFX_goal_generic_national_unity
-	x = 51
-	y = 6
+	x = 8
+	y = 20
 	cost = 7
 	prerequisite = { focus = RUS_E41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_esers
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -426,14 +441,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_E41_electrification
 	icon = GFX_goal_generic_construct_infrastructure
-	x = 53
-	y = 6
+	x = 10
+	y = 20
 	cost = 7
 	prerequisite = { focus = RUS_E41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_esers
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -457,15 +472,15 @@ shared_focus = {
 shared_focus = {
 	id = RUS_E41_peoples_militia
 	icon = GFX_goal_generic_allies_build_infantry
-	x = 52
-	y = 7
+	x = 9
+	y = 21
 	cost = 7
 	prerequisite = { focus = RUS_E41_labor_code }
 	prerequisite = { focus = RUS_E41_electrification }
 	available = {
 			has_country_flag = rus_won_1941_esers
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -478,14 +493,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_E41_social_republic
 	icon = GFX_goal_support_democracy
-	x = 52
-	y = 8
+	x = 9
+	y = 22
 	cost = 7
 	prerequisite = { focus = RUS_E41_peoples_militia }
 	available = {
 			has_country_flag = rus_won_1941_esers
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -497,13 +512,16 @@ shared_focus = {
 shared_focus = {
 	id = RUS_E45_cabinet
 	icon = GFX_goal_generic_political_pressure
-	x = 52
-	y = 10
+	x = 9
+	y = 24
 	cost = 1
+	allow_branch = {
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+	}
 	available = {
 			has_country_flag = rus_won_1945_esers
 			date > 1945.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -515,14 +533,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_E45_rebuild_villages
 	icon = GFX_goal_generic_construct_civ_factory
-	x = 52
-	y = 11
+	x = 9
+	y = 25
 	cost = 7
 	prerequisite = { focus = RUS_E45_cabinet }
 	available = {
 			has_country_flag = rus_won_1945_esers
 			date > 1945.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -539,14 +557,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_E45_federation
 	icon = GFX_goal_generic_national_unity
-	x = 52
-	y = 12
+	x = 9
+	y = 26
 	cost = 7
 	prerequisite = { focus = RUS_E45_rebuild_villages }
 	available = {
 			has_country_flag = rus_won_1945_esers
 			date > 1945.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -558,13 +576,16 @@ shared_focus = {
 shared_focus = {
 	id = RUS_A37_cabinet
 	icon = GFX_goal_generic_political_pressure
-	x = 57
-	y = 0
+	x = 15
+	y = 14
 	cost = 1
+	allow_branch = {
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+	}
 	available = {
 			has_country_flag = rus_won_1937_agrarians
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -577,14 +598,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_A37_peasant_bank
 	icon = GFX_goal_generic_trade
-	x = 56
-	y = 1
+	x = 14
+	y = 15
 	cost = 7
 	prerequisite = { focus = RUS_A37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_agrarians
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -601,14 +622,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_A37_grain_exports
 	icon = GFX_goal_generic_trade
-	x = 58
-	y = 1
+	x = 16
+	y = 15
 	cost = 7
 	prerequisite = { focus = RUS_A37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_agrarians
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -621,15 +642,15 @@ shared_focus = {
 shared_focus = {
 	id = RUS_A37_mechanization
 	icon = GFX_goal_generic_production
-	x = 57
-	y = 2
+	x = 15
+	y = 16
 	cost = 7
 	prerequisite = { focus = RUS_A37_peasant_bank }
 	prerequisite = { focus = RUS_A37_grain_exports }
 	available = {
 			has_country_flag = rus_won_1937_agrarians
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -645,14 +666,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_A37_prosperous_village
 	icon = GFX_goal_generic_national_unity
-	x = 57
-	y = 3
+	x = 15
+	y = 17
 	cost = 7
 	prerequisite = { focus = RUS_A37_mechanization }
 	available = {
 			has_country_flag = rus_won_1937_agrarians
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -664,13 +685,16 @@ shared_focus = {
 shared_focus = {
 	id = RUS_A41_cabinet
 	icon = GFX_goal_generic_political_pressure
-	x = 57
-	y = 5
+	x = 15
+	y = 19
 	cost = 1
+	allow_branch = {
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+	}
 	available = {
 			has_country_flag = rus_won_1941_agrarians
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -682,14 +706,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_A41_food_reserves
 	icon = GFX_goal_generic_national_unity
-	x = 56
-	y = 6
+	x = 14
+	y = 20
 	cost = 7
 	prerequisite = { focus = RUS_A41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_agrarians
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -702,14 +726,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_A41_tractor_plants
 	icon = GFX_goal_generic_construct_mil_factory
-	x = 58
-	y = 6
+	x = 16
+	y = 20
 	cost = 7
 	prerequisite = { focus = RUS_A41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_agrarians
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -725,15 +749,15 @@ shared_focus = {
 shared_focus = {
 	id = RUS_A41_rural_conscription
 	icon = GFX_goal_generic_allies_build_infantry
-	x = 57
-	y = 7
+	x = 15
+	y = 21
 	cost = 7
 	prerequisite = { focus = RUS_A41_food_reserves }
 	prerequisite = { focus = RUS_A41_tractor_plants }
 	available = {
 			has_country_flag = rus_won_1941_agrarians
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -745,14 +769,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_A41_breadbasket
 	icon = GFX_goal_generic_production
-	x = 57
-	y = 8
+	x = 15
+	y = 22
 	cost = 7
 	prerequisite = { focus = RUS_A41_rural_conscription }
 	available = {
 			has_country_flag = rus_won_1941_agrarians
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -764,13 +788,16 @@ shared_focus = {
 shared_focus = {
 	id = RUS_A45_cabinet
 	icon = GFX_goal_generic_political_pressure
-	x = 57
-	y = 10
+	x = 15
+	y = 24
 	cost = 1
+	allow_branch = {
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+	}
 	available = {
 			has_country_flag = rus_won_1945_agrarians
 			date > 1945.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -782,14 +809,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_A45_land_restoration
 	icon = GFX_goal_generic_construct_civ_factory
-	x = 57
-	y = 11
+	x = 15
+	y = 25
 	cost = 7
 	prerequisite = { focus = RUS_A45_cabinet }
 	available = {
 			has_country_flag = rus_won_1945_agrarians
 			date > 1945.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -809,14 +836,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_A45_green_russia
 	icon = GFX_goal_generic_national_unity
-	x = 57
-	y = 12
+	x = 15
+	y = 26
 	cost = 7
 	prerequisite = { focus = RUS_A45_land_restoration }
 	available = {
 			has_country_flag = rus_won_1945_agrarians
 			date > 1945.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -828,13 +855,16 @@ shared_focus = {
 shared_focus = {
 	id = RUS_V37_cabinet
 	icon = GFX_goal_generic_political_pressure
-	x = 62
-	y = 0
+	x = 21
+	y = 14
 	cost = 1
+	allow_branch = {
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+	}
 	available = {
 			has_country_flag = rus_won_1937_patriots
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -847,14 +877,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_V37_strong_executive
 	icon = GFX_goal_generic_political_pressure
-	x = 61
-	y = 1
+	x = 20
+	y = 15
 	cost = 7
 	prerequisite = { focus = RUS_V37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_patriots
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -867,14 +897,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_V37_officers_honor
 	icon = GFX_goal_generic_army_doctrines
-	x = 63
-	y = 1
+	x = 22
+	y = 15
 	cost = 7
 	prerequisite = { focus = RUS_V37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_patriots
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -887,15 +917,15 @@ shared_focus = {
 shared_focus = {
 	id = RUS_V37_indivisible
 	icon = GFX_goal_generic_national_unity
-	x = 62
-	y = 2
+	x = 21
+	y = 16
 	cost = 7
 	prerequisite = { focus = RUS_V37_strong_executive }
 	prerequisite = { focus = RUS_V37_officers_honor }
 	available = {
 			has_country_flag = rus_won_1937_patriots
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -908,14 +938,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_V37_great_russia
 	icon = GFX_goal_generic_national_unity
-	x = 62
-	y = 3
+	x = 21
+	y = 17
 	cost = 7
 	prerequisite = { focus = RUS_V37_indivisible }
 	available = {
 			has_country_flag = rus_won_1937_patriots
 			date > 1937.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -927,13 +957,16 @@ shared_focus = {
 shared_focus = {
 	id = RUS_V41_cabinet
 	icon = GFX_goal_generic_political_pressure
-	x = 62
-	y = 5
+	x = 21
+	y = 19
 	cost = 1
+	allow_branch = {
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+	}
 	available = {
 			has_country_flag = rus_won_1941_patriots
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -945,14 +978,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_V41_defense_industry
 	icon = GFX_goal_generic_construct_mil_factory
-	x = 61
-	y = 6
+	x = 20
+	y = 20
 	cost = 7
 	prerequisite = { focus = RUS_V41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_patriots
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -968,14 +1001,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_V41_border_guard
 	icon = GFX_goal_generic_army_doctrines
-	x = 63
-	y = 6
+	x = 22
+	y = 20
 	cost = 7
 	prerequisite = { focus = RUS_V41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_patriots
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -987,15 +1020,15 @@ shared_focus = {
 shared_focus = {
 	id = RUS_V41_orthodox_revival
 	icon = GFX_goal_generic_national_unity
-	x = 62
-	y = 7
+	x = 21
+	y = 21
 	cost = 7
 	prerequisite = { focus = RUS_V41_defense_industry }
 	prerequisite = { focus = RUS_V41_border_guard }
 	available = {
 			has_country_flag = rus_won_1941_patriots
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1007,14 +1040,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_V41_national_power
 	icon = GFX_goal_generic_army_doctrines
-	x = 62
-	y = 8
+	x = 21
+	y = 22
 	cost = 7
 	prerequisite = { focus = RUS_V41_orthodox_revival }
 	available = {
 			has_country_flag = rus_won_1941_patriots
 			date > 1941.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1026,13 +1059,16 @@ shared_focus = {
 shared_focus = {
 	id = RUS_V45_cabinet
 	icon = GFX_goal_generic_political_pressure
-	x = 62
-	y = 10
+	x = 21
+	y = 24
 	cost = 1
+	allow_branch = {
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+	}
 	available = {
 			has_country_flag = rus_won_1945_patriots
 			date > 1945.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1044,14 +1080,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_V45_postwar_order
 	icon = GFX_goal_generic_political_pressure
-	x = 62
-	y = 11
+	x = 21
+	y = 25
 	cost = 7
 	prerequisite = { focus = RUS_V45_cabinet }
 	available = {
 			has_country_flag = rus_won_1945_patriots
 			date > 1945.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1063,14 +1099,14 @@ shared_focus = {
 shared_focus = {
 	id = RUS_V45_russian_world
 	icon = GFX_goal_generic_national_unity
-	x = 62
-	y = 12
+	x = 21
+	y = 26
 	cost = 7
 	prerequisite = { focus = RUS_V45_postwar_order }
 	available = {
 			has_country_flag = rus_won_1945_patriots
 			date > 1945.1.1
-			NOT = { has_global_flag = rus_civil_war_happened }
+			OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }
 			NOT = { has_country_flag = rus_second_civil_war }
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }

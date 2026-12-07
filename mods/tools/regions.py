@@ -260,6 +260,9 @@ for r,(n,d_,g,tags,w,lead,ps) in REG.items():
 			}}
 			add_to_variable = {{ rus_reg_{r}_loyalty = 1 }}
 			clamp_variable = {{ var = rus_reg_{r}_loyalty max = {_A.LOYALTY_MAX} }}
+			add_to_variable = {{ rus_reg_{r}_dev = 1 }}
+			clamp_variable = {{ var = rus_reg_{r}_dev max = 5 }}
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = {{ rus_inv = 0.02 }}
 			rus_investment_start = yes
 		}}
@@ -281,6 +284,9 @@ for r,(n,d_,g,tags,w,lead,ps) in REG.items():
 			}}
 			add_to_variable = {{ rus_reg_{r}_loyalty = 1 }}
 			clamp_variable = {{ var = rus_reg_{r}_loyalty max = {_A.LOYALTY_MAX} }}
+			add_to_variable = {{ rus_reg_{r}_dev = 1 }}
+			clamp_variable = {{ var = rus_reg_{r}_dev max = 5 }}
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = {{ rus_inv = 0.01 }}
 			rus_investment_start = yes
 		}}
@@ -294,6 +300,7 @@ for r,(n,d_,g,tags,w,lead,ps) in REG.items():
     L[f"rus_reg_{r}_concessions_decision_desc"] = "Языковые и бюджетные уступки ослабят сепаратистов на ближайших выборах."
 dec.append("}\n")
 open(f"{M}/common/decisions/RUS_autonomies_decisions.txt","w",encoding="utf-8").write("\n".join(dec))
+L["rus_reg_dev_tt"] = "§YУровень развития§! автономии §G+1§! (не выше 5): навсегда усиливает местные эффекты — скорость строительства, слоты застройки, ресурсы."
 L["rus_reg_campaign_tt"] = "На ближайших выборах в автономии шансы этой партии §Gудвоятся§!."
 L["rus_reg_concessions_tt"] = "На ближайших выборах в автономии шансы сепаратистов §Gснизятся на 60%§!."
 

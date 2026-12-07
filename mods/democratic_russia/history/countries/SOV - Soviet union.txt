@@ -406,36 +406,8 @@ FIN = {
 }
 diplomatic_relation = { country = FIN relation = non_aggression_pact active = yes }
 give_guarantee = FIN
-# Местные эффекты автономий действуют с первого дня
-every_state = {
-	limit = { OR = { is_core_of = UKR } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_ukr } } }
-	add_dynamic_modifier = { modifier = rus_autonomy_ukr }
-}
-every_state = {
-	limit = { OR = { is_core_of = BLR } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_blr } } }
-	add_dynamic_modifier = { modifier = rus_autonomy_blr }
-}
-every_state = {
-	limit = { OR = { is_core_of = GEO } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_geo } } }
-	add_dynamic_modifier = { modifier = rus_autonomy_geo }
-}
-every_state = {
-	limit = { OR = { is_core_of = ARM } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_arm } } }
-	add_dynamic_modifier = { modifier = rus_autonomy_arm }
-}
-every_state = {
-	limit = { OR = { is_core_of = AZR } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_azr } } }
-	add_dynamic_modifier = { modifier = rus_autonomy_azr }
-}
-every_state = {
-	limit = { OR = { is_core_of = KAZ } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_alash } } }
-	add_dynamic_modifier = { modifier = rus_autonomy_alash }
-}
-every_state = {
-	limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_turk } } }
-	add_dynamic_modifier = { modifier = rus_autonomy_turk }
-}
 # --- конец союзников ---
+
 
 ### Лидеры ###
 recruit_character = RUS_alexander_kerensky

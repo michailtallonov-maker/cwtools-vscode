@@ -54,7 +54,7 @@ COST = {
  "RUS_naval_aviation":10, "RUS_makarov_legacy":8, "RUS_ocean_navy":12,
 }
 
-def F(id, icon, x, y, eff, pre=(), mx=(), avail=None, cost=10, bypass=None, filt="FOCUS_FILTER_POLITICAL", ai=None):
+def F(id, icon, x, y, eff, pre=(), mx=(), avail=None, cost=10, bypass=None, filt="FOCUS_FILTER_POLITICAL", ai=None, allow=None):
     cost = COST.get(id, cost)
     s = f"\tfocus = {{\n\t\tid = {id}\n\t\ticon = {icon}\n\t\tx = {x}\n\t\ty = {y}\n\t\tcost = {cost}\n"
     for p in pre:
@@ -64,6 +64,8 @@ def F(id, icon, x, y, eff, pre=(), mx=(), avail=None, cost=10, bypass=None, filt
             s += f"\t\tprerequisite = {{ focus = {p} }}\n"
     if mx:
         s += "\t\tmutually_exclusive = { " + " ".join(f"focus = {q}" for q in mx) + " }\n"
+    if allow:
+        s += f"\t\tallow_branch = {{\n\t\t\t{allow}\n\t\t}}\n"
     if avail:
         s += f"\t\tavailable = {{\n\t\t\t{avail}\n\t\t}}\n"
     if bypass:
@@ -76,12 +78,19 @@ def F(id, icon, x, y, eff, pre=(), mx=(), avail=None, cost=10, bypass=None, filt
 
 POL, IND, ARMY, RES, AIR, NAV, ALLY, WAR = ("FOCUS_FILTER_POLITICAL","FOCUS_FILTER_INDUSTRY","FOCUS_FILTER_ARMY_XP","FOCUS_FILTER_RESEARCH","FOCUS_FILTER_AIR_XP","FOCUS_FILTER_NAVY_XP","FOCUS_FILTER_POLITICAL","FOCUS_FILTER_WAR_SUPPORT")
 G = "GFX_goal_"
+# Видимость веток (allow_branch пересчитывается эффектом mark_focus_tree_layout_dirty)
+PEACE = "OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_completed_focus = RUS_return_to_normalcy }"
+WARTIME = "has_completed_focus = RUS_defend_the_republic\n\t\t\tNOT = { has_completed_focus = RUS_return_to_normalcy }"
+DEMOC = "NOT = { has_completed_focus = RUS_shadows_of_october }"
+CRISIS = "NOT = { has_completed_focus = RUS_constituent_assembly }"
+S = lambda f: step(f)
+DIRTY = "\n\t\t\tmark_focus_tree_layout_dirty = yes"
 main = []
 a = main.append
 # ---------------- Политика ----------------
 a(F("RUS_legacy_of_february", G+"generic_political_pressure", 7, 0, "add_political_power = 120\n\t\t\tadd_stability = 0.03"))
-a(F("RUS_constituent_assembly", G+"support_democracy", 4, 1, "add_popularity = { ideology = democratic popularity = 0.05 }\n\t\t\tadd_stability = 0.05", pre=["RUS_legacy_of_february"], mx=["RUS_shadows_of_october"], ai="factor = 10 modifier = { factor = 0 has_country_flag = rus_ai_civil_war }"))
-a(F("RUS_shadows_of_october", G+"generic_dangerous_deal", 11, 1, "add_stability = -0.05\n\t\t\tadd_war_support = 0.05", pre=["RUS_legacy_of_february"], mx=["RUS_constituent_assembly"], ai="factor = 0 modifier = { add = 100 has_country_flag = rus_ai_civil_war }"))
+a(F("RUS_constituent_assembly", G+"support_democracy", 4, 1, "add_popularity = { ideology = democratic popularity = 0.05 }\n\t\t\tadd_stability = 0.05"+DIRTY, pre=["RUS_legacy_of_february"], mx=["RUS_shadows_of_october"], ai="factor = 10 modifier = { factor = 0 has_country_flag = rus_ai_civil_war }", allow=DEMOC))
+a(F("RUS_shadows_of_october", G+"generic_dangerous_deal", 11, 1, "add_stability = -0.05\n\t\t\tadd_war_support = 0.05"+DIRTY, pre=["RUS_legacy_of_february"], mx=["RUS_constituent_assembly"], ai="factor = 0 modifier = { add = 100 has_country_flag = rus_ai_civil_war }", allow=CRISIS))
 # демократия
 a(F("RUS_parliamentary_reform", G+"generic_political_pressure", 3, 2, "remove_ideas = rus_ministerial_leapfrog\n\t\t\tadd_political_power = 75\n\t\t\tcustom_effect_tooltip = RUS_parliamentary_reform_tt", pre=["RUS_constituent_assembly"]))
 a(F("RUS_free_press", G+"generic_propaganda", 5, 2, "add_ideas = rus_free_press_idea", pre=["RUS_constituent_assembly"]))
@@ -144,7 +153,7 @@ a(F("RUS_march_on_petrograd", G+"support_fascism", 12, 3, "add_popularity = { id
 a(F("RUS_second_october", G+"generic_occupy_states_ongoing_war", 10, 4, "country_event = rus_civilwar.1", pre=["RUS_workers_soviets"], cost=5, filt=WAR))
 a(F("RUS_national_putsch", G+"generic_occupy_states_ongoing_war", 12, 4, "country_event = rus_civilwar.2", pre=["RUS_march_on_petrograd"], cost=5, filt=WAR))
 # защита Республики
-a(F("RUS_defend_the_republic", G+"generic_army_doctrines", 11, 5, "add_ideas = rus_defenders_of_the_republic\n\t\t\tadd_manpower = 100000", pre=[("RUS_second_october","RUS_national_putsch")],
+a(F("RUS_defend_the_republic", G+"generic_army_doctrines", 11, 5, "add_ideas = rus_defenders_of_the_republic\n\t\t\tadd_manpower = 100000"+DIRTY, pre=[("RUS_second_october","RUS_national_putsch")],
     avail="has_country_flag = rus_second_civil_war", cost=5, filt=WAR))
 a(F("RUS_call_denikin", G+"generic_army_doctrines", 10, 6, """if = {
 				limit = { NOT = { has_character = RUS_anton_denikin } }
@@ -167,6 +176,46 @@ a(F("RUS_reclaim_borderlands", G+"generic_more_territorial_claims", 12, 9, """ev
 				}
 			}
 			add_war_support = 0.10""", pre=["RUS_military_dictatorship"], filt=WAR))
+# возврат к нормальной жизни после победы Республики
+a(F("RUS_return_to_normalcy", G+"generic_national_unity", 11, 10, """remove_ideas = rus_defenders_of_the_republic
+			remove_ideas = rus_cw_war_economy
+			remove_ideas = rus_cw_victory_doctrine
+			add_stability = 0.10
+			add_political_power = 100
+			custom_effect_tooltip = RUS_return_to_normalcy_tt"""+DIRTY, pre=[("RUS_order_and_unity","RUS_reclaim_borderlands")],
+    avail="has_war = no"))
+a(F("RUS_restore_elections", G+"support_democracy", 11, 11, """clr_country_flag = rus_denikin_regime
+			remove_ideas = rus_denikin_regime
+			drop_cosmetic_tag = yes
+			set_country_flag = rus_elections_restored
+			set_politics = { ruling_party = neutrality elections_allowed = yes }
+			add_popularity = { ideology = democratic popularity = 0.15 }
+			add_stability = -0.05
+			country_event = { id = rus_elections.0 days = 30 }
+			custom_effect_tooltip = RUS_restore_elections_tt"""+DIRTY, pre=["RUS_return_to_normalcy"]))
+# кадетский путь к земельной реформе
+a(F("RUS_land_redemption", G+"generic_construct_infrastructure", 0, 5, """remove_ideas = rus_unfinished_land_reform
+			add_stability = 0.03
+			add_political_power = -50
+			add_popularity = { ideology = communism popularity = -0.02 }""", pre=["RUS_kadet_program"]))
+# ---------------- Экономика гражданской войны (видна только во время войны) ----------------
+a(F("RUS_CW_war_economy", G+"generic_production", 20, 0, "add_ideas = rus_cw_war_economy", filt=IND, cost=5, allow=WARTIME))
+a(F("RUS_CW_requisitions", G+"generic_construct_infrastructure", 17, 1, "add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = ROOT }\n\t\t\tadd_manpower = 40000\n\t\t\tadd_stability = -0.03", pre=["RUS_CW_war_economy"], cost=5, filt=IND))
+a(F("RUS_CW_war_industry_committees", G+"generic_construct_mil_factory", 20, 1, mil(2), pre=["RUS_CW_war_economy"], cost=5, filt=IND))
+a(F("RUS_CW_allied_credits", G+"generic_trade", 23, 1, "add_political_power = 50\n\t\t\tadd_equipment_to_stockpile = { type = artillery_equipment_1 amount = 200 producer = ENG }\n\t\t\tadd_equipment_to_stockpile = { type = support_equipment_1 amount = 200 producer = FRA }", pre=["RUS_CW_war_economy"], cost=5, filt=IND))
+a(F("RUS_CW_railway_troops", G+"generic_construct_infrastructure", 17, 2, infra(2)+"\n\t\t\t"+S("RUS_CW_railway_troops"), pre=["RUS_CW_requisitions"], cost=5, filt=IND))
+a(F("RUS_CW_evacuate_factories", G+"generic_construct_mil_factory", 20, 2, mil(2), pre=["RUS_CW_war_industry_committees"], cost=5, filt=IND))
+a(F("RUS_CW_foreign_arms", G+"generic_small_arms", 23, 2, "add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 4000 producer = USA }\n\t\t\tadd_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = USA }", pre=["RUS_CW_allied_credits"], cost=5, filt=IND))
+a(F("RUS_CW_everything_for_front", G+"generic_production2", 20, 3, mil(3)+"\n\t\t\tadd_war_support = 0.10", pre=["RUS_CW_railway_troops","RUS_CW_evacuate_factories","RUS_CW_foreign_arms"], cost=5, filt=IND))
+# ---------------- Армия гражданской войны ----------------
+a(F("RUS_CW_army_council", G+"generic_army_doctrines", 30, 0, S("RUS_CW_army_council")+"\n\t\t\tarmy_experience = 25\n\t\t\tadd_command_power = 25", filt=ARMY, cost=5, allow=WARTIME))
+a(F("RUS_CW_officer_mobilization", G+"generic_special_forces", 28, 1, S("RUS_CW_officer_mobilization")+"\n\t\t\tarmy_experience = 25", pre=["RUS_CW_army_council"], cost=5, filt=ARMY))
+a(F("RUS_CW_volunteer_regiments", G+"generic_allies_build_infantry", 30, 1, "add_manpower = 80000\n\t\t\tadd_war_support = 0.05", pre=["RUS_CW_army_council"], cost=5, filt=ARMY))
+a(F("RUS_CW_field_aviation", G+"generic_air_fighter", 33, 1, S("RUS_CW_field_aviation")+"\n\t\t\tair_experience = 25\n\t\t\tadd_equipment_to_stockpile = { type = fighter_equipment_0 amount = 50 producer = ROOT }", pre=["RUS_CW_army_council"], cost=5, filt=AIR))
+a(F("RUS_CW_armored_trains", G+"generic_army_tanks", 28, 2, tech("armor","RUS_CW_armored_trains",0.5,1)+"\n\t\t\tadd_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = ROOT }", pre=["RUS_CW_officer_mobilization"], cost=5, filt=ARMY))
+a(F("RUS_CW_cavalry_corps", G+"generic_army_doctrines", 30, 2, "army_experience = 25\n\t\t\t"+tech("land_doctrine","RUS_CW_cavalry_corps",0.5,1), pre=["RUS_CW_volunteer_regiments"], cost=5, filt=ARMY))
+a(F("RUS_CW_supply_lines", G+"generic_construct_infrastructure", 32, 2, S("RUS_CW_supply_lines")+"\n\t\t\t"+tech("support_tech","RUS_CW_supply_lines",0.5,1), pre=["RUS_CW_volunteer_regiments"], cost=5, filt=ARMY))
+a(F("RUS_CW_victory_doctrine", G+"generic_army_doctrines", 30, 3, S("RUS_CW_victory_doctrine")+"\n\t\t\tadd_ideas = rus_cw_victory_doctrine", pre=["RUS_CW_armored_trains","RUS_CW_cavalry_corps","RUS_CW_supply_lines"], cost=5, filt=ARMY))
 # ---------------- Экономика ----------------
 def loyal(r, n=1):
     return f"""custom_effect_tooltip = RUS_loyal_{r}_tt
@@ -186,7 +235,7 @@ def reginfra(r, n=2):
 				limit = {{ {core_or(r)} infrastructure < 5 }}
 				add_building_construction = {{ type = infrastructure level = 1 instant_build = yes }}
 			}}"""]*n)
-a(F("RUS_economic_program", G+"generic_production", 20, 0, "add_political_power = 50\n\t\t\t"+civ(1), filt=IND))
+a(F("RUS_economic_program", G+"generic_production", 20, 0, "add_political_power = 50\n\t\t\t"+civ(1), filt=IND, allow=PEACE))
 a(F("RUS_rebuild_railways", G+"generic_construct_infrastructure", 17, 1, infra(3), pre=["RUS_economic_program"], filt=IND))
 a(F("RUS_civilian_industry", G+"generic_construct_civ_factory", 19, 1, civ(2)+"\n\t\t\t"+civ(1), pre=["RUS_economic_program"], filt=IND))
 a(F("RUS_foreign_concessions", G+"generic_trade", 23, 1, "rus_settle_war_debts = yes\n\t\t\tadd_ideas = rus_foreign_concessions", pre=["RUS_economic_program"], filt=IND))
@@ -213,8 +262,7 @@ a(F("RUS_economic_miracle", G+"generic_production2", 20, 6, "add_ideas = rus_eco
 			NOT = { has_idea = rus_civil_war_scars }
 			has_country_flag = rus_war_debts_settled""", filt=IND))
 # ---------------- Армия ----------------
-S = lambda f: step(f)
-a(F("RUS_army_reform", G+"generic_army_doctrines", 30, 0, S("RUS_army_reform")+"\n\t\t\tarmy_experience = 25\n\t\t\tadd_political_power = 25", filt=ARMY))
+a(F("RUS_army_reform", G+"generic_army_doctrines", 30, 0, S("RUS_army_reform")+"\n\t\t\tarmy_experience = 25\n\t\t\tadd_political_power = 25", filt=ARMY, allow=PEACE))
 a(F("RUS_general_staff_academy", G+"generic_army_doctrines", 28, 1, S("RUS_general_staff_academy")+"\n\t\t\tarmy_experience = 25", pre=["RUS_army_reform"], filt=ARMY))
 a(F("RUS_rearmament", G+"generic_small_arms", 30, 1, S("RUS_rearmament")+"\n\t\t\tadd_equipment_to_stockpile = { type = infantry_equipment_1 amount = 4000 producer = ROOT }\n\t\t\tadd_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = ROOT }\n\t\t\tadd_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = ROOT }", pre=["RUS_army_reform"], filt=ARMY))
 a(F("RUS_federal_army", G+"generic_national_unity", 32, 1, S("RUS_federal_army")+"\n\t\t\tadd_manpower = 50000\n\t\t\tadd_stability = -0.02", pre=["RUS_army_reform"], filt=ARMY))
@@ -252,7 +300,7 @@ def nbase(state, prov, lvl=2):
 				{state} = {{ add_building_construction = {{ type = naval_base level = {lvl} province = {prov} instant_build = yes }} }}
 			}}"""
 NX = 39
-a(F("RUS_naval_ministry", G+"generic_navy_doctrines_tactics", NX+2, 0, "navy_experience = 25\n\t\t\t"+dock(1), filt=NAV))
+a(F("RUS_naval_ministry", G+"generic_navy_doctrines_tactics", NX+2, 0, "navy_experience = 25\n\t\t\t"+dock(1), filt=NAV, allow=PEACE))
 a(F("RUS_baltic_fleet", G+"generic_navy_doctrines_tactics", NX, 1, "navy_experience = 15\n\t\t\t"+nbase(195,3151,1)+"\n\t\t\t"+dock(1), pre=["RUS_naval_ministry"], filt=NAV))
 a(F("RUS_black_sea_fleet", G+"generic_navy_doctrines_tactics", NX+2, 1, "navy_experience = 15\n\t\t\t"+nbase(137,3686,2)+"\n\t\t\t"+dock(1), pre=["RUS_naval_ministry"], filt=NAV))
 a(F("RUS_pacific_fleet", G+"generic_navy_doctrines_tactics", NX+4, 1, "navy_experience = 15\n\t\t\t"+nbase(408,957,2), pre=["RUS_naval_ministry"], filt=NAV))
@@ -278,7 +326,7 @@ hdr = """focus_tree = {
 	}
 
 	default = no
-	continuous_focus_position = { x = 50 y = 1750 }
+	continuous_focus_position = { x = 50 y = 3800 }
 
 """
 import json as _j, os as _o

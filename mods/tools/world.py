@@ -131,6 +131,15 @@ MODNAMES = {"local_building_slots": "§G+{v}§! слот застройки", "s
             "state_resources_factor": "ресурсы {v:+.0%}", "local_manpower": "призывники §R{v:+.0%}§!"}
 PARTIES = {1:"kadets", 2:"esers", 3:"agrarians", 4:"patriots", 5:"nationals"}
 dm = ""
+# уровни развития автономии (решения «Промышленные инвестиции» и «Дороги и связь»)
+DEV_MAX = 5
+DEV = {1: {"state_production_speed_buildings_factor": 0.04},
+       2: {"state_production_speed_buildings_factor": 0.08, "local_building_slots": 1},
+       3: {"state_production_speed_buildings_factor": 0.12, "local_building_slots": 1, "state_resources_factor": 0.05},
+       4: {"state_production_speed_buildings_factor": 0.16, "local_building_slots": 2, "state_resources_factor": 0.05},
+       5: {"state_production_speed_buildings_factor": 0.20, "local_building_slots": 2, "state_resources_factor": 0.10, "local_manpower": 0.05}}
+for k, mm in DEV.items():
+    dm += f"rus_autonomy_dev{k} = {{\n\ticon = GFX_idea_rus_federal_state\n\tenable = {{ always = yes }}\n" + "".join(f"\t{a} = {b}\n" for a, b in mm.items()) + "}\n\n"
 info = "rus_autonomy_info_update = {\n"
 sl = []
 for r,(name, tags, sejm, ps, mods) in REG.items():
@@ -170,11 +179,30 @@ rus_separatism_{r} = {{
         info += f"\tset_variable = {{ global.rus_reg_{r}_p{num} = rus_w{num} }}\n\tmultiply_variable = {{ global.rus_reg_{r}_p{num} = 100 }}\n\tdivide_variable = {{ global.rus_reg_{r}_p{num} = rus_wsum }}\n\tround_variable = global.rus_reg_{r}_p{num}\n"
     info += f"\tset_variable = {{ global.rus_reg_{r}_winner = rus_reg_{r}_winner }}\n\tset_variable = {{ global.rus_reg_{r}_loyalty = rus_reg_{r}_loyalty }}\n"
     core = "OR = { " + " ".join(f"is_core_of = {t}" for t in tags) + " }"
-    info += f"""	every_state = {{
-		limit = {{ {core} is_owned_by = SOV NOT = {{ has_dynamic_modifier = {{ modifier = rus_autonomy_{r} }} }} }}
+    info += f"""	# базовые эффекты автономии — всегда (повторное добавление только обновляет модификатор)
+	every_state = {{
+		limit = {{ {core} is_owned_by = SOV }}
 		add_dynamic_modifier = {{ modifier = rus_autonomy_{r} }}
 	}}
-	every_state = {{
+	set_variable = {{ global.rus_reg_{r}_dev = rus_reg_{r}_dev }}
+"""
+    for k in range(1, DEV_MAX+1):
+        info += f"""	every_state = {{
+		limit = {{ {core} has_dynamic_modifier = {{ modifier = rus_autonomy_dev{k} }} }}
+		if = {{
+			limit = {{ OR = {{ NOT = {{ is_owned_by = SOV }} SOV = {{ NOT = {{ check_variable = {{ rus_reg_{r}_dev = {k} }} }} }} }} }}
+			remove_dynamic_modifier = {{ modifier = rus_autonomy_dev{k} }}
+		}}
+	}}
+	if = {{
+		limit = {{ check_variable = {{ rus_reg_{r}_dev = {k} }} }}
+		every_state = {{
+			limit = {{ {core} is_owned_by = SOV }}
+			add_dynamic_modifier = {{ modifier = rus_autonomy_dev{k} }}
+		}}
+	}}
+"""
+    info += f"""	every_state = {{
 		limit = {{ has_dynamic_modifier = {{ modifier = rus_autonomy_{r} }} NOT = {{ is_owned_by = SOV }} }}
 		remove_dynamic_modifier = {{ modifier = rus_autonomy_{r} }}
 	}}
@@ -216,10 +244,15 @@ rus_separatism_{r} = {{
     bars = "\\n".join(f" [RUS_RegS_{r}_bar{num}] {pn}: [?global.rus_reg_{r}_p{num}|0]%" for num,(pn,base,lead) in ps.items())
     L[f"rus_autonomy_{r}"] = name
     L[f"rus_autonomy_{r}_desc"] = (f"§Y{name}§! — национальная автономия в составе РДФР.\\nПарламент: §H{sejm}§!\\nПравящая партия: [RUS_RegS_{r}_winner]\\n"
-        f"Глава автономии: §H[RUS_RegS_{r}_leader]§!\\n\\n§YПопулярность партий§!:\\n{bars}\\n\\nАктивность сепаратистов: [RUS_RegS_{r}_sep] (§R[?global.rus_reg_{r}_p5|0]%§!)\\nЛояльность к федерации: [?global.rus_reg_{r}_loyalty|0]/{_A.LOYALTY_MAX}\\n\\n{"; ".join(MODNAMES[k].format(v=v) for k, v in mods.items())}")
+        f"Глава автономии: §H[RUS_RegS_{r}_leader]§!\\n\\n§YПопулярность партий§!:\\n{bars}\\n\\nАктивность сепаратистов: [RUS_RegS_{r}_sep] (§R[?global.rus_reg_{r}_p5|0]%§!)\\nЛояльность к федерации: [?global.rus_reg_{r}_loyalty|0]/{_A.LOYALTY_MAX}\\nУровень развития: §G[?global.rus_reg_{r}_dev|0]§!/{DEV_MAX} (растёт от решений «Промышленные инвестиции» и «Дороги и связь»)\\n\\nМестные эффекты: {"; ".join(MODNAMES[k].format(v=v) for k, v in mods.items())}")
     L[f"rus_separatism_{r}"] = f"Сепаратистское движение ({name})"
     L[f"rus_separatism_{r}_desc"] = f"Сепаратисты в автономии набрали силу ([?global.rus_reg_{r}_p5|0]%). Призывники уклоняются от службы, на рудниках и заводах саботаж."
 info += "}\n"
+DEVN = {"state_production_speed_buildings_factor": "скорость строительства §G{v:+.0%}§!", "local_building_slots": "§G+{v}§! слот(а) застройки",
+        "state_resources_factor": "ресурсы §G{v:+.0%}§!", "local_manpower": "призывники §G{v:+.0%}§!"}
+for k, mm in DEV.items():
+    L[f"rus_autonomy_dev{k}"] = f"Развитие автономии: уровень {k}"
+    L[f"rus_autonomy_dev{k}_desc"] = "Федеральные инвестиции в автономию: " + ", ".join(DEVN[a].format(v=b) for a, b in mm.items()) + "."
 for k in range(11):
     L[f"RUS_bar_g{k}"] = ("§G" + "|"*k + "§!" if k else "") + "§g" + "|"*(10-k) + "§!"
     L[f"RUS_bar_r{k}"] = ("§R" + "|"*k + "§!" if k else "") + "§g" + "|"*(10-k) + "§!"
@@ -427,6 +460,7 @@ dec.append(f"""	rus_offer_protection = {{
 			}}
 		}}
 		visible = {{ {DEMNEU} }}
+		available = {{ date > 1938.1.1 }}
 		complete_effect = {{
 			FROM = {{
 				set_country_flag = rus_protection_offered
@@ -488,12 +522,34 @@ dec.append(f"""	rus_offer_protection = {{
 		}}
 		visible = {{ {DEMNEU} }}
 		available = {{
+			has_completed_focus = RUS_army_of_the_republic
 			has_war_support > 0.3
 			NOT = {{ any_enemy_country = {{ is_major = yes }} }}
 		}}
+		days_remove = 30
+		modifier = {{
+			war_support_factor = 0.05
+			mobilization_speed = 0.10
+		}}
 		complete_effect = {{
-			declare_war_on = {{ target = FROM type = topple_government }}
+			custom_effect_tooltip = rus_intervention_prep_tt
 			add_war_support = 0.03
+			FROM = {{ set_country_flag = {{ flag = rus_intervention_target days = 40 }} }}
+		}}
+		remove_effect = {{
+			if = {{
+				limit = {{
+					FROM = {{
+						exists = yes
+						{RADICAL}
+						NOT = {{ is_in_faction_with = GER }}
+						NOT = {{ is_in_faction_with = ITA }}
+						NOT = {{ is_in_faction_with = JAP }}
+						NOT = {{ has_war_with = ROOT }}
+					}}
+				}}
+				declare_war_on = {{ target = FROM type = topple_government }}
+			}}
 		}}
 		ai_will_do = {{
 			factor = 1
@@ -605,6 +661,7 @@ L.update({
  "rus_polish_exchange_execute":"Осуществить территориальный обмен",
  "rus_polish_exchange_execute_desc":"Германия побеждена. Пора выполнить договор с Варшавой.",
  "rus_intervention":"Интервенция: [From.GetNameDef]",
+ "rus_intervention_prep_tt":"Подготовка интервенции займёт §Y30 дней§!. Если за это время режим не падёт и не найдёт покровителей, Россия §Rобъявит войну§!.",
  "rus_intervention_desc":"В [From.GetNameDef] к власти пришли радикалы. За ними не стоят великие державы, так что Россия может вмешаться и восстановить там демократию.",
  "rus_fp_guarantee":"Гарантия независимости: [From.GetNameDef]",
  "rus_fp_guarantee_desc":"Россия защитит это правительство от агрессии.",

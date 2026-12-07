@@ -73,6 +73,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_ukr_loyalty = 1 }
 			clamp_variable = { var = rus_reg_ukr_loyalty max = 5 }
+			add_to_variable = { rus_reg_ukr_dev = 1 }
+			clamp_variable = { var = rus_reg_ukr_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.02 }
 			rus_investment_start = yes
 		}
@@ -94,6 +97,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_ukr_loyalty = 1 }
 			clamp_variable = { var = rus_reg_ukr_loyalty max = 5 }
+			add_to_variable = { rus_reg_ukr_dev = 1 }
+			clamp_variable = { var = rus_reg_ukr_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.01 }
 			rus_investment_start = yes
 		}
@@ -173,6 +179,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_blr_loyalty = 1 }
 			clamp_variable = { var = rus_reg_blr_loyalty max = 5 }
+			add_to_variable = { rus_reg_blr_dev = 1 }
+			clamp_variable = { var = rus_reg_blr_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.02 }
 			rus_investment_start = yes
 		}
@@ -194,6 +203,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_blr_loyalty = 1 }
 			clamp_variable = { var = rus_reg_blr_loyalty max = 5 }
+			add_to_variable = { rus_reg_blr_dev = 1 }
+			clamp_variable = { var = rus_reg_blr_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.01 }
 			rus_investment_start = yes
 		}
@@ -273,6 +285,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_geo_loyalty = 1 }
 			clamp_variable = { var = rus_reg_geo_loyalty max = 5 }
+			add_to_variable = { rus_reg_geo_dev = 1 }
+			clamp_variable = { var = rus_reg_geo_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.02 }
 			rus_investment_start = yes
 		}
@@ -294,6 +309,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_geo_loyalty = 1 }
 			clamp_variable = { var = rus_reg_geo_loyalty max = 5 }
+			add_to_variable = { rus_reg_geo_dev = 1 }
+			clamp_variable = { var = rus_reg_geo_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.01 }
 			rus_investment_start = yes
 		}
@@ -373,6 +391,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_arm_loyalty = 1 }
 			clamp_variable = { var = rus_reg_arm_loyalty max = 5 }
+			add_to_variable = { rus_reg_arm_dev = 1 }
+			clamp_variable = { var = rus_reg_arm_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.02 }
 			rus_investment_start = yes
 		}
@@ -394,6 +415,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_arm_loyalty = 1 }
 			clamp_variable = { var = rus_reg_arm_loyalty max = 5 }
+			add_to_variable = { rus_reg_arm_dev = 1 }
+			clamp_variable = { var = rus_reg_arm_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.01 }
 			rus_investment_start = yes
 		}
@@ -473,6 +497,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_azr_loyalty = 1 }
 			clamp_variable = { var = rus_reg_azr_loyalty max = 5 }
+			add_to_variable = { rus_reg_azr_dev = 1 }
+			clamp_variable = { var = rus_reg_azr_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.02 }
 			rus_investment_start = yes
 		}
@@ -494,6 +521,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_azr_loyalty = 1 }
 			clamp_variable = { var = rus_reg_azr_loyalty max = 5 }
+			add_to_variable = { rus_reg_azr_dev = 1 }
+			clamp_variable = { var = rus_reg_azr_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.01 }
 			rus_investment_start = yes
 		}
@@ -573,6 +603,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_alash_loyalty = 1 }
 			clamp_variable = { var = rus_reg_alash_loyalty max = 5 }
+			add_to_variable = { rus_reg_alash_dev = 1 }
+			clamp_variable = { var = rus_reg_alash_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.02 }
 			rus_investment_start = yes
 		}
@@ -594,6 +627,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_alash_loyalty = 1 }
 			clamp_variable = { var = rus_reg_alash_loyalty max = 5 }
+			add_to_variable = { rus_reg_alash_dev = 1 }
+			clamp_variable = { var = rus_reg_alash_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.01 }
 			rus_investment_start = yes
 		}
@@ -673,6 +709,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_turk_loyalty = 1 }
 			clamp_variable = { var = rus_reg_turk_loyalty max = 5 }
+			add_to_variable = { rus_reg_turk_dev = 1 }
+			clamp_variable = { var = rus_reg_turk_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.02 }
 			rus_investment_start = yes
 		}
@@ -694,6 +733,9 @@ rus_autonomies_category = {
 			}
 			add_to_variable = { rus_reg_turk_loyalty = 1 }
 			clamp_variable = { var = rus_reg_turk_loyalty max = 5 }
+			add_to_variable = { rus_reg_turk_dev = 1 }
+			clamp_variable = { var = rus_reg_turk_dev max = 5 }
+			custom_effect_tooltip = rus_reg_dev_tt
 			set_temp_variable = { rus_inv = 0.01 }
 			rus_investment_start = yes
 		}

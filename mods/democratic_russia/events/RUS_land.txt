@@ -1,0 +1,35 @@
+add_namespace = rus_land
+
+# Земельный закон принят
+country_event = {
+	id = rus_land.1
+	title = rus_land.1.t
+	desc = rus_land.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_land.1.a
+		remove_ideas = rus_unfinished_land_reform
+		add_stability = 0.05
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		add_popularity = { ideology = communism popularity = -0.03 }
+		add_to_variable = { rus_kadet_share = -0.05 }
+		add_to_variable = { rus_agrarian_share = 0.05 }
+		clamp_variable = { var = rus_kadet_share min = 0.1 max = 0.9 }
+		clamp_variable = { var = rus_agrarian_share min = 0.1 max = 0.9 }
+	}
+}
+
+# Земельный закон провален
+country_event = {
+	id = rus_land.2
+	title = rus_land.2.t
+	desc = rus_land.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_land.2.a
+		add_stability = -0.02
+		add_popularity = { ideology = communism popularity = 0.01 }
+	}
+}

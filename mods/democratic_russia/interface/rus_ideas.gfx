@@ -80,6 +80,14 @@ spriteTypes = {
 		texturefile = "gfx/interface/ideas/rus_army_disarray.dds"
 	}
 	spriteType = {
+		name = "GFX_idea_rus_cw_war_economy"
+		texturefile = "gfx/interface/ideas/rus_cw_war_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_cw_victory_doctrine"
+		texturefile = "gfx/interface/ideas/rus_cw_victory_doctrine.dds"
+	}
+	spriteType = {
 		name = "GFX_idea_rus_air_obsolete"
 		texturefile = "gfx/interface/ideas/rus_air_obsolete.dds"
 	}

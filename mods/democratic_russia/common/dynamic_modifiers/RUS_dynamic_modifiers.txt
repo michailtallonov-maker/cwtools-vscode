@@ -1,3 +1,41 @@
+rus_autonomy_dev1 = {
+	icon = GFX_idea_rus_federal_state
+	enable = { always = yes }
+	state_production_speed_buildings_factor = 0.04
+}
+
+rus_autonomy_dev2 = {
+	icon = GFX_idea_rus_federal_state
+	enable = { always = yes }
+	state_production_speed_buildings_factor = 0.08
+	local_building_slots = 1
+}
+
+rus_autonomy_dev3 = {
+	icon = GFX_idea_rus_federal_state
+	enable = { always = yes }
+	state_production_speed_buildings_factor = 0.12
+	local_building_slots = 1
+	state_resources_factor = 0.05
+}
+
+rus_autonomy_dev4 = {
+	icon = GFX_idea_rus_federal_state
+	enable = { always = yes }
+	state_production_speed_buildings_factor = 0.16
+	local_building_slots = 2
+	state_resources_factor = 0.05
+}
+
+rus_autonomy_dev5 = {
+	icon = GFX_idea_rus_federal_state
+	enable = { always = yes }
+	state_production_speed_buildings_factor = 0.2
+	local_building_slots = 2
+	state_resources_factor = 0.1
+	local_manpower = 0.05
+}
+
 rus_autonomy_ukr = {
 	enable = { always = yes }
 	local_building_slots = 1

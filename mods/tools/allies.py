@@ -133,12 +133,7 @@ FIN = {
 }
 diplomatic_relation = { country = FIN relation = non_aggression_pact active = yes }
 give_guarantee = FIN
-# Местные эффекты автономий действуют с первого дня
 """
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from autonomies import REG, core_or
-for r in REG:
-    blk += f"every_state = {{\n\tlimit = {{ {core_or(r)} is_owned_by = SOV NOT = {{ has_dynamic_modifier = {{ modifier = rus_autonomy_{r} }} }} }}\n\tadd_dynamic_modifier = {{ modifier = rus_autonomy_{r} }}\n}}\n"
 blk += "# --- конец союзников ---\n"
 assert "create_faction_from_template = faction_template_rus_free_peoples\n" in h
 h = h.replace("create_faction_from_template = faction_template_rus_free_peoples\n",

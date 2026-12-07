@@ -25,6 +25,8 @@ I = {
  "rus_general_staff_idea": (((90,95,70),(35,38,25)), "✪", (255,215,0)),
  "rus_army_of_the_republic": ("tri", "⚔", (30,30,30)),
  "rus_army_disarray": (((95,85,70),(35,30,22)), "⚔", (230,60,40)),
+ "rus_cw_war_economy": (((120,60,40),(45,20,15)), "⚙", (255,215,0)),
+ "rus_cw_victory_doctrine": ("tri", "⚔", (140,20,20)),
  "rus_air_obsolete": (((90,100,120),(30,35,45)), "✈", (230,60,40)),
  "rus_air_force_of_the_republic": ("tri", "✈", (30,30,30)),
  "rus_makarov_legacy": (((30,50,100),(10,15,40)), "⚓", (255,215,0)),

@@ -127,11 +127,37 @@ blk = """
 				experience_gain_air_factor = 0.15
 			}
 		}
+		rus_cw_war_economy = {
+			picture = rus_cw_war_economy
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_speed_arms_factory_factor = 0.20
+				consumer_goods_factor = -0.05
+				stability_factor = -0.05
+			}
+		}
+		rus_cw_victory_doctrine = {
+			picture = rus_cw_victory_doctrine
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				army_org_factor = 0.05
+				war_support_factor = 0.05
+				max_planning_factor = 0.10
+			}
+		}
 		### Конец армии ###
 """
 i = s.rindex("\t}\n}")
 s = s[:i] + blk + s[i:]
 open(IF, "w", encoding="utf-8").write(s)
+L["rus_cw_war_economy"] = "Экономика гражданской войны"
+L["rus_cw_war_economy_desc"] = "Заводы переведены на военные заказы, гражданское хозяйство подождёт до победы."
+L["rus_cw_victory_doctrine"] = "Доктрина победы"
+L["rus_cw_victory_doctrine_desc"] = "Опыт гражданской войны: манёвр, натиск и железная дисциплина."
 L["rus_air_force_of_the_republic"] = "Авиация Республики"
 L["rus_air_force_of_the_republic_desc"] = "Современные машины, лётные школы и аэродромы по всей стране. Русские лётчики снова среди лучших в мире."
 

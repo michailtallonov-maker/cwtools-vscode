@@ -291,9 +291,81 @@ rus_autonomy_info_update = {
 	round_variable = global.rus_reg_ukr_p5
 	set_variable = { global.rus_reg_ukr_winner = rus_reg_ukr_winner }
 	set_variable = { global.rus_reg_ukr_loyalty = rus_reg_ukr_loyalty }
+	# базовые эффекты автономии — всегда (повторное добавление только обновляет модификатор)
 	every_state = {
-		limit = { OR = { is_core_of = UKR } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_ukr } } }
+		limit = { OR = { is_core_of = UKR } is_owned_by = SOV }
 		add_dynamic_modifier = { modifier = rus_autonomy_ukr }
+	}
+	set_variable = { global.rus_reg_ukr_dev = rus_reg_ukr_dev }
+	every_state = {
+		limit = { OR = { is_core_of = UKR } has_dynamic_modifier = { modifier = rus_autonomy_dev1 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_ukr_dev = 1 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_ukr_dev = 1 } }
+		every_state = {
+			limit = { OR = { is_core_of = UKR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = UKR } has_dynamic_modifier = { modifier = rus_autonomy_dev2 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_ukr_dev = 2 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_ukr_dev = 2 } }
+		every_state = {
+			limit = { OR = { is_core_of = UKR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = UKR } has_dynamic_modifier = { modifier = rus_autonomy_dev3 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_ukr_dev = 3 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_ukr_dev = 3 } }
+		every_state = {
+			limit = { OR = { is_core_of = UKR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = UKR } has_dynamic_modifier = { modifier = rus_autonomy_dev4 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_ukr_dev = 4 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_ukr_dev = 4 } }
+		every_state = {
+			limit = { OR = { is_core_of = UKR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = UKR } has_dynamic_modifier = { modifier = rus_autonomy_dev5 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_ukr_dev = 5 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_ukr_dev = 5 } }
+		every_state = {
+			limit = { OR = { is_core_of = UKR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
 	}
 	every_state = {
 		limit = { has_dynamic_modifier = { modifier = rus_autonomy_ukr } NOT = { is_owned_by = SOV } }
@@ -365,9 +437,81 @@ rus_autonomy_info_update = {
 	round_variable = global.rus_reg_blr_p5
 	set_variable = { global.rus_reg_blr_winner = rus_reg_blr_winner }
 	set_variable = { global.rus_reg_blr_loyalty = rus_reg_blr_loyalty }
+	# базовые эффекты автономии — всегда (повторное добавление только обновляет модификатор)
 	every_state = {
-		limit = { OR = { is_core_of = BLR } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_blr } } }
+		limit = { OR = { is_core_of = BLR } is_owned_by = SOV }
 		add_dynamic_modifier = { modifier = rus_autonomy_blr }
+	}
+	set_variable = { global.rus_reg_blr_dev = rus_reg_blr_dev }
+	every_state = {
+		limit = { OR = { is_core_of = BLR } has_dynamic_modifier = { modifier = rus_autonomy_dev1 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_blr_dev = 1 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_blr_dev = 1 } }
+		every_state = {
+			limit = { OR = { is_core_of = BLR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = BLR } has_dynamic_modifier = { modifier = rus_autonomy_dev2 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_blr_dev = 2 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_blr_dev = 2 } }
+		every_state = {
+			limit = { OR = { is_core_of = BLR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = BLR } has_dynamic_modifier = { modifier = rus_autonomy_dev3 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_blr_dev = 3 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_blr_dev = 3 } }
+		every_state = {
+			limit = { OR = { is_core_of = BLR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = BLR } has_dynamic_modifier = { modifier = rus_autonomy_dev4 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_blr_dev = 4 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_blr_dev = 4 } }
+		every_state = {
+			limit = { OR = { is_core_of = BLR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = BLR } has_dynamic_modifier = { modifier = rus_autonomy_dev5 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_blr_dev = 5 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_blr_dev = 5 } }
+		every_state = {
+			limit = { OR = { is_core_of = BLR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
 	}
 	every_state = {
 		limit = { has_dynamic_modifier = { modifier = rus_autonomy_blr } NOT = { is_owned_by = SOV } }
@@ -439,9 +583,81 @@ rus_autonomy_info_update = {
 	round_variable = global.rus_reg_geo_p5
 	set_variable = { global.rus_reg_geo_winner = rus_reg_geo_winner }
 	set_variable = { global.rus_reg_geo_loyalty = rus_reg_geo_loyalty }
+	# базовые эффекты автономии — всегда (повторное добавление только обновляет модификатор)
 	every_state = {
-		limit = { OR = { is_core_of = GEO } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_geo } } }
+		limit = { OR = { is_core_of = GEO } is_owned_by = SOV }
 		add_dynamic_modifier = { modifier = rus_autonomy_geo }
+	}
+	set_variable = { global.rus_reg_geo_dev = rus_reg_geo_dev }
+	every_state = {
+		limit = { OR = { is_core_of = GEO } has_dynamic_modifier = { modifier = rus_autonomy_dev1 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_geo_dev = 1 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_geo_dev = 1 } }
+		every_state = {
+			limit = { OR = { is_core_of = GEO } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = GEO } has_dynamic_modifier = { modifier = rus_autonomy_dev2 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_geo_dev = 2 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_geo_dev = 2 } }
+		every_state = {
+			limit = { OR = { is_core_of = GEO } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = GEO } has_dynamic_modifier = { modifier = rus_autonomy_dev3 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_geo_dev = 3 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_geo_dev = 3 } }
+		every_state = {
+			limit = { OR = { is_core_of = GEO } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = GEO } has_dynamic_modifier = { modifier = rus_autonomy_dev4 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_geo_dev = 4 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_geo_dev = 4 } }
+		every_state = {
+			limit = { OR = { is_core_of = GEO } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = GEO } has_dynamic_modifier = { modifier = rus_autonomy_dev5 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_geo_dev = 5 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_geo_dev = 5 } }
+		every_state = {
+			limit = { OR = { is_core_of = GEO } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
 	}
 	every_state = {
 		limit = { has_dynamic_modifier = { modifier = rus_autonomy_geo } NOT = { is_owned_by = SOV } }
@@ -513,9 +729,81 @@ rus_autonomy_info_update = {
 	round_variable = global.rus_reg_arm_p5
 	set_variable = { global.rus_reg_arm_winner = rus_reg_arm_winner }
 	set_variable = { global.rus_reg_arm_loyalty = rus_reg_arm_loyalty }
+	# базовые эффекты автономии — всегда (повторное добавление только обновляет модификатор)
 	every_state = {
-		limit = { OR = { is_core_of = ARM } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_arm } } }
+		limit = { OR = { is_core_of = ARM } is_owned_by = SOV }
 		add_dynamic_modifier = { modifier = rus_autonomy_arm }
+	}
+	set_variable = { global.rus_reg_arm_dev = rus_reg_arm_dev }
+	every_state = {
+		limit = { OR = { is_core_of = ARM } has_dynamic_modifier = { modifier = rus_autonomy_dev1 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_arm_dev = 1 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_arm_dev = 1 } }
+		every_state = {
+			limit = { OR = { is_core_of = ARM } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = ARM } has_dynamic_modifier = { modifier = rus_autonomy_dev2 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_arm_dev = 2 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_arm_dev = 2 } }
+		every_state = {
+			limit = { OR = { is_core_of = ARM } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = ARM } has_dynamic_modifier = { modifier = rus_autonomy_dev3 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_arm_dev = 3 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_arm_dev = 3 } }
+		every_state = {
+			limit = { OR = { is_core_of = ARM } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = ARM } has_dynamic_modifier = { modifier = rus_autonomy_dev4 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_arm_dev = 4 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_arm_dev = 4 } }
+		every_state = {
+			limit = { OR = { is_core_of = ARM } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = ARM } has_dynamic_modifier = { modifier = rus_autonomy_dev5 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_arm_dev = 5 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_arm_dev = 5 } }
+		every_state = {
+			limit = { OR = { is_core_of = ARM } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
 	}
 	every_state = {
 		limit = { has_dynamic_modifier = { modifier = rus_autonomy_arm } NOT = { is_owned_by = SOV } }
@@ -587,9 +875,81 @@ rus_autonomy_info_update = {
 	round_variable = global.rus_reg_azr_p5
 	set_variable = { global.rus_reg_azr_winner = rus_reg_azr_winner }
 	set_variable = { global.rus_reg_azr_loyalty = rus_reg_azr_loyalty }
+	# базовые эффекты автономии — всегда (повторное добавление только обновляет модификатор)
 	every_state = {
-		limit = { OR = { is_core_of = AZR } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_azr } } }
+		limit = { OR = { is_core_of = AZR } is_owned_by = SOV }
 		add_dynamic_modifier = { modifier = rus_autonomy_azr }
+	}
+	set_variable = { global.rus_reg_azr_dev = rus_reg_azr_dev }
+	every_state = {
+		limit = { OR = { is_core_of = AZR } has_dynamic_modifier = { modifier = rus_autonomy_dev1 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_azr_dev = 1 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_azr_dev = 1 } }
+		every_state = {
+			limit = { OR = { is_core_of = AZR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = AZR } has_dynamic_modifier = { modifier = rus_autonomy_dev2 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_azr_dev = 2 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_azr_dev = 2 } }
+		every_state = {
+			limit = { OR = { is_core_of = AZR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = AZR } has_dynamic_modifier = { modifier = rus_autonomy_dev3 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_azr_dev = 3 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_azr_dev = 3 } }
+		every_state = {
+			limit = { OR = { is_core_of = AZR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = AZR } has_dynamic_modifier = { modifier = rus_autonomy_dev4 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_azr_dev = 4 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_azr_dev = 4 } }
+		every_state = {
+			limit = { OR = { is_core_of = AZR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = AZR } has_dynamic_modifier = { modifier = rus_autonomy_dev5 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_azr_dev = 5 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_azr_dev = 5 } }
+		every_state = {
+			limit = { OR = { is_core_of = AZR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
 	}
 	every_state = {
 		limit = { has_dynamic_modifier = { modifier = rus_autonomy_azr } NOT = { is_owned_by = SOV } }
@@ -661,9 +1021,81 @@ rus_autonomy_info_update = {
 	round_variable = global.rus_reg_alash_p5
 	set_variable = { global.rus_reg_alash_winner = rus_reg_alash_winner }
 	set_variable = { global.rus_reg_alash_loyalty = rus_reg_alash_loyalty }
+	# базовые эффекты автономии — всегда (повторное добавление только обновляет модификатор)
 	every_state = {
-		limit = { OR = { is_core_of = KAZ } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_alash } } }
+		limit = { OR = { is_core_of = KAZ } is_owned_by = SOV }
 		add_dynamic_modifier = { modifier = rus_autonomy_alash }
+	}
+	set_variable = { global.rus_reg_alash_dev = rus_reg_alash_dev }
+	every_state = {
+		limit = { OR = { is_core_of = KAZ } has_dynamic_modifier = { modifier = rus_autonomy_dev1 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_alash_dev = 1 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_alash_dev = 1 } }
+		every_state = {
+			limit = { OR = { is_core_of = KAZ } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = KAZ } has_dynamic_modifier = { modifier = rus_autonomy_dev2 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_alash_dev = 2 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_alash_dev = 2 } }
+		every_state = {
+			limit = { OR = { is_core_of = KAZ } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = KAZ } has_dynamic_modifier = { modifier = rus_autonomy_dev3 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_alash_dev = 3 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_alash_dev = 3 } }
+		every_state = {
+			limit = { OR = { is_core_of = KAZ } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = KAZ } has_dynamic_modifier = { modifier = rus_autonomy_dev4 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_alash_dev = 4 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_alash_dev = 4 } }
+		every_state = {
+			limit = { OR = { is_core_of = KAZ } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = KAZ } has_dynamic_modifier = { modifier = rus_autonomy_dev5 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_alash_dev = 5 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_alash_dev = 5 } }
+		every_state = {
+			limit = { OR = { is_core_of = KAZ } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
 	}
 	every_state = {
 		limit = { has_dynamic_modifier = { modifier = rus_autonomy_alash } NOT = { is_owned_by = SOV } }
@@ -735,9 +1167,81 @@ rus_autonomy_info_update = {
 	round_variable = global.rus_reg_turk_p5
 	set_variable = { global.rus_reg_turk_winner = rus_reg_turk_winner }
 	set_variable = { global.rus_reg_turk_loyalty = rus_reg_turk_loyalty }
+	# базовые эффекты автономии — всегда (повторное добавление только обновляет модификатор)
 	every_state = {
-		limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_turk } } }
+		limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } is_owned_by = SOV }
 		add_dynamic_modifier = { modifier = rus_autonomy_turk }
+	}
+	set_variable = { global.rus_reg_turk_dev = rus_reg_turk_dev }
+	every_state = {
+		limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } has_dynamic_modifier = { modifier = rus_autonomy_dev1 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_turk_dev = 1 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_turk_dev = 1 } }
+		every_state = {
+			limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev1 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } has_dynamic_modifier = { modifier = rus_autonomy_dev2 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_turk_dev = 2 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_turk_dev = 2 } }
+		every_state = {
+			limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev2 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } has_dynamic_modifier = { modifier = rus_autonomy_dev3 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_turk_dev = 3 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_turk_dev = 3 } }
+		every_state = {
+			limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev3 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } has_dynamic_modifier = { modifier = rus_autonomy_dev4 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_turk_dev = 4 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_turk_dev = 4 } }
+		every_state = {
+			limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev4 }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } has_dynamic_modifier = { modifier = rus_autonomy_dev5 } }
+		if = {
+			limit = { OR = { NOT = { is_owned_by = SOV } SOV = { NOT = { check_variable = { rus_reg_turk_dev = 5 } } } } }
+			remove_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
+	}
+	if = {
+		limit = { check_variable = { rus_reg_turk_dev = 5 } }
+		every_state = {
+			limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } is_owned_by = SOV }
+			add_dynamic_modifier = { modifier = rus_autonomy_dev5 }
+		}
 	}
 	every_state = {
 		limit = { has_dynamic_modifier = { modifier = rus_autonomy_turk } NOT = { is_owned_by = SOV } }

@@ -2,7 +2,7 @@
 import sys, os, re, json
 M = sys.argv[1]; ICONS_JSON = sys.argv[2]
 G = "GFX_goal_"
-NOCW = "NOT = { has_global_flag = rus_civil_war_happened }\n\t\t\tNOT = { has_country_flag = rus_second_civil_war }"
+NOCW = "OR = { NOT = { has_global_flag = rus_civil_war_happened } has_country_flag = rus_elections_restored }\n\t\t\tNOT = { has_country_flag = rus_second_civil_war }"
 
 def civ(n):
     return f"""random_owned_controlled_state = {{
@@ -154,8 +154,8 @@ PIDEAS = {
 }
 IDEAS.update(PIDEAS)
 
-PARTY_X = {"kadets": 47, "esers": 52, "agrarians": 57, "patriots": 62}
-TERM_Y = {1937: 0, 1941: 5, 1945: 10}
+PARTY_X = {"kadets": 3, "esers": 9, "agrarians": 15, "patriots": 21}
+TERM_Y = {1937: 14, 1941: 19, 1945: 24}
 PARTY_GEN = {"kadets":"Кадетов","esers":"правых эсеров","agrarians":"Аграрной партии","patriots":"ВПС"}
 shared = []
 roots = []
@@ -174,6 +174,8 @@ for (party, term), fs in P.items():
         avail = f"has_country_flag = rus_won_{term}_{party}\n\t\t\tdate > {term}.1.1\n\t\t\t{NOCW}"
         s = f"shared_focus = {{\n\tid = {fid}\n\ticon = {G}{icon}\n\tx = {pos[i][0]}\n\ty = {pos[i][1]}\n\tcost = {1 if i==0 else (10 if suf in ('black_repartition','land') else 7)}\n"
         for p_ in pre_[i]: s += f"\tprerequisite = {{ focus = {p_} }}\n"
+        if i == 0:
+            s += "\tallow_branch = {\n\t\tOR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }\n\t}\n"
         s += f"\tavailable = {{\n\t\t\t{avail}\n\t}}\n"
         s += "\tsearch_filters = { FOCUS_FILTER_POLITICAL }\n"
         s += f"\tcompletion_reward = {{\n\t\t\t{eff}\n\t}}\n}}\n"
