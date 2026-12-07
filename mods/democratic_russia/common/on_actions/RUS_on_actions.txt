@@ -49,6 +49,8 @@ on_actions = {
 				limit = {
 					tag = SOV
 					has_country_flag = rus_second_civil_war
+					# Деникин берёт власть, только когда разбиты обе стороны
+					NOT = { any_other_country = { original_tag = SOV NOT = { tag = FROM } } }
 				}
 				country_event = { id = rus_civilwar.20 days = 1 }
 			}

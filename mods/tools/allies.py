@@ -112,6 +112,9 @@ w("common/opinion_modifiers/RUS_opinion_modifiers.txt", """opinion_modifiers = {
 	rus_csto_partner = {
 		value = 30
 	}
+	rus_ideological_friend = {
+		value = 50
+	}
 }
 """)
 HF = f"{M}/history/countries/SOV - Soviet union.txt"

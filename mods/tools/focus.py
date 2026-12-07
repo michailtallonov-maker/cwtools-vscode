@@ -335,33 +335,8 @@ _roots = _j.load(open(_o.path.join(_o.path.dirname(sys.argv[2]), "party_roots.js
 hdr += "\t# Ветки правящих партий (common/national_focus/rus_party_focus.txt)\n" + "".join(f"\tshared_focus = {r}\n" for r in _roots) + "\n"
 open(f"{M}/common/national_focus/soviet.txt","w", encoding="utf-8").write(hdr + "".join(main) + "}\n")
 
-# ---------------- Коммунисты России ----------------
-red = []
-r = red.append
-r(F("RUS_RED_second_october", G+"support_communism", 5, 0, "add_political_power = 100\n\t\t\tadd_war_support = 0.10"))
-r(F("RUS_RED_red_guard", G+"generic_allies_build_infantry", 3, 1, "add_manpower = 100000\n\t\t\tadd_equipment_to_stockpile = { type = infantry_equipment_1 amount = 4000 producer = ROOT }", pre=["RUS_RED_second_october"], cost=5, filt=ARMY))
-r(F("RUS_RED_workers_councils", G+"generic_propaganda", 7, 1, "add_popularity = { ideology = communism popularity = 0.10 }\n\t\t\tadd_stability = 0.10", pre=["RUS_RED_second_october"], cost=5))
-r(F("RUS_RED_war_communism", G+"generic_construct_mil_factory", 3, 2, mil(2), pre=["RUS_RED_red_guard"], cost=5, filt=IND))
-r(F("RUS_RED_international_brigades", G+"generic_alliance", 7, 2, "add_manpower = 50000\n\t\t\tarmy_experience = 25", pre=["RUS_RED_workers_councils"], cost=5, filt=ARMY))
-r(F("RUS_RED_red_army", G+"generic_army_doctrines", 5, 3, "army_experience = 50\n\t\t\t"+tech("land_doctrine","RUS_RED_red_army",0.5,1), pre=["RUS_RED_war_communism","RUS_RED_international_brigades"], cost=5, filt=ARMY))
-r(F("RUS_RED_march_on_moscow", G+"generic_occupy_states_ongoing_war", 5, 4, "add_war_support = 0.15\n\t\t\tarmy_experience = 25", pre=["RUS_RED_red_army"], cost=5, filt=WAR))
-r(F("RUS_RED_soviet_russia", G+"support_communism", 5, 5, "add_stability = 0.15\n\t\t\tadd_political_power = 150", pre=["RUS_RED_march_on_moscow"], avail="has_country_flag = rus_red_victory"))
-open(f"{M}/common/national_focus/rus_communist.txt","w", encoding="utf-8").write(
-    "focus_tree = {\n\tid = rus_communist_focus\n\n\tcountry = {\n\t\tfactor = 0\n\t}\n\n\tdefault = no\n\n" + "".join(red) + "}\n")
-
-# ---------------- Национальный Союз ----------------
-blk = []
-b = blk.append
-b(F("RUS_NS_national_revolution", G+"support_fascism", 5, 0, "add_political_power = 100\n\t\t\tadd_war_support = 0.10"))
-b(F("RUS_NS_black_legion", G+"generic_allies_build_infantry", 3, 1, "add_manpower = 80000\n\t\t\tadd_equipment_to_stockpile = { type = infantry_equipment_1 amount = 4000 producer = ROOT }", pre=["RUS_NS_national_revolution"], cost=5, filt=ARMY))
-b(F("RUS_NS_officers_support", G+"generic_army_doctrines", 7, 1, "army_experience = 40\n\t\t\tadd_stability = 0.05", pre=["RUS_NS_national_revolution"], cost=5, filt=ARMY))
-b(F("RUS_NS_war_economy", G+"generic_construct_mil_factory", 3, 2, mil(2), pre=["RUS_NS_black_legion"], cost=5, filt=IND))
-b(F("RUS_NS_foreign_friends", G+"generic_dangerous_deal", 7, 2, "add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = ROOT }\n\t\t\tadd_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = ROOT }", pre=["RUS_NS_officers_support"], cost=5))
-b(F("RUS_NS_national_army", G+"generic_army_doctrines", 5, 3, "army_experience = 50\n\t\t\t"+tech("land_doctrine","RUS_NS_national_army",0.5,1), pre=["RUS_NS_war_economy","RUS_NS_foreign_friends"], cost=5, filt=ARMY))
-b(F("RUS_NS_march_on_moscow", G+"generic_occupy_states_ongoing_war", 5, 4, "add_war_support = 0.15\n\t\t\tarmy_experience = 25", pre=["RUS_NS_national_army"], cost=5, filt=WAR))
-b(F("RUS_NS_national_state", G+"support_fascism", 5, 5, "add_stability = 0.15\n\t\t\tadd_political_power = 150", pre=["RUS_NS_march_on_moscow"], avail="has_country_flag = rus_black_victory"))
-open(f"{M}/common/national_focus/rus_fascist.txt","w", encoding="utf-8").write(
-    "focus_tree = {\n\tid = rus_fascist_focus\n\n\tcountry = {\n\t\tfactor = 0\n\t}\n\n\tdefault = no\n\n" + "".join(blk) + "}\n")
+# Деревья красных и чёрных повстанцев пишет tools/civilwar.py
+red, blk = [], []
 
 # список id для локализации
 import re, json

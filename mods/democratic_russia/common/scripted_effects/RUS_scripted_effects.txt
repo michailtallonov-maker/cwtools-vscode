@@ -323,67 +323,7 @@ rus_form_government = {
 ############################################################
 # Вторая гражданская война
 ############################################################
-rus_start_communist_civil_war = {
-	set_country_flag = rus_second_civil_war
-	set_global_flag = rus_civil_war_happened
-	set_global_flag = rus_red_civil_war
-	add_ideas = rus_second_civil_war_idea
-	remove_ideas = rus_red_agitation
-	set_popularities = {
-		democratic = 50
-		fascism = 5
-		communism = 35
-		neutrality = 10
-	}
-	start_civil_war = {
-		ideology = communism
-		size = 0.40
-	}
-	every_country = {
-		limit = {
-			original_tag = SOV
-			NOT = { tag = SOV }
-			has_government = communism
-			NOT = { has_country_flag = rus_red_rebels }
-		}
-		set_country_flag = rus_red_rebels
-		load_focus_tree = { tree = rus_communist_focus keep_completed = no }
-		add_ideas = rus_red_guard_idea
-	}
-	country_event = { id = rus_civilwar.10 days = 3 }
-	country_event = { id = rus_civilwar.5 days = 1 }
-}
 
-rus_start_fascist_civil_war = {
-	set_country_flag = rus_second_civil_war
-	set_global_flag = rus_civil_war_happened
-	set_global_flag = rus_black_civil_war
-	add_ideas = rus_second_civil_war_idea
-	remove_ideas = rus_national_union_marches
-	set_popularities = {
-		democratic = 50
-		fascism = 35
-		communism = 5
-		neutrality = 10
-	}
-	start_civil_war = {
-		ideology = fascism
-		size = 0.40
-	}
-	every_country = {
-		limit = {
-			original_tag = SOV
-			NOT = { tag = SOV }
-			has_government = fascism
-			NOT = { has_country_flag = rus_black_rebels }
-		}
-		set_country_flag = rus_black_rebels
-		load_focus_tree = { tree = rus_fascist_focus keep_completed = no }
-		add_ideas = rus_black_legion_idea
-	}
-	country_event = { id = rus_civilwar.10 days = 3 }
-	country_event = { id = rus_civilwar.5 days = 1 }
-}
 
 # Национальные восстания. Вызывается в скоупе страны (Республика или повстанцы),
 # владеющей национальными окраинами. Федеративный закон снижает шанс восстания.
@@ -646,6 +586,86 @@ rus_create_naval_variants = {
 
 
 
+
+
+
+
+
+
+
+
+# Кампании (генерируется tools/campaigns.py)
+rus_campaign_reset = {
+	clr_country_flag = rus_campaign_started
+	clr_country_flag = rus_support_kadets
+	clr_country_flag = rus_support_esers
+	clr_country_flag = rus_support_agrarians
+	clr_country_flag = rus_support_patriots
+	clr_country_flag = rus_agit_center
+	clr_country_flag = rus_agit_northwest
+	clr_country_flag = rus_agit_volga
+	clr_country_flag = rus_agit_chernozem
+	clr_country_flag = rus_agit_south
+	clr_country_flag = rus_agit_ural
+	clr_country_flag = rus_agit_siberia
+	clr_country_flag = rus_agit_fareast
+	clr_country_flag = rus_agit_steppe
+	rus_campaign_events_reset = yes
+	set_variable = { rus_camp_kadets = 0 }
+	set_variable = { rus_camp_esers = 0 }
+	set_variable = { rus_camp_agrarians = 0 }
+	set_variable = { rus_camp_patriots = 0 }
+}
+# Конец кампаний
+
+# Поддержка партии (генерируется tools/campaigns.py)
+rus_support_party_kadets = {
+	clr_country_flag = rus_support_esers
+	clr_country_flag = rus_support_agrarians
+	clr_country_flag = rus_support_patriots
+	set_country_flag = rus_support_kadets
+	add_to_variable = { rus_camp_kadets = 1 }
+	custom_effect_tooltip = rus_support_kadets_tt
+}
+rus_support_party_esers = {
+	clr_country_flag = rus_support_kadets
+	clr_country_flag = rus_support_agrarians
+	clr_country_flag = rus_support_patriots
+	set_country_flag = rus_support_esers
+	add_to_variable = { rus_camp_esers = 1 }
+	custom_effect_tooltip = rus_support_esers_tt
+}
+rus_support_party_agrarians = {
+	clr_country_flag = rus_support_kadets
+	clr_country_flag = rus_support_esers
+	clr_country_flag = rus_support_patriots
+	set_country_flag = rus_support_agrarians
+	add_to_variable = { rus_camp_agrarians = 1 }
+	custom_effect_tooltip = rus_support_agrarians_tt
+}
+rus_support_party_patriots = {
+	clr_country_flag = rus_support_kadets
+	clr_country_flag = rus_support_esers
+	clr_country_flag = rus_support_agrarians
+	set_country_flag = rus_support_patriots
+	add_to_variable = { rus_camp_patriots = 1 }
+	custom_effect_tooltip = rus_support_patriots_tt
+}
+rus_vote_focus_update = {
+	if = {
+		limit = {
+		tag = SOV
+		rus_parliament_active = yes
+		rus_campaign_season = yes
+		NOT = { has_country_flag = rus_campaign_started }
+		NOT = { has_country_flag = rus_denikin_regime }
+		NOT = { has_country_flag = rus_second_civil_war }
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+		}
+		country_event = rus_campaign_start.1
+	}
+}
+# Конец поддержки
 
 
 ############################################################
@@ -1470,80 +1490,6 @@ rus_leaders_init = {
 }
 
 # Конец кандидатов
-
-
-# Кампании (генерируется tools/campaigns.py)
-rus_campaign_reset = {
-	clr_country_flag = rus_campaign_started
-	clr_country_flag = rus_support_kadets
-	clr_country_flag = rus_support_esers
-	clr_country_flag = rus_support_agrarians
-	clr_country_flag = rus_support_patriots
-	clr_country_flag = rus_agit_center
-	clr_country_flag = rus_agit_northwest
-	clr_country_flag = rus_agit_volga
-	clr_country_flag = rus_agit_chernozem
-	clr_country_flag = rus_agit_south
-	clr_country_flag = rus_agit_ural
-	clr_country_flag = rus_agit_siberia
-	clr_country_flag = rus_agit_fareast
-	clr_country_flag = rus_agit_steppe
-	rus_campaign_events_reset = yes
-	set_variable = { rus_camp_kadets = 0 }
-	set_variable = { rus_camp_esers = 0 }
-	set_variable = { rus_camp_agrarians = 0 }
-	set_variable = { rus_camp_patriots = 0 }
-}
-# Конец кампаний
-
-# Поддержка партии (генерируется tools/campaigns.py)
-rus_support_party_kadets = {
-	clr_country_flag = rus_support_esers
-	clr_country_flag = rus_support_agrarians
-	clr_country_flag = rus_support_patriots
-	set_country_flag = rus_support_kadets
-	add_to_variable = { rus_camp_kadets = 1 }
-	custom_effect_tooltip = rus_support_kadets_tt
-}
-rus_support_party_esers = {
-	clr_country_flag = rus_support_kadets
-	clr_country_flag = rus_support_agrarians
-	clr_country_flag = rus_support_patriots
-	set_country_flag = rus_support_esers
-	add_to_variable = { rus_camp_esers = 1 }
-	custom_effect_tooltip = rus_support_esers_tt
-}
-rus_support_party_agrarians = {
-	clr_country_flag = rus_support_kadets
-	clr_country_flag = rus_support_esers
-	clr_country_flag = rus_support_patriots
-	set_country_flag = rus_support_agrarians
-	add_to_variable = { rus_camp_agrarians = 1 }
-	custom_effect_tooltip = rus_support_agrarians_tt
-}
-rus_support_party_patriots = {
-	clr_country_flag = rus_support_kadets
-	clr_country_flag = rus_support_esers
-	clr_country_flag = rus_support_agrarians
-	set_country_flag = rus_support_patriots
-	add_to_variable = { rus_camp_patriots = 1 }
-	custom_effect_tooltip = rus_support_patriots_tt
-}
-rus_vote_focus_update = {
-	if = {
-		limit = {
-		tag = SOV
-		rus_parliament_active = yes
-		rus_campaign_season = yes
-		NOT = { has_country_flag = rus_campaign_started }
-		NOT = { has_country_flag = rus_denikin_regime }
-		NOT = { has_country_flag = rus_second_civil_war }
-		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
-		}
-		country_event = rus_campaign_start.1
-	}
-}
-# Конец поддержки
 
 # Правила (генерируется tools/rules.py)
 rus_rule_election_boost = {

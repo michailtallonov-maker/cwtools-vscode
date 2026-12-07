@@ -1,0 +1,172 @@
+{
+ "RUS_iona_yakir": {
+  "seed": 601,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "short",
+  "hair_col": [
+   30,
+   25,
+   22
+  ],
+  "medals": true,
+  "cap": "peaked"
+ },
+ "RUS_ieronim_uborevich": {
+  "seed": 602,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "receding",
+  "hair_col": [
+   45,
+   38,
+   32
+  ],
+  "medals": true,
+  "glasses": "round"
+ },
+ "RUS_nicholas_ii": {
+  "seed": 611,
+  "bg": [
+   [
+    110,
+    105,
+    95
+   ],
+   [
+    35,
+    33,
+    30
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   110,
+   30,
+   35
+  ],
+  "hair": "receding",
+  "hair_col": [
+   200,
+   195,
+   190
+  ],
+  "facial": [
+   "full_beard",
+   "mustache"
+  ],
+  "facial_col": [
+   205,
+   200,
+   195
+  ],
+  "medals": true,
+  "old": true
+ },
+ "RUS_boris_shteifon": {
+  "seed": 612,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   70,
+   55,
+   40
+  ],
+  "hair": "bald",
+  "hair_col": [
+   150,
+   145,
+   140
+  ],
+  "facial": [
+   "small_mustache"
+  ],
+  "facial_col": [
+   120,
+   110,
+   100
+  ],
+  "medals": true,
+  "old": true
+ },
+ "RUS_mikhail_skorodumov": {
+  "seed": 613,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   70,
+   55,
+   40
+  ],
+  "hair": "crew",
+  "hair_col": [
+   60,
+   50,
+   40
+  ],
+  "facial": [
+   "mustache"
+  ],
+  "facial_col": [
+   60,
+   50,
+   40
+  ],
+  "medals": true,
+  "cap": "peaked"
+ }
+}

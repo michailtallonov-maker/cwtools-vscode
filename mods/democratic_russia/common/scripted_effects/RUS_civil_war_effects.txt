@@ -1,0 +1,297 @@
+# Вторая гражданская война (генерируется tools/civilwar.py)
+rus_start_communist_civil_war = {
+	set_country_flag = rus_second_civil_war
+	set_country_flag = rus_cw_red_path
+	set_global_flag = rus_civil_war_happened
+	set_global_flag = rus_red_civil_war
+	add_ideas = rus_second_civil_war_idea
+	remove_ideas = rus_red_agitation
+	remove_ideas = rus_national_union_marches
+	set_popularities = {
+		democratic = 46
+		communism = 26
+		fascism = 18
+		neutrality = 10
+	}
+	# восстают обе стороны: тот, кого поддержали фокусами, — сильнее
+	start_civil_war = {
+		ideology = communism
+		size = 0.35
+	}
+	start_civil_war = {
+		ideology = fascism
+		size = 0.18
+	}
+	every_country = {
+		limit = {
+			original_tag = SOV
+			NOT = { tag = SOV }
+			has_government = communism
+			NOT = { has_country_flag = rus_red_rebels }
+		}
+		set_country_flag = rus_red_rebels
+		save_global_event_target_as = rus_red_state
+		set_cosmetic_tag = RUS_RED_STATE
+		load_focus_tree = { tree = rus_communist_focus keep_completed = no }
+		add_ideas = rus_red_guard_idea
+		add_ideas = rus_second_civil_war_idea
+		recruit_character = RUS_grigory_zinoviev
+		recruit_character = RUS_nikolai_bukharin
+		recruit_character = RUS_karl_radek
+		recruit_character = RUS_yevgeny_preobrazhensky
+		recruit_character = RUS_alexei_rykov
+		recruit_character = RUS_mikhail_tomsky
+		recruit_character = RUS_kliment_voroshilov
+		recruit_character = RUS_vasily_blyukher
+		recruit_character = RUS_vitaly_primakov
+		recruit_character = RUS_iona_yakir
+		recruit_character = RUS_ieronim_uborevich
+		if = {
+			limit = { SOV = { has_country_flag = rus_cw_black_path } }
+			add_ideas = rus_red_split
+		}
+	}
+	every_country = {
+		limit = {
+			original_tag = SOV
+			NOT = { tag = SOV }
+			has_government = fascism
+			NOT = { has_country_flag = rus_black_rebels }
+		}
+		set_country_flag = rus_black_rebels
+		save_global_event_target_as = rus_black_state
+		set_cosmetic_tag = RUS_BLACK_STATE
+		load_focus_tree = { tree = rus_fascist_focus keep_completed = no }
+		add_ideas = rus_black_legion_idea
+		add_ideas = rus_second_civil_war_idea
+		recruit_character = RUS_alexander_kazembek
+		recruit_character = RUS_anastasy_vonsyatsky
+		recruit_character = RUS_nikolay_ustryalov
+		recruit_character = RUS_boris_shteifon
+		recruit_character = RUS_mikhail_skorodumov
+		recruit_character = RUS_andrey_vlasov
+		recruit_character = RUS_bronislav_kaminski
+		recruit_character = RUS_konstantin_voskoboinik
+	}
+	# красные и чёрные — тоже враги
+	event_target:rus_red_state = {
+		declare_war_on = { target = event_target:rus_black_state type = annex_everything }
+	}
+	country_event = { id = rus_civilwar.10 days = 3 }
+	country_event = { id = rus_civilwar.5 days = 1 }
+}
+
+rus_start_fascist_civil_war = {
+	set_country_flag = rus_second_civil_war
+	set_country_flag = rus_cw_black_path
+	set_global_flag = rus_civil_war_happened
+	set_global_flag = rus_black_civil_war
+	add_ideas = rus_second_civil_war_idea
+	remove_ideas = rus_red_agitation
+	remove_ideas = rus_national_union_marches
+	set_popularities = {
+		democratic = 46
+		fascism = 26
+		communism = 18
+		neutrality = 10
+	}
+	# восстают обе стороны: тот, кого поддержали фокусами, — сильнее
+	start_civil_war = {
+		ideology = fascism
+		size = 0.35
+	}
+	start_civil_war = {
+		ideology = communism
+		size = 0.18
+	}
+	every_country = {
+		limit = {
+			original_tag = SOV
+			NOT = { tag = SOV }
+			has_government = communism
+			NOT = { has_country_flag = rus_red_rebels }
+		}
+		set_country_flag = rus_red_rebels
+		save_global_event_target_as = rus_red_state
+		set_cosmetic_tag = RUS_RED_STATE
+		load_focus_tree = { tree = rus_communist_focus keep_completed = no }
+		add_ideas = rus_red_guard_idea
+		add_ideas = rus_second_civil_war_idea
+		recruit_character = RUS_grigory_zinoviev
+		recruit_character = RUS_nikolai_bukharin
+		recruit_character = RUS_karl_radek
+		recruit_character = RUS_yevgeny_preobrazhensky
+		recruit_character = RUS_alexei_rykov
+		recruit_character = RUS_mikhail_tomsky
+		recruit_character = RUS_kliment_voroshilov
+		recruit_character = RUS_vasily_blyukher
+		recruit_character = RUS_vitaly_primakov
+		recruit_character = RUS_iona_yakir
+		recruit_character = RUS_ieronim_uborevich
+		if = {
+			limit = { SOV = { has_country_flag = rus_cw_black_path } }
+			add_ideas = rus_red_split
+		}
+	}
+	every_country = {
+		limit = {
+			original_tag = SOV
+			NOT = { tag = SOV }
+			has_government = fascism
+			NOT = { has_country_flag = rus_black_rebels }
+		}
+		set_country_flag = rus_black_rebels
+		save_global_event_target_as = rus_black_state
+		set_cosmetic_tag = RUS_BLACK_STATE
+		load_focus_tree = { tree = rus_fascist_focus keep_completed = no }
+		add_ideas = rus_black_legion_idea
+		add_ideas = rus_second_civil_war_idea
+		recruit_character = RUS_alexander_kazembek
+		recruit_character = RUS_anastasy_vonsyatsky
+		recruit_character = RUS_nikolay_ustryalov
+		recruit_character = RUS_boris_shteifon
+		recruit_character = RUS_mikhail_skorodumov
+		recruit_character = RUS_andrey_vlasov
+		recruit_character = RUS_bronislav_kaminski
+		recruit_character = RUS_konstantin_voskoboinik
+	}
+	# красные и чёрные — тоже враги
+	event_target:rus_red_state = {
+		declare_war_on = { target = event_target:rus_black_state type = annex_everything }
+	}
+	country_event = { id = rus_civilwar.10 days = 3 }
+	country_event = { id = rus_civilwar.5 days = 1 }
+}
+
+# Страховка: повторная настройка повстанцев (если не сработала при расколе)
+rus_setup_rebels = {
+	every_country = {
+		limit = {
+			original_tag = SOV
+			NOT = { tag = SOV }
+			has_government = communism
+			NOT = { has_country_flag = rus_red_rebels }
+		}
+		set_country_flag = rus_red_rebels
+		save_global_event_target_as = rus_red_state
+		set_cosmetic_tag = RUS_RED_STATE
+		load_focus_tree = { tree = rus_communist_focus keep_completed = no }
+		add_ideas = rus_red_guard_idea
+		add_ideas = rus_second_civil_war_idea
+		recruit_character = RUS_grigory_zinoviev
+		recruit_character = RUS_nikolai_bukharin
+		recruit_character = RUS_karl_radek
+		recruit_character = RUS_yevgeny_preobrazhensky
+		recruit_character = RUS_alexei_rykov
+		recruit_character = RUS_mikhail_tomsky
+		recruit_character = RUS_kliment_voroshilov
+		recruit_character = RUS_vasily_blyukher
+		recruit_character = RUS_vitaly_primakov
+		recruit_character = RUS_iona_yakir
+		recruit_character = RUS_ieronim_uborevich
+		if = {
+			limit = { SOV = { has_country_flag = rus_cw_black_path } }
+			add_ideas = rus_red_split
+		}
+	}
+	every_country = {
+		limit = {
+			original_tag = SOV
+			NOT = { tag = SOV }
+			has_government = fascism
+			NOT = { has_country_flag = rus_black_rebels }
+		}
+		set_country_flag = rus_black_rebels
+		save_global_event_target_as = rus_black_state
+		set_cosmetic_tag = RUS_BLACK_STATE
+		load_focus_tree = { tree = rus_fascist_focus keep_completed = no }
+		add_ideas = rus_black_legion_idea
+		add_ideas = rus_second_civil_war_idea
+		recruit_character = RUS_alexander_kazembek
+		recruit_character = RUS_anastasy_vonsyatsky
+		recruit_character = RUS_nikolay_ustryalov
+		recruit_character = RUS_boris_shteifon
+		recruit_character = RUS_mikhail_skorodumov
+		recruit_character = RUS_andrey_vlasov
+		recruit_character = RUS_bronislav_kaminski
+		recruit_character = RUS_konstantin_voskoboinik
+	}
+}
+
+# Послевоенный съезд красных
+rus_red_clique_left = {
+	add_ideas = rus_rr_world_revolution
+	if = {
+		limit = { has_character = RUS_leon_trotsky }
+		promote_character = RUS_leon_trotsky
+	}
+	set_party_name = { ideology = communism long_name = RUS_party_red_left_long name = RUS_party_red_left }
+}
+rus_red_clique_center = {
+	add_ideas = rus_rr_collective_leadership
+	if = {
+		limit = { NOT = { has_character = RUS_grigory_zinoviev } }
+		recruit_character = RUS_grigory_zinoviev
+	}
+	promote_character = RUS_grigory_zinoviev
+	set_party_name = { ideology = communism long_name = RUS_party_red_center_long name = RUS_party_red_center }
+}
+rus_red_clique_right = {
+	add_ideas = rus_rr_nep
+	if = {
+		limit = { NOT = { has_character = RUS_nikolai_bukharin } }
+		recruit_character = RUS_nikolai_bukharin
+	}
+	promote_character = RUS_nikolai_bukharin
+	set_party_name = { ideology = communism long_name = RUS_party_red_right_long name = RUS_party_red_right }
+}
+
+# Послевоенный путь Российского государства
+rus_black_fascist_path = {
+	set_country_flag = rus_black_fascist
+	add_ideas = rus_rs_vozhdism
+	set_cosmetic_tag = RUS_BLACK_STATE
+}
+rus_black_monarchy_path = {
+	set_country_flag = rus_black_monarchy
+	add_ideas = rus_rs_autocracy
+	if = {
+		limit = { NOT = { has_character = RUS_nicholas_ii } }
+		recruit_character = RUS_nicholas_ii
+	}
+	set_popularities = {
+		neutrality = 65
+		fascism = 25
+		democratic = 7
+		communism = 3
+	}
+	set_party_name = { ideology = neutrality long_name = RUS_party_monarchists_long name = RUS_party_monarchists }
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	promote_character = RUS_nicholas_ii
+	set_cosmetic_tag = RUS_EMPIRE
+}
+rus_black_join_germany = {
+	add_opinion_modifier = { target = GER modifier = rus_ideological_friend }
+	GER = { add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend } }
+	if = {
+		limit = { GER = { is_faction_leader = yes } is_in_faction = no }
+		GER = { add_to_faction = ROOT }
+	}
+	else = {
+		give_military_access = GER
+		GER = { give_military_access = ROOT }
+	}
+}
+rus_black_japan_pact = {
+	add_opinion_modifier = { target = JAP modifier = rus_ideological_friend }
+	JAP = { add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend } }
+	diplomatic_relation = { country = JAP relation = non_aggression_pact active = yes }
+	if = {
+		limit = {
+			has_country_flag = rus_black_fascist
+			JAP = { is_faction_leader = yes has_government = fascism }
+			is_in_faction = no
+		}
+		JAP = { add_to_faction = ROOT }
+	}
+}

@@ -1,0 +1,476 @@
+"""Вторая гражданская война: восстают сразу красные и чёрные.
+- Красные — «Российская Советская Республика» (тёмно-красный), Троцкий; после войны — съезд партии и выбор из трёх клик.
+- Чёрные — «Российское государство» (тёмно-коричневый), Родзаевский; после войны — фашизм или самодержавие (Николай II).
+- Тот, чей путь выбран в фокусах, восстаёт сильнее; в начале войны можно остаться за Республику или возглавить его.
+- Если поднят Национальный союз, у красных «Расколотое движение».
+Повстанцы — динамические страны HoI4 (start_civil_war); название, цвет и флаг им задают косметические теги.
+Запуск: python3 -I tools/civilwar.py democratic_russia <ванильная папка HoI4>   (после focus.py и military.py, до portraits.py)"""
+import sys, os, re, json
+from PIL import Image, ImageDraw
+M, V = sys.argv[1], sys.argv[2]
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+L = {}
+
+def w(path, text, bom=False):
+    p = f"{M}/{path}"; os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w", encoding="utf-8-sig" if bom else "utf-8").write(text)
+def civ(n): return f"random_owned_controlled_state = {{\n\t\t\t\tlimit = {{ free_building_slots = {{ building = industrial_complex size > {n-1} include_locked = yes }} }}\n\t\t\t\tadd_extra_state_shared_building_slots = {n}\n\t\t\t\tadd_building_construction = {{ type = industrial_complex level = {n} instant_build = yes }}\n\t\t\t}}"
+def mil(n): return f"random_owned_controlled_state = {{\n\t\t\t\tlimit = {{ free_building_slots = {{ building = arms_factory size > {n-1} include_locked = yes }} }}\n\t\t\t\tadd_extra_state_shared_building_slots = {n}\n\t\t\t\tadd_building_construction = {{ type = arms_factory level = {n} instant_build = yes }}\n\t\t\t}}"
+def tech(cat, name, bonus=0.5, uses=1): return f"add_tech_bonus = {{ name = {name} bonus = {bonus} uses = {uses} category = {cat} }}"
+def eq(t, n): return f"add_equipment_to_stockpile = {{ type = {t} amount = {n} producer = ROOT }}"
+G = "GFX_goal_"
+ONLY = "custom_trigger_tooltip = {\n\t\t\t\ttooltip = RUS_only_russia_tt\n\t\t\t\tNOT = { any_other_country = { original_tag = SOV } }\n\t\t\t}"
+L["RUS_only_russia_tt"] = "Гражданская война окончена: в России не осталось других правительств"
+
+def F(fid, name, desc, icon, x, y, eff, pre=(), mx=(), avail=None, cost=5, filt="FOCUS_FILTER_POLITICAL", ai=None):
+    s = f"\tfocus = {{\n\t\tid = {fid}\n\t\ticon = {G}{icon}\n\t\tx = {x}\n\t\ty = {y}\n\t\tcost = {cost}\n"
+    for p in pre:
+        s += "\t\tprerequisite = { " + " ".join(f"focus = {q}" for q in (p if isinstance(p, tuple) else (p,))) + " }\n"
+    if mx: s += "\t\tmutually_exclusive = { " + " ".join(f"focus = {q}" for q in mx) + " }\n"
+    if avail: s += f"\t\tavailable = {{\n\t\t\t{avail}\n\t\t}}\n"
+    s += f"\t\tsearch_filters = {{ {filt} }}\n"
+    if ai: s += f"\t\tai_will_do = {{ {ai} }}\n"
+    s += f"\t\tcompletion_reward = {{\n\t\t\t{eff}\n\t\t}}\n\t}}\n"
+    L[fid] = name; L[fid + "_desc"] = desc
+    return s
+ARMY, IND, WAR = "FOCUS_FILTER_ARMY_XP", "FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_WAR_SUPPORT"
+
+# =====================================================================
+# Идеи
+# =====================================================================
+IDEAS = {
+ "rus_red_split": ("Расколотое движение", "rus_army_disarray",
+    "После провала Октября большевики раскололись на враждующие фракции. Отряды не подчиняются центру, комиссары спорят с командирами, каждая губерния воюет сама по себе.",
+    [("army_org_factor", -0.12), ("political_power_gain", -0.25), ("stability_factor", -0.10), ("command_power_gain_mult", -0.25), ("max_planning_factor", -0.10), ("conscription_factor", -0.10)]),
+ "rus_rr_world_revolution": ("Перманентная революция", "rus_red_guard_idea",
+    "Революция не может остановиться на границах России. Партия Троцкого готовит восстания по всему миру.",
+    [("justify_war_goal_time", -0.50), ("army_attack_factor", 0.05), ("war_support_factor", 0.10), ("consumer_goods_factor", 0.05)]),
+ "rus_rr_collective_leadership": ("Коллективное руководство", "rus_red_agitation",
+    "Центр партии во главе с Зиновьевым правит через Политбюро, удерживая равновесие между левыми и правыми.",
+    [("stability_factor", 0.10), ("political_power_gain", 0.15), ("production_speed_buildings_factor", 0.05)]),
+ "rus_rr_nep": ("Новая экономическая политика", "rus_economic_miracle_idea",
+    "Бухаринцы возвращают рынок: крестьянам разрешено торговать, мелкие предприятия — в частных руках.",
+    [("consumer_goods_factor", -0.05), ("production_speed_buildings_factor", 0.15), ("stability_factor", 0.10), ("research_speed_factor", 0.03)]),
+ "rus_rs_vozhdism": ("Вождизм", "rus_black_legion_idea",
+    "Вся власть — Вождю. Партия, армия и государство слились в единый Национальный Союз.",
+    [("political_power_gain", 0.20), ("war_support_factor", 0.15), ("army_org_factor", 0.05), ("stability_factor", 0.05)]),
+ "rus_rs_autocracy": ("Самодержавие", "rus_denikin_regime",
+    "Монархия восстановлена. Царь — помазанник Божий, опора порядка и единства Империи.",
+    [("stability_factor", 0.15), ("political_power_gain", 0.10), ("conscription_factor", 0.05), ("neutrality_drift", 0.03)]),
+}
+ib = "ideas = {\n\tcountry = {\n"
+for k, (n, pic, d, mods) in IDEAS.items():
+    ib += f"\t\t{k} = {{\n\t\t\tpicture = {pic}\n\t\t\tallowed = {{ original_tag = SOV }}\n\t\t\tremoval_cost = -1\n\t\t\tmodifier = {{\n"
+    ib += "".join(f"\t\t\t\t{m} = {v}\n" for m, v in mods) + "\t\t\t}\n\t\t}\n"
+    L[k] = n; L[k + "_desc"] = d
+ib += "\t}\n}\n"
+w("common/ideas/RUS_civil_war_ideas.txt", ib)
+
+# =====================================================================
+# Персонажи повстанцев
+# =====================================================================
+SPECS = {}
+MIL = [[95, 100, 85], [30, 32, 25]]; COM = [[140, 40, 35], [40, 12, 10]]; NEU = [[110, 105, 95], [35, 33, 30]]
+def gen(cid, seed, **kw):
+    SPECS[cid] = dict(seed=seed, **kw)
+    return f'"gfx/leaders/RUS/{cid}.dds"', f'"gfx/leaders/RUS/small/{cid}.dds"'
+CH = []  # (id, имя, большой, малый, роли-текст)
+def unit(kind, traits, s, a, d, p, l):
+    return f"\t\t{kind} = {{\n\t\t\ttraits = {{ {traits} }}\n\t\t\tskill = {s}\n\t\t\tattack_skill = {a}\n\t\t\tdefense_skill = {d}\n\t\t\tplanning_skill = {p}\n\t\t\tlogistics_skill = {l}\n\t\t}}\n"
+def leader(ide, traits=""):
+    return f"\t\tcountry_leader = {{\n\t\t\tideology = {ide}\n\t\t\texpire = \"1965.1.1.1\"\n\t\t\tid = -1\n\t\t\ttraits = {{ {traits} }}\n\t\t}}\n"
+def adv(cid, slot, trait, cost=150, ledger=None):
+    s = f"\t\tadvisor = {{\n\t\t\tslot = {slot}\n\t\t\tidea_token = {cid}_{slot}\n"
+    if ledger: s += f"\t\t\tledger = {ledger}\n"
+    return s + f"\t\t\tcost = {cost}\n\t\t\tallowed = {{ original_tag = SOV }}\n\t\t\ttraits = {{ {trait} }}\n\t\t\tai_will_do = {{ base = 1 }}\n\t\t}}\n"
+def C(cid, name, lg, sm, roles, kinds=("civilian", "army")):
+    CH.append((cid, name, lg, sm, roles, kinds)); L[cid] = name
+
+# красные
+C("RUS_grigory_zinoviev", "Григорий Зиновьев", "GFX_portrait_SOV_grigory_zinovyev", None, leader("leninism"))
+C("RUS_nikolai_bukharin", "Николай Бухарин", "GFX_portrait_SOV_nikolay_bukharin", "GFX_idea_SOV_nikolay_bukharin", leader("marxism") + adv("RUS_nikolai_bukharin", "political_advisor", "marxist_philosopher"))
+C("RUS_karl_radek", "Карл Радек", None, "GFX_idea_SOV_karl_radek", adv("RUS_karl_radek", "political_advisor", "international_revolutionary"))
+C("RUS_yevgeny_preobrazhensky", "Евгений Преображенский", None, "GFX_idea_SOV_yevgeny_preobrazhensky", adv("RUS_yevgeny_preobrazhensky", "political_advisor", "soviet_economist"))
+C("RUS_alexei_rykov", "Алексей Рыков", "GFX_portrait_SOV_aleksey_rykov", "GFX_idea_SOV_aleksey_rykov", adv("RUS_alexei_rykov", "political_advisor", "silent_workhorse"))
+C("RUS_mikhail_tomsky", "Михаил Томский", None, "GFX_idea_SOV_mikhail_tomsky", adv("RUS_mikhail_tomsky", "political_advisor", "left_trade_unionist"))
+C("RUS_kliment_voroshilov", "Климент Ворошилов", "GFX_portrait_SOV_kliment_voroshilov", "GFX_idea_kliment_voroshilov", unit("field_marshal", "old_guard politically_connected", 2, 2, 2, 2, 2) + adv("RUS_kliment_voroshilov", "army_chief", "army_chief_drill_2", 100))
+C("RUS_vasily_blyukher", "Василий Блюхер", "GFX_portrait_SOV_blyukher", "GFX_portrait_SOV_blyukher_small", unit("field_marshal", "career_officer", 4, 4, 3, 3, 3))
+C("RUS_vitaly_primakov", "Виталий Примаков", "GFX_portrait_SOV_vasily_primakov", "GFX_portrait_SOV_vasily_primakov_small", unit("corps_commander", "cavalry_officer cavalry_leader", 3, 4, 2, 2, 2))
+lg, sm = gen("RUS_iona_yakir", 601, bg=MIL, body="uniform", body_col=[95, 100, 78], hair="short", hair_col=[30, 25, 22], medals=True, cap="peaked")
+C("RUS_iona_yakir", "Иона Якир", lg, sm, unit("corps_commander", "infantry_officer", 3, 3, 3, 3, 2) + adv("RUS_iona_yakir", "high_command", "army_infantry_2", 150, "army"))
+lg, sm = gen("RUS_ieronim_uborevich", 602, bg=MIL, body="uniform", body_col=[95, 100, 78], hair="receding", hair_col=[45, 38, 32], medals=True, glasses="round")
+C("RUS_ieronim_uborevich", "Иероним Уборевич", lg, sm, unit("corps_commander", "armor_officer", 3, 3, 3, 3, 3) + adv("RUS_ieronim_uborevich", "theorist", "mobile_warfare_expert", 150, "army"))
+RED_CH = ["RUS_grigory_zinoviev", "RUS_nikolai_bukharin", "RUS_karl_radek", "RUS_yevgeny_preobrazhensky", "RUS_alexei_rykov", "RUS_mikhail_tomsky",
+          "RUS_kliment_voroshilov", "RUS_vasily_blyukher", "RUS_vitaly_primakov", "RUS_iona_yakir", "RUS_ieronim_uborevich"]
+# чёрные
+lg, sm = gen("RUS_nicholas_ii", 611, bg=NEU, body="uniform", body_col=[110, 30, 35], hair="receding", hair_col=[200, 195, 190],
+             facial=["full_beard", "mustache"], facial_col=[205, 200, 195], medals=True, old=True)
+C("RUS_nicholas_ii", "Николай II", lg, sm, leader("despotism", "rus_supreme_ruler"))
+C("RUS_alexander_kazembek", "Александр Казем-Бек", None, "GFX_idea_SOV_aleksandr_kazembek", adv("RUS_alexander_kazembek", "political_advisor", "mladorossi_theorist"))
+C("RUS_anastasy_vonsyatsky", "Анастасий Вонсяцкий", None, "GFX_idea_SOV_anastasy_vonsyatsky", adv("RUS_anastasy_vonsyatsky", "political_advisor", "fascist_demagogue"))
+C("RUS_nikolay_ustryalov", "Николай Устрялов", None, "GFX_idea_SOV_nikolay_ustryalov", adv("RUS_nikolay_ustryalov", "political_advisor", "political_chameleon"))
+lg, sm = gen("RUS_boris_shteifon", 612, bg=MIL, body="uniform", body_col=[70, 55, 40], hair="bald", hair_col=[150, 145, 140], facial=["small_mustache"], facial_col=[120, 110, 100], medals=True, old=True)
+C("RUS_boris_shteifon", "Борис Штейфон", lg, sm, unit("field_marshal", "career_officer", 3, 3, 3, 3, 3))
+lg, sm = gen("RUS_mikhail_skorodumov", 613, bg=MIL, body="uniform", body_col=[70, 55, 40], hair="crew", hair_col=[60, 50, 40], facial=["mustache"], facial_col=[60, 50, 40], medals=True, cap="peaked")
+C("RUS_mikhail_skorodumov", "Михаил Скородумов", lg, sm, unit("corps_commander", "harsh_leader", 3, 4, 2, 2, 2) + adv("RUS_mikhail_skorodumov", "army_chief", "army_chief_offensive_2", 100))
+C("RUS_andrey_vlasov", "Андрей Власов", "GFX_portrait_SOV_andrey_vlasov", None, unit("corps_commander", "infantry_officer", 3, 3, 3, 3, 2))
+C("RUS_bronislav_kaminski", "Бронислав Каминский", "GFX_portrait_SOV_bronislav_kaminski", "GFX_portrait_SOV_bronislav_kaminski_small", unit("corps_commander", "harsh_leader", 2, 3, 2, 1, 2))
+C("RUS_konstantin_voskoboinik", "Константин Воскобойник", "GFX_portrait_SOV_konstantin_voskoboinik", "GFX_portrait_SOV_konstantin_voskoboinik_small", unit("corps_commander", "trickster", 2, 2, 3, 2, 2))
+BLACK_CH = ["RUS_alexander_kazembek", "RUS_anastasy_vonsyatsky", "RUS_nikolay_ustryalov", "RUS_boris_shteifon", "RUS_mikhail_skorodumov",
+            "RUS_andrey_vlasov", "RUS_bronislav_kaminski", "RUS_konstantin_voskoboinik"]
+out = "characters = {\n"
+for cid, name, lg, sm, roles, kinds in CH:
+    out += f"\t{cid} = {{\n\t\tname = {cid}\n\t\tportraits = {{\n"
+    for k in kinds:
+        out += f"\t\t\t{k} = {{\n" + (f"\t\t\t\tlarge = {lg}\n" if lg else "") + (f"\t\t\t\tsmall = {sm}\n" if sm else "") + "\t\t\t}\n"
+    out += "\t\t}\n" + roles + "\t}\n"
+out += "}\n"
+w("common/characters/RUS_rebel_characters.txt", out)
+json.dump(SPECS, open(f"{TOOLS}/rebel_portraits.json", "w"), ensure_ascii=False, indent=1)
+# ванильные портреты Троцкого и Родзаевского
+CF = f"{M}/common/characters/RUS_characters.txt"
+ch = open(CF, encoding="utf-8").read()
+for cid, lg_, sm_ in (("RUS_leon_trotsky", "GFX_portrait_SOV_lev_trotsky", "GFX_idea_SOV_lev_trotsky"),
+                      ("RUS_konstantin_rodzaevsky", "GFX_portrait_SOV_konstantin_rodzayevsky", "GFX_idea_konstantin_rodzaevsky")):
+    ch = ch.replace(f'large = "gfx/leaders/RUS/{cid}.dds"', f"large = {lg_}").replace(f'small = "gfx/leaders/RUS/small/{cid}.dds"', f"small = {sm_}")
+open(CF, "w", encoding="utf-8").write(ch)
+
+# =====================================================================
+# Деревья фокусов
+# =====================================================================
+RED, BLK = [], []
+r = RED.append
+r(F("RUS_RR_second_october", "Второй Октябрь", "Революция, преданная в 1917-м, начинается снова. Вся власть Советам!", "support_communism", 10, 0, "add_political_power = 100\n\t\t\tadd_war_support = 0.10"))
+# армия
+r(F("RUS_RR_red_guard", "Красная гвардия", "Вооружим рабочих заводов и железных дорог.", "generic_allies_build_infantry", 6, 1, "add_manpower = 100000\n\t\t\t" + eq("infantry_equipment_1", 4000), ["RUS_RR_second_october"], filt=ARMY))
+r(F("RUS_RR_commissars", "Институт комиссаров", "Рядом с каждым командиром — комиссар партии.", "generic_army_doctrines", 9, 1, "army_experience = 30\n\t\t\tadd_war_support = 0.05", ["RUS_RR_second_october"], filt=ARMY))
+r(F("RUS_RR_red_cavalry", "Красная конница", "Конные армии решат исход войны на просторах России.", "generic_army_motorized", 5, 2, tech("land_doctrine", "RUS_RR_red_cavalry") + "\n\t\t\t" + eq("infantry_equipment_1", 1000), ["RUS_RR_red_guard"], filt=ARMY))
+r(F("RUS_RR_workers_militia", "Рабочая милиция", "Каждый завод выставляет свой отряд.", "generic_allies_build_infantry", 7, 2, "add_manpower = 60000\n\t\t\tadd_ideas = rus_red_guard_idea", ["RUS_RR_red_guard"], filt=ARMY))
+r(F("RUS_RR_red_army", "Рабоче-крестьянская Красная армия", "Из отрядов — регулярная армия с дисциплиной и штабами.", "generic_army_doctrines", 9, 2, "army_experience = 50\n\t\t\t" + tech("land_doctrine", "RUS_RR_red_army", 0.5, 1), ["RUS_RR_commissars"], filt=ARMY))
+r(F("RUS_RR_armored_trains", "Бронепоезда революции", "Железные дороги — наши фронты.", "generic_army_tanks", 6, 3, eq("artillery_equipment_1", 400) + "\n\t\t\t" + tech("armor", "RUS_RR_armored_trains", 0.5, 1), ["RUS_RR_red_cavalry", "RUS_RR_workers_militia"], filt=ARMY))
+r(F("RUS_RR_frunze_doctrine", "Единая военная доктрина", "Наступление — душа революционной войны.", "generic_army_doctrines", 9, 3, "army_experience = 40\n\t\t\t" + tech("land_doctrine", "RUS_RR_frunze_doctrine", 0.5, 1), ["RUS_RR_red_army"], filt=ARMY))
+r(F("RUS_RR_march_on_moscow", "На Москву!", "Освободим столицу от буржуазного правительства.", "generic_occupy_states_ongoing_war", 8, 4, "add_war_support = 0.15\n\t\t\tarmy_experience = 25", ["RUS_RR_armored_trains", "RUS_RR_frunze_doctrine"], filt=WAR))
+# промышленность и единство
+r(F("RUS_RR_war_communism", "Военный коммунизм", "Всё для фронта, всё для победы.", "generic_construct_mil_factory", 13, 1, mil(2), ["RUS_RR_second_october"], filt=IND))
+r(F("RUS_RR_unite_left", "Объединение левых", "Троцкисты, зиновьевцы и бухаринцы забывают споры перед лицом общего врага.", "generic_national_unity", 16, 1,
+    "remove_ideas = rus_red_split\n\t\t\tadd_stability = 0.05", ["RUS_RR_second_october"], avail="has_idea = rus_red_split", cost=7))
+r(F("RUS_RR_nationalization", "Национализация заводов", "Фабрики — рабочим!", "generic_production", 12, 2, civ(1) + "\n\t\t\t" + mil(1), ["RUS_RR_war_communism"], filt=IND))
+r(F("RUS_RR_prodrazverstka", "Продразвёрстка", "Хлеб для армии и городов — любой ценой.", "generic_trade", 14, 2, "add_manpower = 30000\n\t\t\tadd_stability = -0.05\n\t\t\tadd_political_power = 75", ["RUS_RR_war_communism"]))
+r(F("RUS_RR_international_brigades", "Интернациональные бригады", "Пролетарии всех стран идут нам на помощь.", "generic_alliance", 16, 2, "add_manpower = 50000\n\t\t\tarmy_experience = 25", ["RUS_RR_unite_left"], filt=ARMY))
+r(F("RUS_RR_red_arsenals", "Красные арсеналы", "Тула и Сормово работают круглые сутки.", "generic_construct_mil_factory", 13, 3, mil(2) + "\n\t\t\t" + eq("infantry_equipment_1", 3000), ["RUS_RR_nationalization", "RUS_RR_prodrazverstka"], filt=IND))
+# после войны
+r(F("RUS_RR_soviet_russia", "Советская Россия", "Победа! Вся Россия — Советская Республика.", "support_communism", 10, 6,
+    "add_stability = 0.15\n\t\t\tadd_political_power = 150\n\t\t\tremove_ideas = rus_red_guard_idea\n\t\t\tremove_ideas = rus_red_split\n\t\t\tremove_ideas = rus_second_civil_war_idea", avail=ONLY))
+r(F("RUS_RR_party_congress", "Съезд партии", "Делегаты съезжаются в Москву. Кто поведёт революцию дальше: Троцкий, Зиновьев или Бухарин?", "generic_political_pressure", 10, 7,
+    "add_political_power = 100", ["RUS_RR_soviet_russia"]))
+CL = ["RUS_RR_permanent_revolution", "RUS_RR_party_center", "RUS_RR_party_right"]
+r(F(CL[0], "Перманентная революция", "Левые побеждают на съезде. Троцкий: революция не может победить в одной стране.", "support_communism", 6, 8,
+    "rus_red_clique_left = yes", ["RUS_RR_party_congress"], [c for c in CL if c != CL[0]], ai="factor = 2"))
+r(F(CL[1], "Центр партии", "Зиновьев и Каменев удерживают партию от раскола: коллективное руководство и осторожность.", "generic_political_pressure", 10, 8,
+    "rus_red_clique_center = yes", ["RUS_RR_party_congress"], [c for c in CL if c != CL[1]], ai="factor = 1"))
+r(F(CL[2], "Правые социалисты", "Бухарин и Рыков: союз с крестьянством, рынок и мирное строительство социализма.", "generic_trade", 14, 8,
+    "rus_red_clique_right = yes", ["RUS_RR_party_congress"], [c for c in CL if c != CL[2]], ai="factor = 1"))
+r(F("RUS_RR_world_revolution", "Мировая революция", "Агенты Коминтерна разъезжаются по Европе и Азии.", "generic_propaganda", 5, 9,
+    "every_neighbor_country = {\n\t\t\t\tlimit = { NOT = { has_government = communism } }\n\t\t\t\tadd_popularity = { ideology = communism popularity = 0.10 }\n\t\t\t}\n\t\t\tadd_political_power = 50", [CL[0]]))
+r(F("RUS_RR_comintern", "Красный Интернационал", "Союз всех рабочих государств мира.", "generic_alliance", 7, 9,
+    "create_faction = RUS_faction_comintern\n\t\t\tevery_country = {\n\t\t\t\tlimit = { has_government = communism is_in_faction = no NOT = { tag = ROOT } }\n\t\t\t\tROOT = { add_to_faction = PREV }\n\t\t\t}", [CL[0]]))
+r(F("RUS_RR_export_revolution", "Экспорт революции", "Штыками принесём свободу угнетённым соседям.", "generic_occupy_states_ongoing_war", 6, 10,
+    "every_neighbor_country = {\n\t\t\t\tlimit = { NOT = { has_government = communism } NOT = { is_in_faction_with = ROOT } }\n\t\t\t\tROOT = { create_wargoal = { type = puppet_wargoal_focus target = PREV } }\n\t\t\t}", ["RUS_RR_world_revolution", "RUS_RR_comintern"], filt=WAR))
+r(F("RUS_RR_five_year_plan", "Первая пятилетка", "Плановое хозяйство под руководством центра.", "generic_production", 10, 9, civ(2) + "\n\t\t\t" + mil(2), [CL[1]], filt=IND))
+r(F("RUS_RR_politburo", "Политбюро", "Решения принимаются коллегиально — без вождей и без чисток.", "generic_political_pressure", 10, 10, "add_stability = 0.10\n\t\t\tadd_political_power = 100", ["RUS_RR_five_year_plan"]))
+r(F("RUS_RR_nep_returns", "Возвращение НЭПа", "Рынок и кооперация вместо реквизиций.", "generic_trade", 13, 9, civ(2) + "\n\t\t\tadd_stability = 0.05", [CL[2]], filt=IND))
+r(F("RUS_RR_peaceful_coexistence", "Мирное сосуществование", "Торговля и признание вместо экспорта революции.", "generic_scientific_exchange", 15, 9,
+    "every_neighbor_country = {\n\t\t\t\tadd_opinion_modifier = { target = ROOT modifier = rus_ideological_friend }\n\t\t\t}\n\t\t\tadd_stability = 0.05", [CL[2]]))
+r(F("RUS_RR_enrich_yourselves", "«Обогащайтесь!»", "Бухарин призывает крестьян богатеть — деревня кормит страну.", "generic_production", 13, 10, civ(2) + "\n\t\t\tadd_manpower = 50000", ["RUS_RR_nep_returns"], filt=IND))
+
+b = BLK.append
+b(F("RUS_RS_national_revolution", "Национальная революция", "Национальный Союз поднимает Россию против слабой Республики.", "support_fascism", 10, 0, "add_political_power = 100\n\t\t\tadd_war_support = 0.10"))
+b(F("RUS_RS_black_legion", "Чёрный легион", "Ударные отряды движения.", "generic_allies_build_infantry", 6, 1, "add_manpower = 80000\n\t\t\t" + eq("infantry_equipment_1", 4000), ["RUS_RS_national_revolution"], filt=ARMY))
+b(F("RUS_RS_officers_support", "Опора на офицерство", "Недовольные офицеры переходят к нам.", "generic_army_doctrines", 9, 1, "army_experience = 40\n\t\t\tadd_stability = 0.05", ["RUS_RS_national_revolution"], filt=ARMY))
+b(F("RUS_RS_cossack_hosts", "Казачьи сотни", "Станицы встают под знамя Национального Союза.", "generic_army_motorized", 5, 2, "add_manpower = 30000\n\t\t\t" + tech("land_doctrine", "RUS_RS_cossack_hosts"), ["RUS_RS_black_legion"], filt=ARMY))
+b(F("RUS_RS_shock_battalions", "Ударные батальоны", "Добровольцы-штурмовики идут в первых цепях.", "generic_special_forces", 7, 2, "army_experience = 25\n\t\t\tadd_ideas = rus_black_legion_idea", ["RUS_RS_black_legion"], filt=ARMY))
+b(F("RUS_RS_national_army", "Национальная армия", "Единое командование и дисциплина.", "generic_army_doctrines", 9, 2, "army_experience = 50\n\t\t\t" + tech("land_doctrine", "RUS_RS_national_army", 0.5, 1), ["RUS_RS_officers_support"], filt=ARMY))
+b(F("RUS_RS_armored_columns", "Бронеколонны", "Броневики и танки прорвут фронт.", "generic_army_tanks", 6, 3, tech("armor", "RUS_RS_armored_columns", 0.5, 1) + "\n\t\t\t" + eq("artillery_equipment_1", 300), ["RUS_RS_cossack_hosts", "RUS_RS_shock_battalions"], filt=ARMY))
+b(F("RUS_RS_staff_of_victory", "Штаб победы", "Генералы-эмигранты возвращаются в строй.", "generic_army_doctrines", 9, 3, "army_experience = 40\n\t\t\t" + tech("land_doctrine", "RUS_RS_staff_of_victory", 0.5, 1), ["RUS_RS_national_army"], filt=ARMY))
+b(F("RUS_RS_march_on_moscow", "Поход на Москву", "Москва ждёт своих освободителей.", "generic_occupy_states_ongoing_war", 8, 4, "add_war_support = 0.15\n\t\t\tarmy_experience = 25", ["RUS_RS_armored_columns", "RUS_RS_staff_of_victory"], filt=WAR))
+b(F("RUS_RS_war_economy", "Военная экономика", "Промышленность служит фронту.", "generic_construct_mil_factory", 13, 1, mil(2), ["RUS_RS_national_revolution"], filt=IND))
+b(F("RUS_RS_foreign_friends", "Друзья за границей", "Берлин, Рим и Токио помогают оружием.", "generic_dangerous_deal", 16, 1, eq("artillery_equipment_1", 300) + "\n\t\t\t" + eq("support_equipment_1", 300), ["RUS_RS_national_revolution"]))
+b(F("RUS_RS_seize_factories", "Взять заводы под контроль", "Хозяева заводов — государство и нация.", "generic_production", 12, 2, civ(1) + "\n\t\t\t" + mil(1), ["RUS_RS_war_economy"], filt=IND))
+b(F("RUS_RS_ural_arsenals", "Уральские арсеналы", "Златоуст и Ижевск куют оружие нации.", "generic_construct_mil_factory", 14, 2, mil(2), ["RUS_RS_war_economy"], filt=IND))
+b(F("RUS_RS_foreign_volunteers", "Иностранные добровольцы", "Белая эмиграция и единомышленники со всей Европы.", "generic_alliance", 16, 2, "add_manpower = 40000\n\t\t\tarmy_experience = 20", ["RUS_RS_foreign_friends"], filt=ARMY))
+b(F("RUS_RS_total_mobilization", "Тотальная мобилизация", "Каждый русский — солдат.", "generic_production2", 13, 3, mil(1) + "\n\t\t\t" + eq("infantry_equipment_1", 3000) + "\n\t\t\tadd_manpower = 50000", ["RUS_RS_seize_factories", "RUS_RS_ural_arsenals"], filt=IND))
+# после войны
+b(F("RUS_RS_one_russia", "Единая Россия", "Смута окончена. Россия снова едина и свободна от красных и либералов.", "generic_national_unity", 10, 6,
+    "add_stability = 0.15\n\t\t\tadd_political_power = 150\n\t\t\tremove_ideas = rus_black_legion_idea\n\t\t\tremove_ideas = rus_second_civil_war_idea", avail=ONLY))
+PATH = ["RUS_RS_fascist_state", "RUS_RS_restore_monarchy"]
+b(F(PATH[0], "Национальное государство", "Родзаевский остаётся Вождём: Российское государство строится на фашистских началах.", "support_fascism", 7, 7,
+    "rus_black_fascist_path = yes", ["RUS_RS_one_russia"], [PATH[1]], ai="factor = 2"))
+b(F(PATH[1], "Восстановить монархию", "В этом мире Романовы пережили революцию. Николай II жив — и монархисты зовут его вернуться на престол.", "generic_political_pressure", 13, 7,
+    "rus_black_monarchy_path = yes", ["RUS_RS_one_russia"], [PATH[0]], ai="factor = 1"))
+b(F("RUS_RS_reclaim_borderlands", "Собрать земли", "Украина, Кавказ и Туркестан — неотделимые части России.", "generic_occupy_states_ongoing_war", 10, 8,
+    "every_country = {\n\t\t\t\tlimit = { OR = { tag = UKR tag = BLR tag = GEO tag = ARM tag = AZR tag = KAZ tag = UZB } exists = yes NOT = { is_in_faction_with = ROOT } }\n\t\t\t\tROOT = { create_wargoal = { type = annex_everything target = PREV } }\n\t\t\t}", ["RUS_RS_one_russia"], filt=WAR))
+b(F("RUS_RS_vozhd", "Культ Вождя", "Портреты Родзаевского — в каждом доме.", "support_fascism", 6, 8, "add_political_power = 100\n\t\t\tadd_war_support = 0.05", [PATH[0]]))
+b(F("RUS_RS_berlin_axis", "Ось Москва — Берлин", "Национальная Россия и национал-социалистическая Германия — союзники против большевизма и плутократий.", "generic_major_alliance", 6, 9,
+    "rus_black_join_germany = yes", ["RUS_RS_vozhd"], avail="country_exists = GER\n\t\t\tGER = { has_government = fascism }"))
+b(F("RUS_RS_new_order", "Новый порядок", "Национальная Россия займёт достойное место в новом мире.", "generic_army_doctrines", 6, 10, "army_experience = 50\n\t\t\tadd_war_support = 0.10", ["RUS_RS_berlin_axis"], filt=ARMY))
+b(F("RUS_RS_tokyo_pact", "Пакт с Токио", "Мир на Дальнем Востоке: Япония — не враг, а партнёр против коммунизма.", "generic_dangerous_deal", 9, 9,
+    "rus_black_japan_pact = yes", ["RUS_RS_reclaim_borderlands"], avail="country_exists = JAP"))
+b(F("RUS_RS_great_russia", "Великая Россия", "От Балтики до Тихого океана.", "generic_more_territorial_claims", 11, 9, "add_stability = 0.05\n\t\t\tadd_war_support = 0.10\n\t\t\t" + mil(2), ["RUS_RS_reclaim_borderlands"], filt=IND))
+b(F("RUS_RS_return_of_the_tsar", "Возвращение царя", "Николай II вступает в Москву под звон колоколов.", "generic_political_pressure", 14, 8, "add_stability = 0.10\n\t\t\tadd_political_power = 100", [PATH[1]]))
+b(F("RUS_RS_coronation", "Коронация в Успенском соборе", "Венчание на царство вновь объединяет Церковь, армию и народ.", "generic_national_unity", 14, 9, "add_stability = 0.10\n\t\t\tadd_war_support = 0.05\n\t\t\tadd_political_power = 150", ["RUS_RS_return_of_the_tsar"]))
+b(F("RUS_RS_royal_cousins", "Царственные кузены", "Николай II — двоюродный брат британского короля Георга. Лондон готов говорить с Империей.", "generic_scientific_exchange", 14, 10,
+    "if = {\n\t\t\t\tlimit = { country_exists = ENG }\n\t\t\t\tadd_opinion_modifier = { target = ENG modifier = rus_ideological_friend }\n\t\t\t\tENG = { add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend } }\n\t\t\t}\n\t\t\tadd_political_power = 50", ["RUS_RS_coronation"]))
+
+def tree(tid, focs):
+    return f"focus_tree = {{\n\tid = {tid}\n\n\tcountry = {{\n\t\tfactor = 0\n\t}}\n\n\tdefault = no\n\n" + "".join(focs) + "}\n"
+w("common/national_focus/rus_communist.txt", tree("rus_communist_focus", RED))
+w("common/national_focus/rus_fascist.txt", tree("rus_fascist_focus", BLK))
+
+# =====================================================================
+# Эффекты
+# =====================================================================
+def setup(kind):
+    ide, flag, tree_, idea, tgt, cos, chs = {
+        "red": ("communism", "rus_red_rebels", "rus_communist_focus", "rus_red_guard_idea", "rus_red_state", "RUS_RED_STATE", RED_CH),
+        "black": ("fascism", "rus_black_rebels", "rus_fascist_focus", "rus_black_legion_idea", "rus_black_state", "RUS_BLACK_STATE", BLACK_CH)}[kind]
+    s = f"""	every_country = {{
+		limit = {{
+			original_tag = SOV
+			NOT = {{ tag = SOV }}
+			has_government = {ide}
+			NOT = {{ has_country_flag = {flag} }}
+		}}
+		set_country_flag = {flag}
+		save_global_event_target_as = {tgt}
+		set_cosmetic_tag = {cos}
+		load_focus_tree = {{ tree = {tree_} keep_completed = no }}
+		add_ideas = {idea}
+		add_ideas = rus_second_civil_war_idea
+""" + "".join(f"\t\trecruit_character = {c}\n" for c in chs)
+    if kind == "red":
+        s += "\t\tif = {\n\t\t\tlimit = { SOV = { has_country_flag = rus_cw_black_path } }\n\t\t\tadd_ideas = rus_red_split\n\t\t}\n"
+    return s + "\t}\n"
+def start(path):
+    big, small = ("communism", "fascism") if path == "red" else ("fascism", "communism")
+    return f"""rus_start_{'communist' if path == 'red' else 'fascist'}_civil_war = {{
+	set_country_flag = rus_second_civil_war
+	set_country_flag = rus_cw_{path}_path
+	set_global_flag = rus_civil_war_happened
+	set_global_flag = rus_{path}_civil_war
+	add_ideas = rus_second_civil_war_idea
+	remove_ideas = rus_red_agitation
+	remove_ideas = rus_national_union_marches
+	set_popularities = {{
+		democratic = 46
+		{big} = 26
+		{small} = 18
+		neutrality = 10
+	}}
+	# восстают обе стороны: тот, кого поддержали фокусами, — сильнее
+	start_civil_war = {{
+		ideology = {big}
+		size = 0.35
+	}}
+	start_civil_war = {{
+		ideology = {small}
+		size = 0.18
+	}}
+{setup('red')}{setup('black')}	# красные и чёрные — тоже враги
+	event_target:rus_red_state = {{
+		declare_war_on = {{ target = event_target:rus_black_state type = annex_everything }}
+	}}
+	country_event = {{ id = rus_civilwar.10 days = 3 }}
+	country_event = {{ id = rus_civilwar.5 days = 1 }}
+}}
+"""
+eff = "# Вторая гражданская война (генерируется tools/civilwar.py)\n" + start("red") + "\n" + start("black")
+eff += "\n# Страховка: повторная настройка повстанцев (если не сработала при расколе)\nrus_setup_rebels = {\n" + setup("red") + setup("black") + "}\n"
+eff += """
+# Послевоенный съезд красных
+rus_red_clique_left = {
+	add_ideas = rus_rr_world_revolution
+	if = {
+		limit = { has_character = RUS_leon_trotsky }
+		promote_character = RUS_leon_trotsky
+	}
+	set_party_name = { ideology = communism long_name = RUS_party_red_left_long name = RUS_party_red_left }
+}
+rus_red_clique_center = {
+	add_ideas = rus_rr_collective_leadership
+	if = {
+		limit = { NOT = { has_character = RUS_grigory_zinoviev } }
+		recruit_character = RUS_grigory_zinoviev
+	}
+	promote_character = RUS_grigory_zinoviev
+	set_party_name = { ideology = communism long_name = RUS_party_red_center_long name = RUS_party_red_center }
+}
+rus_red_clique_right = {
+	add_ideas = rus_rr_nep
+	if = {
+		limit = { NOT = { has_character = RUS_nikolai_bukharin } }
+		recruit_character = RUS_nikolai_bukharin
+	}
+	promote_character = RUS_nikolai_bukharin
+	set_party_name = { ideology = communism long_name = RUS_party_red_right_long name = RUS_party_red_right }
+}
+
+# Послевоенный путь Российского государства
+rus_black_fascist_path = {
+	set_country_flag = rus_black_fascist
+	add_ideas = rus_rs_vozhdism
+	set_cosmetic_tag = RUS_BLACK_STATE
+}
+rus_black_monarchy_path = {
+	set_country_flag = rus_black_monarchy
+	add_ideas = rus_rs_autocracy
+	if = {
+		limit = { NOT = { has_character = RUS_nicholas_ii } }
+		recruit_character = RUS_nicholas_ii
+	}
+	set_popularities = {
+		neutrality = 65
+		fascism = 25
+		democratic = 7
+		communism = 3
+	}
+	set_party_name = { ideology = neutrality long_name = RUS_party_monarchists_long name = RUS_party_monarchists }
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	promote_character = RUS_nicholas_ii
+	set_cosmetic_tag = RUS_EMPIRE
+}
+rus_black_join_germany = {
+	add_opinion_modifier = { target = GER modifier = rus_ideological_friend }
+	GER = { add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend } }
+	if = {
+		limit = { GER = { is_faction_leader = yes } is_in_faction = no }
+		GER = { add_to_faction = ROOT }
+	}
+	else = {
+		give_military_access = GER
+		GER = { give_military_access = ROOT }
+	}
+}
+rus_black_japan_pact = {
+	add_opinion_modifier = { target = JAP modifier = rus_ideological_friend }
+	JAP = { add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend } }
+	diplomatic_relation = { country = JAP relation = non_aggression_pact active = yes }
+	if = {
+		limit = {
+			has_country_flag = rus_black_fascist
+			JAP = { is_faction_leader = yes has_government = fascism }
+			is_in_faction = no
+		}
+		JAP = { add_to_faction = ROOT }
+	}
+}
+"""
+w("common/scripted_effects/RUS_civil_war_effects.txt", eff)
+L.update({
+ "RUS_party_red_left": "Левая оппозиция", "RUS_party_red_left_long": "РКП (левая оппозиция)",
+ "RUS_party_red_center": "Центр РКП", "RUS_party_red_center_long": "Российская коммунистическая партия (центр)",
+ "RUS_party_red_right": "Правые РКП", "RUS_party_red_right_long": "Российская коммунистическая партия (правые)",
+ "RUS_party_monarchists": "Монархисты", "RUS_party_monarchists_long": "Союз русского народа",
+ "RUS_faction_comintern": "Красный Интернационал",
+})
+# старые определения в общем файле эффектов убрать
+SE = f"{M}/common/scripted_effects/RUS_scripted_effects.txt"
+se = open(SE, encoding="utf-8").read()
+for name in ("rus_start_communist_civil_war", "rus_start_fascist_civil_war"):
+    m = re.search(r"\n" + name + r" = \{\n.*?\n\}\n", se, re.S)
+    if m: se = se[:m.start()] + "\n" + se[m.end():]
+open(SE, "w", encoding="utf-8").write(se)
+
+# =====================================================================
+# События: выбор стороны и окончание войны
+# =====================================================================
+EP = f"{M}/events/RUS_civil_war.txt"
+e = open(EP, encoding="utf-8").read()
+a = e.index("# Республика в опасности"); z = e.index("# Скрытое: национальные восстания")
+e = e[:a] + """# Республика в опасности: восстали и красные, и чёрные. Остаться за Республику или возглавить повстанцев
+country_event = {
+	id = rus_civilwar.5
+	title = rus_civilwar.5.t
+	desc = rus_civilwar.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { rus_setup_rebels = yes }
+	}
+
+	option = {
+		name = rus_civilwar.5.a
+		ai_chance = { base = 100 }
+		add_political_power = 100
+		add_war_support = 0.10
+	}
+	option = {
+		name = rus_civilwar.5.b
+		trigger = { has_country_flag = rus_cw_red_path }
+		ai_chance = { base = 0 }
+		event_target:rus_red_state = { change_tag_from = ROOT }
+	}
+	option = {
+		name = rus_civilwar.5.c
+		trigger = { has_country_flag = rus_cw_black_path }
+		ai_chance = { base = 0 }
+		event_target:rus_black_state = { change_tag_from = ROOT }
+	}
+}
+
+""" + e[z:]
+open(EP, "w", encoding="utf-8").write(e)
+L["rus_civilwar.5.b"] = "Возглавить красных: играть за Российскую Советскую Республику"
+L["rus_civilwar.5.c"] = "Возглавить Национальный Союз: играть за Российское государство"
+OA = f"{M}/common/on_actions/RUS_on_actions.txt"
+o = open(OA, encoding="utf-8").read()
+old = "\t\t\t\t\ttag = SOV\n\t\t\t\t\thas_country_flag = rus_second_civil_war\n\t\t\t\t}\n\t\t\t\tcountry_event = { id = rus_civilwar.20 days = 1 }"
+if old in o:
+    o = o.replace(old, "\t\t\t\t\ttag = SOV\n\t\t\t\t\thas_country_flag = rus_second_civil_war\n\t\t\t\t\t# Деникин берёт власть, только когда разбиты обе стороны\n\t\t\t\t\tNOT = { any_other_country = { original_tag = SOV NOT = { tag = FROM } } }\n\t\t\t\t}\n\t\t\t\tcountry_event = { id = rus_civilwar.20 days = 1 }")
+assert "rus_civilwar.20" in o
+open(OA, "w", encoding="utf-8").write(o)
+
+# =====================================================================
+# Косметические теги: название, цвет, флаг
+# =====================================================================
+COS = {"RUS_RED_STATE": ("Российская Советская Республика", "советский", (110, 12, 18)),
+       "RUS_BLACK_STATE": ("Российское государство", "российский", (82, 50, 24)),
+       "RUS_EMPIRE": ("Российская империя", "имперский", (96, 64, 30))}
+cos = open(f"{V}/common/countries/cosmetic.txt", encoding="utf-8-sig").read()
+cos = cos.rstrip() + "\n\n# --- РДФР: повстанцы второй гражданской войны ---\n"
+for k, (n, adj, c) in COS.items():
+    cos += f"{k} = {{\n\tcolor = rgb {{ {c[0]} {c[1]} {c[2]} }}\n\tcolor_ui = rgb {{ {min(255, c[0] + 60)} {min(255, c[1] + 40)} {min(255, c[2] + 30)} }}\n}}\n"
+    for ide in ("", "_communism", "_fascism", "_neutrality", "_democratic"):
+        L[k + ide] = n; L[k + ide + "_DEF"] = n; L[k + ide + "_ADJ"] = adj
+w("common/countries/cosmetic.txt", cos)
+RED_, GOLD, BLK_, YEL, WHT, BRN = (170, 10, 20), (255, 205, 0), (20, 20, 20), (240, 190, 20), (250, 250, 250), (70, 40, 20)
+def star(d, cx, cy, r, col):
+    import math
+    pts = [(cx + (r if k % 2 == 0 else r * 0.4) * math.cos(-math.pi / 2 + k * math.pi / 5), cy + (r if k % 2 == 0 else r * 0.4) * math.sin(-math.pi / 2 + k * math.pi / 5)) for k in range(10)]
+    d.polygon(pts, fill=col + (255,))
+def red_flag(w_, h_):
+    im = Image.new("RGBA", (w_, h_), RED_ + (255,)); d = ImageDraw.Draw(im)
+    star(d, w_ * 0.2, h_ * 0.3, h_ * 0.2, GOLD)
+    d.rectangle([0, h_ * 0.86, w_, h_], fill=GOLD + (255,))
+    return im
+def black_flag(w_, h_):
+    im = Image.new("RGBA", (w_, h_)); d = ImageDraw.Draw(im)
+    for i, c in enumerate((BLK_, YEL, WHT)): d.rectangle([0, h_ * i // 3, w_, h_ * (i + 1) // 3], fill=c + (255,))
+    d.ellipse([w_ * 0.42, h_ * 0.30, w_ * 0.58, h_ * 0.70], fill=BRN + (255,), outline=BLK_ + (255,))
+    return im
+def empire_flag(w_, h_):
+    im = Image.new("RGBA", (w_, h_)); d = ImageDraw.Draw(im)
+    for i, c in enumerate((BLK_, YEL, WHT)): d.rectangle([0, h_ * i // 3, w_, h_ * (i + 1) // 3], fill=c + (255,))
+    d.rectangle([0, 0, w_ * 0.3, h_ * 0.45], fill=YEL + (255,))
+    d.polygon([(w_ * 0.15, h_ * 0.08), (w_ * 0.07, h_ * 0.36), (w_ * 0.23, h_ * 0.36)], fill=BLK_ + (255,))
+    return im
+FL = {"RUS_RED_STATE": red_flag, "RUS_BLACK_STATE": black_flag, "RUS_EMPIRE": empire_flag}
+for sub, (fw, fh) in {"": (82, 52), "medium": (41, 26), "small": (10, 7)}.items():
+    dd = os.path.join(M, "gfx/flags", sub); os.makedirs(dd, exist_ok=True)
+    for k, f in FL.items():
+        for ide in ("", "_communism", "_fascism", "_neutrality", "_democratic"):
+            (f(82, 52).resize((fw, fh), Image.LANCZOS) if sub else f(fw, fh)).save(os.path.join(dd, k + ide + ".tga"))
+
+for lang in ("russian", "english"):
+    w(f"localisation/{lang}/rus_civilwar2_l_{lang}.yml", f"l_{lang}:\n" + "".join(f' {k}:0 "{v}"\n' for k, v in L.items()), bom=True)
+print("civilwar: red focuses", len(RED), "black focuses", len(BLK), "characters", len(CH), "loc", len(L))

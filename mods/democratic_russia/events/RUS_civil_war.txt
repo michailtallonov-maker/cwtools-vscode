@@ -28,7 +28,7 @@ country_event = {
 	}
 }
 
-# Республика в опасности
+# Республика в опасности: восстали и красные, и чёрные. Остаться за Республику или возглавить повстанцев
 country_event = {
 	id = rus_civilwar.5
 	title = rus_civilwar.5.t
@@ -37,37 +37,26 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		hidden_effect = {
-			# Страховка: если дерево фокусов повстанцам не загрузилось в момент раскола
-			every_country = {
-				limit = {
-					original_tag = SOV
-					NOT = { tag = SOV }
-					has_government = communism
-					NOT = { has_country_flag = rus_red_rebels }
-				}
-				set_country_flag = rus_red_rebels
-				load_focus_tree = { tree = rus_communist_focus keep_completed = no }
-				add_ideas = rus_red_guard_idea
-			}
-			every_country = {
-				limit = {
-					original_tag = SOV
-					NOT = { tag = SOV }
-					has_government = fascism
-					NOT = { has_country_flag = rus_black_rebels }
-				}
-				set_country_flag = rus_black_rebels
-				load_focus_tree = { tree = rus_fascist_focus keep_completed = no }
-				add_ideas = rus_black_legion_idea
-			}
-		}
+		hidden_effect = { rus_setup_rebels = yes }
 	}
 
 	option = {
 		name = rus_civilwar.5.a
+		ai_chance = { base = 100 }
 		add_political_power = 100
 		add_war_support = 0.10
+	}
+	option = {
+		name = rus_civilwar.5.b
+		trigger = { has_country_flag = rus_cw_red_path }
+		ai_chance = { base = 0 }
+		event_target:rus_red_state = { change_tag_from = ROOT }
+	}
+	option = {
+		name = rus_civilwar.5.c
+		trigger = { has_country_flag = rus_cw_black_path }
+		ai_chance = { base = 0 }
+		event_target:rus_black_state = { change_tag_from = ROOT }
 	}
 }
 

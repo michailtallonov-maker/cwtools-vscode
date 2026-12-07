@@ -8,53 +8,130 @@ focus_tree = {
 	default = no
 
 	focus = {
-		id = RUS_NS_national_revolution
+		id = RUS_RS_national_revolution
 		icon = GFX_goal_support_fascism
-		x = 5
+		x = 10
 		y = 0
-		cost = 10
+		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_political_power = 100
 			add_war_support = 0.10
 		}
 	}
-
 	focus = {
-		id = RUS_NS_black_legion
+		id = RUS_RS_black_legion
 		icon = GFX_goal_generic_allies_build_infantry
-		x = 3
+		x = 6
 		y = 1
 		cost = 5
-		prerequisite = { focus = RUS_NS_national_revolution }
+		prerequisite = { focus = RUS_RS_national_revolution }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			add_manpower = 80000
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 4000 producer = ROOT }
 		}
 	}
-
 	focus = {
-		id = RUS_NS_officers_support
+		id = RUS_RS_officers_support
 		icon = GFX_goal_generic_army_doctrines
-		x = 7
+		x = 9
 		y = 1
 		cost = 5
-		prerequisite = { focus = RUS_NS_national_revolution }
+		prerequisite = { focus = RUS_RS_national_revolution }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			army_experience = 40
 			add_stability = 0.05
 		}
 	}
-
 	focus = {
-		id = RUS_NS_war_economy
-		icon = GFX_goal_generic_construct_mil_factory
-		x = 3
+		id = RUS_RS_cossack_hosts
+		icon = GFX_goal_generic_army_motorized
+		x = 5
 		y = 2
 		cost = 5
-		prerequisite = { focus = RUS_NS_black_legion }
+		prerequisite = { focus = RUS_RS_black_legion }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_manpower = 30000
+			add_tech_bonus = { name = RUS_RS_cossack_hosts bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = RUS_RS_shock_battalions
+		icon = GFX_goal_generic_special_forces
+		x = 7
+		y = 2
+		cost = 5
+		prerequisite = { focus = RUS_RS_black_legion }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_ideas = rus_black_legion_idea
+		}
+	}
+	focus = {
+		id = RUS_RS_national_army
+		icon = GFX_goal_generic_army_doctrines
+		x = 9
+		y = 2
+		cost = 5
+		prerequisite = { focus = RUS_RS_officers_support }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 50
+			add_tech_bonus = { name = RUS_RS_national_army bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = RUS_RS_armored_columns
+		icon = GFX_goal_generic_army_tanks
+		x = 6
+		y = 3
+		cost = 5
+		prerequisite = { focus = RUS_RS_cossack_hosts }
+		prerequisite = { focus = RUS_RS_shock_battalions }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = RUS_RS_armored_columns bonus = 0.5 uses = 1 category = armor }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = ROOT }
+		}
+	}
+	focus = {
+		id = RUS_RS_staff_of_victory
+		icon = GFX_goal_generic_army_doctrines
+		x = 9
+		y = 3
+		cost = 5
+		prerequisite = { focus = RUS_RS_national_army }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 40
+			add_tech_bonus = { name = RUS_RS_staff_of_victory bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = RUS_RS_march_on_moscow
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 8
+		y = 4
+		cost = 5
+		prerequisite = { focus = RUS_RS_armored_columns }
+		prerequisite = { focus = RUS_RS_staff_of_victory }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.15
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = RUS_RS_war_economy
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 13
+		y = 1
+		cost = 5
+		prerequisite = { focus = RUS_RS_national_revolution }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			random_owned_controlled_state = {
@@ -64,65 +141,268 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
-		id = RUS_NS_foreign_friends
+		id = RUS_RS_foreign_friends
 		icon = GFX_goal_generic_dangerous_deal
-		x = 7
-		y = 2
+		x = 16
+		y = 1
 		cost = 5
-		prerequisite = { focus = RUS_NS_officers_support }
+		prerequisite = { focus = RUS_RS_national_revolution }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = ROOT }
 			add_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = ROOT }
 		}
 	}
-
 	focus = {
-		id = RUS_NS_national_army
-		icon = GFX_goal_generic_army_doctrines
-		x = 5
-		y = 3
+		id = RUS_RS_seize_factories
+		icon = GFX_goal_generic_production
+		x = 12
+		y = 2
 		cost = 5
-		prerequisite = { focus = RUS_NS_war_economy }
-		prerequisite = { focus = RUS_NS_foreign_friends }
+		prerequisite = { focus = RUS_RS_war_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = RUS_RS_ural_arsenals
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 14
+		y = 2
+		cost = 5
+		prerequisite = { focus = RUS_RS_war_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = RUS_RS_foreign_volunteers
+		icon = GFX_goal_generic_alliance
+		x = 16
+		y = 2
+		cost = 5
+		prerequisite = { focus = RUS_RS_foreign_friends }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			army_experience = 50
-			add_tech_bonus = { name = RUS_NS_national_army bonus = 0.5 uses = 1 category = land_doctrine }
+			add_manpower = 40000
+			army_experience = 20
 		}
 	}
-
 	focus = {
-		id = RUS_NS_march_on_moscow
-		icon = GFX_goal_generic_occupy_states_ongoing_war
-		x = 5
-		y = 4
+		id = RUS_RS_total_mobilization
+		icon = GFX_goal_generic_production2
+		x = 13
+		y = 3
 		cost = 5
-		prerequisite = { focus = RUS_NS_national_army }
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = RUS_RS_seize_factories }
+		prerequisite = { focus = RUS_RS_ural_arsenals }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_war_support = 0.15
-			army_experience = 25
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = ROOT }
+			add_manpower = 50000
 		}
 	}
-
 	focus = {
-		id = RUS_NS_national_state
-		icon = GFX_goal_support_fascism
-		x = 5
-		y = 5
-		cost = 10
-		prerequisite = { focus = RUS_NS_march_on_moscow }
+		id = RUS_RS_one_russia
+		icon = GFX_goal_generic_national_unity
+		x = 10
+		y = 6
+		cost = 5
 		available = {
-			has_country_flag = rus_black_victory
+			custom_trigger_tooltip = {
+				tooltip = RUS_only_russia_tt
+				NOT = { any_other_country = { original_tag = SOV } }
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_stability = 0.15
 			add_political_power = 150
+			remove_ideas = rus_black_legion_idea
+			remove_ideas = rus_second_civil_war_idea
 		}
 	}
-
+	focus = {
+		id = RUS_RS_fascist_state
+		icon = GFX_goal_support_fascism
+		x = 7
+		y = 7
+		cost = 5
+		prerequisite = { focus = RUS_RS_one_russia }
+		mutually_exclusive = { focus = RUS_RS_restore_monarchy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			rus_black_fascist_path = yes
+		}
+	}
+	focus = {
+		id = RUS_RS_restore_monarchy
+		icon = GFX_goal_generic_political_pressure
+		x = 13
+		y = 7
+		cost = 5
+		prerequisite = { focus = RUS_RS_one_russia }
+		mutually_exclusive = { focus = RUS_RS_fascist_state }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			rus_black_monarchy_path = yes
+		}
+	}
+	focus = {
+		id = RUS_RS_reclaim_borderlands
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 10
+		y = 8
+		cost = 5
+		prerequisite = { focus = RUS_RS_one_russia }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			every_country = {
+				limit = { OR = { tag = UKR tag = BLR tag = GEO tag = ARM tag = AZR tag = KAZ tag = UZB } exists = yes NOT = { is_in_faction_with = ROOT } }
+				ROOT = { create_wargoal = { type = annex_everything target = PREV } }
+			}
+		}
+	}
+	focus = {
+		id = RUS_RS_vozhd
+		icon = GFX_goal_support_fascism
+		x = 6
+		y = 8
+		cost = 5
+		prerequisite = { focus = RUS_RS_fascist_state }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = RUS_RS_berlin_axis
+		icon = GFX_goal_generic_major_alliance
+		x = 6
+		y = 9
+		cost = 5
+		prerequisite = { focus = RUS_RS_vozhd }
+		available = {
+			country_exists = GER
+			GER = { has_government = fascism }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			rus_black_join_germany = yes
+		}
+	}
+	focus = {
+		id = RUS_RS_new_order
+		icon = GFX_goal_generic_army_doctrines
+		x = 6
+		y = 10
+		cost = 5
+		prerequisite = { focus = RUS_RS_berlin_axis }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 50
+			add_war_support = 0.10
+		}
+	}
+	focus = {
+		id = RUS_RS_tokyo_pact
+		icon = GFX_goal_generic_dangerous_deal
+		x = 9
+		y = 9
+		cost = 5
+		prerequisite = { focus = RUS_RS_reclaim_borderlands }
+		available = {
+			country_exists = JAP
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			rus_black_japan_pact = yes
+		}
+	}
+	focus = {
+		id = RUS_RS_great_russia
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 11
+		y = 9
+		cost = 5
+		prerequisite = { focus = RUS_RS_reclaim_borderlands }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.10
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = RUS_RS_return_of_the_tsar
+		icon = GFX_goal_generic_political_pressure
+		x = 14
+		y = 8
+		cost = 5
+		prerequisite = { focus = RUS_RS_restore_monarchy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 100
+		}
+	}
+	focus = {
+		id = RUS_RS_coronation
+		icon = GFX_goal_generic_national_unity
+		x = 14
+		y = 9
+		cost = 5
+		prerequisite = { focus = RUS_RS_return_of_the_tsar }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = 0.05
+			add_political_power = 150
+		}
+	}
+	focus = {
+		id = RUS_RS_royal_cousins
+		icon = GFX_goal_generic_scientific_exchange
+		x = 14
+		y = 10
+		cost = 5
+		prerequisite = { focus = RUS_RS_coronation }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = ENG }
+				add_opinion_modifier = { target = ENG modifier = rus_ideological_friend }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend } }
+			}
+			add_political_power = 50
+		}
+	}
 }
