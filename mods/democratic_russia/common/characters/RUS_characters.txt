@@ -3,12 +3,12 @@ characters = {
 	### Политики ###
 
 	# Кадеты (Конституционно-демократическая партия)
-	SOV_pavel_milyukov = {
-		name = SOV_pavel_milyukov
+	RUS_pavel_milyukov = {
+		name = RUS_pavel_milyukov
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/SOV/SOV_pavel_milyukov.dds"
-				small = "gfx/leaders/SOV/small/SOV_pavel_milyukov.dds"
+				large = "gfx/leaders/RUS/RUS_pavel_milyukov.dds"
+				small = "gfx/leaders/RUS/small/RUS_pavel_milyukov.dds"
 			}
 		}
 		country_leader = {
@@ -20,12 +20,12 @@ characters = {
 	}
 
 	# Правые эсеры (Партия социалистов-революционеров)
-	SOV_alexander_kerensky = {
-		name = SOV_alexander_kerensky
+	RUS_alexander_kerensky = {
+		name = RUS_alexander_kerensky
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/SOV/SOV_alexander_kerensky.dds"
-				small = "gfx/leaders/SOV/small/SOV_alexander_kerensky.dds"
+				large = "gfx/leaders/RUS/RUS_alexander_kerensky.dds"
+				small = "gfx/leaders/RUS/small/RUS_alexander_kerensky.dds"
 			}
 		}
 		country_leader = {
@@ -37,12 +37,12 @@ characters = {
 	}
 
 	# Аграрная партия России
-	SOV_sergey_maslov = {
-		name = SOV_sergey_maslov
+	RUS_sergey_maslov = {
+		name = RUS_sergey_maslov
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/SOV/SOV_sergey_maslov.dds"
-				small = "gfx/leaders/SOV/small/SOV_sergey_maslov.dds"
+				large = "gfx/leaders/RUS/RUS_sergey_maslov.dds"
+				small = "gfx/leaders/RUS/small/RUS_sergey_maslov.dds"
 			}
 		}
 		country_leader = {
@@ -54,12 +54,12 @@ characters = {
 	}
 
 	# Всероссийский Патриотический Союз
-	SOV_vasily_shulgin = {
-		name = SOV_vasily_shulgin
+	RUS_vasily_shulgin = {
+		name = RUS_vasily_shulgin
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/SOV/SOV_vasily_shulgin.dds"
-				small = "gfx/leaders/SOV/small/SOV_vasily_shulgin.dds"
+				large = "gfx/leaders/RUS/RUS_vasily_shulgin.dds"
+				small = "gfx/leaders/RUS/small/RUS_vasily_shulgin.dds"
 			}
 		}
 		country_leader = {
@@ -71,12 +71,12 @@ characters = {
 	}
 
 	# Национальный Союз
-	SOV_konstantin_rodzaevsky = {
-		name = SOV_konstantin_rodzaevsky
+	RUS_konstantin_rodzaevsky = {
+		name = RUS_konstantin_rodzaevsky
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/SOV/SOV_konstantin_rodzaevsky.dds"
-				small = "gfx/leaders/SOV/small/SOV_konstantin_rodzaevsky.dds"
+				large = "gfx/leaders/RUS/RUS_konstantin_rodzaevsky.dds"
+				small = "gfx/leaders/RUS/small/RUS_konstantin_rodzaevsky.dds"
 			}
 		}
 		country_leader = {
@@ -87,12 +87,12 @@ characters = {
 	}
 
 	# Коммунисты России
-	SOV_leon_trotsky = {
-		name = SOV_leon_trotsky
+	RUS_leon_trotsky = {
+		name = RUS_leon_trotsky
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/SOV/SOV_leon_trotsky.dds"
-				small = "gfx/leaders/SOV/small/SOV_leon_trotsky.dds"
+				large = "gfx/leaders/RUS/RUS_leon_trotsky.dds"
+				small = "gfx/leaders/RUS/small/RUS_leon_trotsky.dds"
 			}
 		}
 		country_leader = {
@@ -103,16 +103,16 @@ characters = {
 	}
 
 	# Военная диктатура
-	SOV_anton_denikin = {
-		name = SOV_anton_denikin
+	RUS_anton_denikin = {
+		name = RUS_anton_denikin
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/SOV/SOV_anton_denikin.dds"
-				small = "gfx/leaders/SOV/small/SOV_anton_denikin.dds"
+				large = "gfx/leaders/RUS/RUS_anton_denikin.dds"
+				small = "gfx/leaders/RUS/small/RUS_anton_denikin.dds"
 			}
 			army = {
-				large = "gfx/leaders/SOV/SOV_anton_denikin.dds"
-				small = "gfx/leaders/SOV/small/SOV_anton_denikin.dds"
+				large = "gfx/leaders/RUS/RUS_anton_denikin.dds"
+				small = "gfx/leaders/RUS/small/RUS_anton_denikin.dds"
 			}
 		}
 		country_leader = {
@@ -133,12 +133,12 @@ characters = {
 
 	### Генералы ###
 
-	SOV_mikhail_tukhachevsky = {
-		name = SOV_mikhail_tukhachevsky
+	RUS_mikhail_tukhachevsky = {
+		name = RUS_mikhail_tukhachevsky
 		portraits = {
 			army = {
-				large = "gfx/leaders/SOV/SOV_mikhail_tukhachevsky.dds"
-				small = "gfx/leaders/SOV/small/SOV_mikhail_tukhachevsky.dds"
+				large = "gfx/leaders/RUS/RUS_mikhail_tukhachevsky.dds"
+				small = "gfx/leaders/RUS/small/RUS_mikhail_tukhachevsky.dds"
 			}
 		}
 		field_marshal = {
@@ -151,12 +151,12 @@ characters = {
 		}
 	}
 
-	SOV_pyotr_krasnov = {
-		name = SOV_pyotr_krasnov
+	RUS_pyotr_krasnov = {
+		name = RUS_pyotr_krasnov
 		portraits = {
 			army = {
-				large = "gfx/leaders/SOV/SOV_pyotr_krasnov.dds"
-				small = "gfx/leaders/SOV/small/SOV_pyotr_krasnov.dds"
+				large = "gfx/leaders/RUS/RUS_pyotr_krasnov.dds"
+				small = "gfx/leaders/RUS/small/RUS_pyotr_krasnov.dds"
 			}
 		}
 		corps_commander = {
@@ -169,12 +169,12 @@ characters = {
 		}
 	}
 
-	SOV_nikolai_golovin = {
-		name = SOV_nikolai_golovin
+	RUS_nikolai_golovin = {
+		name = RUS_nikolai_golovin
 		portraits = {
 			army = {
-				large = "gfx/leaders/SOV/SOV_nikolai_golovin.dds"
-				small = "gfx/leaders/SOV/small/SOV_nikolai_golovin.dds"
+				large = "gfx/leaders/RUS/RUS_nikolai_golovin.dds"
+				small = "gfx/leaders/RUS/small/RUS_nikolai_golovin.dds"
 			}
 		}
 		corps_commander = {
@@ -187,12 +187,12 @@ characters = {
 		}
 	}
 
-	SOV_alexander_kolchak = {
-		name = SOV_alexander_kolchak
+	RUS_alexander_kolchak = {
+		name = RUS_alexander_kolchak
 		portraits = {
 			army = {
-				large = "gfx/leaders/SOV/SOV_alexander_kolchak.dds"
-				small = "gfx/leaders/SOV/small/SOV_alexander_kolchak.dds"
+				large = "gfx/leaders/RUS/RUS_alexander_kolchak.dds"
+				small = "gfx/leaders/RUS/small/RUS_alexander_kolchak.dds"
 			}
 		}
 		navy_leader = {
@@ -202,6 +202,24 @@ characters = {
 			defense_skill = 3
 			maneuvering_skill = 3
 			coordination_skill = 4
+		}
+	}
+
+	RUS_alexander_nemitts = {
+		name = RUS_alexander_nemitts
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_alexander_nemitts.dds"
+				small = "gfx/leaders/RUS/small/RUS_alexander_nemitts.dds"
+			}
+		}
+		navy_leader = {
+			traits = { superior_tactician }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 3
 		}
 	}
 }

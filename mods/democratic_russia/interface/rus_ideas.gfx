@@ -75,4 +75,12 @@ spriteTypes = {
 		name = "GFX_idea_rus_army_of_the_republic"
 		texturefile = "gfx/interface/ideas/rus_army_of_the_republic.dds"
 	}
+	spriteType = {
+		name = "GFX_idea_rus_makarov_legacy"
+		texturefile = "gfx/interface/ideas/rus_makarov_legacy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_ocean_navy"
+		texturefile = "gfx/interface/ideas/rus_ocean_navy.dds"
+	}
 }

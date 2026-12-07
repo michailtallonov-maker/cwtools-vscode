@@ -112,8 +112,8 @@ a(F("RUS_national_putsch", G+"generic_occupy_states_ongoing_war", 12, 4, "countr
 a(F("RUS_defend_the_republic", G+"generic_army_doctrines", 11, 5, "add_ideas = rus_defenders_of_the_republic\n\t\t\tadd_manpower = 100000", pre=[("RUS_second_october","RUS_national_putsch")],
     avail="has_country_flag = rus_second_civil_war", cost=5, filt=WAR))
 a(F("RUS_call_denikin", G+"generic_army_doctrines", 10, 6, """if = {
-				limit = { NOT = { has_character = SOV_anton_denikin } }
-				recruit_character = SOV_anton_denikin
+				limit = { NOT = { has_character = RUS_anton_denikin } }
+				recruit_character = RUS_anton_denikin
 			}
 			army_experience = 25""", pre=["RUS_defend_the_republic"], cost=5, filt=ARMY))
 a(F("RUS_arm_the_volunteers", G+"generic_small_arms", 12, 6, "add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = ROOT }\n\t\t\tadd_manpower = 75000", pre=["RUS_defend_the_republic"], cost=5, filt=ARMY))
@@ -162,13 +162,34 @@ a(F("RUS_armored_corps", G+"generic_army_tanks", 28, 3, tech("armor","RUS_armore
 a(F("RUS_aviation_industry", G+"generic_air_bomber", 31, 3, mil(2)+"\n\t\t\tair_experience = 25", pre=["RUS_fighter_program","RUS_sikorsky_bombers"], filt=AIR))
 a(F("RUS_officer_corps", G+"generic_special_forces", 25, 4, "army_experience = 50\n\t\t\tadd_war_support = 0.05", pre=["RUS_land_doctrine"], filt=ARMY))
 a(F("RUS_mechanized_army", G+"generic_army_motorized", 28, 4, mil(2)+"\n\t\t\t"+tech("motorized_equipment","RUS_mechanized_army",0.5,1), pre=["RUS_armored_corps"], filt=ARMY))
-a(F("RUS_baltic_and_black_sea_fleet", G+"generic_navy_doctrines_tactics", 31, 4, """navy_experience = 50
-			random_owned_controlled_state = {
-				limit = { is_coastal = yes free_building_slots = { building = dockyard size > 1 include_locked = yes } }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
-			}""", pre=["RUS_aviation_industry"], filt=NAV))
 a(F("RUS_army_of_the_republic", G+"generic_army_doctrines", 27, 5, "add_ideas = rus_army_of_the_republic", pre=["RUS_officer_corps","RUS_mechanized_army"], cost=12, filt=ARMY))
+
+# ---------------- Флот ----------------
+def dock(n):
+    return f"""random_owned_controlled_state = {{
+				limit = {{ is_coastal = yes free_building_slots = {{ building = dockyard size > {n-1} include_locked = yes }} }}
+				add_extra_state_shared_building_slots = {n}
+				add_building_construction = {{ type = dockyard level = {n} instant_build = yes }}
+			}}"""
+def nbase(state, prov, lvl=2):
+    return f"""if = {{
+				limit = {{ {state} = {{ is_owned_and_controlled_by = ROOT }} }}
+				{state} = {{ add_building_construction = {{ type = naval_base level = {lvl} province = {prov} instant_build = yes }} }}
+			}}"""
+NX = 35
+a(F("RUS_naval_ministry", G+"generic_navy_doctrines_tactics", NX+2, 0, "navy_experience = 25\n\t\t\t"+dock(1), filt=NAV))
+a(F("RUS_baltic_fleet", G+"generic_navy_doctrines_tactics", NX, 1, "navy_experience = 15\n\t\t\t"+nbase(195,6174,1)+"\n\t\t\t"+dock(1), pre=["RUS_naval_ministry"], filt=NAV))
+a(F("RUS_black_sea_fleet", G+"generic_navy_doctrines_tactics", NX+2, 1, "navy_experience = 15\n\t\t\t"+nbase(137,3686,2)+"\n\t\t\t"+dock(1), pre=["RUS_naval_ministry"], filt=NAV))
+a(F("RUS_pacific_fleet", G+"generic_navy_doctrines_tactics", NX+4, 1, "navy_experience = 15\n\t\t\t"+nbase(408,957,2), pre=["RUS_naval_ministry"], filt=NAV))
+a(F("RUS_nikolaev_shipyards", G+"generic_production", NX+1, 2, dock(2)+"\n\t\t\t"+dock(1), pre=["RUS_baltic_fleet","RUS_black_sea_fleet"], filt=IND))
+a(F("RUS_northern_fleet", G+"generic_navy_doctrines_tactics", NX+4, 2, "navy_experience = 15\n\t\t\t"+nbase(213,3134,3)+"\n\t\t\t"+dock(1), pre=["RUS_pacific_fleet"], filt=NAV))
+a(F("RUS_destroyer_program", G+"generic_navy_doctrines_tactics", NX, 3, "add_tech_bonus = { name = RUS_destroyer_program bonus = 0.5 uses = 2 category = dd_tech }", pre=["RUS_nikolaev_shipyards"], filt=RES))
+a(F("RUS_cruiser_program", G+"generic_navy_doctrines_tactics", NX+2, 3, "add_tech_bonus = { name = RUS_cruiser_program bonus = 0.5 uses = 2 category = cl_tech category = ca_tech }", pre=["RUS_nikolaev_shipyards"], filt=RES))
+a(F("RUS_submarine_program", G+"generic_navy_doctrines_tactics", NX+4, 3, "add_tech_bonus = { name = RUS_submarine_program bonus = 0.5 uses = 2 category = ss_tech }", pre=["RUS_northern_fleet"], filt=RES))
+a(F("RUS_dreadnought_revival", G+"generic_navy_doctrines_tactics", NX+1, 4, "add_tech_bonus = { name = RUS_dreadnought_revival bonus = 0.5 uses = 2 category = bb_tech }\n\t\t\t"+dock(2), pre=["RUS_destroyer_program","RUS_cruiser_program"], filt=RES))
+a(F("RUS_naval_aviation", G+"generic_air_bomber", NX+3, 4, "add_tech_bonus = { name = RUS_naval_aviation bonus = 0.5 uses = 2 category = cv_tech }\n\t\t\tair_experience = 15", pre=["RUS_cruiser_program","RUS_submarine_program"], filt=AIR))
+a(F("RUS_makarov_legacy", G+"generic_navy_doctrines_tactics", NX+2, 5, "add_ideas = rus_makarov_legacy\n\t\t\tadd_tech_bonus = { name = RUS_makarov_legacy bonus = 0.5 uses = 1 category = naval_doctrine }", pre=["RUS_dreadnought_revival","RUS_naval_aviation"], filt=NAV))
+a(F("RUS_ocean_navy", G+"generic_navy_doctrines_tactics", NX+2, 6, "add_ideas = rus_ocean_navy\n\t\t\t"+dock(3), pre=["RUS_makarov_legacy"], cost=12, filt=NAV))
 
 hdr = """focus_tree = {
 	id = rus_republic_focus

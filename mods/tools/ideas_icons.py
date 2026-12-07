@@ -24,6 +24,8 @@ I = {
  "rus_economic_miracle_idea": (((170,130,40),(80,55,10)), "⚙", (255,255,240)),
  "rus_general_staff_idea": (((90,95,70),(35,38,25)), "✪", (255,215,0)),
  "rus_army_of_the_republic": ("tri", "⚔", (30,30,30)),
+ "rus_makarov_legacy": (((30,50,100),(10,15,40)), "⚓", (255,215,0)),
+ "rus_ocean_navy": ("tri", "⚓", (30,30,30)),
 }
 os.makedirs(f"{M}/gfx/interface/ideas", exist_ok=True)
 gfx = ["spriteTypes = {"]

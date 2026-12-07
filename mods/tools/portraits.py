@@ -182,19 +182,20 @@ def portrait(spec):
 
 DEM = ((70,90,130),(25,30,45)); NEU = ((110,105,95),(35,33,30)); FAS = ((60,55,40),(15,12,10)); COM = ((140,40,35),(40,12,10)); MIL = ((95,100,85),(30,32,25)); SEA = ((50,70,100),(15,20,35))
 P = {
- "SOV_pavel_milyukov":   dict(seed=1, bg=DEM, body="suit", body_col=(45,45,55), hair="bald", hair_col=(230,230,225), facial=["big_mustache"], facial_col=(235,235,230), glasses="pince", old=True, eye=(90,90,90)),
- "SOV_alexander_kerensky": dict(seed=2, bg=DEM, body="suit", body_col=(60,55,50), hair="crew", hair_col=(120,120,115), old=True, tie=(30,30,30)),
- "SOV_sergey_maslov":    dict(seed=3, bg=NEU, body="suit", body_col=(70,60,45), hair="swept", hair_col=(80,65,50), facial=["mustache","short_beard"], facial_col=(95,80,65), tie=(40,80,40)),
- "SOV_vasily_shulgin":   dict(seed=4, bg=NEU, body="suit", body_col=(35,35,40), hair="receding", hair_col=(150,150,145), facial=["big_mustache"], facial_col=(170,170,165), old=True),
- "SOV_konstantin_rodzaevsky": dict(seed=5, bg=FAS, body="blackshirt", body_col=(25,25,25), hair="swept", hair_col=(40,30,25), tone=(190,175,140)),
- "SOV_leon_trotsky":     dict(seed=6, bg=COM, body="leather", body_col=(55,35,25), hair="bushy", hair_col=(55,50,50), facial=["mustache","goatee"], facial_col=(50,45,45), glasses="round", tone=(210,160,130)),
- "SOV_anton_denikin":    dict(seed=7, bg=MIL, body="uniform", body_col=(105,105,80), hair="bald", hair_col=(170,170,165), facial=["mustache","goatee"], facial_col=(200,200,195), medals=True, old=True),
- "SOV_mikhail_tukhachevsky": dict(seed=8, bg=MIL, body="uniform", body_col=(95,100,75), hair="swept", hair_col=(45,35,30), cap="peaked", medals=True),
- "SOV_pyotr_krasnov":    dict(seed=9, bg=MIL, body="cossack", body_col=(60,70,90), hair="short", hair_col=(170,170,170), facial=["big_mustache"], facial_col=(200,200,200), cap="papakha", old=True),
- "SOV_nikolai_golovin":  dict(seed=10, bg=MIL, body="uniform", body_col=(90,95,75), hair="receding", hair_col=(110,100,90), facial=["small_mustache"], facial_col=(100,90,80), glasses="pince", medals=True),
- "SOV_alexander_kolchak": dict(seed=11, bg=SEA, body="navy", body_col=(25,30,50), hair="short", hair_col=(35,30,30), cap="peaked", cap_col=(20,22,35), band=(20,20,25), medals=True, tone=(170,180,200)),
+ "RUS_pavel_milyukov":   dict(seed=1, bg=DEM, body="suit", body_col=(45,45,55), hair="bald", hair_col=(230,230,225), facial=["big_mustache"], facial_col=(235,235,230), glasses="pince", old=True, eye=(90,90,90)),
+ "RUS_alexander_kerensky": dict(seed=2, bg=DEM, body="suit", body_col=(60,55,50), hair="crew", hair_col=(120,120,115), old=True, tie=(30,30,30)),
+ "RUS_sergey_maslov":    dict(seed=3, bg=NEU, body="suit", body_col=(70,60,45), hair="swept", hair_col=(80,65,50), facial=["mustache","short_beard"], facial_col=(95,80,65), tie=(40,80,40)),
+ "RUS_vasily_shulgin":   dict(seed=4, bg=NEU, body="suit", body_col=(35,35,40), hair="receding", hair_col=(150,150,145), facial=["big_mustache"], facial_col=(170,170,165), old=True),
+ "RUS_konstantin_rodzaevsky": dict(seed=5, bg=FAS, body="blackshirt", body_col=(25,25,25), hair="swept", hair_col=(40,30,25), tone=(190,175,140)),
+ "RUS_leon_trotsky":     dict(seed=6, bg=COM, body="leather", body_col=(55,35,25), hair="bushy", hair_col=(55,50,50), facial=["mustache","goatee"], facial_col=(50,45,45), glasses="round", tone=(210,160,130)),
+ "RUS_anton_denikin":    dict(seed=7, bg=MIL, body="uniform", body_col=(105,105,80), hair="bald", hair_col=(170,170,165), facial=["mustache","goatee"], facial_col=(200,200,195), medals=True, old=True),
+ "RUS_mikhail_tukhachevsky": dict(seed=8, bg=MIL, body="uniform", body_col=(95,100,75), hair="swept", hair_col=(45,35,30), cap="peaked", medals=True),
+ "RUS_pyotr_krasnov":    dict(seed=9, bg=MIL, body="cossack", body_col=(60,70,90), hair="short", hair_col=(170,170,170), facial=["big_mustache"], facial_col=(200,200,200), cap="papakha", old=True),
+ "RUS_nikolai_golovin":  dict(seed=10, bg=MIL, body="uniform", body_col=(90,95,75), hair="receding", hair_col=(110,100,90), facial=["small_mustache"], facial_col=(100,90,80), glasses="pince", medals=True),
+ "RUS_alexander_nemitts": dict(seed=12, bg=SEA, body="navy", body_col=(28,32,55), hair="receding", hair_col=(150,140,130), facial=["mustache","short_beard"], facial_col=(160,150,140), medals=True, old=True, tone=(170,180,200)),
+ "RUS_alexander_kolchak": dict(seed=11, bg=SEA, body="navy", body_col=(25,30,50), hair="short", hair_col=(35,30,30), cap="peaked", cap_col=(20,22,35), band=(20,20,25), medals=True, tone=(170,180,200)),
 }
-lg = os.path.join(OUT, "gfx/leaders/SOV"); sm = os.path.join(lg, "small")
+lg = os.path.join(OUT, "gfx/leaders/RUS"); sm = os.path.join(lg, "small")
 os.makedirs(sm, exist_ok=True)
 prev = []
 for k, spec in P.items():

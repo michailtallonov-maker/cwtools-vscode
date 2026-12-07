@@ -1,0 +1,104 @@
+units = {
+	fleet = {
+		name = "Baltiysky flot"
+		naval_base = 6174 # Petrograd
+		task_force = {
+			name = "Lineynaya brigada"
+			location = 6174 # Petrograd
+			ship = { name = "Sevastopol" pride_of_the_fleet = yes definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = SOV version_name = "Gangut Class" } } }
+			ship = { name = "Gangut" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = SOV version_name = "Gangut Class" } } }
+			ship = { name = "Petropavlovsk" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = SOV version_name = "Gangut Class" } } }
+			ship = { name = "Poltava" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = SOV version_name = "Gangut Class" } } }
+			ship = { name = "Admiral Nakhimov" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = SOV version_name = "Admiral Nakhimov Class" } } }
+			ship = { name = "Svetlana" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = SOV version_name = "Svetlana Class" } } }
+			ship = { name = "Admiral Butakov" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = SOV version_name = "Svetlana Class" } } }
+		}
+		task_force = {
+			name = "Minnaya diviziya"
+			location = 6174 # Petrograd
+			ship = { name = "Petrograd" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "Petrograd Class" } } }
+			ship = { name = "Novgorod" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "Petrograd Class" } } }
+			ship = { name = "Pskov" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "Petrograd Class" } } }
+			ship = { name = "Novik" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Pobeditel" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Zabiyaka" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Azard" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Desna" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Samson" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Avtroil" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Kapitan Belli" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+		}
+		task_force = {
+			name = "Brigada podvodnykh lodok"
+			location = 6174 # Petrograd
+			ship = { name = "Bars" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+			ship = { name = "Volk" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+			ship = { name = "Tigr" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+			ship = { name = "Rys" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+			ship = { name = "Yaguar" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+			ship = { name = "Pantera" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+			ship = { name = "Fevral" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "Fevral Class" } } }
+			ship = { name = "Uchreditel" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "Fevral Class" } } }
+			ship = { name = "Grazhdanin" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "Fevral Class" } } }
+		}
+	}
+	fleet = {
+		name = "Chernomorsky flot"
+		naval_base = 3686 # Sevastopol
+		task_force = {
+			name = "Eskadra Chernogo morya"
+			location = 3686 # Sevastopol
+			ship = { name = "Volya" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = SOV version_name = "Imperatritsa Mariya Class" } } }
+			ship = { name = "Svobodnaya Rossiya" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = SOV version_name = "Imperatritsa Mariya Class" } } }
+			ship = { name = "Admiral Lazarev" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = SOV version_name = "Svetlana Class" } } }
+			ship = { name = "Admiral Istomin" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = SOV version_name = "Svetlana Class" } } }
+		}
+		task_force = {
+			name = "Diviziya esmintsev"
+			location = 3686 # Sevastopol
+			ship = { name = "Fidonisi" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Kerch" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Gadzhibey" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Kaliakriya" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Korfu" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Levkos" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+		}
+		task_force = {
+			name = "Podvodnye sily"
+			location = 3686 # Sevastopol
+			ship = { name = "Nerpa" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+			ship = { name = "Tyulen" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+			ship = { name = "Morzh" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+			ship = { name = "Kit" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+		}
+	}
+	fleet = {
+		name = "Tikhookeansky flot"
+		naval_base = 957 # Vladivostok
+		task_force = {
+			name = "Sibirskaya flotiliya"
+			location = 957 # Vladivostok
+			ship = { name = "Vsadnik" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Gaydamak" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Amurets" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Ussuriets" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Kasatka" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+			ship = { name = "Skat" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+			ship = { name = "Nalim" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+			ship = { name = "Shchuka" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+		}
+	}
+	fleet = {
+		name = "Severnaya flotiliya"
+		naval_base = 3134 # Murmansk
+		task_force = {
+			name = "Severnaya flotiliya"
+			location = 3134 # Murmansk
+			ship = { name = "Kapitan Yurasovsky" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Leytenant Sergeev" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Inzhener-mekhanik Zverev" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Novik Class" } } }
+			ship = { name = "Sv. Georgy" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+			ship = { name = "Delfin" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
+		}
+	}
+}
