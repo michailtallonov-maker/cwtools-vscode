@@ -3,6 +3,7 @@ ideas = {
 
 		# Стартовые духи
 		rus_february_legacy = {
+			picture = rus_february_legacy
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -13,6 +14,7 @@ ideas = {
 		}
 
 		rus_fragile_republic = {
+			picture = rus_fragile_republic
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -23,6 +25,7 @@ ideas = {
 		}
 
 		rus_civil_war_scars = {
+			picture = rus_civil_war_scars
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -34,6 +37,7 @@ ideas = {
 
 		# Демократический путь
 		rus_free_press_idea = {
+			picture = rus_free_press_idea
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -45,6 +49,7 @@ ideas = {
 		}
 
 		rus_kadet_reforms = {
+			picture = rus_kadet_reforms
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -55,6 +60,7 @@ ideas = {
 		}
 
 		rus_eser_reforms = {
+			picture = rus_eser_reforms
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -65,6 +71,7 @@ ideas = {
 		}
 
 		rus_federal_state = {
+			picture = rus_federal_state
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -76,6 +83,7 @@ ideas = {
 
 		# Кризис и гражданская война
 		rus_red_agitation = {
+			picture = rus_red_agitation
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -85,6 +93,7 @@ ideas = {
 		}
 
 		rus_national_union_marches = {
+			picture = rus_national_union_marches
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -94,6 +103,7 @@ ideas = {
 		}
 
 		rus_second_civil_war_idea = {
+			picture = rus_second_civil_war_idea
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -105,6 +115,7 @@ ideas = {
 		}
 
 		rus_defenders_of_the_republic = {
+			picture = rus_defenders_of_the_republic
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -115,6 +126,7 @@ ideas = {
 		}
 
 		rus_denikin_regime = {
+			picture = rus_denikin_regime
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -127,6 +139,7 @@ ideas = {
 		}
 
 		rus_red_guard_idea = {
+			picture = rus_red_guard_idea
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -137,6 +150,7 @@ ideas = {
 		}
 
 		rus_black_legion_idea = {
+			picture = rus_black_legion_idea
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -148,6 +162,7 @@ ideas = {
 
 		# Экономика
 		rus_foreign_concessions = {
+			picture = rus_foreign_concessions
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -158,6 +173,7 @@ ideas = {
 		}
 
 		rus_baku_oil_fields = {
+			picture = rus_baku_oil_fields
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -166,6 +182,7 @@ ideas = {
 		}
 
 		rus_economic_miracle_idea = {
+			picture = rus_economic_miracle_idea
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -178,6 +195,7 @@ ideas = {
 
 		# Армия
 		rus_general_staff_idea = {
+			picture = rus_general_staff_idea
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {
@@ -187,6 +205,7 @@ ideas = {
 		}
 
 		rus_army_of_the_republic = {
+			picture = rus_army_of_the_republic
 			allowed = { original_tag = SOV }
 			removal_cost = -1
 			modifier = {

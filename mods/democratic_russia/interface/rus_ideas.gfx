@@ -1,0 +1,78 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_rus_february_legacy"
+		texturefile = "gfx/interface/ideas/rus_february_legacy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_fragile_republic"
+		texturefile = "gfx/interface/ideas/rus_fragile_republic.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_civil_war_scars"
+		texturefile = "gfx/interface/ideas/rus_civil_war_scars.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_free_press_idea"
+		texturefile = "gfx/interface/ideas/rus_free_press_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_kadet_reforms"
+		texturefile = "gfx/interface/ideas/rus_kadet_reforms.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_eser_reforms"
+		texturefile = "gfx/interface/ideas/rus_eser_reforms.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_federal_state"
+		texturefile = "gfx/interface/ideas/rus_federal_state.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_red_agitation"
+		texturefile = "gfx/interface/ideas/rus_red_agitation.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_national_union_marches"
+		texturefile = "gfx/interface/ideas/rus_national_union_marches.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_second_civil_war_idea"
+		texturefile = "gfx/interface/ideas/rus_second_civil_war_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_defenders_of_the_republic"
+		texturefile = "gfx/interface/ideas/rus_defenders_of_the_republic.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_denikin_regime"
+		texturefile = "gfx/interface/ideas/rus_denikin_regime.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_red_guard_idea"
+		texturefile = "gfx/interface/ideas/rus_red_guard_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_black_legion_idea"
+		texturefile = "gfx/interface/ideas/rus_black_legion_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_foreign_concessions"
+		texturefile = "gfx/interface/ideas/rus_foreign_concessions.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_baku_oil_fields"
+		texturefile = "gfx/interface/ideas/rus_baku_oil_fields.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_economic_miracle_idea"
+		texturefile = "gfx/interface/ideas/rus_economic_miracle_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_general_staff_idea"
+		texturefile = "gfx/interface/ideas/rus_general_staff_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_army_of_the_republic"
+		texturefile = "gfx/interface/ideas/rus_army_of_the_republic.dds"
+	}
+}
