@@ -1,0 +1,727 @@
+rus_bill_land_reform_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_land_reform_pending
+	set_variable = { rus_bill_land_reform_xd = 0 }
+	set_variable = { rus_bill_land_reform_xg = 0 }
+	clr_country_flag = rus_bill_land_reform_left
+	clr_country_flag = rus_bill_land_reform_right
+	rus_bill_land_reform_vote = yes
+}
+rus_bill_land_reform_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_land_reform_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_land_reform_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.12 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.11 hours = 6 }
+	}
+}
+rus_bill_land_reform_compromise_left = {
+	set_country_flag = rus_bill_land_reform_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_land_reform_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_land_reform_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_land_reform_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_land_reform_xg = rus_gos_agrarians }
+	}
+	rus_bill_land_reform_vote = yes
+}
+rus_bill_land_reform_compromise_right = {
+	set_country_flag = rus_bill_land_reform_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_land_reform_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_land_reform_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_land_reform_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_land_reform_xg = rus_gos_patriots }
+	}
+	rus_bill_land_reform_vote = yes
+}
+
+rus_bill_industrial_code_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_industrial_code_pending
+	set_variable = { rus_bill_industrial_code_xd = 0 }
+	set_variable = { rus_bill_industrial_code_xg = 0 }
+	clr_country_flag = rus_bill_industrial_code_left
+	clr_country_flag = rus_bill_industrial_code_right
+	rus_bill_industrial_code_vote = yes
+}
+rus_bill_industrial_code_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_industrial_code_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_industrial_code_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.22 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.21 hours = 6 }
+	}
+}
+rus_bill_industrial_code_compromise_left = {
+	set_country_flag = rus_bill_industrial_code_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_industrial_code_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_industrial_code_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_industrial_code_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_industrial_code_xg = rus_gos_agrarians }
+	}
+	rus_bill_industrial_code_vote = yes
+}
+rus_bill_industrial_code_compromise_right = {
+	set_country_flag = rus_bill_industrial_code_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_industrial_code_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_industrial_code_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_industrial_code_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_industrial_code_xg = rus_gos_patriots }
+	}
+	rus_bill_industrial_code_vote = yes
+}
+
+rus_bill_defense_budget_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_defense_budget_pending
+	set_variable = { rus_bill_defense_budget_xd = 0 }
+	set_variable = { rus_bill_defense_budget_xg = 0 }
+	clr_country_flag = rus_bill_defense_budget_left
+	clr_country_flag = rus_bill_defense_budget_right
+	rus_bill_defense_budget_vote = yes
+}
+rus_bill_defense_budget_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_defense_budget_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_defense_budget_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.32 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.31 hours = 6 }
+	}
+}
+rus_bill_defense_budget_compromise_left = {
+	set_country_flag = rus_bill_defense_budget_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_defense_budget_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_defense_budget_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_defense_budget_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_defense_budget_xg = rus_gos_agrarians }
+	}
+	rus_bill_defense_budget_vote = yes
+}
+rus_bill_defense_budget_compromise_right = {
+	set_country_flag = rus_bill_defense_budget_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_defense_budget_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_defense_budget_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_defense_budget_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_defense_budget_xg = rus_gos_patriots }
+	}
+	rus_bill_defense_budget_vote = yes
+}
+
+rus_bill_gossovet_reform_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_gossovet_reform_pending
+	set_variable = { rus_bill_gossovet_reform_xd = 0 }
+	set_variable = { rus_bill_gossovet_reform_xg = 0 }
+	clr_country_flag = rus_bill_gossovet_reform_left
+	clr_country_flag = rus_bill_gossovet_reform_right
+	rus_bill_gossovet_reform_vote = yes
+}
+rus_bill_gossovet_reform_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_gossovet_reform_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_gossovet_reform_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.42 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.41 hours = 6 }
+	}
+}
+rus_bill_gossovet_reform_compromise_left = {
+	set_country_flag = rus_bill_gossovet_reform_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_gossovet_reform_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_gossovet_reform_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_gossovet_reform_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_gossovet_reform_xg = rus_gos_agrarians }
+	}
+	rus_bill_gossovet_reform_vote = yes
+}
+rus_bill_gossovet_reform_compromise_right = {
+	set_country_flag = rus_bill_gossovet_reform_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_gossovet_reform_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_gossovet_reform_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_gossovet_reform_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_gossovet_reform_xg = rus_gos_patriots }
+	}
+	rus_bill_gossovet_reform_vote = yes
+}
+
+rus_bill_federal_law_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_federal_law_pending
+	set_variable = { rus_bill_federal_law_xd = 0 }
+	set_variable = { rus_bill_federal_law_xg = 0 }
+	clr_country_flag = rus_bill_federal_law_left
+	clr_country_flag = rus_bill_federal_law_right
+	rus_bill_federal_law_vote = yes
+}
+rus_bill_federal_law_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_federal_law_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_federal_law_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.52 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.51 hours = 6 }
+	}
+}
+rus_bill_federal_law_compromise_left = {
+	set_country_flag = rus_bill_federal_law_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_federal_law_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_federal_law_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_federal_law_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_federal_law_xg = rus_gos_agrarians }
+	}
+	rus_bill_federal_law_vote = yes
+}
+rus_bill_federal_law_compromise_right = {
+	set_country_flag = rus_bill_federal_law_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_federal_law_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_federal_law_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_federal_law_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_federal_law_xg = rus_gos_patriots }
+	}
+	rus_bill_federal_law_vote = yes
+}
+
+rus_bill_conscription_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_conscription_pending
+	set_variable = { rus_bill_conscription_xd = 0 }
+	set_variable = { rus_bill_conscription_xg = 0 }
+	clr_country_flag = rus_bill_conscription_left
+	clr_country_flag = rus_bill_conscription_right
+	rus_bill_conscription_vote = yes
+}
+rus_bill_conscription_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_conscription_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_conscription_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.62 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.61 hours = 6 }
+	}
+}
+rus_bill_conscription_compromise_left = {
+	set_country_flag = rus_bill_conscription_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_conscription_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_conscription_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_conscription_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_conscription_xg = rus_gos_agrarians }
+	}
+	rus_bill_conscription_vote = yes
+}
+rus_bill_conscription_compromise_right = {
+	set_country_flag = rus_bill_conscription_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_conscription_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_conscription_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_conscription_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_conscription_xg = rus_gos_patriots }
+	}
+	rus_bill_conscription_vote = yes
+}
+
+rus_bill_kadet_judiciary_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_kadet_judiciary_pending
+	set_variable = { rus_bill_kadet_judiciary_xd = 0 }
+	set_variable = { rus_bill_kadet_judiciary_xg = 0 }
+	clr_country_flag = rus_bill_kadet_judiciary_left
+	clr_country_flag = rus_bill_kadet_judiciary_right
+	rus_bill_kadet_judiciary_vote = yes
+}
+rus_bill_kadet_judiciary_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_kadet_judiciary_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_kadet_judiciary_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.72 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.71 hours = 6 }
+	}
+}
+rus_bill_kadet_judiciary_compromise_left = {
+	set_country_flag = rus_bill_kadet_judiciary_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_kadet_judiciary_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_kadet_judiciary_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_kadet_judiciary_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_kadet_judiciary_xg = rus_gos_agrarians }
+	}
+	rus_bill_kadet_judiciary_vote = yes
+}
+rus_bill_kadet_judiciary_compromise_right = {
+	set_country_flag = rus_bill_kadet_judiciary_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_kadet_judiciary_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_kadet_judiciary_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_kadet_judiciary_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_kadet_judiciary_xg = rus_gos_patriots }
+	}
+	rus_bill_kadet_judiciary_vote = yes
+}
+
+rus_bill_kadet_enterprise_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_kadet_enterprise_pending
+	set_variable = { rus_bill_kadet_enterprise_xd = 0 }
+	set_variable = { rus_bill_kadet_enterprise_xg = 0 }
+	clr_country_flag = rus_bill_kadet_enterprise_left
+	clr_country_flag = rus_bill_kadet_enterprise_right
+	rus_bill_kadet_enterprise_vote = yes
+}
+rus_bill_kadet_enterprise_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_kadet_enterprise_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_kadet_enterprise_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.82 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.81 hours = 6 }
+	}
+}
+rus_bill_kadet_enterprise_compromise_left = {
+	set_country_flag = rus_bill_kadet_enterprise_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_kadet_enterprise_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_kadet_enterprise_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_kadet_enterprise_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_kadet_enterprise_xg = rus_gos_agrarians }
+	}
+	rus_bill_kadet_enterprise_vote = yes
+}
+rus_bill_kadet_enterprise_compromise_right = {
+	set_country_flag = rus_bill_kadet_enterprise_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_kadet_enterprise_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_kadet_enterprise_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_kadet_enterprise_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_kadet_enterprise_xg = rus_gos_patriots }
+	}
+	rus_bill_kadet_enterprise_vote = yes
+}
+
+rus_bill_eser_labor_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_eser_labor_pending
+	set_variable = { rus_bill_eser_labor_xd = 0 }
+	set_variable = { rus_bill_eser_labor_xg = 0 }
+	clr_country_flag = rus_bill_eser_labor_left
+	clr_country_flag = rus_bill_eser_labor_right
+	rus_bill_eser_labor_vote = yes
+}
+rus_bill_eser_labor_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_eser_labor_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_eser_labor_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.92 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.91 hours = 6 }
+	}
+}
+rus_bill_eser_labor_compromise_left = {
+	set_country_flag = rus_bill_eser_labor_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_eser_labor_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_eser_labor_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_eser_labor_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_eser_labor_xg = rus_gos_agrarians }
+	}
+	rus_bill_eser_labor_vote = yes
+}
+rus_bill_eser_labor_compromise_right = {
+	set_country_flag = rus_bill_eser_labor_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_eser_labor_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_eser_labor_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_eser_labor_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_eser_labor_xg = rus_gos_patriots }
+	}
+	rus_bill_eser_labor_vote = yes
+}
+
+rus_bill_eser_cooperatives_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_eser_cooperatives_pending
+	set_variable = { rus_bill_eser_cooperatives_xd = 0 }
+	set_variable = { rus_bill_eser_cooperatives_xg = 0 }
+	clr_country_flag = rus_bill_eser_cooperatives_left
+	clr_country_flag = rus_bill_eser_cooperatives_right
+	rus_bill_eser_cooperatives_vote = yes
+}
+rus_bill_eser_cooperatives_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_eser_cooperatives_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_eser_cooperatives_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.102 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.101 hours = 6 }
+	}
+}
+rus_bill_eser_cooperatives_compromise_left = {
+	set_country_flag = rus_bill_eser_cooperatives_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_eser_cooperatives_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_eser_cooperatives_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_eser_cooperatives_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_eser_cooperatives_xg = rus_gos_agrarians }
+	}
+	rus_bill_eser_cooperatives_vote = yes
+}
+rus_bill_eser_cooperatives_compromise_right = {
+	set_country_flag = rus_bill_eser_cooperatives_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_eser_cooperatives_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_eser_cooperatives_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_eser_cooperatives_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_eser_cooperatives_xg = rus_gos_patriots }
+	}
+	rus_bill_eser_cooperatives_vote = yes
+}
+
+rus_bill_agr_credit_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_agr_credit_pending
+	set_variable = { rus_bill_agr_credit_xd = 0 }
+	set_variable = { rus_bill_agr_credit_xg = 0 }
+	clr_country_flag = rus_bill_agr_credit_left
+	clr_country_flag = rus_bill_agr_credit_right
+	rus_bill_agr_credit_vote = yes
+}
+rus_bill_agr_credit_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_agr_credit_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_agr_credit_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.112 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.111 hours = 6 }
+	}
+}
+rus_bill_agr_credit_compromise_left = {
+	set_country_flag = rus_bill_agr_credit_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_agr_credit_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_agr_credit_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_agr_credit_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_agr_credit_xg = rus_gos_agrarians }
+	}
+	rus_bill_agr_credit_vote = yes
+}
+rus_bill_agr_credit_compromise_right = {
+	set_country_flag = rus_bill_agr_credit_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_agr_credit_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_agr_credit_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_agr_credit_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_agr_credit_xg = rus_gos_patriots }
+	}
+	rus_bill_agr_credit_vote = yes
+}
+
+rus_bill_agr_granaries_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_agr_granaries_pending
+	set_variable = { rus_bill_agr_granaries_xd = 0 }
+	set_variable = { rus_bill_agr_granaries_xg = 0 }
+	clr_country_flag = rus_bill_agr_granaries_left
+	clr_country_flag = rus_bill_agr_granaries_right
+	rus_bill_agr_granaries_vote = yes
+}
+rus_bill_agr_granaries_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_agr_granaries_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_agr_granaries_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.122 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.121 hours = 6 }
+	}
+}
+rus_bill_agr_granaries_compromise_left = {
+	set_country_flag = rus_bill_agr_granaries_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_agr_granaries_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_agr_granaries_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_agr_granaries_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_agr_granaries_xg = rus_gos_agrarians }
+	}
+	rus_bill_agr_granaries_vote = yes
+}
+rus_bill_agr_granaries_compromise_right = {
+	set_country_flag = rus_bill_agr_granaries_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_agr_granaries_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_agr_granaries_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_agr_granaries_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_agr_granaries_xg = rus_gos_patriots }
+	}
+	rus_bill_agr_granaries_vote = yes
+}
+
+rus_bill_pat_security_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_pat_security_pending
+	set_variable = { rus_bill_pat_security_xd = 0 }
+	set_variable = { rus_bill_pat_security_xg = 0 }
+	clr_country_flag = rus_bill_pat_security_left
+	clr_country_flag = rus_bill_pat_security_right
+	rus_bill_pat_security_vote = yes
+}
+rus_bill_pat_security_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_pat_security_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_pat_security_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.132 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.131 hours = 6 }
+	}
+}
+rus_bill_pat_security_compromise_left = {
+	set_country_flag = rus_bill_pat_security_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_pat_security_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_pat_security_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_pat_security_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_pat_security_xg = rus_gos_agrarians }
+	}
+	rus_bill_pat_security_vote = yes
+}
+rus_bill_pat_security_compromise_right = {
+	set_country_flag = rus_bill_pat_security_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_pat_security_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_pat_security_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_pat_security_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_pat_security_xg = rus_gos_patriots }
+	}
+	rus_bill_pat_security_vote = yes
+}
+
+rus_bill_pat_industry_propose = {
+	custom_effect_tooltip = RUS_bill_vote_tt
+	set_country_flag = rus_bill_pat_industry_pending
+	set_variable = { rus_bill_pat_industry_xd = 0 }
+	set_variable = { rus_bill_pat_industry_xg = 0 }
+	clr_country_flag = rus_bill_pat_industry_left
+	clr_country_flag = rus_bill_pat_industry_right
+	rus_bill_pat_industry_vote = yes
+}
+rus_bill_pat_industry_vote = {
+	set_variable = { rus_vote_duma = rus_gov_duma }
+	add_to_variable = { rus_vote_duma = rus_bill_pat_industry_xd }
+	clamp_variable = { var = rus_vote_duma max = 450 }
+	set_variable = { rus_vote_gos = rus_gov_gos }
+	add_to_variable = { rus_vote_gos = rus_bill_pat_industry_xg }
+	clamp_variable = { var = rus_vote_gos max = 150 }
+	if = {
+		limit = {
+			check_variable = { rus_vote_duma > 225 }
+			check_variable = { rus_vote_gos > 75 }
+		}
+		country_event = { id = rus_bills.142 hours = 6 }
+	}
+	else = {
+		country_event = { id = rus_bills.141 hours = 6 }
+	}
+}
+rus_bill_pat_industry_compromise_left = {
+	set_country_flag = rus_bill_pat_industry_left
+	if = { limit = { NOT = { has_country_flag = rus_coal_esers } }
+		add_to_variable = { rus_bill_pat_industry_xd = rus_duma_esers }
+		add_to_variable = { rus_bill_pat_industry_xg = rus_gos_esers }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+		add_to_variable = { rus_bill_pat_industry_xd = rus_duma_agrarians }
+		add_to_variable = { rus_bill_pat_industry_xg = rus_gos_agrarians }
+	}
+	rus_bill_pat_industry_vote = yes
+}
+rus_bill_pat_industry_compromise_right = {
+	set_country_flag = rus_bill_pat_industry_right
+	if = { limit = { NOT = { has_country_flag = rus_coal_kadets } }
+		add_to_variable = { rus_bill_pat_industry_xd = rus_duma_kadets }
+		add_to_variable = { rus_bill_pat_industry_xg = rus_gos_kadets }
+	}
+	if = { limit = { NOT = { has_country_flag = rus_coal_patriots } }
+		add_to_variable = { rus_bill_pat_industry_xd = rus_duma_patriots }
+		add_to_variable = { rus_bill_pat_industry_xg = rus_gos_patriots }
+	}
+	rus_bill_pat_industry_vote = yes
+}

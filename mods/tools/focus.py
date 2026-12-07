@@ -42,7 +42,7 @@ COST = {
  "RUS_federal_development_fund":5, "RUS_turkestan_cotton":8, "RUS_steppe_railway":8, "RUS_caucasus_highway":8,
  "RUS_belarus_melioration":7, "RUS_union_economy":7,
  # армия и авиация
- "RUS_army_reform":5, "RUS_general_staff_academy":7, "RUS_rearmament":8, "RUS_federal_army":8, "RUS_general_staff":7,
+ "RUS_army_reform":5, "RUS_military_service_law":5, "RUS_general_staff_academy":7, "RUS_rearmament":8, "RUS_federal_army":8, "RUS_general_staff":7,
  "RUS_new_rifles":7, "RUS_motorization":8, "RUS_officer_corps":7, "RUS_artillery_school":7, "RUS_supply_service":7,
  "RUS_land_doctrine":10, "RUS_armored_corps":10, "RUS_training_camps":7, "RUS_cossack_hosts":5, "RUS_mechanized_army":10,
  "RUS_army_of_the_republic":10,
@@ -263,6 +263,7 @@ a(F("RUS_economic_miracle", G+"generic_production2", 20, 6, "add_ideas = rus_eco
 			has_country_flag = rus_war_debts_settled""", filt=IND))
 # ---------------- Армия ----------------
 a(F("RUS_army_reform", G+"generic_army_doctrines", 30, 0, S("RUS_army_reform")+"\n\t\t\tarmy_experience = 25\n\t\t\tadd_political_power = 25", filt=ARMY, allow=PEACE))
+a(F("RUS_military_service_law", G+"generic_allies_build_infantry", 26, 1, "rus_bill_conscription_propose = yes\n\t\t\tcustom_effect_tooltip = RUS_military_service_law_tt", pre=["RUS_army_reform"], filt=ARMY))
 a(F("RUS_general_staff_academy", G+"generic_army_doctrines", 28, 1, S("RUS_general_staff_academy")+"\n\t\t\tarmy_experience = 25", pre=["RUS_army_reform"], filt=ARMY))
 a(F("RUS_rearmament", G+"generic_small_arms", 30, 1, S("RUS_rearmament")+"\n\t\t\tadd_equipment_to_stockpile = { type = infantry_equipment_1 amount = 4000 producer = ROOT }\n\t\t\tadd_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = ROOT }\n\t\t\tadd_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = ROOT }", pre=["RUS_army_reform"], filt=ARMY))
 a(F("RUS_federal_army", G+"generic_national_unity", 32, 1, S("RUS_federal_army")+"\n\t\t\tadd_manpower = 50000\n\t\t\tadd_stability = -0.02", pre=["RUS_army_reform"], filt=ARMY))

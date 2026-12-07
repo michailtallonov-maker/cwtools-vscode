@@ -348,7 +348,7 @@ add_ideas = {
 	rus_ministerial_leapfrog
 	rus_corruption
 	rus_restless_borderlands
-	limited_conscription
+	volunteer_only
 	civilian_economy
 	export_focus
 }
@@ -407,6 +407,7 @@ FIN = {
 diplomatic_relation = { country = FIN relation = non_aggression_pact active = yes }
 give_guarantee = FIN
 # --- конец союзников ---
+
 
 
 ### Лидеры ###

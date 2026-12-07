@@ -1,0 +1,209 @@
+rus_parliament_category = {
+	rus_bill_land_reform = {
+		icon = generic_political_discourse
+		cost = 50
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			has_idea = rus_unfinished_land_reform
+			NOT = { has_country_flag = rus_bill_land_reform_pending }
+			NOT = { has_country_flag = rus_bill_land_reform_passed }
+		}
+		complete_effect = {
+			rus_bill_land_reform_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_bill_industrial_code = {
+		icon = generic_political_discourse
+		cost = 75
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			NOT = { has_country_flag = rus_bill_industrial_code_pending }
+			NOT = { has_country_flag = rus_bill_industrial_code_passed }
+		}
+		complete_effect = {
+			rus_bill_industrial_code_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_bill_defense_budget = {
+		icon = generic_political_discourse
+		cost = 75
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			NOT = { has_country_flag = rus_bill_defense_budget_pending }
+			NOT = { has_country_flag = rus_bill_defense_budget_passed }
+		}
+		complete_effect = {
+			rus_bill_defense_budget_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_bill_gossovet_reform = {
+		icon = generic_political_discourse
+		cost = 100
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			has_completed_focus = RUS_parliamentary_reform
+			NOT = { has_country_flag = rus_bill_gossovet_reform_pending }
+			NOT = { has_country_flag = rus_bill_gossovet_reform_passed }
+		}
+		complete_effect = {
+			rus_bill_gossovet_reform_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_bill_federal_law = {
+		icon = generic_political_discourse
+		cost = 75
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			NOT = { has_country_flag = rus_bill_federal_law_pending }
+			NOT = { has_country_flag = rus_bill_federal_law_passed }
+		}
+		complete_effect = {
+			rus_bill_federal_law_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_bill_conscription = {
+		icon = generic_political_discourse
+		cost = 50
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			has_completed_focus = RUS_military_service_law
+			NOT = { has_idea = service_by_requirement }
+			NOT = { has_country_flag = rus_bill_conscription_pending }
+		}
+		complete_effect = {
+			rus_bill_conscription_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_bill_kadet_judiciary = {
+		icon = generic_political_discourse
+		cost = 75
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			has_country_flag = rus_ruling_kadets
+			NOT = { has_country_flag = rus_bill_kadet_judiciary_pending }
+			NOT = { has_country_flag = rus_bill_kadet_judiciary_passed }
+		}
+		complete_effect = {
+			rus_bill_kadet_judiciary_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_bill_kadet_enterprise = {
+		icon = generic_political_discourse
+		cost = 75
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			has_country_flag = rus_ruling_kadets
+			NOT = { has_country_flag = rus_bill_kadet_enterprise_pending }
+			NOT = { has_country_flag = rus_bill_kadet_enterprise_passed }
+		}
+		complete_effect = {
+			rus_bill_kadet_enterprise_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_bill_eser_labor = {
+		icon = generic_political_discourse
+		cost = 50
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			has_country_flag = rus_ruling_esers
+			NOT = { has_country_flag = rus_bill_eser_labor_pending }
+			NOT = { has_country_flag = rus_bill_eser_labor_passed }
+		}
+		complete_effect = {
+			rus_bill_eser_labor_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_bill_eser_cooperatives = {
+		icon = generic_political_discourse
+		cost = 75
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			has_country_flag = rus_ruling_esers
+			NOT = { has_country_flag = rus_bill_eser_cooperatives_pending }
+			NOT = { has_country_flag = rus_bill_eser_cooperatives_passed }
+		}
+		complete_effect = {
+			rus_bill_eser_cooperatives_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_bill_agr_credit = {
+		icon = generic_political_discourse
+		cost = 50
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			has_country_flag = rus_ruling_agrarians
+			NOT = { has_country_flag = rus_bill_agr_credit_pending }
+			NOT = { has_country_flag = rus_bill_agr_credit_passed }
+		}
+		complete_effect = {
+			rus_bill_agr_credit_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_bill_agr_granaries = {
+		icon = generic_political_discourse
+		cost = 50
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			has_country_flag = rus_ruling_agrarians
+			NOT = { has_country_flag = rus_bill_agr_granaries_pending }
+			NOT = { has_country_flag = rus_bill_agr_granaries_passed }
+		}
+		complete_effect = {
+			rus_bill_agr_granaries_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_bill_pat_security = {
+		icon = generic_political_discourse
+		cost = 75
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			has_country_flag = rus_ruling_patriots
+			NOT = { has_country_flag = rus_bill_pat_security_pending }
+			NOT = { has_country_flag = rus_bill_pat_security_passed }
+		}
+		complete_effect = {
+			rus_bill_pat_security_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_bill_pat_industry = {
+		icon = generic_political_discourse
+		cost = 75
+		days_re_enable = 60
+		visible = {
+			rus_parliament_active = yes
+			has_country_flag = rus_ruling_patriots
+			NOT = { has_country_flag = rus_bill_pat_industry_pending }
+			NOT = { has_country_flag = rus_bill_pat_industry_passed }
+		}
+		complete_effect = {
+			rus_bill_pat_industry_propose = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

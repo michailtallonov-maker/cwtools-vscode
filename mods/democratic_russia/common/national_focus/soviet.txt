@@ -1363,6 +1363,20 @@ focus_tree = {
 	}
 
 	focus = {
+		id = RUS_military_service_law
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 26
+		y = 1
+		cost = 5
+		prerequisite = { focus = RUS_army_reform }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			rus_bill_conscription_propose = yes
+			custom_effect_tooltip = RUS_military_service_law_tt
+		}
+	}
+
+	focus = {
 		id = RUS_general_staff_academy
 		icon = GFX_goal_generic_army_doctrines
 		x = 28
