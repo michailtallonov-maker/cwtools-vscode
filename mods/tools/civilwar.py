@@ -291,9 +291,10 @@ eff += """
 rus_red_clique_left = {
 	add_ideas = rus_rr_world_revolution
 	if = {
-		limit = { has_character = RUS_leon_trotsky }
-		promote_character = RUS_leon_trotsky
+		limit = { NOT = { has_character = RUS_leon_trotsky } }
+		recruit_character = RUS_leon_trotsky
 	}
+	promote_character = RUS_leon_trotsky
 	set_party_name = { ideology = communism long_name = RUS_party_red_left_long name = RUS_party_red_left }
 }
 rus_red_clique_center = {
@@ -439,7 +440,7 @@ SEPFLAG = {"UKR": "ukr", "BLR": "blr", "GEO": "geo", "ARM": "arm", "AZR": "azr",
 def militia_in(state_scope, owner, per_k, mx, name):
     # число дивизий по населению штата: 1 на per_k тысяч жителей, от 1 до mx
     return f"""{state_scope} = {{
-					set_temp_variable = {{ rus_mil_n = state_population_k }}
+					set_temp_variable = {{ rus_mil_n = THIS.state_population_k }}
 					divide_temp_variable = {{ rus_mil_n = {per_k} }}
 					round_temp_variable = rus_mil_n
 					clamp_temp_variable = {{ var = rus_mil_n min = 1 max = {mx} }}
@@ -475,7 +476,7 @@ rus_separatist_rise = {
 	rus_sep_militia_template = yes
 	add_manpower = 20000
 	every_owned_state = {
-		set_temp_variable = { rus_mil_n = state_population_k }
+		set_temp_variable = { rus_mil_n = THIS.state_population_k }
 		divide_temp_variable = { rus_mil_n = 900 }
 		round_temp_variable = rus_mil_n
 		clamp_temp_variable = { var = rus_mil_n min = 1 max = 4 }

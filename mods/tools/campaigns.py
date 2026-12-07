@@ -109,7 +109,7 @@ cat = """rus_campaign_category = {
 """
 open(f"{M}/common/decisions/categories/RUS_campaign_category.txt", "w", encoding="utf-8").write(cat)
 L["rus_campaign_category"] = "Предвыборная агитация"
-L["rus_campaign_category_desc"] = ("Идёт предвыборная гонка. Поддерживаемая правительством партия: §Y[RUS_SupportedParty]§!.\n"
+L["rus_campaign_category_desc"] = ("Идёт предвыборная гонка. Поддерживаемая правительством партия: §Y[RUS_SupportedParty]§!.\\n"
     "Агитационные поездки проводятся в каждом регионе по одному разу за кампанию; сила кампании зависит от того, насколько партия популярна в регионе. "
     "Ниже — отдельные кампании в автономиях за местные партии.")
 SUPPORTED = " ".join(f"has_country_flag = rus_support_{p}" for p in PARTIES)

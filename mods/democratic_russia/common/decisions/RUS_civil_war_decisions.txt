@@ -49,7 +49,7 @@ rus_civil_war_category = {
 			hidden_effect = {
 				rus_militia_template = yes
 				FROM = {
-					set_temp_variable = { rus_mil_n = state_population_k }
+					set_temp_variable = { rus_mil_n = THIS.state_population_k }
 					divide_temp_variable = { rus_mil_n = 700 }
 					round_temp_variable = rus_mil_n
 					clamp_temp_variable = { var = rus_mil_n min = 1 max = 6 }
