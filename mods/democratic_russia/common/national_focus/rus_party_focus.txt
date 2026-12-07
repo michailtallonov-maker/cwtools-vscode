@@ -2,7 +2,7 @@
 
 shared_focus = {
 	id = RUS_K37_cabinet
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_entrench_kadets
 	x = 3
 	y = 19
 	cost = 1
@@ -24,7 +24,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_K37_rule_of_law
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_reform_the_judicial_system
 	x = 2
 	y = 20
 	cost = 7
@@ -44,7 +44,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_K37_property
-	icon = GFX_goal_generic_trade
+	icon = GFX_goal_rus_kr_rus_private_property
 	x = 4
 	y = 20
 	cost = 7
@@ -68,7 +68,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_K37_civil_service
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_purify_bureaucray
 	x = 3
 	y = 21
 	cost = 7
@@ -89,7 +89,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_K37_liberal_russia
-	icon = GFX_goal_support_democracy
+	icon = GFX_goal_rus_kr_rus_russian_liberalism
 	x = 3
 	y = 22
 	cost = 7
@@ -108,7 +108,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_K41_cabinet
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_milyukov
 	x = 3
 	y = 26
 	cost = 1
@@ -129,7 +129,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_K41_stock_exchange
-	icon = GFX_goal_generic_trade
+	icon = GFX_goal_rus_kr_generic_financial_markets
 	x = 2
 	y = 27
 	cost = 7
@@ -152,7 +152,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_K41_universities
-	icon = GFX_goal_generic_scientific_exchange
+	icon = GFX_goal_rus_kr_ast_national_university
 	x = 4
 	y = 27
 	cost = 7
@@ -171,7 +171,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_K41_allied_credits
-	icon = GFX_goal_generic_construct_mil_factory
+	icon = GFX_goal_rus_kr_generic_loans
 	x = 3
 	y = 28
 	cost = 7
@@ -195,7 +195,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_K41_modern_state
-	icon = GFX_goal_support_democracy
+	icon = GFX_goal_rus_kr_rus_new_liberal_era
 	x = 3
 	y = 29
 	cost = 7
@@ -214,7 +214,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_K45_cabinet
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_nabokov_authority
 	x = 3
 	y = 33
 	cost = 1
@@ -235,7 +235,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_K45_reconstruction
-	icon = GFX_goal_generic_construct_civ_factory
+	icon = GFX_goal_rus_kr_generic_recovery
 	x = 3
 	y = 34
 	cost = 7
@@ -266,7 +266,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_K45_european_russia
-	icon = GFX_goal_support_democracy
+	icon = GFX_goal_rus_kr_rus_light_facing_west
 	x = 3
 	y = 35
 	cost = 7
@@ -285,7 +285,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_E37_cabinet
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_rebuild_eser_party
 	x = 9
 	y = 19
 	cost = 1
@@ -307,7 +307,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_E37_black_repartition
-	icon = GFX_goal_generic_construct_infrastructure
+	icon = GFX_goal_rus_kr_rus_second_black_repartition
 	x = 8
 	y = 20
 	cost = 10
@@ -328,7 +328,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_E37_zemstvo
-	icon = GFX_goal_generic_national_unity
+	icon = GFX_goal_rus_kr_rus_zemskaya_reforma
 	x = 10
 	y = 20
 	cost = 7
@@ -348,7 +348,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_E37_cooperatives
-	icon = GFX_goal_generic_construct_civ_factory
+	icon = GFX_goal_rus_kr_rus_support_peasant_cooperatives
 	x = 9
 	y = 21
 	cost = 7
@@ -380,7 +380,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_E37_peoples_republic
-	icon = GFX_goal_support_democracy
+	icon = GFX_goal_rus_kr_rus_revolutionary_democracy
 	x = 9
 	y = 22
 	cost = 7
@@ -399,7 +399,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_E41_cabinet
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_chernovs_address
 	x = 9
 	y = 26
 	cost = 1
@@ -420,7 +420,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_E41_labor_code
-	icon = GFX_goal_generic_national_unity
+	icon = GFX_goal_rus_kr_rus_fair_labour_act
 	x = 8
 	y = 27
 	cost = 7
@@ -440,7 +440,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_E41_electrification
-	icon = GFX_goal_generic_construct_infrastructure
+	icon = GFX_goal_rus_kr_rus_rural_electro
 	x = 10
 	y = 27
 	cost = 7
@@ -471,7 +471,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_E41_peoples_militia
-	icon = GFX_goal_generic_allies_build_infantry
+	icon = GFX_goal_rus_kr_generic_paramilitary
 	x = 9
 	y = 28
 	cost = 7
@@ -492,7 +492,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_E41_social_republic
-	icon = GFX_goal_support_democracy
+	icon = GFX_goal_rus_kr_rus_social_justice
 	x = 9
 	y = 29
 	cost = 7
@@ -511,7 +511,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_E45_cabinet
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_convince_chernov
 	x = 9
 	y = 33
 	cost = 1
@@ -532,7 +532,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_E45_rebuild_villages
-	icon = GFX_goal_generic_construct_civ_factory
+	icon = GFX_goal_rus_kr_rus_relief_for_peasants
 	x = 9
 	y = 34
 	cost = 7
@@ -556,7 +556,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_E45_federation
-	icon = GFX_goal_generic_national_unity
+	icon = GFX_goal_rus_kr_rus_embrace_federalism
 	x = 9
 	y = 35
 	cost = 7
@@ -575,7 +575,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_A37_cabinet
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_agricultural_committee
 	x = 15
 	y = 19
 	cost = 1
@@ -597,7 +597,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_A37_peasant_bank
-	icon = GFX_goal_generic_trade
+	icon = GFX_goal_rus_kr_rus_national_agrarian_fund
 	x = 14
 	y = 20
 	cost = 7
@@ -621,7 +621,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_A37_grain_exports
-	icon = GFX_goal_generic_trade
+	icon = GFX_goal_rus_kr_generic_agriculture
 	x = 16
 	y = 20
 	cost = 7
@@ -641,7 +641,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_A37_mechanization
-	icon = GFX_goal_generic_production
+	icon = GFX_goal_rus_kr_rus_agricultural_mechanization
 	x = 15
 	y = 21
 	cost = 7
@@ -665,7 +665,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_A37_prosperous_village
-	icon = GFX_goal_generic_national_unity
+	icon = GFX_goal_rus_kr_rus_prosperity_for_peasants
 	x = 15
 	y = 22
 	cost = 7
@@ -684,7 +684,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_A41_cabinet
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_reach_out_to_peasantry
 	x = 15
 	y = 26
 	cost = 1
@@ -705,7 +705,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_A41_food_reserves
-	icon = GFX_goal_generic_national_unity
+	icon = GFX_goal_rus_kr_generic_food_processing
 	x = 14
 	y = 27
 	cost = 7
@@ -725,7 +725,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_A41_tractor_plants
-	icon = GFX_goal_generic_construct_mil_factory
+	icon = GFX_goal_rus_kr_rus_machine_tractor_stations
 	x = 16
 	y = 27
 	cost = 7
@@ -748,7 +748,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_A41_rural_conscription
-	icon = GFX_goal_generic_allies_build_infantry
+	icon = GFX_goal_rus_kr_rus_peasant_marshal
 	x = 15
 	y = 28
 	cost = 7
@@ -768,7 +768,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_A41_breadbasket
-	icon = GFX_goal_generic_production
+	icon = GFX_goal_rus_kr_generic_agriculture2
 	x = 15
 	y = 29
 	cost = 7
@@ -787,7 +787,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_A45_cabinet
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_bring_prosperity_to_peasants
 	x = 15
 	y = 33
 	cost = 1
@@ -808,7 +808,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_A45_land_restoration
-	icon = GFX_goal_generic_construct_civ_factory
+	icon = GFX_goal_rus_kr_generic_land_reform
 	x = 15
 	y = 34
 	cost = 7
@@ -835,7 +835,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_A45_green_russia
-	icon = GFX_goal_generic_national_unity
+	icon = GFX_goal_rus_kr_rus_a_russian_farmer
 	x = 15
 	y = 35
 	cost = 7
@@ -854,7 +854,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_V37_cabinet
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_conservative_russia
 	x = 21
 	y = 19
 	cost = 1
@@ -876,7 +876,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_V37_strong_executive
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_strong_executive
 	x = 20
 	y = 20
 	cost = 7
@@ -896,7 +896,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_V37_officers_honor
-	icon = GFX_goal_generic_army_doctrines
+	icon = GFX_goal_rus_kr_rus_honor_white_veterans
 	x = 22
 	y = 20
 	cost = 7
@@ -916,7 +916,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_V37_indivisible
-	icon = GFX_goal_generic_national_unity
+	icon = GFX_goal_rus_kr_rus_one_and_indivisible
 	x = 21
 	y = 21
 	cost = 7
@@ -937,7 +937,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_V37_great_russia
-	icon = GFX_goal_generic_national_unity
+	icon = GFX_goal_rus_kr_rus_revive_national_identity
 	x = 21
 	y = 22
 	cost = 7
@@ -956,7 +956,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_V41_cabinet
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_strong_government
 	x = 21
 	y = 26
 	cost = 1
@@ -977,7 +977,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_V41_defense_industry
-	icon = GFX_goal_generic_construct_mil_factory
+	icon = GFX_goal_rus_kr_rus_putilov_war_machine
 	x = 20
 	y = 27
 	cost = 7
@@ -1000,7 +1000,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_V41_border_guard
-	icon = GFX_goal_generic_army_doctrines
+	icon = GFX_goal_rus_kr_rus_hold_line
 	x = 22
 	y = 27
 	cost = 7
@@ -1019,7 +1019,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_V41_orthodox_revival
-	icon = GFX_goal_generic_national_unity
+	icon = GFX_goal_rus_kr_rus_support_russian_orthodoxy
 	x = 21
 	y = 28
 	cost = 7
@@ -1039,7 +1039,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_V41_national_power
-	icon = GFX_goal_generic_army_doctrines
+	icon = GFX_goal_rus_kr_rus_the_bear_awakens
 	x = 21
 	y = 29
 	cost = 7
@@ -1058,7 +1058,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_V45_cabinet
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_order_before_liberty
 	x = 21
 	y = 33
 	cost = 1
@@ -1079,7 +1079,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_V45_postwar_order
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_defending_russian_order
 	x = 21
 	y = 34
 	cost = 7
@@ -1098,7 +1098,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_V45_russian_world
-	icon = GFX_goal_generic_national_unity
+	icon = GFX_goal_rus_kr_rus_protector_of_slavs
 	x = 21
 	y = 35
 	cost = 7
@@ -1117,7 +1117,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_vote_1937
-	icon = GFX_goal_generic_propaganda
+	icon = GFX_goal_rus_kr_generic_elections
 	x = 12
 	y = 17
 	cost = 1
@@ -1138,7 +1138,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_support_kadets_1937
-	icon = GFX_goal_generic_scientific_exchange
+	icon = GFX_goal_rus_kr_rus_celebrate_milyukov
 	x = 3
 	y = 18
 	cost = 1
@@ -1156,7 +1156,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_support_esers_1937
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_rebuild_eser_party
 	x = 9
 	y = 18
 	cost = 1
@@ -1174,7 +1174,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_support_agrarians_1937
-	icon = GFX_goal_generic_trade
+	icon = GFX_goal_rus_kr_rus_emergence_of_farmers
 	x = 15
 	y = 18
 	cost = 1
@@ -1192,7 +1192,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_support_patriots_1937
-	icon = GFX_goal_generic_national_unity
+	icon = GFX_goal_rus_kr_rus_true_patriot
 	x = 21
 	y = 18
 	cost = 1
@@ -1210,7 +1210,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_vote_1941
-	icon = GFX_goal_generic_propaganda
+	icon = GFX_goal_rus_kr_generic_elections
 	x = 12
 	y = 24
 	cost = 1
@@ -1231,7 +1231,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_support_kadets_1941
-	icon = GFX_goal_generic_scientific_exchange
+	icon = GFX_goal_rus_kr_rus_celebrate_milyukov
 	x = 3
 	y = 25
 	cost = 1
@@ -1249,7 +1249,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_support_esers_1941
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_rebuild_eser_party
 	x = 9
 	y = 25
 	cost = 1
@@ -1267,7 +1267,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_support_agrarians_1941
-	icon = GFX_goal_generic_trade
+	icon = GFX_goal_rus_kr_rus_emergence_of_farmers
 	x = 15
 	y = 25
 	cost = 1
@@ -1285,7 +1285,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_support_patriots_1941
-	icon = GFX_goal_generic_national_unity
+	icon = GFX_goal_rus_kr_rus_true_patriot
 	x = 21
 	y = 25
 	cost = 1
@@ -1303,7 +1303,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_vote_1945
-	icon = GFX_goal_generic_propaganda
+	icon = GFX_goal_rus_kr_generic_elections
 	x = 12
 	y = 31
 	cost = 1
@@ -1324,7 +1324,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_support_kadets_1945
-	icon = GFX_goal_generic_scientific_exchange
+	icon = GFX_goal_rus_kr_rus_celebrate_milyukov
 	x = 3
 	y = 32
 	cost = 1
@@ -1342,7 +1342,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_support_esers_1945
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_goal_rus_kr_rus_rebuild_eser_party
 	x = 9
 	y = 32
 	cost = 1
@@ -1360,7 +1360,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_support_agrarians_1945
-	icon = GFX_goal_generic_trade
+	icon = GFX_goal_rus_kr_rus_emergence_of_farmers
 	x = 15
 	y = 32
 	cost = 1
@@ -1378,7 +1378,7 @@ shared_focus = {
 
 shared_focus = {
 	id = RUS_support_patriots_1945
-	icon = GFX_goal_generic_national_unity
+	icon = GFX_goal_rus_kr_rus_true_patriot
 	x = 21
 	y = 32
 	cost = 1

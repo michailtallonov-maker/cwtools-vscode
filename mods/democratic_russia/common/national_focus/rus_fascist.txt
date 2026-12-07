@@ -11,7 +11,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_RS_national_revolution
-		icon = GFX_goal_support_fascism
+		icon = GFX_goal_rus_kr_rus_national_revolution
 		x = 10
 		y = 0
 		cost = 5
@@ -23,7 +23,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_black_legion
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_goal_rus_kr_rus_black_hundred
 		x = 6
 		y = 1
 		cost = 5
@@ -36,7 +36,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_officers_support
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_goal_rus_kr_rus_appease_military
 		x = 9
 		y = 1
 		cost = 5
@@ -49,7 +49,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_cossack_hosts
-		icon = GFX_goal_generic_army_motorized
+		icon = GFX_goal_rus_kr_rus_cossack_bedrock
 		x = 5
 		y = 2
 		cost = 5
@@ -62,7 +62,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_shock_battalions
-		icon = GFX_goal_generic_special_forces
+		icon = GFX_goal_rus_kr_generic_intense_warfare
 		x = 7
 		y = 2
 		cost = 5
@@ -75,7 +75,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_national_army
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_goal_rus_kr_rus_the_might_of_russian_army
 		x = 9
 		y = 2
 		cost = 5
@@ -88,7 +88,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_armored_columns
-		icon = GFX_goal_generic_army_tanks
+		icon = GFX_goal_rus_kr_generic_heavy_armour_russian
 		x = 6
 		y = 3
 		cost = 5
@@ -102,7 +102,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_staff_of_victory
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_goal_rus_kr_generic_army_high_command
 		x = 9
 		y = 3
 		cost = 5
@@ -115,7 +115,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_march_on_moscow
-		icon = GFX_goal_generic_occupy_states_ongoing_war
+		icon = GFX_goal_rus_kr_rus_liberation_march
 		x = 8
 		y = 4
 		cost = 5
@@ -129,7 +129,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_war_economy
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_goal_rus_kr_rus_industrial_draft_scheme
 		x = 13
 		y = 1
 		cost = 5
@@ -145,7 +145,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_foreign_friends
-		icon = GFX_goal_generic_dangerous_deal
+		icon = GFX_goal_rus_kr_generic_spy_connections
 		x = 16
 		y = 1
 		cost = 5
@@ -158,7 +158,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_seize_factories
-		icon = GFX_goal_generic_production
+		icon = GFX_goal_rus_kr_generic_takeover_industries
 		x = 12
 		y = 2
 		cost = 5
@@ -179,7 +179,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_ural_arsenals
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_goal_rus_kr_rus_urals_industry
 		x = 14
 		y = 2
 		cost = 5
@@ -195,7 +195,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_foreign_volunteers
-		icon = GFX_goal_generic_alliance
+		icon = GFX_goal_rus_kr_volunteer_alliance
 		x = 16
 		y = 2
 		cost = 5
@@ -208,7 +208,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_total_mobilization
-		icon = GFX_goal_generic_production2
+		icon = GFX_goal_rus_kr_generic_drafted_army
 		x = 13
 		y = 3
 		cost = 5
@@ -227,7 +227,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_one_russia
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_goal_rus_kr_rus_united_russia
 		x = 10
 		y = 6
 		cost = 5
@@ -250,7 +250,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_fascist_state
-		icon = GFX_goal_support_fascism
+		icon = GFX_goal_rus_kr_rus_state_order
 		x = 7
 		y = 7
 		cost = 5
@@ -273,7 +273,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_restore_monarchy
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_rus_kr_trm_zemsky_sobor
 		x = 13
 		y = 7
 		cost = 5
@@ -294,7 +294,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_reclaim_borderlands
-		icon = GFX_goal_generic_occupy_states_ongoing_war
+		icon = GFX_goal_rus_kr_rus_indivisible_russia
 		x = 10
 		y = 8
 		cost = 5
@@ -309,7 +309,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_vozhd
-		icon = GFX_goal_support_fascism
+		icon = GFX_goal_rus_kr_rus_cult_of_vozhd
 		x = 6
 		y = 8
 		cost = 5
@@ -322,7 +322,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_berlin_axis
-		icon = GFX_goal_generic_major_alliance
+		icon = GFX_goal_rus_kr_rus_russo_german_diplomacy
 		x = 6
 		y = 9
 		cost = 5
@@ -338,7 +338,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_new_order
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_goal_rus_kr_rus_strength_through_order
 		x = 6
 		y = 10
 		cost = 5
@@ -351,7 +351,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_tokyo_pact
-		icon = GFX_goal_generic_dangerous_deal
+		icon = GFX_goal_rus_kr_rus_japan
 		x = 9
 		y = 9
 		cost = 5
@@ -366,7 +366,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_great_russia
-		icon = GFX_goal_generic_more_territorial_claims
+		icon = GFX_goal_rus_kr_rus_restore_russias_greatness
 		x = 11
 		y = 9
 		cost = 5
@@ -384,7 +384,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_return_of_the_tsar
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_rus_kr_rus_tsar_nick
 		x = 14
 		y = 8
 		cost = 5
@@ -398,7 +398,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_coronation
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_goal_rus_kr_rus_crown
 		x = 14
 		y = 9
 		cost = 5
@@ -413,7 +413,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_RS_royal_cousins
-		icon = GFX_goal_generic_scientific_exchange
+		icon = GFX_goal_rus_kr_rus_imperial_benevolence
 		x = 14
 		y = 10
 		cost = 5

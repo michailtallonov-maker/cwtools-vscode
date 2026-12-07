@@ -11,7 +11,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_SEP_independence
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_goal_rus_kr_rus_self_determination
 		x = 5
 		y = 0
 		cost = 5
@@ -24,7 +24,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_national_guard
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_goal_rus_kr_rus_parallel_natsgvardiya
 		x = 1
 		y = 1
 		cost = 5
@@ -37,7 +37,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_mobilization
-		icon = GFX_goal_generic_axis_build_infantry
+		icon = GFX_goal_rus_kr_generic_drafted_army
 		x = 0
 		y = 2
 		cost = 5
@@ -50,7 +50,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_officer_corps
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_goal_rus_kr_generic_officer
 		x = 2
 		y = 2
 		cost = 5
@@ -63,7 +63,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_militia
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_goal_rus_kr_integrate_the_militia
 		x = 0
 		y = 3
 		cost = 5
@@ -82,7 +82,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_artillery
-		icon = GFX_goal_generic_army_artillery
+		icon = GFX_goal_rus_kr_generic_army_superior_firepower
 		x = 2
 		y = 3
 		cost = 5
@@ -95,7 +95,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_homeland_defense
-		icon = GFX_goal_generic_defence
+		icon = GFX_goal_rus_kr_generic_barricades
 		x = 1
 		y = 4
 		cost = 5
@@ -108,7 +108,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_war_economy
-		icon = GFX_goal_generic_production
+		icon = GFX_goal_rus_kr_generic_improve_industry
 		x = 5
 		y = 1
 		cost = 5
@@ -120,7 +120,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_requisitions
-		icon = GFX_goal_generic_trade
+		icon = GFX_goal_rus_kr_generic_seize_money
 		x = 4
 		y = 2
 		cost = 5
@@ -134,7 +134,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_arms_workshops
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_goal_rus_kr_generic_military_equipment
 		x = 6
 		y = 2
 		cost = 5
@@ -150,7 +150,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_railways
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_goal_rus_kr_generic_seize_railway
 		x = 4
 		y = 3
 		cost = 5
@@ -166,7 +166,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_arsenal
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_goal_rus_kr_generic_artillery_factories
 		x = 6
 		y = 3
 		cost = 5
@@ -183,7 +183,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_foreign_aid
-		icon = GFX_goal_generic_dangerous_deal
+		icon = GFX_goal_rus_kr_swi_international_aid
 		x = 9
 		y = 1
 		cost = 5
@@ -196,7 +196,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_recognition
-		icon = GFX_goal_generic_scientific_exchange
+		icon = GFX_goal_rus_kr_generic_globe
 		x = 9
 		y = 2
 		cost = 5
@@ -209,7 +209,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_volunteers
-		icon = GFX_goal_generic_alliance
+		icon = GFX_goal_rus_kr_volunteer_alliance
 		x = 9
 		y = 3
 		cost = 5
@@ -222,7 +222,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUS_SEP_freedom_defended
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_goal_rus_kr_generic_eagle
 		x = 5
 		y = 5
 		cost = 10

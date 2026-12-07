@@ -1,0 +1,307 @@
+#!/usr/bin/env python3
+"""Иконки фокусов из Kaiserreich (KR) и Kaiserredux (KX), подобранные по смыслу.
+
+Запуск в конце цепочки (после всех генераторов фокусов):
+  python3 tools/kr_icons.py democratic_russia /home/user/michailtallonov-maker
+
+Иконка копируется в gfx/interface/goals/rus_kr/<имя>.dds, спрайт GFX_goal_rus_kr_<имя>
+описывается в interface/RUS_kr_goals.gfx, а icon = ... фокуса переписывается.
+"""
+import sys, os, re, glob
+from PIL import Image
+
+M = sys.argv[1]
+R = sys.argv[2] if len(sys.argv) > 2 else "/home/user/michailtallonov-maker"
+SRC = {"KR": f"{R}/kaiserreich-hoi4/gfx/interface/goals", "KX": f"{R}/kx/gfx/interface/goals"}
+
+I = {
+ # --- Советская Россия (красные) ---
+ "RUS_RR_second_october": "KX:RUS_Raise_The_Red_Banners",
+ "RUS_RR_red_guard": "KX:RUS_Red_Guard",
+ "RUS_RR_commissars": "KX:RUS_Front_Line_Commisars",
+ "RUS_RR_red_cavalry": "KR:RUS_cavalry_charge",
+ "RUS_RR_workers_militia": "KR:integrate_workers_militia",
+ "RUS_RR_red_army": "KR:RUS_army_socialist",
+ "RUS_RR_armored_trains": "KR:generic_railway_gun",
+ "RUS_RR_frunze_doctrine": "KX:RUS_Red_Marshal",
+ "RUS_RR_march_on_moscow": "KR:RUS_red_flag_over_kremlin",
+ "RUS_RR_war_communism": "KX:RUS_Comprehensive_Nationalization",
+ "RUS_RR_unite_left": "KX:RUS_Homogeneous_Socialist_Government",
+ "RUS_RR_nationalization": "KX:RUS_Nationalize_Vital_Sectors",
+ "RUS_RR_prodrazverstka": "KX:RUS_Bread_Monopoly",
+ "RUS_RR_international_brigades": "KX:RUS_Internationalists",
+ "RUS_RR_red_arsenals": "KR:generic_artillery_factories",
+ "RUS_RR_soviet_russia": "KX:RUS_Workers_Peasants_State",
+ "RUS_RR_party_congress": "KX:RUS_VI_Congress_RSDRP",
+ "RUS_RR_permanent_revolution": "KX:RUS_Resurrect_Memory_Trotsky",
+ "RUS_RR_party_center": "KX:RUS_Democratic_Centralism",
+ "RUS_RR_party_right": "KX:RUS_Bukharin_Plan",
+ "RUS_RR_world_revolution": "KX:RUS_Communism_Marches_Through_Planet",
+ "RUS_RR_comintern": "KX:RUS_Triumph_Internationalism",
+ "RUS_RR_export_revolution": "KR:generic_spreading_the_revolution",
+ "RUS_RR_five_year_plan": "KX:RUS_Follow_The_Plan",
+ "RUS_RR_politburo": "KX:RUS_Internationalist_Politburo",
+ "RUS_RR_nep_returns": "KX:RUS_Introduce_NEP",
+ "RUS_RR_peaceful_coexistence": "KR:generic_deals",
+ "RUS_RR_enrich_yourselves": "KX:RUS_Support_Kulaks",
+ # --- Российское государство (чёрные) ---
+ "RUS_RS_national_revolution": "KX:RUS_National_Revolution",
+ "RUS_RS_black_legion": "KX:RUS_black_hundred",
+ "RUS_RS_officers_support": "KX:RUS_Appease_Military",
+ "RUS_RS_cossack_hosts": "KX:RUS_Cossack_Bedrock",
+ "RUS_RS_shock_battalions": "KR:generic_intense_warfare",
+ "RUS_RS_national_army": "KX:RUS_The_Might_Of_Russian_Army",
+ "RUS_RS_armored_columns": "KR:generic_heavy_armour_russian",
+ "RUS_RS_staff_of_victory": "KR:generic_army_high_command",
+ "RUS_RS_march_on_moscow": "KR:RUS_liberation_march",
+ "RUS_RS_war_economy": "KX:RUS_Industrial_Draft_Scheme",
+ "RUS_RS_foreign_friends": "KR:generic_spy_connections",
+ "RUS_RS_seize_factories": "KR:generic_takeover_industries",
+ "RUS_RS_ural_arsenals": "KR:RUS_urals_industry",
+ "RUS_RS_foreign_volunteers": "KR:volunteer_alliance",
+ "RUS_RS_total_mobilization": "KR:generic_drafted_army",
+ "RUS_RS_one_russia": "KX:RUS_United_Russia",
+ "RUS_RS_fascist_state": "KX:RUS_State_Order",
+ "RUS_RS_restore_monarchy": "KX:TRM_zemsky_sobor",
+ "RUS_RS_reclaim_borderlands": "KX:RUS_Indivisible_Russia",
+ "RUS_RS_vozhd": "KR:RUS_cult_of_vozhd",
+ "RUS_RS_berlin_axis": "KX:RUS_Russo_German_Diplomacy",
+ "RUS_RS_new_order": "KX:RUS_Strength_Through_Order",
+ "RUS_RS_tokyo_pact": "KR:RUS_japan",
+ "RUS_RS_great_russia": "KX:RUS_Restore_Russias_Greatness",
+ "RUS_RS_return_of_the_tsar": "KX:RUS_Tsar_Nick",
+ "RUS_RS_coronation": "KR:RUS_crown",
+ "RUS_RS_royal_cousins": "KX:RUS_Imperial_Benevolence",
+ # --- Партийные фокусы ---
+ "RUS_K37_cabinet": "KR:RUS_entrench_kadets",
+ "RUS_K37_rule_of_law": "KX:RUS_Reform_The_Judicial_System",
+ "RUS_K37_property": "KX:RUS_Private_Property",
+ "RUS_K37_civil_service": "KX:RUS_Purify_Bureaucray",
+ "RUS_K37_liberal_russia": "KX:RUS_Russian_Liberalism",
+ "RUS_K41_cabinet": "KX:RUS_Milyukov",
+ "RUS_K41_stock_exchange": "KR:generic_financial_markets",
+ "RUS_K41_universities": "KR:AST_national_university",
+ "RUS_K41_allied_credits": "KR:generic_loans",
+ "RUS_K41_modern_state": "KX:RUS_New_Liberal_Era",
+ "RUS_K45_cabinet": "KX:RUS_Nabokov_Authority",
+ "RUS_K45_reconstruction": "KR:generic_recovery",
+ "RUS_K45_european_russia": "KX:RUS_Light_Facing_West",
+ "RUS_E37_cabinet": "KR:RUS_rebuild_eser_party",
+ "RUS_E37_black_repartition": "KX:RUS_Second_Black_Repartition",
+ "RUS_E37_zemstvo": "KX:RUS_Zemskaya_Reforma",
+ "RUS_E37_cooperatives": "KX:RUS_Support_Peasant_Cooperatives",
+ "RUS_E37_peoples_republic": "KX:RUS_Revolutionary_Democracy",
+ "RUS_E41_cabinet": "KX:RUS_Chernovs_Address",
+ "RUS_E41_labor_code": "KX:RUS_Fair_Labour_Act",
+ "RUS_E41_electrification": "KX:RUS_Rural_Electro",
+ "RUS_E41_peoples_militia": "KR:generic_paramilitary",
+ "RUS_E41_social_republic": "KX:RUS_Social_Justice",
+ "RUS_E45_cabinet": "KX:RUS_Convince_Chernov",
+ "RUS_E45_rebuild_villages": "KX:RUS_Relief_For_Peasants",
+ "RUS_E45_federation": "KX:RUS_Embrace_Federalism",
+ "RUS_A37_cabinet": "KX:RUS_Agricultural_Committee",
+ "RUS_A37_peasant_bank": "KX:RUS_National_Agrarian_Fund",
+ "RUS_A37_grain_exports": "KR:generic_agriculture",
+ "RUS_A37_mechanization": "KX:RUS_Agricultural_Mechanization",
+ "RUS_A37_prosperous_village": "KX:RUS_Prosperity_For_Peasants",
+ "RUS_A41_cabinet": "KX:RUS_Reach_Out_To_Peasantry",
+ "RUS_A41_food_reserves": "KR:generic_food_processing",
+ "RUS_A41_tractor_plants": "KX:RUS_Machine_Tractor_Stations",
+ "RUS_A41_rural_conscription": "KX:RUS_Peasant_Marshal",
+ "RUS_A41_breadbasket": "KR:generic_agriculture2",
+ "RUS_A45_cabinet": "KX:RUS_Bring_Prosperity_To_Peasants",
+ "RUS_A45_land_restoration": "KR:generic_land_reform",
+ "RUS_A45_green_russia": "KX:RUS_A_Russian_Farmer",
+ "RUS_V37_cabinet": "KX:RUS_Conservative_Russia",
+ "RUS_V37_strong_executive": "KX:RUS_Strong_Executive",
+ "RUS_V37_officers_honor": "KX:RUS_Honor_White_Veterans",
+ "RUS_V37_indivisible": "KX:RUS_One_And_Indivisible",
+ "RUS_V37_great_russia": "KX:RUS_Revive_National_Identity",
+ "RUS_V41_cabinet": "KX:RUS_Strong_Government",
+ "RUS_V41_defense_industry": "KX:RUS_Putilov_War_Machine",
+ "RUS_V41_border_guard": "KX:RUS_Hold_Line",
+ "RUS_V41_orthodox_revival": "KX:RUS_Support_Russian_Orthodoxy",
+ "RUS_V41_national_power": "KX:RUS_The_Bear_Awakens",
+ "RUS_V45_cabinet": "KX:RUS_Order_Before_Liberty",
+ "RUS_V45_postwar_order": "KX:RUS_Defending_Russian_Order",
+ "RUS_V45_russian_world": "KX:RUS_Protector_Of_Slavs",
+ # --- Сепаратисты ---
+ "RUS_SEP_independence": "KR:RUS_self_determination",
+ "RUS_SEP_national_guard": "KX:RUS_Parallel_Natsgvardiya",
+ "RUS_SEP_mobilization": "KR:generic_drafted_army",
+ "RUS_SEP_officer_corps": "KR:generic_officer",
+ "RUS_SEP_militia": "KR:integrate_the_militia",
+ "RUS_SEP_artillery": "KR:generic_army_superior_firepower",
+ "RUS_SEP_homeland_defense": "KR:generic_barricades",
+ "RUS_SEP_war_economy": "KR:generic_improve_industry",
+ "RUS_SEP_requisitions": "KR:generic_seize_money",
+ "RUS_SEP_arms_workshops": "KR:generic_military_equipment",
+ "RUS_SEP_railways": "KR:generic_seize_railway",
+ "RUS_SEP_arsenal": "KR:generic_artillery_factories",
+ "RUS_SEP_foreign_aid": "KR:SWI_international_aid",
+ "RUS_SEP_recognition": "KR:generic_globe",
+ "RUS_SEP_volunteers": "KR:volunteer_alliance",
+ "RUS_SEP_freedom_defended": "KR:generic_eagle",
+ # --- Республика: политика ---
+ "RUS_legacy_of_february": "KR:RUS_values_of_february",
+ "RUS_constituent_assembly": "KR:RUS_taurida_palace",
+ "RUS_shadows_of_october": "KX:RUS_Remember_1917",
+ "RUS_parliamentary_reform": "KR:generic_parliament",
+ "RUS_free_press": "KR:AST_freedom_of_the_press",
+ "RUS_elections_1937": "KR:generic_elections",
+ "RUS_kadet_program": "KX:RUS_Cooperation_With_Kadets",
+ "RUS_eser_program": "KX:RUS_Land_Socialization",
+ "RUS_federal_constitution": "KX:RUS_New_Constitution",
+ "RUS_land_to_peasants": "KR:generic_land_reform",
+ "RUS_rights_of_nations": "KX:RUS_Protect_Originality_Of_Cultures",
+ "RUS_petrograd_friendship": "KR:russian_cooperation",
+ "RUS_free_peoples_union": "KR:generic_join_faction",
+ "RUS_reform_csto": "KR:generic_council",
+ "RUS_join_allies": "KR:RUS_franco_russian_treaty",
+ "RUS_csto_expansion": "KR:generic_carrying_the_weight_of_the_world",
+ # --- Республика: кризис и гражданская война ---
+ "RUS_red_threat": "KX:RUS_Revolutionary_Front",
+ "RUS_national_union_rises": "KX:RUS_Revive_Blackhundredists",
+ "RUS_workers_soviets": "KX:RUS_Empower_Urban_Soviets",
+ "RUS_march_on_petrograd": "KX:RUS_Panic_In_Petrograd",
+ "RUS_army_split": "KX:RUS_Combat_Army_Mutiny",
+ "RUS_the_last_end": "KR:generic_destruction_civil_war",
+ "RUS_defend_the_republic": "KX:RUS_Rally_Republicans",
+ "RUS_call_denikin": "KR:RUS_denikin",
+ "RUS_arm_the_volunteers": "KX:RUS_Arm_The_Combat_Squads",
+ "RUS_total_mobilization": "KR:generic_army_mass_assault",
+ "RUS_military_dictatorship": "KR:RUS_denikin_2",
+ "RUS_order_and_unity": "KR:RUS_solidify_power",
+ "RUS_reclaim_borderlands": "KX:RUS_Localize_Pockets_Rebellion",
+ "RUS_return_to_normalcy": "KR:RUS_republic_victorious",
+ "RUS_restore_elections": "KX:RUS_Restore_Duma",
+ "RUS_land_redemption": "KX:RUS_Land_Quotas_Bill",
+ "RUS_CW_war_economy": "KX:RUS_All_For_Needs_Front",
+ "RUS_CW_requisitions": "KR:generic_seize_money",
+ "RUS_CW_war_industry_committees": "KR:RUS_european_russia_industry",
+ "RUS_CW_allied_credits": "KR:generic_debt_negotiations",
+ "RUS_CW_railway_troops": "KR:generic_seize_railway",
+ "RUS_CW_evacuate_factories": "KR:generic_industry_reallocation",
+ "RUS_CW_foreign_arms": "KR:generic_machine_guns",
+ "RUS_CW_everything_for_front": "KX:RUS_The_Industry_Needs_Men",
+ "RUS_CW_army_council": "KX:RUS_Retain_Supreme_Command",
+ "RUS_CW_officer_mobilization": "KR:RUS_stabs_captain_movement",
+ "RUS_CW_volunteer_regiments": "KR:RUS_soldier_with_flag",
+ "RUS_CW_field_aviation": "KR:generic_air_fighter_obselete",
+ "RUS_CW_armored_trains": "KR:generic_railway_gun",
+ "RUS_CW_cavalry_corps": "KR:cavalry",
+ "RUS_CW_supply_lines": "KR:generic_mobile_trucks",
+ "RUS_CW_victory_doctrine": "KR:generic_army_grand_battleplan",
+ # --- Республика: экономика ---
+ "RUS_economic_program": "KX:RUS_Begin_Industrialization",
+ "RUS_rebuild_railways": "KR:generic_railway_construction",
+ "RUS_civilian_industry": "KR:generic_light_industry",
+ "RUS_foreign_concessions": "KX:RUS_Foreign_Concessions",
+ "RUS_trans_siberian": "KR:generic_railroad",
+ "RUS_ural_industry": "KR:RUS_urals_industry",
+ "RUS_donbass_coal": "KR:generic_coal_mining",
+ "RUS_baku_oil": "KR:oil_derrick",
+ "RUS_academy_of_sciences": "KR:great_science",
+ "RUS_heavy_industry": "KR:generic_heavy_industry",
+ "RUS_siberian_resources": "KR:RUS_siberia_mining",
+ "RUS_scientific_institutes": "KR:generic_lightbulb",
+ "RUS_development_plan": "KX:RUS_Moderate_Industrialization",
+ "RUS_federal_development_fund": "KR:generic_cash_stimulus_plan",
+ "RUS_turkestan_cotton": "KR:Cotton",
+ "RUS_steppe_railway": "KR:RUS_central_asia",
+ "RUS_caucasus_highway": "KR:RUS_caucasus",
+ "RUS_belarus_melioration": "KR:generic_canal",
+ "RUS_union_economy": "KX:RUS_Promote_Cooperation",
+ "RUS_economic_miracle": "KX:RUS_A_Great_Leap_Forward",
+ # --- Республика: армия ---
+ "RUS_army_reform": "KR:RUS_army",
+ "RUS_military_service_law": "KR:generic_drafted_army",
+ "RUS_general_staff_academy": "KR:military_academy",
+ "RUS_rearmament": "KX:RUS_Equipment_Modernisation",
+ "RUS_federal_army": "KX:RUS_Army_Above_Politics",
+ "RUS_general_staff": "KX:RUS_Court_General_Staff",
+ "RUS_new_rifles": "KR:generic_army_soldier",
+ "RUS_motorization": "KR:generic_truck_russian",
+ "RUS_officer_corps": "KR:generic_officer",
+ "RUS_artillery_school": "KR:generic_mobile_artillery_medium",
+ "RUS_supply_service": "KR:generic_support_equipment",
+ "RUS_land_doctrine": "KR:generic_army_command_power",
+ "RUS_armored_corps": "KR:generic_heavy_armour_russian",
+ "RUS_training_camps": "KR:RUS_training",
+ "RUS_cossack_hosts": "KX:RUS_Utilize_Hosts_Troops",
+ "RUS_mechanized_army": "KR:generic_mechanized_infantry",
+ "RUS_army_of_the_republic": "KR:RUS_heroism",
+ # --- авиация ---
+ "RUS_air_force": "KR:RUS_airforce",
+ "RUS_fighter_program": "KR:generic_air_fighter_new",
+ "RUS_sikorsky_bombers": "KR:generic_air_strategic_bomber_new",
+ "RUS_air_modernization": "KR:generic_air_command",
+ "RUS_aviation_industry": "KR:generic_airports",
+ "RUS_air_force_of_the_republic": "KR:generic_air_CAS_russian",
+ # --- флот ---
+ "RUS_naval_ministry": "KR:RUS_navy",
+ "RUS_baltic_fleet": "KR:generic_baltic_sea",
+ "RUS_black_sea_fleet": "KR:generic_black_sea",
+ "RUS_pacific_fleet": "KR:generic_sea_of_japan",
+ "RUS_nikolaev_shipyards": "KX:RUS_Modernise_Petrograd_Dockyards",
+ "RUS_northern_fleet": "KX:RUS_Modernise_Murmansk",
+ "RUS_destroyer_program": "KR:generic_naval_destroyer2",
+ "RUS_cruiser_program": "KR:generic_naval_cruiser2",
+ "RUS_submarine_program": "KX:RUS_Submarines_Kamchatka",
+ "RUS_dreadnought_revival": "KR:generic_navy_battleship3",
+ "RUS_naval_aviation": "KR:generic_air_naval_bomber_new",
+ "RUS_makarov_legacy": "KR:generic_naval_academy",
+ "RUS_ocean_navy": "KR:generic_naval_fleet_in_being",
+}
+# выборы и поддержка партий (повторяются по годам)
+for y in (1937, 1941, 1945):
+    I[f"RUS_vote_{y}"] = "KR:generic_elections"
+    I[f"RUS_support_kadets_{y}"] = "KX:RUS_Celebrate_Milyukov"
+    I[f"RUS_support_esers_{y}"] = "KR:RUS_rebuild_eser_party"
+    I[f"RUS_support_agrarians_{y}"] = "KX:RUS_Emergence_Of_Farmers"
+    I[f"RUS_support_patriots_{y}"] = "KX:RUS_True_Patriot"
+
+def find(ref):
+    src, stem = ref.split(":", 1)
+    for ext in (".png", ".dds", ".tga"):
+        p = os.path.join(SRC[src], stem + ext)
+        if os.path.exists(p): return p
+    hits = glob.glob(os.path.join(SRC[src], "**", stem + ".*"), recursive=True)
+    return hits[0] if hits else None
+
+OUT = f"{M}/gfx/interface/goals/rus_kr"
+os.makedirs(OUT, exist_ok=True)
+for f in glob.glob(f"{OUT}/*.dds"): os.remove(f)
+sprites, miss, used = {}, [], {}
+for fid, ref in I.items():
+    p = find(ref)
+    if not p: miss.append(f"{fid} -> {ref}"); continue
+    key = re.sub(r"\W", "_", ref.split(":", 1)[1]).lower()
+    if key not in used:
+        im = Image.open(p).convert("RGBA")
+        if im.width > 100 or im.height > 92:   # к размеру ванильных иконок фокусов (~94x86)
+            im.thumbnail((100, 92), Image.LANCZOS)
+        im.save(f"{OUT}/{key}.dds")
+        used[key] = True
+    sprites[fid] = f"GFX_goal_rus_kr_{key}"
+
+g = "spriteTypes = {\n"
+for key in sorted(used):
+    g += f'\tspriteType = {{\n\t\tname = "GFX_goal_rus_kr_{key}"\n\t\ttexturefile = "gfx/interface/goals/rus_kr/{key}.dds"\n\t}}\n'
+g += "}\n"
+os.makedirs(f"{M}/interface", exist_ok=True)
+open(f"{M}/interface/RUS_kr_goals.gfx", "w", encoding="utf-8").write(g)
+
+n = 0
+for f in glob.glob(f"{M}/common/national_focus/*.txt"):
+    s = open(f, encoding="utf-8-sig").read()
+    def rep(m):
+        global n
+        fid = m.group(1)
+        if fid not in sprites: return m.group(0)
+        n += 1
+        return f"{m.group(0).split('icon =')[0]}icon = {sprites[fid]}"
+    s2 = re.sub(r"id = (\w+)\n\t*icon = \w+", rep, s)
+    if s2 != s: open(f, "w", encoding="utf-8").write(s2)
+print(f"kr_icons: {len(used)} icons, {n} focuses patched, missing {len(miss)}")
+for x in miss: print("  MISSING", x)
