@@ -48,6 +48,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_legacy_of_february }
 		mutually_exclusive = { focus = RUS_shadows_of_october }
 		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 modifier = { factor = 0 has_country_flag = rus_ai_civil_war } }
 		completion_reward = {
 			add_popularity = { ideology = democratic popularity = 0.05 }
 			add_stability = 0.05
@@ -63,7 +64,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_legacy_of_february }
 		mutually_exclusive = { focus = RUS_constituent_assembly }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 0.1 }
+		ai_will_do = { factor = 0 modifier = { add = 100 has_country_flag = rus_ai_civil_war } }
 		completion_reward = {
 			add_stability = -0.05
 			add_war_support = 0.05
@@ -243,6 +244,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_free_peoples_union }
 		mutually_exclusive = { focus = RUS_join_allies }
 		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 modifier = { factor = 20 has_game_rule = { rule = RUS_ai_alliance option = CSTO } } modifier = { factor = 0 has_game_rule = { rule = RUS_ai_alliance option = ALLIES } } }
 		completion_reward = {
 			if = {
 				limit = { is_faction_leader = no }
@@ -269,6 +271,7 @@ focus_tree = {
 			NOT = { has_war_with = ENG }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 modifier = { factor = 20 has_game_rule = { rule = RUS_ai_alliance option = ALLIES } } modifier = { factor = 0 has_game_rule = { rule = RUS_ai_alliance option = CSTO } } }
 		completion_reward = {
 			if = {
 				limit = { is_faction_leader = yes }
@@ -315,7 +318,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_shadows_of_october }
 		mutually_exclusive = { focus = RUS_national_union_rises }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 0.1 }
+		ai_will_do = { factor = 1 modifier = { factor = 100 has_country_flag = rus_ai_red } modifier = { factor = 0 has_country_flag = rus_ai_black } }
 		completion_reward = {
 			add_ideas = rus_red_agitation
 			add_popularity = { ideology = communism popularity = 0.10 }
@@ -331,7 +334,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_shadows_of_october }
 		mutually_exclusive = { focus = RUS_red_threat }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 0.1 }
+		ai_will_do = { factor = 1 modifier = { factor = 100 has_country_flag = rus_ai_black } modifier = { factor = 0 has_country_flag = rus_ai_red } }
 		completion_reward = {
 			add_ideas = rus_national_union_marches
 			add_popularity = { ideology = fascism popularity = 0.10 }

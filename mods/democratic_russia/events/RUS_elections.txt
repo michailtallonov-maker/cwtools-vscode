@@ -11,6 +11,7 @@ country_event = {
 	immediate = {
 		hidden_effect = {
 			rus_leaders_pre_election = yes
+			rus_rule_election_boost = yes
 		}
 	}
 

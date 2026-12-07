@@ -119,6 +119,8 @@ for r,(n,d,g,tags,w,lead,ps) in REG.items():
             el += f"\t\t\tmodifier = {{ factor = 0.6 has_idea = rus_federal_state }}\n"
             el += f"\t\t\tmodifier = {{ factor = 0.4 has_country_flag = rus_reg_{r}_concessions }}\n"
             el += f"\t\t\tmodifier = {{ factor = 1.5 has_country_flag = rus_reg_{r}_separatist }}\n"
+            el += "\t\t\tmodifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }\n"
+            el += "\t\t\tmodifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }\n"
         el += f"\t\t\tset_variable = {{ rus_reg_{r}_winner = {num} }}\n\t\t}}\n"
     el += "\t}\n"
     el += "".join(f"\tclr_country_flag = rus_reg_{r}_camp_{num}\n" for num in ps if num != 5) + f"\tclr_country_flag = rus_reg_{r}_concessions\n"

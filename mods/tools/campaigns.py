@@ -13,7 +13,7 @@ L = {}
 # --- триггер сезона кампании: 1 декабря — 1 июня перед плановыми выборами ---
 st = open(ST, encoding="utf-8").read()
 st = re.sub(r"\n# Сезон предвыборной кампании.*?\n# Конец сезона\n", "\n", st, flags=re.S)
-ors = "\n".join(f"\t\tAND = {{ date > {y-1}.12.1 date < {y}.6.2 }}" for y in range(1937, 1966, 4))
+ors = "\n".join(f"\t\t\t\t\tAND = {{ date > {y-1}.12.1 date < {y}.6.2 }}" for y in range(1937, 1966, 4))
 st = st.rstrip("\n") + f"""
 
 # Сезон предвыборной кампании (генерируется tools/campaigns.py)
@@ -21,7 +21,13 @@ rus_campaign_season = {{
 	custom_trigger_tooltip = {{
 		tooltip = rus_campaign_season_tt
 		OR = {{
+			has_country_flag = rus_postwar_election_scheduled
+			AND = {{
+				NOT = {{ has_country_flag = rus_elections_postponed }}
+				OR = {{
 {ors}
+				}}
+			}}
 		}}
 	}}
 }}
@@ -58,7 +64,7 @@ if "rus_camp_dem" not in se:
     se = se.replace("multiply_variable = { rus_duma_kadets = rus_kadet_share }", "multiply_variable = { rus_duma_kadets = rus_ks }")
     se = se.replace("multiply_variable = { rus_duma_agrarians = rus_agrarian_share }", "multiply_variable = { rus_duma_agrarians = rus_as }")
 se = re.sub(r"\n# Кампании \(генерируется[^)]*\).*?# Конец кампаний\n", "\n", se, flags=re.S)
-reset = "rus_campaign_reset = {\n" + "".join(f"\tset_variable = {{ rus_camp_{p} = 0 }}\n" for p in PARTIES) + "}\n"
+reset = "rus_campaign_reset = {\n\trus_campaign_events_reset = yes\n" + "".join(f"\tset_variable = {{ rus_camp_{p} = 0 }}\n" for p in PARTIES) + "}\n"
 se = se.rstrip("\n") + "\n\n# Кампании (генерируется tools/campaigns.py)\n" + reset + "# Конец кампаний\n"
 if "rus_campaign_reset = yes" not in se:
     se = se.replace("\trus_regions_init = yes\n", "\trus_regions_init = yes\n\trus_campaign_reset = yes\n", 1)

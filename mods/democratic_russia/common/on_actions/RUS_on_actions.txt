@@ -4,6 +4,7 @@ on_actions = {
 			rus_game_setup = yes
 			SOV = {
 				country_event = { id = rus_flavor.1 days = 1 }
+				country_event = { id = rus_ai.1 days = 2 }
 				country_event = { id = rus_leaders.1 days = 425 } # ~1 марта 1937
 				country_event = { id = rus_reforms.1 days = 1827 } # 1 января 1941
 			}
@@ -20,7 +21,21 @@ on_actions = {
 					NOT = { has_country_flag = rus_denikin_regime }
 					NOT = { has_country_flag = rus_second_civil_war }
 				}
-				country_event = rus_elections.0
+				if = {
+					limit = {
+						any_enemy_country = { is_major = yes }
+						has_game_rule = { rule = RUS_wartime_elections option = POSTPONE }
+					}
+					if = {
+						limit = { NOT = { has_country_flag = rus_elections_postponed } NOT = { has_country_flag = rus_postwar_election_scheduled } }
+						set_country_flag = rus_elections_postponed
+						country_event = rus_wartime.1
+					}
+				}
+				else_if = {
+					limit = { NOT = { has_country_flag = rus_postwar_election_scheduled } }
+					country_event = rus_elections.0
+				}
 			}
 		}
 	}

@@ -286,6 +286,22 @@ rus_build_coalition = {
 # Определить сильнейшую партию после выборов и сформировать правительство
 rus_form_government = {
 	if = {
+		limit = { has_game_rule = { rule = RUS_elections option = KADETS } }
+		rus_kadets_take_power = yes
+	}
+	else_if = {
+		limit = { has_game_rule = { rule = RUS_elections option = ESERS } }
+		rus_esers_take_power = yes
+	}
+	else_if = {
+		limit = { has_game_rule = { rule = RUS_elections option = AGRARIANS } }
+		rus_agrarians_take_power = yes
+	}
+	else_if = {
+		limit = { has_game_rule = { rule = RUS_elections option = PATRIOTS } }
+		rus_patriots_take_power = yes
+	}
+	else_if = {
 		limit = {
 			check_variable = { rus_duma_kadets > rus_duma_esers }
 			check_variable = { rus_duma_kadets > rus_duma_agrarians }
@@ -985,6 +1001,45 @@ rus_leaders_init = {
 # Конец кандидатов
 
 
+
+
+
+
+
+# Кампании (генерируется tools/campaigns.py)
+rus_campaign_reset = {
+	rus_campaign_events_reset = yes
+	set_variable = { rus_camp_kadets = 0 }
+	set_variable = { rus_camp_esers = 0 }
+	set_variable = { rus_camp_agrarians = 0 }
+	set_variable = { rus_camp_patriots = 0 }
+}
+# Конец кампаний
+
+# Правила (генерируется tools/rules.py)
+rus_rule_election_boost = {
+	if = { limit = { has_game_rule = { rule = RUS_elections option = KADETS } } add_to_variable = { rus_camp_kadets = 6 } }
+	if = { limit = { has_game_rule = { rule = RUS_elections option = ESERS } } add_to_variable = { rus_camp_esers = 6 } }
+	if = { limit = { has_game_rule = { rule = RUS_elections option = AGRARIANS } } add_to_variable = { rus_camp_agrarians = 6 } }
+	if = { limit = { has_game_rule = { rule = RUS_elections option = PATRIOTS } } add_to_variable = { rus_camp_patriots = 6 } }
+}
+rus_campaign_events_reset = {
+	clr_country_flag = rus_cev_1
+	clr_country_flag = rus_cev_2
+	clr_country_flag = rus_cev_3
+	clr_country_flag = rus_cev_4
+	clr_country_flag = rus_cev_5
+	clr_country_flag = rus_cev_6
+	clr_country_flag = rus_cev_7
+	clr_country_flag = rus_cev_8
+	clr_country_flag = rus_cev_9
+	clr_country_flag = rus_cev_10
+	clr_country_flag = rus_cev_11
+	clr_country_flag = rus_cev_12
+	clr_country_flag = rus_cev_13
+}
+# Конец правил
+
 ############################################################
 # Автономии (генерируется tools/regions.py)
 ############################################################
@@ -1070,6 +1125,8 @@ rus_regional_elections = {
 			modifier = { factor = 0.6 has_idea = rus_federal_state }
 			modifier = { factor = 0.4 has_country_flag = rus_reg_ukr_concessions }
 			modifier = { factor = 1.5 has_country_flag = rus_reg_ukr_separatist }
+			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
+			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
 			set_variable = { rus_reg_ukr_winner = 5 }
 		}
 	}
@@ -1111,6 +1168,8 @@ rus_regional_elections = {
 			modifier = { factor = 0.6 has_idea = rus_federal_state }
 			modifier = { factor = 0.4 has_country_flag = rus_reg_blr_concessions }
 			modifier = { factor = 1.5 has_country_flag = rus_reg_blr_separatist }
+			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
+			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
 			set_variable = { rus_reg_blr_winner = 5 }
 		}
 	}
@@ -1152,6 +1211,8 @@ rus_regional_elections = {
 			modifier = { factor = 0.6 has_idea = rus_federal_state }
 			modifier = { factor = 0.4 has_country_flag = rus_reg_cau_concessions }
 			modifier = { factor = 1.5 has_country_flag = rus_reg_cau_separatist }
+			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
+			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
 			set_variable = { rus_reg_cau_winner = 5 }
 		}
 	}
@@ -1193,6 +1254,8 @@ rus_regional_elections = {
 			modifier = { factor = 0.6 has_idea = rus_federal_state }
 			modifier = { factor = 0.4 has_country_flag = rus_reg_alash_concessions }
 			modifier = { factor = 1.5 has_country_flag = rus_reg_alash_separatist }
+			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
+			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
 			set_variable = { rus_reg_alash_winner = 5 }
 		}
 	}
@@ -1234,6 +1297,8 @@ rus_regional_elections = {
 			modifier = { factor = 0.6 has_idea = rus_federal_state }
 			modifier = { factor = 0.4 has_country_flag = rus_reg_turk_concessions }
 			modifier = { factor = 1.5 has_country_flag = rus_reg_turk_separatist }
+			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
+			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
 			set_variable = { rus_reg_turk_winner = 5 }
 		}
 	}
@@ -1261,12 +1326,3 @@ rus_regional_elections = {
 }
 
 # Конец автономий
-
-# Кампании (генерируется tools/campaigns.py)
-rus_campaign_reset = {
-	set_variable = { rus_camp_kadets = 0 }
-	set_variable = { rus_camp_esers = 0 }
-	set_variable = { rus_camp_agrarians = 0 }
-	set_variable = { rus_camp_patriots = 0 }
-}
-# Конец кампаний

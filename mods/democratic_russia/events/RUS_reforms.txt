@@ -16,6 +16,17 @@ country_event = {
 		if = { limit = { NOT = { has_idea = rus_war_debts } } add_to_temp_variable = { rus_solved = 1 } }
 		if = { limit = { NOT = { has_idea = rus_officer_discontent } } add_to_temp_variable = { rus_solved = 1 } }
 		if = {
+			limit = { has_game_rule = { rule = RUS_reforms option = FAILURE } }
+			country_event = rus_reforms.4
+		}
+		else_if = {
+			limit = {
+				has_game_rule = { rule = RUS_reforms option = SUCCESS }
+				NOT = { has_global_flag = rus_civil_war_happened }
+			}
+			country_event = rus_reforms.2
+		}
+		else_if = {
 			limit = {
 				NOT = { has_global_flag = rus_civil_war_happened }
 				NOT = { has_country_flag = rus_denikin_regime }

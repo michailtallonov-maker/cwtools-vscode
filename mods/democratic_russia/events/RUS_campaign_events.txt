@@ -1,0 +1,351 @@
+add_namespace = rus_campaign_ev
+
+country_event = {
+	id = rus_campaign_ev.1
+	title = rus_campaign_ev.1.t
+	desc = rus_campaign_ev.1.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		tag = SOV
+		rus_campaign_season = yes
+		rus_parliament_active = yes
+		NOT = { has_country_flag = rus_cev_1 }
+	}
+	mean_time_to_happen = { days = 200 }
+	immediate = { hidden_effect = { set_country_flag = rus_cev_1 } }
+	option = {
+		name = rus_campaign_ev.1.a
+		ai_chance = { base = 1 modifier = { factor = 5 has_country_flag = rus_ruling_kadets } }
+		add_to_variable = { rus_camp_kadets = 1 }
+	}
+	option = {
+		name = rus_campaign_ev.1.b
+		ai_chance = { base = 1 modifier = { factor = 5 has_country_flag = rus_ruling_esers } }
+		add_to_variable = { rus_camp_esers = 1 }
+	}
+	option = {
+		name = rus_campaign_ev.1.c
+		ai_chance = { base = 1 modifier = { factor = 5 has_country_flag = rus_ruling_agrarians } }
+		add_to_variable = { rus_camp_agrarians = 1 }
+	}
+	option = {
+		name = rus_campaign_ev.1.d
+		ai_chance = { base = 1 modifier = { factor = 5 has_country_flag = rus_ruling_patriots } }
+		add_to_variable = { rus_camp_patriots = 1 }
+	}
+}
+
+country_event = {
+	id = rus_campaign_ev.2
+	title = rus_campaign_ev.2.t
+	desc = rus_campaign_ev.2.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		tag = SOV
+		rus_campaign_season = yes
+		rus_parliament_active = yes
+		NOT = { has_country_flag = rus_cev_2 }
+	}
+	mean_time_to_happen = { days = 200 }
+	immediate = { hidden_effect = { set_country_flag = rus_cev_2 } }
+	option = {
+		name = rus_campaign_ev.2.a
+		ai_chance = { base = 2 }
+		add_stability = 0.02
+		if = { limit = { has_country_flag = rus_ruling_kadets } add_to_variable = { rus_camp_kadets = -1 } }
+		if = { limit = { has_country_flag = rus_ruling_esers } add_to_variable = { rus_camp_esers = -1 } }
+		if = { limit = { has_country_flag = rus_ruling_agrarians } add_to_variable = { rus_camp_agrarians = -1 } }
+		if = { limit = { has_country_flag = rus_ruling_patriots } add_to_variable = { rus_camp_patriots = -1 } }
+		
+	}
+	option = {
+		name = rus_campaign_ev.2.b
+		ai_chance = { base = 1 }
+		add_political_power = -50
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = rus_campaign_ev.3
+	title = rus_campaign_ev.3.t
+	desc = rus_campaign_ev.3.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		tag = SOV
+		rus_campaign_season = yes
+		rus_parliament_active = yes
+		NOT = { has_country_flag = rus_cev_3 }
+	}
+	mean_time_to_happen = { days = 200 }
+	immediate = { hidden_effect = { set_country_flag = rus_cev_3 } }
+	option = {
+		name = rus_campaign_ev.3.a
+		ai_chance = { base = 1 }
+		add_to_variable = { rus_camp_esers = 1 }
+	}
+}
+
+country_event = {
+	id = rus_campaign_ev.4
+	title = rus_campaign_ev.4.t
+	desc = rus_campaign_ev.4.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		tag = SOV
+		rus_campaign_season = yes
+		rus_parliament_active = yes
+		NOT = { has_country_flag = rus_cev_4 }
+	}
+	mean_time_to_happen = { days = 200 }
+	immediate = { hidden_effect = { set_country_flag = rus_cev_4 } }
+	option = {
+		name = rus_campaign_ev.4.a
+		ai_chance = { base = 1 }
+		add_to_variable = { rus_camp_agrarians = 1 }
+	}
+}
+
+country_event = {
+	id = rus_campaign_ev.5
+	title = rus_campaign_ev.5.t
+	desc = rus_campaign_ev.5.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		tag = SOV
+		rus_campaign_season = yes
+		rus_parliament_active = yes
+		NOT = { has_country_flag = rus_cev_5 }
+	}
+	mean_time_to_happen = { days = 200 }
+	immediate = { hidden_effect = { set_country_flag = rus_cev_5 } }
+	option = {
+		name = rus_campaign_ev.5.a
+		ai_chance = { base = 2 }
+		add_to_variable = { rus_camp_kadets = 1 }
+		add_popularity = { ideology = communism popularity = 0.01 }
+	}
+	option = {
+		name = rus_campaign_ev.5.b
+		ai_chance = { base = 1 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = rus_campaign_ev.6
+	title = rus_campaign_ev.6.t
+	desc = rus_campaign_ev.6.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		tag = SOV
+		rus_campaign_season = yes
+		rus_parliament_active = yes
+		NOT = { has_country_flag = rus_cev_6 }
+	}
+	mean_time_to_happen = { days = 200 }
+	immediate = { hidden_effect = { set_country_flag = rus_cev_6 } }
+	option = {
+		name = rus_campaign_ev.6.a
+		ai_chance = { base = 1 }
+		add_to_variable = { rus_camp_patriots = 1 }
+	}
+}
+
+country_event = {
+	id = rus_campaign_ev.7
+	title = rus_campaign_ev.7.t
+	desc = rus_campaign_ev.7.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		tag = SOV
+		rus_campaign_season = yes
+		rus_parliament_active = yes
+		NOT = { has_country_flag = rus_cev_7 }
+	}
+	mean_time_to_happen = { days = 200 }
+	immediate = { hidden_effect = { set_country_flag = rus_cev_7 } }
+	option = {
+		name = rus_campaign_ev.7.a
+		ai_chance = { base = 2 }
+		add_popularity = { ideology = fascism popularity = -0.02 }
+		add_stability = -0.02
+	}
+	option = {
+		name = rus_campaign_ev.7.b
+		ai_chance = { base = 1 }
+		add_popularity = { ideology = fascism popularity = 0.02 }
+	}
+}
+
+country_event = {
+	id = rus_campaign_ev.8
+	title = rus_campaign_ev.8.t
+	desc = rus_campaign_ev.8.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		tag = SOV
+		rus_campaign_season = yes
+		rus_parliament_active = yes
+		NOT = { has_country_flag = rus_cev_8 }
+	}
+	mean_time_to_happen = { days = 200 }
+	immediate = { hidden_effect = { set_country_flag = rus_cev_8 } }
+	option = {
+		name = rus_campaign_ev.8.a
+		ai_chance = { base = 2 }
+		add_popularity = { ideology = communism popularity = -0.02 }
+		add_stability = -0.01
+	}
+	option = {
+		name = rus_campaign_ev.8.b
+		ai_chance = { base = 1 }
+		add_popularity = { ideology = communism popularity = 0.02 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = rus_campaign_ev.9
+	title = rus_campaign_ev.9.t
+	desc = rus_campaign_ev.9.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		tag = SOV
+		rus_campaign_season = yes
+		rus_parliament_active = yes
+		NOT = { has_country_flag = rus_cev_9 }
+	}
+	mean_time_to_happen = { days = 400 }
+	immediate = { hidden_effect = { set_country_flag = rus_cev_9 } }
+	option = {
+		name = rus_campaign_ev.9.a
+		ai_chance = { base = 1 }
+		if = { limit = { has_country_flag = rus_ruling_kadets } add_to_variable = { rus_camp_kadets = 2 } }
+		if = { limit = { has_country_flag = rus_ruling_esers } add_to_variable = { rus_camp_esers = 2 } }
+		if = { limit = { has_country_flag = rus_ruling_agrarians } add_to_variable = { rus_camp_agrarians = 2 } }
+		if = { limit = { has_country_flag = rus_ruling_patriots } add_to_variable = { rus_camp_patriots = 2 } }
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = rus_campaign_ev.10
+	title = rus_campaign_ev.10.t
+	desc = rus_campaign_ev.10.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		tag = SOV
+		rus_campaign_season = yes
+		rus_parliament_active = yes
+		NOT = { has_country_flag = rus_cev_10 }
+		NOT = { has_country_flag = rus_reg_ukr_camp_1 }
+		NOT = { has_country_flag = rus_reg_ukr_camp_2 }
+		NOT = { has_country_flag = rus_reg_ukr_camp_3 }
+	}
+	mean_time_to_happen = { days = 200 }
+	immediate = { hidden_effect = { set_country_flag = rus_cev_10 } }
+	option = {
+		name = rus_campaign_ev.10.a
+		ai_chance = { base = 1 modifier = { factor = 4 has_country_flag = rus_ruling_esers } }
+		set_country_flag = rus_reg_ukr_camp_2
+	}
+	option = {
+		name = rus_campaign_ev.10.b
+		ai_chance = { base = 1 modifier = { factor = 4 has_country_flag = rus_ruling_kadets } }
+		set_country_flag = rus_reg_ukr_camp_1
+	}
+	option = {
+		name = rus_campaign_ev.10.c
+		ai_chance = { base = 1 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = rus_campaign_ev.11
+	title = rus_campaign_ev.11.t
+	desc = rus_campaign_ev.11.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		tag = SOV
+		rus_campaign_season = yes
+		rus_parliament_active = yes
+		NOT = { has_country_flag = rus_cev_11 }
+		NOT = { has_country_flag = rus_reg_turk_camp_1 }
+		NOT = { has_country_flag = rus_reg_turk_camp_2 }
+		NOT = { has_country_flag = rus_reg_turk_camp_4 }
+	}
+	mean_time_to_happen = { days = 200 }
+	immediate = { hidden_effect = { set_country_flag = rus_cev_11 } }
+	option = {
+		name = rus_campaign_ev.11.a
+		ai_chance = { base = 1 modifier = { factor = 4 has_country_flag = rus_ruling_kadets } }
+		set_country_flag = rus_reg_turk_camp_1
+	}
+	option = {
+		name = rus_campaign_ev.11.b
+		ai_chance = { base = 1 modifier = { factor = 4 has_country_flag = rus_ruling_patriots } }
+		set_country_flag = rus_reg_turk_camp_4
+	}
+	option = {
+		name = rus_campaign_ev.11.c
+		ai_chance = { base = 1 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = rus_campaign_ev.12
+	title = rus_campaign_ev.12.t
+	desc = rus_campaign_ev.12.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		tag = SOV
+		rus_campaign_season = yes
+		rus_parliament_active = yes
+		NOT = { has_country_flag = rus_cev_12 }
+	}
+	mean_time_to_happen = { days = 200 }
+	immediate = { hidden_effect = { set_country_flag = rus_cev_12 } }
+	option = {
+		name = rus_campaign_ev.12.a
+		ai_chance = { base = 1 modifier = { factor = 5 has_country_flag = rus_ruling_kadets } }
+		add_to_variable = { rus_camp_kadets = 1 }
+	}
+	option = {
+		name = rus_campaign_ev.12.b
+		ai_chance = { base = 1 modifier = { factor = 5 has_country_flag = rus_ruling_esers } }
+		add_to_variable = { rus_camp_esers = 1 }
+	}
+}
+
+country_event = {
+	id = rus_campaign_ev.13
+	title = rus_campaign_ev.13.t
+	desc = rus_campaign_ev.13.d
+	picture = GFX_report_event_generic_read_write
+	trigger = {
+		tag = SOV
+		rus_campaign_season = yes
+		rus_parliament_active = yes
+		NOT = { has_country_flag = rus_cev_13 }
+	}
+	mean_time_to_happen = { days = 300 }
+	immediate = { hidden_effect = { set_country_flag = rus_cev_13 } }
+	option = {
+		name = rus_campaign_ev.13.a
+		ai_chance = { base = 2 }
+		add_political_power = -40
+		add_stability = 0.02
+	}
+	option = {
+		name = rus_campaign_ev.13.b
+		ai_chance = { base = 1 }
+		if = { limit = { has_country_flag = rus_ruling_kadets } add_to_variable = { rus_camp_kadets = -1 } }
+		if = { limit = { has_country_flag = rus_ruling_esers } add_to_variable = { rus_camp_esers = -1 } }
+		if = { limit = { has_country_flag = rus_ruling_agrarians } add_to_variable = { rus_camp_agrarians = -1 } }
+		if = { limit = { has_country_flag = rus_ruling_patriots } add_to_variable = { rus_camp_patriots = -1 } }
+		add_to_variable = { rus_camp_agrarians = 1 }
+	}
+}

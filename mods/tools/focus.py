@@ -46,8 +46,8 @@ main = []
 a = main.append
 # ---------------- Политика ----------------
 a(F("RUS_legacy_of_february", G+"generic_political_pressure", 7, 0, "add_political_power = 120\n\t\t\tadd_stability = 0.03"))
-a(F("RUS_constituent_assembly", G+"support_democracy", 4, 1, "add_popularity = { ideology = democratic popularity = 0.05 }\n\t\t\tadd_stability = 0.05", pre=["RUS_legacy_of_february"], mx=["RUS_shadows_of_october"]))
-a(F("RUS_shadows_of_october", G+"generic_dangerous_deal", 11, 1, "add_stability = -0.05\n\t\t\tadd_war_support = 0.05", pre=["RUS_legacy_of_february"], mx=["RUS_constituent_assembly"], ai="factor = 0.1"))
+a(F("RUS_constituent_assembly", G+"support_democracy", 4, 1, "add_popularity = { ideology = democratic popularity = 0.05 }\n\t\t\tadd_stability = 0.05", pre=["RUS_legacy_of_february"], mx=["RUS_shadows_of_october"], ai="factor = 10 modifier = { factor = 0 has_country_flag = rus_ai_civil_war }"))
+a(F("RUS_shadows_of_october", G+"generic_dangerous_deal", 11, 1, "add_stability = -0.05\n\t\t\tadd_war_support = 0.05", pre=["RUS_legacy_of_february"], mx=["RUS_constituent_assembly"], ai="factor = 0 modifier = { add = 100 has_country_flag = rus_ai_civil_war }"))
 # демократия
 a(F("RUS_parliamentary_reform", G+"generic_political_pressure", 3, 2, "remove_ideas = rus_ministerial_leapfrog\n\t\t\tadd_political_power = 75\n\t\t\tcustom_effect_tooltip = RUS_parliamentary_reform_tt", pre=["RUS_constituent_assembly"]))
 a(F("RUS_free_press", G+"generic_propaganda", 5, 2, "add_ideas = rus_free_press_idea", pre=["RUS_constituent_assembly"]))
@@ -78,7 +78,7 @@ a(F("RUS_reform_csto", G+"generic_major_alliance", 5, 8, """if = {
 				set_faction_name = RUS_faction_csto
 			}
 			set_country_flag = rus_csto
-			add_political_power = 50""", pre=["RUS_free_peoples_union"], mx=["RUS_join_allies"], filt=ALLY))
+			add_political_power = 50""", pre=["RUS_free_peoples_union"], mx=["RUS_join_allies"], filt=ALLY, ai="factor = 1 modifier = { factor = 20 has_game_rule = { rule = RUS_ai_alliance option = CSTO } } modifier = { factor = 0 has_game_rule = { rule = RUS_ai_alliance option = ALLIES } }"))
 a(F("RUS_join_allies", G+"generic_alliance", 7, 8, """if = {
 				limit = { is_faction_leader = yes }
 				dismantle_faction = yes
@@ -92,7 +92,7 @@ a(F("RUS_join_allies", G+"generic_alliance", 7, 8, """if = {
 				FRA = { add_to_faction = ROOT }
 			}
 			add_war_support = 0.05""", pre=["RUS_free_peoples_union"], mx=["RUS_reform_csto"],
-    avail="OR = { ENG = { is_faction_leader = yes } FRA = { is_faction_leader = yes } }\n\t\t\tNOT = { has_war_with = ENG }", filt=ALLY))
+    avail="OR = { ENG = { is_faction_leader = yes } FRA = { is_faction_leader = yes } }\n\t\t\tNOT = { has_war_with = ENG }", filt=ALLY, ai="factor = 1 modifier = { factor = 20 has_game_rule = { rule = RUS_ai_alliance option = ALLIES } } modifier = { factor = 0 has_game_rule = { rule = RUS_ai_alliance option = CSTO } }"))
 a(F("RUS_csto_expansion", G+"generic_more_territorial_claims", 5, 9, """every_country = {
 				limit = {
 					OR = { tag = FIN tag = EST tag = LAT tag = LIT tag = POL tag = MON tag = TAN tag = PER tag = TUR }
@@ -102,8 +102,8 @@ a(F("RUS_csto_expansion", G+"generic_more_territorial_claims", 5, 9, """every_co
 				country_event = rus_alliance.1
 			}""", pre=["RUS_reform_csto"], filt=ALLY))
 # кризис
-a(F("RUS_red_threat", G+"support_communism", 10, 2, "add_ideas = rus_red_agitation\n\t\t\tadd_popularity = { ideology = communism popularity = 0.10 }", pre=["RUS_shadows_of_october"], mx=["RUS_national_union_rises"], ai="factor = 0.1"))
-a(F("RUS_national_union_rises", G+"support_fascism", 12, 2, "add_ideas = rus_national_union_marches\n\t\t\tadd_popularity = { ideology = fascism popularity = 0.10 }", pre=["RUS_shadows_of_october"], mx=["RUS_red_threat"], ai="factor = 0.1"))
+a(F("RUS_red_threat", G+"support_communism", 10, 2, "add_ideas = rus_red_agitation\n\t\t\tadd_popularity = { ideology = communism popularity = 0.10 }", pre=["RUS_shadows_of_october"], mx=["RUS_national_union_rises"], ai="factor = 1 modifier = { factor = 100 has_country_flag = rus_ai_red } modifier = { factor = 0 has_country_flag = rus_ai_black }"))
+a(F("RUS_national_union_rises", G+"support_fascism", 12, 2, "add_ideas = rus_national_union_marches\n\t\t\tadd_popularity = { ideology = fascism popularity = 0.10 }", pre=["RUS_shadows_of_october"], mx=["RUS_red_threat"], ai="factor = 1 modifier = { factor = 100 has_country_flag = rus_ai_black } modifier = { factor = 0 has_country_flag = rus_ai_red }"))
 a(F("RUS_workers_soviets", G+"support_communism", 10, 3, "add_popularity = { ideology = communism popularity = 0.10 }\n\t\t\tadd_stability = -0.05", pre=["RUS_red_threat"]))
 a(F("RUS_march_on_petrograd", G+"support_fascism", 12, 3, "add_popularity = { ideology = fascism popularity = 0.10 }\n\t\t\tadd_stability = -0.05", pre=["RUS_national_union_rises"]))
 a(F("RUS_second_october", G+"generic_occupy_states_ongoing_war", 10, 4, "country_event = rus_civilwar.1", pre=["RUS_workers_soviets"], cost=5, filt=WAR))

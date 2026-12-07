@@ -1,0 +1,61 @@
+add_namespace = rus_wartime
+
+# Выборы отложены
+country_event = {
+	id = rus_wartime.1
+	title = rus_wartime.1.t
+	desc = rus_wartime.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_wartime.1.a
+		add_stability = 0.02
+	}
+}
+
+# Скрытое: война окончена — назначить выборы через полгода
+country_event = {
+	id = rus_wartime.2
+	hidden = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = rus_elections_postponed
+		NOT = { has_country_flag = rus_postwar_election_scheduled }
+		NOT = { any_enemy_country = { is_major = yes } }
+	}
+	mean_time_to_happen = { days = 1 }
+	immediate = {
+		clr_country_flag = rus_elections_postponed
+		set_country_flag = rus_postwar_election_scheduled
+		country_event = { id = rus_wartime.3 days = 182 }
+		country_event = rus_wartime.4
+	}
+}
+
+# Скрытое: послевоенные выборы
+country_event = {
+	id = rus_wartime.3
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		clr_country_flag = rus_postwar_election_scheduled
+		if = {
+			limit = { any_enemy_country = { is_major = yes } }
+			set_country_flag = rus_elections_postponed
+		}
+		else_if = {
+			limit = { rus_parliament_active = yes }
+			country_event = rus_elections.0
+		}
+	}
+}
+
+# Выборы назначены
+country_event = {
+	id = rus_wartime.4
+	title = rus_wartime.4.t
+	desc = rus_wartime.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = rus_wartime.4.a }
+}
