@@ -1,0 +1,452 @@
+add_namespace = rus_lore
+
+country_event = {
+	id = rus_lore.1
+	title = rus_lore.1.t
+	desc = rus_lore.1.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1936.3.10
+		date < 1936.4.1
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.1.a
+		ai_chance = { base = 1 }
+		add_stability = 0.02
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+}
+
+country_event = {
+	id = rus_lore.2
+	title = rus_lore.2.t
+	desc = rus_lore.2.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1936.4.15
+		date < 1936.6.1
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.2.a
+		ai_chance = { base = 2 }
+		add_popularity = { ideology = communism popularity = -0.01 }
+	}
+	option = {
+		name = rus_lore.2.b
+		ai_chance = { base = 1 }
+		add_popularity = { ideology = communism popularity = -0.02 }
+		add_stability = -0.01
+	}
+}
+
+country_event = {
+	id = rus_lore.3
+	title = rus_lore.3.t
+	desc = rus_lore.3.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1936.6.15
+		date < 1936.8.1
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.3.a
+		ai_chance = { base = 1 }
+		add_political_power = 25
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = rus_lore.4
+	title = rus_lore.4.t
+	desc = rus_lore.4.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1936.7.20
+		date < 1936.9.1
+		country_exists = SPR
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.4.a
+		ai_chance = { base = 2 }
+		add_popularity = { ideology = democratic popularity = 0.01 }
+		add_war_support = 0.02
+	}
+	option = {
+		name = rus_lore.4.b
+		ai_chance = { base = 1 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = rus_lore.5
+	title = rus_lore.5.t
+	desc = rus_lore.5.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1936.8.5
+		date < 1936.9.1
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.5.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.02
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = rus_lore.6
+	title = rus_lore.6.t
+	desc = rus_lore.6.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1936.10.1
+		date < 1937.1.1
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.6.a
+		ai_chance = { base = 1 }
+		add_tech_bonus = { name = rus_lore.6.t bonus = 0.5 uses = 1 category = air_equipment }
+		air_experience = 15
+	}
+}
+
+country_event = {
+	id = rus_lore.7
+	title = rus_lore.7.t
+	desc = rus_lore.7.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1937.2.8
+		date < 1937.3.1
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.7.a
+		ai_chance = { base = 1 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = rus_lore.8
+	title = rus_lore.8.t
+	desc = rus_lore.8.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1937.6.18
+		date < 1937.8.1
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.8.a
+		ai_chance = { base = 1 }
+		air_experience = 20
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = rus_lore.9
+	title = rus_lore.9.t
+	desc = rus_lore.9.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1937.7.15
+		date < 1937.10.1
+		country_exists = CHI
+		JAP = { has_war_with = CHI }
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.9.a
+		ai_chance = { base = 1 }
+		send_equipment = { equipment = infantry_equipment amount = 2000 target = CHI }
+	}
+	option = {
+		name = rus_lore.9.b
+		ai_chance = { base = 2 }
+		army_experience = 15
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = rus_lore.10
+	title = rus_lore.10.t
+	desc = rus_lore.10.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1937.12.6
+		date < 1938.1.1
+		country_exists = FIN
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.10.a
+		ai_chance = { base = 1 }
+		add_opinion_modifier = { target = FIN modifier = rus_petrograd_friendship }
+		FIN = { add_opinion_modifier = { target = ROOT modifier = rus_petrograd_friendship } }
+	}
+}
+
+country_event = {
+	id = rus_lore.11
+	title = rus_lore.11.t
+	desc = rus_lore.11.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1938.1.1
+		date < 1939.1.1
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.11.a
+		ai_chance = { base = 1 }
+		219 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = rus_lore.12
+	title = rus_lore.12.t
+	desc = rus_lore.12.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1938.3.12
+		date < 1938.6.1
+		country_exists = GER
+		GER = { has_government = fascism }
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.12.a
+		ai_chance = { base = 2 }
+		add_opinion_modifier = { target = ENG modifier = rus_csto_partner }
+		add_opinion_modifier = { target = FRA modifier = rus_csto_partner }
+	}
+	option = {
+		name = rus_lore.12.b
+		ai_chance = { base = 1 }
+		army_experience = 20
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = rus_lore.13
+	title = rus_lore.13.t
+	desc = rus_lore.13.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1938.9.15
+		date < 1938.11.1
+		country_exists = CZE
+		country_exists = GER
+		GER = { has_government = fascism }
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.13.a
+		ai_chance = { base = 1 }
+		give_guarantee = CZE
+		add_war_support = 0.05
+	}
+	option = {
+		name = rus_lore.13.b
+		ai_chance = { base = 1 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = rus_lore.14
+	title = rus_lore.14.t
+	desc = rus_lore.14.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1939.6.1
+		date < 1939.9.1
+		country_exists = GER
+		GER = { has_government = fascism }
+		NOT = { has_war_with = GER }
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.14.a
+		ai_chance = { base = 2 }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		add_opinion_modifier = { target = ENG modifier = rus_csto_partner }
+	}
+	option = {
+		name = rus_lore.14.b
+		ai_chance = { base = 1 }
+		diplomatic_relation = { country = GER relation = non_aggression_pact active = yes }
+		add_stability = -0.03
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = rus_lore.15
+	title = rus_lore.15.t
+	desc = rus_lore.15.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1939.9.2
+		date < 1939.12.1
+		country_exists = POL
+		GER = { has_war_with = POL }
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.15.a
+		ai_chance = { base = 2 }
+		add_war_support = 0.08
+		army_experience = 20
+	}
+	option = {
+		name = rus_lore.15.b
+		ai_chance = { base = 1 }
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = rus_lore.16
+	title = rus_lore.16.t
+	desc = rus_lore.16.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1936.11.1
+		date < 1937.2.1
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.16.a
+		ai_chance = { base = 1 }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = rus_lore.17
+	title = rus_lore.17.t
+	desc = rus_lore.17.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1938.5.1
+		date < 1938.8.1
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.17.a
+		ai_chance = { base = 1 }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+	}
+}
+
+country_event = {
+	id = rus_lore.18
+	title = rus_lore.18.t
+	desc = rus_lore.18.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_global_flag = rus_civil_war_happened }
+		date > 1939.1.15
+		date < 1939.4.1
+	}
+	mean_time_to_happen = { days = 10 }
+	option = {
+		name = rus_lore.18.a
+		ai_chance = { base = 1 }
+		add_political_power = 25
+		add_popularity = { ideology = communism popularity = 0.01 }
+	}
+	option = {
+		name = rus_lore.18.b
+		ai_chance = { base = 1 }
+		add_stability = 0.02
+		add_political_power = -25
+	}
+}

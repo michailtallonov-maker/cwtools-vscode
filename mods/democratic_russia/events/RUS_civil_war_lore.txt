@@ -1,0 +1,556 @@
+add_namespace = rus_cw
+
+country_event = {
+	id = rus_cw.1
+	title = rus_cw.1.t
+	desc = rus_cw.1.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = rus_second_civil_war
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 15 }
+	option = {
+		name = rus_cw.1.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.05
+		add_manpower = 30000
+	}
+}
+
+country_event = {
+	id = rus_cw.2
+	title = rus_cw.2.t
+	desc = rus_cw.2.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = rus_second_civil_war
+		has_war = yes
+		country_exists = FIN
+	}
+	mean_time_to_happen = { days = 30 }
+	option = {
+		name = rus_cw.2.a
+		ai_chance = { base = 1 }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = FIN }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 producer = FIN }
+	}
+}
+
+country_event = {
+	id = rus_cw.3
+	title = rus_cw.3.t
+	desc = rus_cw.3.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = rus_second_civil_war
+		has_war = yes
+		ENG = { has_government = democratic }
+	}
+	mean_time_to_happen = { days = 45 }
+	option = {
+		name = rus_cw.3.a
+		ai_chance = { base = 1 }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 4000 producer = ENG }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 150 producer = ENG }
+	}
+}
+
+country_event = {
+	id = rus_cw.4
+	title = rus_cw.4.t
+	desc = rus_cw.4.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = rus_second_civil_war
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 40 }
+	option = {
+		name = rus_cw.4.a
+		ai_chance = { base = 1 }
+		add_manpower = 60000
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = rus_cw.5
+	title = rus_cw.5.t
+	desc = rus_cw.5.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = rus_second_civil_war
+		has_war = yes
+		has_character = RUS_anton_denikin
+	}
+	mean_time_to_happen = { days = 25 }
+	option = {
+		name = rus_cw.5.a
+		ai_chance = { base = 2 }
+		add_ideas = rus_defenders_of_the_republic
+		add_popularity = { ideology = neutrality popularity = 0.08 }
+		add_popularity = { ideology = democratic popularity = -0.05 }
+	}
+	option = {
+		name = rus_cw.5.b
+		ai_chance = { base = 1 }
+		add_stability = 0.03
+		add_war_support = -0.03
+	}
+}
+
+country_event = {
+	id = rus_cw.6
+	title = rus_cw.6.t
+	desc = rus_cw.6.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = rus_second_civil_war
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 50 }
+	option = {
+		name = rus_cw.6.a
+		ai_chance = { base = 1 }
+		navy_experience = 20
+		add_stability = -0.02
+	}
+	option = {
+		name = rus_cw.6.b
+		ai_chance = { base = 1 }
+		add_stability = 0.02
+		add_political_power = -30
+	}
+}
+
+country_event = {
+	id = rus_cw.7
+	title = rus_cw.7.t
+	desc = rus_cw.7.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = rus_second_civil_war
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 35 }
+	option = {
+		name = rus_cw.7.a
+		ai_chance = { base = 1 }
+		add_manpower = 25000
+		army_experience = 25
+		add_popularity = { ideology = neutrality popularity = 0.03 }
+	}
+}
+
+country_event = {
+	id = rus_cw.8
+	title = rus_cw.8.t
+	desc = rus_cw.8.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = rus_second_civil_war
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 30 }
+	option = {
+		name = rus_cw.8.a
+		ai_chance = { base = 1 }
+		add_stability = 0.03
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = ROOT }
+	}
+}
+
+country_event = {
+	id = rus_cw.20
+	title = rus_cw.20.t
+	desc = rus_cw.20.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		original_tag = SOV
+		NOT = { tag = SOV }
+		has_country_flag = rus_red_rebels
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 3 }
+	option = {
+		name = rus_cw.20.a
+		ai_chance = { base = 1 }
+		add_political_power = 75
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cw.21
+	title = rus_cw.21.t
+	desc = rus_cw.21.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		original_tag = SOV
+		NOT = { tag = SOV }
+		has_country_flag = rus_red_rebels
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 20 }
+	option = {
+		name = rus_cw.21.a
+		ai_chance = { base = 1 }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2500 producer = ROOT }
+		add_manpower = 20000
+	}
+}
+
+country_event = {
+	id = rus_cw.22
+	title = rus_cw.22.t
+	desc = rus_cw.22.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		original_tag = SOV
+		NOT = { tag = SOV }
+		has_country_flag = rus_red_rebels
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 30 }
+	option = {
+		name = rus_cw.22.a
+		ai_chance = { base = 1 }
+		add_manpower = 40000
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = rus_cw.23
+	title = rus_cw.23.t
+	desc = rus_cw.23.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		original_tag = SOV
+		NOT = { tag = SOV }
+		has_country_flag = rus_red_rebels
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 35 }
+	option = {
+		name = rus_cw.23.a
+		ai_chance = { base = 1 }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 producer = ROOT }
+		add_stability = -0.08
+	}
+	option = {
+		name = rus_cw.23.b
+		ai_chance = { base = 1 }
+		add_stability = 0.04
+		add_war_support = -0.03
+	}
+}
+
+country_event = {
+	id = rus_cw.24
+	title = rus_cw.24.t
+	desc = rus_cw.24.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		original_tag = SOV
+		NOT = { tag = SOV }
+		has_country_flag = rus_red_rebels
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 40 }
+	option = {
+		name = rus_cw.24.a
+		ai_chance = { base = 1 }
+		add_manpower = 15000
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = rus_cw.25
+	title = rus_cw.25.t
+	desc = rus_cw.25.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		original_tag = SOV
+		NOT = { tag = SOV }
+		has_country_flag = rus_red_rebels
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 45 }
+	option = {
+		name = rus_cw.25.a
+		ai_chance = { base = 1 }
+		add_stability = 0.03
+		add_political_power = -40
+	}
+	option = {
+		name = rus_cw.25.b
+		ai_chance = { base = 1 }
+		add_stability = -0.04
+		add_political_power = 60
+	}
+}
+
+country_event = {
+	id = rus_cw.26
+	title = rus_cw.26.t
+	desc = rus_cw.26.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		original_tag = SOV
+		NOT = { tag = SOV }
+		has_country_flag = rus_red_rebels
+		has_war = yes
+		SOV = { has_country_flag = rus_second_civil_war }
+	}
+	mean_time_to_happen = { days = 50 }
+	option = {
+		name = rus_cw.26.a
+		ai_chance = { base = 1 }
+		navy_experience = 20
+		add_war_support = 0.04
+	}
+}
+
+country_event = {
+	id = rus_cw.40
+	title = rus_cw.40.t
+	desc = rus_cw.40.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		original_tag = SOV
+		NOT = { tag = SOV }
+		has_country_flag = rus_black_rebels
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 3 }
+	option = {
+		name = rus_cw.40.a
+		ai_chance = { base = 1 }
+		add_political_power = 75
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cw.41
+	title = rus_cw.41.t
+	desc = rus_cw.41.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		original_tag = SOV
+		NOT = { tag = SOV }
+		has_country_flag = rus_black_rebels
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 25 }
+	option = {
+		name = rus_cw.41.a
+		ai_chance = { base = 1 }
+		add_manpower = 45000
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = rus_cw.42
+	title = rus_cw.42.t
+	desc = rus_cw.42.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		original_tag = SOV
+		NOT = { tag = SOV }
+		has_country_flag = rus_black_rebels
+		has_war = yes
+		country_exists = GER
+		GER = { has_government = fascism }
+	}
+	mean_time_to_happen = { days = 35 }
+	option = {
+		name = rus_cw.42.a
+		ai_chance = { base = 2 }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = GER }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 200 producer = GER }
+		add_stability = -0.03
+	}
+	option = {
+		name = rus_cw.42.b
+		ai_chance = { base = 1 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cw.43
+	title = rus_cw.43.t
+	desc = rus_cw.43.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		original_tag = SOV
+		NOT = { tag = SOV }
+		has_country_flag = rus_black_rebels
+		has_war = yes
+		country_exists = JAP
+		JAP = { has_government = fascism }
+	}
+	mean_time_to_happen = { days = 40 }
+	option = {
+		name = rus_cw.43.a
+		ai_chance = { base = 1 }
+		add_manpower = 15000
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 producer = JAP }
+	}
+}
+
+country_event = {
+	id = rus_cw.44
+	title = rus_cw.44.t
+	desc = rus_cw.44.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		original_tag = SOV
+		NOT = { tag = SOV }
+		has_country_flag = rus_black_rebels
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 40 }
+	option = {
+		name = rus_cw.44.a
+		ai_chance = { base = 1 }
+		add_stability = 0.04
+		add_manpower = 20000
+	}
+	option = {
+		name = rus_cw.44.b
+		ai_chance = { base = 1 }
+		add_political_power = 50
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = rus_cw.45
+	title = rus_cw.45.t
+	desc = rus_cw.45.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		original_tag = SOV
+		NOT = { tag = SOV }
+		has_country_flag = rus_black_rebels
+		has_war = yes
+	}
+	mean_time_to_happen = { days = 45 }
+	option = {
+		name = rus_cw.45.a
+		ai_chance = { base = 1 }
+		add_stability = 0.04
+		add_war_support = -0.02
+	}
+	option = {
+		name = rus_cw.45.b
+		ai_chance = { base = 1 }
+		add_stability = -0.05
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = rus_cw.60
+	title = rus_cw.60.t
+	desc = rus_cw.60.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = rus_denikin_regime
+	}
+	mean_time_to_happen = { days = 20 }
+	option = {
+		name = rus_cw.60.a
+		ai_chance = { base = 1 }
+		add_popularity = { ideology = democratic popularity = 0.05 }
+		add_stability = 0.03
+	}
+	option = {
+		name = rus_cw.60.b
+		ai_chance = { base = 1 }
+		add_popularity = { ideology = neutrality popularity = 0.05 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = rus_cw.61
+	title = rus_cw.61.t
+	desc = rus_cw.61.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = rus_denikin_regime
+	}
+	mean_time_to_happen = { days = 30 }
+	option = {
+		name = rus_cw.61.a
+		ai_chance = { base = 2 }
+		add_stability = 0.06
+		add_manpower = 30000
+	}
+	option = {
+		name = rus_cw.61.b
+		ai_chance = { base = 1 }
+		add_stability = -0.04
+		add_war_support = 0.05
+		add_popularity = { ideology = communism popularity = -0.03 }
+	}
+}
+
+country_event = {
+	id = rus_cw.62
+	title = rus_cw.62.t
+	desc = rus_cw.62.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = rus_denikin_regime
+	}
+	mean_time_to_happen = { days = 45 }
+	option = {
+		name = rus_cw.62.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.06
+		army_experience = 25
+	}
+}
