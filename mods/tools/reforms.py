@@ -30,7 +30,7 @@ IDEAS = {}   # id: (name, desc, modifiers, icon)
 PROBLEMS = {
  "rus_unfinished_land_reform": ("Незавершённая земельная реформа",
    "Помещичьи земли поделены лишь частично. Крестьяне ждут обещанного Учредительным собранием «чёрного передела», а суды завалены земельными тяжбами.",
-   "stability_factor = -0.08\n\t\t\t\tcommunism_drift = 0.02\n\t\t\t\tindustrial_capacity_factory = -0.05\n\t\t\t\tmonthly_population = -0.10",
+   "stability_factor = -0.08\n\t\t\t\tcommunism_drift = 0.02\n\t\t\t\tindustrial_capacity_factory = -0.05\n\t\t\t\tconsumer_goods_factor = 0.06\n\t\t\t\tmonthly_population = -0.10",
    (((120,95,50),(55,40,20)), "⚒", (230,60,40))),
  "rus_ministerial_leapfrog": ("Министерская чехарда",
    "Коалиционные кабинеты рушатся каждые несколько месяцев. Министры меняются быстрее, чем успевают вникнуть в дела.",
@@ -38,22 +38,18 @@ PROBLEMS = {
    (((90,90,110),(35,35,50)), "⚖", (230,60,40))),
  "rus_corruption": ("Бюрократия и коррупция",
    "Старое чиновничество пережило революцию. Взятки, волокита и казнокрадство тормозят любые начинания.",
-   "production_speed_buildings_factor = -0.10\n\t\t\t\tconsumer_goods_factor = 0.03",
+   "production_speed_buildings_factor = -0.10\n\t\t\t\tconsumer_goods_factor = 0.07",
    (((110,90,40),(50,40,15)), "$", (230,60,40))),
  "rus_restless_borderlands": ("Неспокойные окраины",
    "Украинские, кавказские и туркестанские национальные движения требуют автономии и не доверяют Москве.",
    "stability_factor = -0.05\n\t\t\t\tconscription_factor = -0.05\n\t\t\t\tresistance_growth = 0.10",
    (((80,100,80),(30,40,30)), "⚠", (230,60,40))),
- "rus_war_debts": ("Военные долги",
-   "Республика признала долги царского и Временного правительств Антанте. Выплаты съедают бюджет.",
-   "consumer_goods_factor = 0.05\n\t\t\t\tpolitical_power_factor = -0.05",
-   (((70,70,90),(25,25,35)), "$", (230,60,40))),
- "rus_officer_discontent": ("Недовольство офицерства",
-   "Многие офицеры считают республику слабой и вспоминают «твёрдую руку». Национальный Союз ищет среди них сторонников.",
-   "army_org_factor = -0.05\n\t\t\t\tfascism_drift = 0.02\n\t\t\t\texperience_gain_army = -0.10",
-   (((90,95,70),(35,38,25)), "⚔", (230,60,40))),
 }
 for k,(n,d,m,ic) in PROBLEMS.items(): IDEAS[k] = (n,d,m,ic)
+# все проблемы для подсчёта: идеи + динамический модификатор армии
+PNAMES = {k: v[0] for k,v in PROBLEMS.items()}
+PNAMES["rus_army_disarray"] = "Военная дезорганизация"
+def ptrig(k): return f"has_dynamic_modifier = {{ modifier = {k} }}" if k == "rus_army_disarray" else f"has_idea = {k}"
 IDEAS["rus_economic_giant"] = ("Экономический гигант",
    "Реформы удались: Россия стала второй экономикой мира. Заводы Урала, нефть Баку и хлеб Кубани работают на процветание Республики.",
    "industrial_capacity_factory = 0.15\n\t\t\t\tindustrial_capacity_dockyard = 0.10\n\t\t\t\tproduction_speed_buildings_factor = 0.15\n\t\t\t\tresearch_speed_factor = 0.10\n\t\t\t\tconsumer_goods_factor = -0.05\n\t\t\t\tstability_factor = 0.05",
@@ -69,7 +65,7 @@ P = {}
 P[("kadets",1937)] = [
  ("cabinet","Кабинет Кадетов","Кадеты впервые формируют правительство без эсеров. Пора доказать, что либералы умеют управлять.","generic_political_pressure","add_political_power = 100\n\t\t\tadd_stability = 0.03"),
  ("rule_of_law","Верховенство права","Независимые суды и прокуратура возьмутся за взяточников.","generic_political_pressure",solve("rus_corruption")+"\n\t\t\tadd_stability = 0.03"),
- ("property","Гарантии собственности","Твёрдые гарантии собственности позволят договориться с кредиторами и привлечь капитал.","generic_trade",solve("rus_war_debts")+"\n\t\t\t"+civ(2)),
+ ("property","Гарантии собственности","Твёрдые гарантии собственности позволят договориться с кредиторами и привлечь капитал.","generic_trade","rus_settle_war_debts = yes"+"\n\t\t\t"+civ(2)),
  ("civil_service","Профессиональная госслужба","Министерства будут возглавлять профессионалы, а не партийные назначенцы.","generic_political_pressure",solve("rus_ministerial_leapfrog")+"\n\t\t\tadd_political_power = 50"),
  ("liberal_russia","Либеральная Россия","Свободный рынок и правовое государство.","support_democracy","add_ideas = rus_kadet_liberal_economy"),
 ]
@@ -107,7 +103,7 @@ P[("esers",1945)] = [
 P[("agrarians",1937)] = [
  ("cabinet","Аграрный кабинет","Аграрная партия впервые у власти. Деревня ждёт перемен.","generic_political_pressure","add_political_power = 100\n\t\t\tadd_stability = 0.03"),
  ("peasant_bank","Крестьянский банк","Дешёвый кредит позволит крестьянам выкупить землю.","generic_trade",solve("rus_unfinished_land_reform")+"\n\t\t\t"+civ(1)),
- ("grain_exports","Хлебный экспорт","Выручка от хлебного экспорта пойдёт на выплату долгов.","generic_trade",solve("rus_war_debts")+"\n\t\t\tadd_political_power = 50"),
+ ("grain_exports","Хлебный экспорт","Выручка от хлебного экспорта пойдёт на выплату долгов.","generic_trade","rus_settle_war_debts = yes"+"\n\t\t\tadd_political_power = 50"),
  ("mechanization","Механизация села","Тракторы и комбайны на поля.","generic_production",civ(2)),
  ("prosperous_village","Зажиточная деревня","Крепкий хозяин — опора республики.","generic_national_unity","add_ideas = rus_agrarian_prosperity"),
 ]
@@ -126,7 +122,7 @@ P[("agrarians",1945)] = [
 P[("patriots",1937)] = [
  ("cabinet","Патриотический кабинет","Всероссийский Патриотический Союз пришёл к власти. Порядок прежде всего.","generic_political_pressure","add_political_power = 100\n\t\t\tadd_war_support = 0.03"),
  ("strong_executive","Сильная исполнительная власть","Правительство не должно зависеть от каждой фракции Думы.","generic_political_pressure",solve("rus_ministerial_leapfrog")+"\n\t\t\tadd_political_power = 75"),
- ("officers_honor","Честь офицера","Вернём армии уважение и жалованье.","generic_army_doctrines",solve("rus_officer_discontent")+"\n\t\t\tarmy_experience = 25"),
+ ("officers_honor","Честь офицера","Вернём армии уважение и жалованье.","generic_army_doctrines","rus_ad_officers_honor = yes"+"\n\t\t\tarmy_experience = 25"),
  ("indivisible","Единая и неделимая","Окраины — неотъемлемая часть России.","generic_national_unity",solve("rus_restless_borderlands")+"\n\t\t\tadd_stability = 0.03"),
  ("great_russia","Великая Россия","Сильная держава, уважаемая соседями.","generic_national_unity","add_ideas = rus_patriot_great_russia"),
 ]
@@ -203,7 +199,7 @@ open(IF,"w",encoding="utf-8").write(s)
 json.dump({k: v[3] for k,v in IDEAS.items()}, open(ICONS_JSON,"w"))
 
 # ---------------- Решения: реформы ----------------
-PROB_TRIG = "\n".join(f"\t\t\tNOT = {{ has_idea = {k} }}" for k in PROBLEMS)
+PROB_TRIG = "\n".join(f"\t\t\tNOT = {{ {ptrig(k)} }}" for k in PNAMES)
 cat = """rus_reforms_category = {
 	icon = generic_political_actions
 	allowed = { original_tag = SOV }
@@ -234,14 +230,14 @@ dec = """rus_reforms_category = {
 	rus_debt_restructuring = {
 		icon = generic_civil_support
 		cost = 100
-		visible = { has_idea = rus_war_debts }
+		visible = { NOT = { has_country_flag = rus_war_debts_settled } }
 		available = {
 			rus_parliament_active = yes
 			rus_has_majority = yes
 			has_stability > 0.45
 		}
 		complete_effect = {
-			remove_ideas = rus_war_debts
+			rus_settle_war_debts = yes
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -267,16 +263,16 @@ dec = """rus_reforms_category = {
 """
 open(f"{M}/common/decisions/RUS_reform_decisions.txt","w",encoding="utf-8").write(dec)
 L["rus_reforms_category"] = "Реформы Республики"
-L["rus_reforms_category_desc"] = ("Республика несовершенна. Если к §Y1 января 1941 года§! не будет гражданской войны, §Yземельная реформа§! будет завершена и будет решено §Yне менее 5 из 6§! проблем, Россия станет §Gэкономическим гигантом§!.\\n\\n"
-  + "\\n".join(f" {PROBLEMS[k][0]}: [RUS_Problem_{k}]" for k in PROBLEMS))
+L["rus_reforms_category_desc"] = ("Республика несовершенна. Если к §Y1 января 1941 года§! не будет гражданской войны, §Yземельная реформа§! будет завершена и будет решено §Yне менее 4 из 5§! проблем, Россия станет §Gэкономическим гигантом§!.\\n\\n"
+  + "\\n".join(f" {PNAMES[k]}: [RUS_Problem_{k}]" for k in PNAMES))
 L["rus_anticorruption_campaign"] = "Антикоррупционная кампания"; L["rus_anticorruption_campaign_desc"] = "Чистка министерств от взяточников."
 L["rus_debt_restructuring"] = "Реструктуризация долгов"; L["rus_debt_restructuring_desc"] = "Переговоры с кредиторами об отсрочке выплат."
 L["rus_grand_coalition"] = "Большая коалиция"; L["rus_grand_coalition_desc"] = "Широкое коалиционное соглашение положит конец министерской чехарде."
 L["rus_grand_coalition_tt"] = "Коалиция имеет не менее §Y300§! мест в Думе и §Y100§! в Госсовете"
 L["RUS_problem_solved"] = "§Gрешена§!"; L["RUS_problem_open"] = "§Rне решена§!"
 sl = []
-for k in PROBLEMS:
-    sl.append(f"defined_text = {{\n\tname = RUS_Problem_{k}\n\ttext = {{\n\t\ttrigger = {{ has_idea = {k} }}\n\t\tlocalization_key = RUS_problem_open\n\t}}\n\ttext = {{\n\t\tlocalization_key = RUS_problem_solved\n\t}}\n}}\n")
+for k in PNAMES:
+    sl.append(f"defined_text = {{\n\tname = RUS_Problem_{k}\n\ttext = {{\n\t\ttrigger = {{ {ptrig(k)} }}\n\t\tlocalization_key = RUS_problem_open\n\t}}\n\ttext = {{\n\t\tlocalization_key = RUS_problem_solved\n\t}}\n}}\n")
 open(f"{M}/common/scripted_localisation/RUS_reforms_scripted_localisation.txt","w",encoding="utf-8").write("\n".join(sl))
 
 # ---------------- Событие 1941 ----------------
@@ -291,19 +287,19 @@ country_event = {
 	immediate = {
 		set_country_flag = rus_economic_check_done
 		set_temp_variable = { rus_solved = 0 }
-""" + "".join(f"\t\tif = {{ limit = {{ NOT = {{ has_idea = {k} }} }} add_to_temp_variable = {{ rus_solved = 1 }} }}\n" for k in PROBLEMS) + """		if = {
+""" + "".join(f"\t\tif = {{ limit = {{ NOT = {{ {ptrig(k)} }} }} add_to_temp_variable = {{ rus_solved = 1 }} }}\n" for k in PNAMES) + """		if = {
 			limit = {
 				NOT = { has_global_flag = rus_civil_war_happened }
 				NOT = { has_country_flag = rus_denikin_regime }
 				NOT = { has_idea = rus_unfinished_land_reform }
-				check_variable = { rus_solved > 4 }
+				check_variable = { rus_solved > 3 }
 			}
 			country_event = rus_reforms.2
 		}
 		else_if = {
 			limit = {
 				NOT = { has_global_flag = rus_civil_war_happened }
-				check_variable = { rus_solved > 2 }
+				check_variable = { rus_solved > 1 }
 			}
 			country_event = rus_reforms.3
 		}

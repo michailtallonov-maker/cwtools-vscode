@@ -1,0 +1,212 @@
+rus_army_setup = {
+	if = {
+		limit = { NOT = { has_country_flag = rus_army_init } }
+		set_country_flag = rus_army_init
+		set_variable = { rus_ad_org = -0.15 }
+		set_variable = { rus_ad_atk = -0.1 }
+		set_variable = { rus_ad_def = -0.1 }
+		set_variable = { rus_ad_train = 0.25 }
+		set_variable = { rus_ad_xp = -0.2 }
+		set_variable = { rus_ad_cmd = -0.25 }
+		set_variable = { rus_ad_supply = 0.1 }
+		set_variable = { rus_ad_mp = -0.1 }
+		set_variable = { rus_ad_fas = 0.02 }
+		set_variable = { rus_ad_pp = -0.05 }
+		set_variable = { rus_ad_cg = 0.05 }
+		set_variable = { rus_ao_atk = -0.15 }
+		set_variable = { rus_ao_def = -0.1 }
+		set_variable = { rus_ao_acc = 0.2 }
+		add_dynamic_modifier = { modifier = rus_army_disarray }
+		add_dynamic_modifier = { modifier = rus_air_obsolete }
+	}
+}
+
+rus_ad_refresh = {
+	if = { limit = { check_variable = { rus_ad_org > 0 } } set_variable = { rus_ad_org = 0 } }
+	if = { limit = { check_variable = { rus_ad_atk > 0 } } set_variable = { rus_ad_atk = 0 } }
+	if = { limit = { check_variable = { rus_ad_def > 0 } } set_variable = { rus_ad_def = 0 } }
+	if = { limit = { check_variable = { rus_ad_train < 0 } } set_variable = { rus_ad_train = 0 } }
+	if = { limit = { check_variable = { rus_ad_xp > 0 } } set_variable = { rus_ad_xp = 0 } }
+	if = { limit = { check_variable = { rus_ad_cmd > 0 } } set_variable = { rus_ad_cmd = 0 } }
+	if = { limit = { check_variable = { rus_ad_supply < 0 } } set_variable = { rus_ad_supply = 0 } }
+	if = { limit = { check_variable = { rus_ad_mp > 0 } } set_variable = { rus_ad_mp = 0 } }
+	if = { limit = { check_variable = { rus_ad_fas < 0 } } set_variable = { rus_ad_fas = 0 } }
+	if = { limit = { check_variable = { rus_ad_pp > 0 } } set_variable = { rus_ad_pp = 0 } }
+	if = { limit = { check_variable = { rus_ad_cg < 0 } } set_variable = { rus_ad_cg = 0 } }
+	if = { limit = { check_variable = { rus_ao_atk > 0 } } set_variable = { rus_ao_atk = 0 } }
+	if = { limit = { check_variable = { rus_ao_def > 0 } } set_variable = { rus_ao_def = 0 } }
+	if = { limit = { check_variable = { rus_ao_acc < 0 } } set_variable = { rus_ao_acc = 0 } }
+	force_update_dynamic_modifier = yes
+}
+
+rus_ad_step_RUS_army_reform = {
+	custom_effect_tooltip = RUS_ad_step_RUS_army_reform_tt
+	hidden_effect = {
+		add_to_variable = { rus_ad_org = 0.03 }
+		add_to_variable = { rus_ad_cmd = 0.05 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_general_staff_academy = {
+	custom_effect_tooltip = RUS_ad_step_RUS_general_staff_academy_tt
+	hidden_effect = {
+		add_to_variable = { rus_ad_xp = 0.1 }
+		add_to_variable = { rus_ad_fas = -0.01 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_general_staff = {
+	custom_effect_tooltip = RUS_ad_step_RUS_general_staff_tt
+	hidden_effect = {
+		add_to_variable = { rus_ad_org = 0.03 }
+		add_to_variable = { rus_ad_cmd = 0.1 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_rearmament = {
+	custom_effect_tooltip = RUS_ad_step_RUS_rearmament_tt
+	hidden_effect = {
+		add_to_variable = { rus_ad_atk = 0.03 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_federal_army = {
+	custom_effect_tooltip = RUS_ad_step_RUS_federal_army_tt
+	hidden_effect = {
+		add_to_variable = { rus_ad_mp = 0.1 }
+		add_to_variable = { rus_ad_def = 0.05 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_officer_corps = {
+	custom_effect_tooltip = RUS_ad_step_RUS_officer_corps_tt
+	hidden_effect = {
+		add_to_variable = { rus_ad_org = 0.04 }
+		add_to_variable = { rus_ad_xp = 0.1 }
+		add_to_variable = { rus_ad_fas = -0.01 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_artillery_school = {
+	custom_effect_tooltip = RUS_ad_step_RUS_artillery_school_tt
+	hidden_effect = {
+		add_to_variable = { rus_ad_atk = 0.04 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_land_doctrine = {
+	custom_effect_tooltip = RUS_ad_step_RUS_land_doctrine_tt
+	hidden_effect = {
+		add_to_variable = { rus_ad_org = 0.05 }
+		add_to_variable = { rus_ad_def = 0.05 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_motorization = {
+	custom_effect_tooltip = RUS_ad_step_RUS_motorization_tt
+	hidden_effect = {
+		add_to_variable = { rus_ad_supply = -0.05 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_supply_service = {
+	custom_effect_tooltip = RUS_ad_step_RUS_supply_service_tt
+	hidden_effect = {
+		add_to_variable = { rus_ad_supply = -0.05 }
+		add_to_variable = { rus_ad_train = -0.1 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_training_camps = {
+	custom_effect_tooltip = RUS_ad_step_RUS_training_camps_tt
+	hidden_effect = {
+		add_to_variable = { rus_ad_train = -0.15 }
+		add_to_variable = { rus_ad_cmd = 0.1 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_mechanized_army = {
+	custom_effect_tooltip = RUS_ad_step_RUS_mechanized_army_tt
+	hidden_effect = {
+		add_to_variable = { rus_ad_atk = 0.03 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_air_force = {
+	custom_effect_tooltip = RUS_ad_step_RUS_air_force_tt
+	hidden_effect = {
+		add_to_variable = { rus_ao_atk = 0.05 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_fighter_program = {
+	custom_effect_tooltip = RUS_ad_step_RUS_fighter_program_tt
+	hidden_effect = {
+		add_to_variable = { rus_ao_def = 0.05 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_sikorsky_bombers = {
+	custom_effect_tooltip = RUS_ad_step_RUS_sikorsky_bombers_tt
+	hidden_effect = {
+		add_to_variable = { rus_ao_atk = 0.05 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_step_RUS_air_modernization = {
+	custom_effect_tooltip = RUS_ad_step_RUS_air_modernization_tt
+	hidden_effect = {
+		add_to_variable = { rus_ao_atk = 0.05 }
+		add_to_variable = { rus_ao_def = 0.05 }
+		add_to_variable = { rus_ao_acc = -0.2 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_settle_war_debts = {
+	custom_effect_tooltip = RUS_settle_war_debts_tt
+	hidden_effect = {
+		set_country_flag = rus_war_debts_settled
+		set_variable = { rus_ad_pp = 0 }
+		set_variable = { rus_ad_cg = 0 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_ad_officers_honor = {
+	custom_effect_tooltip = RUS_ad_officers_honor_tt
+	hidden_effect = {
+		add_to_variable = { rus_ad_org = 0.02 }
+		add_to_variable = { rus_ad_fas = -0.01 }
+		rus_ad_refresh = yes
+	}
+}
+
+rus_army_disarray_clear = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = rus_army_disarray } }
+		remove_dynamic_modifier = { modifier = rus_army_disarray }
+	}
+}
+
+rus_air_obsolete_clear = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = rus_air_obsolete } }
+		remove_dynamic_modifier = { modifier = rus_air_obsolete }
+	}
+}

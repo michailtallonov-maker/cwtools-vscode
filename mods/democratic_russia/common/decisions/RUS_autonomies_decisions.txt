@@ -61,6 +61,44 @@ rus_autonomies_category = {
 		}
 		ai_will_do = { factor = 1 }
 	}
+	rus_reg_ukr_invest_industry = {
+		icon = generic_construction
+		cost = 75
+		days_re_enable = 180
+		available = { any_owned_state = { OR = { is_core_of = UKR } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = UKR } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_ukr_loyalty = 1 }
+			clamp_variable = { var = rus_reg_ukr_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.02 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+	rus_reg_ukr_invest_infra = {
+		icon = generic_construction
+		cost = 40
+		days_re_enable = 120
+		available = { any_owned_state = { OR = { is_core_of = UKR } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = UKR } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = UKR } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_ukr_loyalty = 1 }
+			clamp_variable = { var = rus_reg_ukr_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.01 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
 	rus_reg_blr_camp_1_decision = {
 		icon = generic_political_rally
 		cost = 40
@@ -123,16 +161,54 @@ rus_autonomies_category = {
 		}
 		ai_will_do = { factor = 1 }
 	}
-	rus_reg_cau_camp_1_decision = {
+	rus_reg_blr_invest_industry = {
+		icon = generic_construction
+		cost = 75
+		days_re_enable = 180
+		available = { any_owned_state = { OR = { is_core_of = BLR } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = BLR } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_blr_loyalty = 1 }
+			clamp_variable = { var = rus_reg_blr_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.02 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+	rus_reg_blr_invest_infra = {
+		icon = generic_construction
+		cost = 40
+		days_re_enable = 120
+		available = { any_owned_state = { OR = { is_core_of = BLR } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = BLR } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = BLR } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_blr_loyalty = 1 }
+			clamp_variable = { var = rus_reg_blr_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.01 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+	rus_reg_geo_camp_1_decision = {
 		icon = generic_political_rally
 		cost = 40
 		visible = {
 			rus_campaign_season = yes
-			NOT = { OR = { has_country_flag = rus_reg_cau_camp_1 has_country_flag = rus_reg_cau_camp_2 has_country_flag = rus_reg_cau_camp_4 } }
+			NOT = { OR = { has_country_flag = rus_reg_geo_camp_1 has_country_flag = rus_reg_geo_camp_2 has_country_flag = rus_reg_geo_camp_3 } }
 		}
 		available = { rus_campaign_season = yes }
 		complete_effect = {
-			set_country_flag = rus_reg_cau_camp_1
+			set_country_flag = rus_reg_geo_camp_1
 			custom_effect_tooltip = rus_reg_campaign_tt
 		}
 		ai_will_do = {
@@ -140,16 +216,16 @@ rus_autonomies_category = {
 			modifier = { add = 1 has_country_flag = rus_ruling_kadets }
 		}
 	}
-	rus_reg_cau_camp_2_decision = {
+	rus_reg_geo_camp_2_decision = {
 		icon = generic_political_rally
 		cost = 40
 		visible = {
 			rus_campaign_season = yes
-			NOT = { OR = { has_country_flag = rus_reg_cau_camp_1 has_country_flag = rus_reg_cau_camp_2 has_country_flag = rus_reg_cau_camp_4 } }
+			NOT = { OR = { has_country_flag = rus_reg_geo_camp_1 has_country_flag = rus_reg_geo_camp_2 has_country_flag = rus_reg_geo_camp_3 } }
 		}
 		available = { rus_campaign_season = yes }
 		complete_effect = {
-			set_country_flag = rus_reg_cau_camp_2
+			set_country_flag = rus_reg_geo_camp_2
 			custom_effect_tooltip = rus_reg_campaign_tt
 		}
 		ai_will_do = {
@@ -157,16 +233,216 @@ rus_autonomies_category = {
 			modifier = { add = 1 has_country_flag = rus_ruling_esers }
 		}
 	}
-	rus_reg_cau_camp_4_decision = {
+	rus_reg_geo_camp_3_decision = {
 		icon = generic_political_rally
 		cost = 40
 		visible = {
 			rus_campaign_season = yes
-			NOT = { OR = { has_country_flag = rus_reg_cau_camp_1 has_country_flag = rus_reg_cau_camp_2 has_country_flag = rus_reg_cau_camp_4 } }
+			NOT = { OR = { has_country_flag = rus_reg_geo_camp_1 has_country_flag = rus_reg_geo_camp_2 has_country_flag = rus_reg_geo_camp_3 } }
 		}
 		available = { rus_campaign_season = yes }
 		complete_effect = {
-			set_country_flag = rus_reg_cau_camp_4
+			set_country_flag = rus_reg_geo_camp_3
+			custom_effect_tooltip = rus_reg_campaign_tt
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 has_country_flag = rus_ruling_agrarians }
+		}
+	}
+	rus_reg_geo_concessions_decision = {
+		icon = generic_civil_support
+		cost = 50
+		visible = { NOT = { has_country_flag = rus_reg_geo_concessions } }
+		complete_effect = {
+			set_country_flag = rus_reg_geo_concessions
+			add_stability = -0.01
+			custom_effect_tooltip = rus_reg_concessions_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_reg_geo_invest_industry = {
+		icon = generic_construction
+		cost = 75
+		days_re_enable = 180
+		available = { any_owned_state = { OR = { is_core_of = GEO } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = GEO } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_geo_loyalty = 1 }
+			clamp_variable = { var = rus_reg_geo_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.02 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+	rus_reg_geo_invest_infra = {
+		icon = generic_construction
+		cost = 40
+		days_re_enable = 120
+		available = { any_owned_state = { OR = { is_core_of = GEO } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = GEO } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = GEO } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_geo_loyalty = 1 }
+			clamp_variable = { var = rus_reg_geo_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.01 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+	rus_reg_arm_camp_1_decision = {
+		icon = generic_political_rally
+		cost = 40
+		visible = {
+			rus_campaign_season = yes
+			NOT = { OR = { has_country_flag = rus_reg_arm_camp_1 has_country_flag = rus_reg_arm_camp_2 has_country_flag = rus_reg_arm_camp_3 } }
+		}
+		available = { rus_campaign_season = yes }
+		complete_effect = {
+			set_country_flag = rus_reg_arm_camp_1
+			custom_effect_tooltip = rus_reg_campaign_tt
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 has_country_flag = rus_ruling_kadets }
+		}
+	}
+	rus_reg_arm_camp_2_decision = {
+		icon = generic_political_rally
+		cost = 40
+		visible = {
+			rus_campaign_season = yes
+			NOT = { OR = { has_country_flag = rus_reg_arm_camp_1 has_country_flag = rus_reg_arm_camp_2 has_country_flag = rus_reg_arm_camp_3 } }
+		}
+		available = { rus_campaign_season = yes }
+		complete_effect = {
+			set_country_flag = rus_reg_arm_camp_2
+			custom_effect_tooltip = rus_reg_campaign_tt
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 has_country_flag = rus_ruling_esers }
+		}
+	}
+	rus_reg_arm_camp_3_decision = {
+		icon = generic_political_rally
+		cost = 40
+		visible = {
+			rus_campaign_season = yes
+			NOT = { OR = { has_country_flag = rus_reg_arm_camp_1 has_country_flag = rus_reg_arm_camp_2 has_country_flag = rus_reg_arm_camp_3 } }
+		}
+		available = { rus_campaign_season = yes }
+		complete_effect = {
+			set_country_flag = rus_reg_arm_camp_3
+			custom_effect_tooltip = rus_reg_campaign_tt
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 has_country_flag = rus_ruling_agrarians }
+		}
+	}
+	rus_reg_arm_concessions_decision = {
+		icon = generic_civil_support
+		cost = 50
+		visible = { NOT = { has_country_flag = rus_reg_arm_concessions } }
+		complete_effect = {
+			set_country_flag = rus_reg_arm_concessions
+			add_stability = -0.01
+			custom_effect_tooltip = rus_reg_concessions_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_reg_arm_invest_industry = {
+		icon = generic_construction
+		cost = 75
+		days_re_enable = 180
+		available = { any_owned_state = { OR = { is_core_of = ARM } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = ARM } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_arm_loyalty = 1 }
+			clamp_variable = { var = rus_reg_arm_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.02 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+	rus_reg_arm_invest_infra = {
+		icon = generic_construction
+		cost = 40
+		days_re_enable = 120
+		available = { any_owned_state = { OR = { is_core_of = ARM } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = ARM } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = ARM } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_arm_loyalty = 1 }
+			clamp_variable = { var = rus_reg_arm_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.01 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+	rus_reg_azr_camp_1_decision = {
+		icon = generic_political_rally
+		cost = 40
+		visible = {
+			rus_campaign_season = yes
+			NOT = { OR = { has_country_flag = rus_reg_azr_camp_1 has_country_flag = rus_reg_azr_camp_2 has_country_flag = rus_reg_azr_camp_4 } }
+		}
+		available = { rus_campaign_season = yes }
+		complete_effect = {
+			set_country_flag = rus_reg_azr_camp_1
+			custom_effect_tooltip = rus_reg_campaign_tt
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 has_country_flag = rus_ruling_kadets }
+		}
+	}
+	rus_reg_azr_camp_2_decision = {
+		icon = generic_political_rally
+		cost = 40
+		visible = {
+			rus_campaign_season = yes
+			NOT = { OR = { has_country_flag = rus_reg_azr_camp_1 has_country_flag = rus_reg_azr_camp_2 has_country_flag = rus_reg_azr_camp_4 } }
+		}
+		available = { rus_campaign_season = yes }
+		complete_effect = {
+			set_country_flag = rus_reg_azr_camp_2
+			custom_effect_tooltip = rus_reg_campaign_tt
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 has_country_flag = rus_ruling_esers }
+		}
+	}
+	rus_reg_azr_camp_4_decision = {
+		icon = generic_political_rally
+		cost = 40
+		visible = {
+			rus_campaign_season = yes
+			NOT = { OR = { has_country_flag = rus_reg_azr_camp_1 has_country_flag = rus_reg_azr_camp_2 has_country_flag = rus_reg_azr_camp_4 } }
+		}
+		available = { rus_campaign_season = yes }
+		complete_effect = {
+			set_country_flag = rus_reg_azr_camp_4
 			custom_effect_tooltip = rus_reg_campaign_tt
 		}
 		ai_will_do = {
@@ -174,16 +450,54 @@ rus_autonomies_category = {
 			modifier = { add = 1 has_country_flag = rus_ruling_patriots }
 		}
 	}
-	rus_reg_cau_concessions_decision = {
+	rus_reg_azr_concessions_decision = {
 		icon = generic_civil_support
 		cost = 50
-		visible = { NOT = { has_country_flag = rus_reg_cau_concessions } }
+		visible = { NOT = { has_country_flag = rus_reg_azr_concessions } }
 		complete_effect = {
-			set_country_flag = rus_reg_cau_concessions
+			set_country_flag = rus_reg_azr_concessions
 			add_stability = -0.01
 			custom_effect_tooltip = rus_reg_concessions_tt
 		}
 		ai_will_do = { factor = 1 }
+	}
+	rus_reg_azr_invest_industry = {
+		icon = generic_construction
+		cost = 75
+		days_re_enable = 180
+		available = { any_owned_state = { OR = { is_core_of = AZR } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = AZR } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_azr_loyalty = 1 }
+			clamp_variable = { var = rus_reg_azr_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.02 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+	rus_reg_azr_invest_infra = {
+		icon = generic_construction
+		cost = 40
+		days_re_enable = 120
+		available = { any_owned_state = { OR = { is_core_of = AZR } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = AZR } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = AZR } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_azr_loyalty = 1 }
+			clamp_variable = { var = rus_reg_azr_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.01 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
 	}
 	rus_reg_alash_camp_1_decision = {
 		icon = generic_political_rally
@@ -247,6 +561,44 @@ rus_autonomies_category = {
 		}
 		ai_will_do = { factor = 1 }
 	}
+	rus_reg_alash_invest_industry = {
+		icon = generic_construction
+		cost = 75
+		days_re_enable = 180
+		available = { any_owned_state = { OR = { is_core_of = KAZ } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = KAZ } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_alash_loyalty = 1 }
+			clamp_variable = { var = rus_reg_alash_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.02 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+	rus_reg_alash_invest_infra = {
+		icon = generic_construction
+		cost = 40
+		days_re_enable = 120
+		available = { any_owned_state = { OR = { is_core_of = KAZ } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = KAZ } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = KAZ } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_alash_loyalty = 1 }
+			clamp_variable = { var = rus_reg_alash_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.01 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
 	rus_reg_turk_camp_1_decision = {
 		icon = generic_political_rally
 		cost = 40
@@ -308,5 +660,43 @@ rus_autonomies_category = {
 			custom_effect_tooltip = rus_reg_concessions_tt
 		}
 		ai_will_do = { factor = 1 }
+	}
+	rus_reg_turk_invest_industry = {
+		icon = generic_construction
+		cost = 75
+		days_re_enable = 180
+		available = { any_owned_state = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_turk_loyalty = 1 }
+			clamp_variable = { var = rus_reg_turk_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.02 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+	rus_reg_turk_invest_infra = {
+		icon = generic_construction
+		cost = 40
+		days_re_enable = 120
+		available = { any_owned_state = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } } }
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_to_variable = { rus_reg_turk_loyalty = 1 }
+			clamp_variable = { var = rus_reg_turk_loyalty max = 5 }
+			set_temp_variable = { rus_inv = 0.01 }
+			rus_investment_start = yes
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
 	}
 }

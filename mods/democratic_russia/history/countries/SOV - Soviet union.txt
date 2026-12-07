@@ -348,8 +348,6 @@ add_ideas = {
 	rus_ministerial_leapfrog
 	rus_corruption
 	rus_restless_borderlands
-	rus_war_debts
-	rus_officer_discontent
 	limited_conscription
 	civilian_economy
 	export_focus
@@ -394,7 +392,6 @@ set_party_name = {
 ### Союз Свободных Народов: РДФР, Монголия и Тува ###
 create_faction_from_template = faction_template_rus_free_peoples
 add_to_faction = MON
-add_to_faction = TAN
 
 ### Лидеры ###
 recruit_character = RUS_alexander_kerensky
@@ -429,3 +426,4 @@ recruit_character = RUS_pyotr_krasnov
 recruit_character = RUS_nikolai_golovin
 recruit_character = RUS_alexander_kolchak
 recruit_character = RUS_alexander_nemitts
+rus_army_setup = yes

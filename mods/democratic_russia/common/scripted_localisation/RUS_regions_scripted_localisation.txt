@@ -39,22 +39,62 @@ defined_text = {
 }
 
 defined_text = {
-	name = RUS_Reg_cau_winner
+	name = RUS_Reg_geo_winner
 	text = {
-		trigger = { check_variable = { rus_reg_cau_winner = 1 } }
-		localization_key = RUS_reg_cau_p1
+		trigger = { check_variable = { rus_reg_geo_winner = 1 } }
+		localization_key = RUS_reg_geo_p1
 	}
 	text = {
-		trigger = { check_variable = { rus_reg_cau_winner = 2 } }
-		localization_key = RUS_reg_cau_p2
+		trigger = { check_variable = { rus_reg_geo_winner = 2 } }
+		localization_key = RUS_reg_geo_p2
 	}
 	text = {
-		trigger = { check_variable = { rus_reg_cau_winner = 4 } }
-		localization_key = RUS_reg_cau_p4
+		trigger = { check_variable = { rus_reg_geo_winner = 3 } }
+		localization_key = RUS_reg_geo_p3
 	}
 	text = {
-		trigger = { check_variable = { rus_reg_cau_winner = 5 } }
-		localization_key = RUS_reg_cau_p5
+		trigger = { check_variable = { rus_reg_geo_winner = 5 } }
+		localization_key = RUS_reg_geo_p5
+	}
+}
+
+defined_text = {
+	name = RUS_Reg_arm_winner
+	text = {
+		trigger = { check_variable = { rus_reg_arm_winner = 1 } }
+		localization_key = RUS_reg_arm_p1
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_arm_winner = 2 } }
+		localization_key = RUS_reg_arm_p2
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_arm_winner = 3 } }
+		localization_key = RUS_reg_arm_p3
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_arm_winner = 5 } }
+		localization_key = RUS_reg_arm_p5
+	}
+}
+
+defined_text = {
+	name = RUS_Reg_azr_winner
+	text = {
+		trigger = { check_variable = { rus_reg_azr_winner = 1 } }
+		localization_key = RUS_reg_azr_p1
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_azr_winner = 2 } }
+		localization_key = RUS_reg_azr_p2
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_azr_winner = 4 } }
+		localization_key = RUS_reg_azr_p4
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_azr_winner = 5 } }
+		localization_key = RUS_reg_azr_p5
 	}
 }
 
@@ -137,18 +177,56 @@ defined_text = {
 }
 
 defined_text = {
-	name = RUS_Reg_cau_campaign
+	name = RUS_Reg_geo_campaign
 	text = {
-		trigger = { has_country_flag = rus_reg_cau_camp_1 }
-		localization_key = RUS_reg_cau_camp1
+		trigger = { has_country_flag = rus_reg_geo_camp_1 }
+		localization_key = RUS_reg_geo_camp1
 	}
 	text = {
-		trigger = { has_country_flag = rus_reg_cau_camp_2 }
-		localization_key = RUS_reg_cau_camp2
+		trigger = { has_country_flag = rus_reg_geo_camp_2 }
+		localization_key = RUS_reg_geo_camp2
 	}
 	text = {
-		trigger = { has_country_flag = rus_reg_cau_camp_4 }
-		localization_key = RUS_reg_cau_camp4
+		trigger = { has_country_flag = rus_reg_geo_camp_3 }
+		localization_key = RUS_reg_geo_camp3
+	}
+	text = {
+		localization_key = RUS_reg_no_campaign
+	}
+}
+
+defined_text = {
+	name = RUS_Reg_arm_campaign
+	text = {
+		trigger = { has_country_flag = rus_reg_arm_camp_1 }
+		localization_key = RUS_reg_arm_camp1
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_arm_camp_2 }
+		localization_key = RUS_reg_arm_camp2
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_arm_camp_3 }
+		localization_key = RUS_reg_arm_camp3
+	}
+	text = {
+		localization_key = RUS_reg_no_campaign
+	}
+}
+
+defined_text = {
+	name = RUS_Reg_azr_campaign
+	text = {
+		trigger = { has_country_flag = rus_reg_azr_camp_1 }
+		localization_key = RUS_reg_azr_camp1
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_azr_camp_2 }
+		localization_key = RUS_reg_azr_camp2
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_azr_camp_4 }
+		localization_key = RUS_reg_azr_camp4
 	}
 	text = {
 		localization_key = RUS_reg_no_campaign

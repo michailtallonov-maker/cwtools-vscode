@@ -13,8 +13,7 @@ country_event = {
 		if = { limit = { NOT = { has_idea = rus_ministerial_leapfrog } } add_to_temp_variable = { rus_solved = 1 } }
 		if = { limit = { NOT = { has_idea = rus_corruption } } add_to_temp_variable = { rus_solved = 1 } }
 		if = { limit = { NOT = { has_idea = rus_restless_borderlands } } add_to_temp_variable = { rus_solved = 1 } }
-		if = { limit = { NOT = { has_idea = rus_war_debts } } add_to_temp_variable = { rus_solved = 1 } }
-		if = { limit = { NOT = { has_idea = rus_officer_discontent } } add_to_temp_variable = { rus_solved = 1 } }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = rus_army_disarray } } } add_to_temp_variable = { rus_solved = 1 } }
 		if = {
 			limit = { has_game_rule = { rule = RUS_reforms option = FAILURE } }
 			country_event = rus_reforms.4
@@ -31,14 +30,14 @@ country_event = {
 				NOT = { has_global_flag = rus_civil_war_happened }
 				NOT = { has_country_flag = rus_denikin_regime }
 				NOT = { has_idea = rus_unfinished_land_reform }
-				check_variable = { rus_solved > 4 }
+				check_variable = { rus_solved > 3 }
 			}
 			country_event = rus_reforms.2
 		}
 		else_if = {
 			limit = {
 				NOT = { has_global_flag = rus_civil_war_happened }
-				check_variable = { rus_solved > 2 }
+				check_variable = { rus_solved > 1 }
 			}
 			country_event = rus_reforms.3
 		}

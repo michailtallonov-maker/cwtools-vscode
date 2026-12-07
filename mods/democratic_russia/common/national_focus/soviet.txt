@@ -585,7 +585,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_economic_program }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			remove_ideas = rus_war_debts
+			rus_settle_war_debts = yes
 			add_ideas = rus_foreign_concessions
 		}
 	}
@@ -651,11 +651,17 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			random_owned_controlled_state = {
-				limit = { free_building_slots = { building = industrial_complex size > 1 include_locked = yes } }
+				limit = { OR = { is_core_of = UKR } free_building_slots = { building = industrial_complex size > 1 include_locked = yes } }
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 			remove_ideas = rus_civil_war_scars
+			custom_effect_tooltip = RUS_loyal_ukr_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_ukr_loyalty = 1 }
+				clamp_variable = { var = rus_reg_ukr_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
 		}
 	}
 
@@ -669,6 +675,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_ideas = rus_baku_oil_fields
+			custom_effect_tooltip = RUS_loyal_azr_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_azr_loyalty = 1 }
+				clamp_variable = { var = rus_reg_azr_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
 		}
 	}
 
@@ -763,41 +775,319 @@ focus_tree = {
 	}
 
 	focus = {
+		id = RUS_federal_development_fund
+		icon = GFX_goal_generic_trade
+		x = 14
+		y = 1
+		cost = 5
+		prerequisite = { focus = RUS_economic_program }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.02
+			custom_effect_tooltip = RUS_federal_development_fund_tt
+		}
+	}
+
+	focus = {
+		id = RUS_turkestan_cotton
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 13
+		y = 2
+		cost = 8
+		prerequisite = { focus = RUS_federal_development_fund }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = RUS_loyal_turk_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_turk_loyalty = 1 }
+				clamp_variable = { var = rus_reg_turk_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_steppe_railway
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 14
+		y = 2
+		cost = 8
+		prerequisite = { focus = RUS_federal_development_fund }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = KAZ } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = KAZ } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = KAZ } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = RUS_loyal_alash_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_alash_loyalty = 1 }
+				clamp_variable = { var = rus_reg_alash_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_caucasus_highway
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 13
+		y = 3
+		cost = 8
+		prerequisite = { focus = RUS_turkestan_cotton }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = GEO } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = ARM } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = GEO } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = RUS_loyal_geo_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_geo_loyalty = 1 }
+				clamp_variable = { var = rus_reg_geo_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
+			custom_effect_tooltip = RUS_loyal_arm_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_arm_loyalty = 1 }
+				clamp_variable = { var = rus_reg_arm_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_belarus_melioration
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 14
+		y = 3
+		cost = 7
+		prerequisite = { focus = RUS_steppe_railway }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = BLR } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { OR = { is_core_of = BLR } infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = RUS_loyal_blr_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_blr_loyalty = 1 }
+				clamp_variable = { var = rus_reg_blr_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_union_economy
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 4
+		cost = 7
+		prerequisite = { focus = RUS_caucasus_highway }
+		prerequisite = { focus = RUS_belarus_melioration }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = RUS_loyal_ukr_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_ukr_loyalty = 1 }
+				clamp_variable = { var = rus_reg_ukr_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
+			custom_effect_tooltip = RUS_loyal_blr_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_blr_loyalty = 1 }
+				clamp_variable = { var = rus_reg_blr_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
+			custom_effect_tooltip = RUS_loyal_geo_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_geo_loyalty = 1 }
+				clamp_variable = { var = rus_reg_geo_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
+			custom_effect_tooltip = RUS_loyal_arm_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_arm_loyalty = 1 }
+				clamp_variable = { var = rus_reg_arm_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
+			custom_effect_tooltip = RUS_loyal_azr_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_azr_loyalty = 1 }
+				clamp_variable = { var = rus_reg_azr_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
+			custom_effect_tooltip = RUS_loyal_alash_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_alash_loyalty = 1 }
+				clamp_variable = { var = rus_reg_alash_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
+			custom_effect_tooltip = RUS_loyal_turk_tt
+			hidden_effect = {
+				add_to_variable = { rus_reg_turk_loyalty = 1 }
+				clamp_variable = { var = rus_reg_turk_loyalty max = 5 }
+				rus_autonomy_info_update = yes
+			}
+			add_stability = 0.05
+			remove_ideas = rus_restless_borderlands
+		}
+	}
+
+	focus = {
 		id = RUS_economic_miracle
 		icon = GFX_goal_generic_production2
-		x = 18
-		y = 5
+		x = 17
+		y = 6
 		cost = 12
 		prerequisite = { focus = RUS_development_plan }
 		prerequisite = { focus = RUS_scientific_institutes }
+		prerequisite = { focus = RUS_siberian_resources }
+		prerequisite = { focus = RUS_union_economy }
+		available = {
+			NOT = { has_idea = rus_corruption }
+			NOT = { has_idea = rus_unfinished_land_reform }
+			NOT = { has_idea = rus_civil_war_scars }
+			has_country_flag = rus_war_debts_settled
+		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_ideas = rus_economic_miracle_idea
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 2 include_locked = yes } }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 2 include_locked = yes } }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_research_slot = 1
+			add_stability = 0.05
 		}
 	}
 
 	focus = {
 		id = RUS_army_reform
 		icon = GFX_goal_generic_army_doctrines
-		x = 28
+		x = 26
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
+			rus_ad_step_RUS_army_reform = yes
 			army_experience = 25
 			add_political_power = 25
 		}
 	}
 
 	focus = {
-		id = RUS_general_staff
+		id = RUS_general_staff_academy
 		icon = GFX_goal_generic_army_doctrines
-		x = 25
+		x = 24
 		y = 1
 		cost = 7
 		prerequisite = { focus = RUS_army_reform }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
+			rus_ad_step_RUS_general_staff_academy = yes
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = RUS_rearmament
+		icon = GFX_goal_generic_small_arms
+		x = 26
+		y = 1
+		cost = 8
+		prerequisite = { focus = RUS_army_reform }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			rus_ad_step_RUS_rearmament = yes
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 4000 producer = ROOT }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = ROOT }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = ROOT }
+		}
+	}
+
+	focus = {
+		id = RUS_federal_army
+		icon = GFX_goal_generic_national_unity
+		x = 28
+		y = 1
+		cost = 8
+		prerequisite = { focus = RUS_army_reform }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			rus_ad_step_RUS_federal_army = yes
+			add_manpower = 50000
+			add_stability = -0.02
+		}
+	}
+
+	focus = {
+		id = RUS_general_staff
+		icon = GFX_goal_generic_army_doctrines
+		x = 24
+		y = 2
+		cost = 7
+		prerequisite = { focus = RUS_general_staff_academy }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			rus_ad_step_RUS_general_staff = yes
 			add_ideas = rus_general_staff_idea
 		}
 	}
@@ -805,58 +1095,14 @@ focus_tree = {
 	focus = {
 		id = RUS_new_rifles
 		icon = GFX_goal_generic_small_arms
-		x = 28
-		y = 1
+		x = 26
+		y = 2
 		cost = 7
-		prerequisite = { focus = RUS_army_reform }
+		prerequisite = { focus = RUS_rearmament }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_tech_bonus = { name = RUS_new_rifles bonus = 0.5 uses = 2 category = infantry_weapons }
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = ROOT }
-		}
-	}
-
-	focus = {
-		id = RUS_air_force
-		icon = GFX_goal_generic_air_fighter
-		x = 31
-		y = 1
-		cost = 7
-		prerequisite = { focus = RUS_army_reform }
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		completion_reward = {
-			air_experience = 25
-			random_owned_controlled_state = {
-				limit = { is_capital = yes }
-				add_building_construction = { type = air_base level = 2 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = RUS_cossack_hosts
-		icon = GFX_goal_generic_army_doctrines
-		x = 24
-		y = 2
-		cost = 5
-		prerequisite = { focus = RUS_general_staff }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_manpower = 60000
-			army_experience = 15
-		}
-	}
-
-	focus = {
-		id = RUS_artillery_school
-		icon = GFX_goal_generic_army_artillery
-		x = 26
-		y = 2
-		cost = 7
-		prerequisite = { focus = RUS_general_staff }
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = { name = RUS_artillery_school bonus = 0.5 uses = 2 category = artillery }
 		}
 	}
 
@@ -866,50 +1112,68 @@ focus_tree = {
 		x = 28
 		y = 2
 		cost = 8
-		prerequisite = { focus = RUS_new_rifles }
+		prerequisite = { focus = RUS_federal_army }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
+			rus_ad_step_RUS_motorization = yes
 			add_tech_bonus = { name = RUS_motorization bonus = 0.5 uses = 2 category = motorized_equipment }
 		}
 	}
 
 	focus = {
-		id = RUS_fighter_program
-		icon = GFX_goal_generic_air_fighter
-		x = 30
-		y = 2
+		id = RUS_officer_corps
+		icon = GFX_goal_generic_special_forces
+		x = 24
+		y = 3
 		cost = 7
-		prerequisite = { focus = RUS_air_force }
-		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = RUS_general_staff }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			add_tech_bonus = { name = RUS_fighter_program bonus = 0.5 uses = 2 category = cat_light_fighter }
+			rus_ad_step_RUS_officer_corps = yes
+			army_experience = 50
+			add_war_support = 0.05
 		}
 	}
 
 	focus = {
-		id = RUS_sikorsky_bombers
-		icon = GFX_goal_generic_air_bomber
-		x = 32
-		y = 2
-		cost = 8
-		prerequisite = { focus = RUS_air_force }
-		search_filters = { FOCUS_FILTER_AIR_XP }
+		id = RUS_artillery_school
+		icon = GFX_goal_generic_army_artillery
+		x = 26
+		y = 3
+		cost = 7
+		prerequisite = { focus = RUS_new_rifles }
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_tech_bonus = { name = RUS_sikorsky_bombers bonus = 0.5 uses = 2 category = cat_heavy_bomber }
-			air_experience = 15
+			rus_ad_step_RUS_artillery_school = yes
+			add_tech_bonus = { name = RUS_artillery_school bonus = 0.5 uses = 2 category = artillery }
+		}
+	}
+
+	focus = {
+		id = RUS_supply_service
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 28
+		y = 3
+		cost = 7
+		prerequisite = { focus = RUS_motorization }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			rus_ad_step_RUS_supply_service = yes
+			add_tech_bonus = { name = RUS_supply_service bonus = 0.5 uses = 1 category = support_tech }
 		}
 	}
 
 	focus = {
 		id = RUS_land_doctrine
 		icon = GFX_goal_generic_army_doctrines
-		x = 25
-		y = 3
+		x = 24
+		y = 4
 		cost = 10
-		prerequisite = { focus = RUS_cossack_hosts }
+		prerequisite = { focus = RUS_officer_corps }
 		prerequisite = { focus = RUS_artillery_school }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
+			rus_ad_step_RUS_land_doctrine = yes
 			add_tech_bonus = { name = RUS_land_doctrine bonus = 0.5 uses = 2 category = land_doctrine }
 			army_experience = 25
 		}
@@ -918,9 +1182,10 @@ focus_tree = {
 	focus = {
 		id = RUS_armored_corps
 		icon = GFX_goal_generic_army_tanks
-		x = 28
-		y = 3
+		x = 26
+		y = 4
 		cost = 10
+		prerequisite = { focus = RUS_artillery_school }
 		prerequisite = { focus = RUS_motorization }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
@@ -929,48 +1194,43 @@ focus_tree = {
 	}
 
 	focus = {
-		id = RUS_aviation_industry
-		icon = GFX_goal_generic_air_bomber
-		x = 31
-		y = 3
-		cost = 10
-		prerequisite = { focus = RUS_fighter_program }
-		prerequisite = { focus = RUS_sikorsky_bombers }
-		search_filters = { FOCUS_FILTER_AIR_XP }
+		id = RUS_training_camps
+		icon = GFX_goal_generic_army_doctrines
+		x = 28
+		y = 4
+		cost = 7
+		prerequisite = { focus = RUS_supply_service }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			random_owned_controlled_state = {
-				limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-			}
-			air_experience = 25
+			rus_ad_step_RUS_training_camps = yes
+			army_experience = 25
 		}
 	}
 
 	focus = {
-		id = RUS_officer_corps
-		icon = GFX_goal_generic_special_forces
-		x = 25
-		y = 4
-		cost = 7
+		id = RUS_cossack_hosts
+		icon = GFX_goal_generic_army_doctrines
+		x = 24
+		y = 5
+		cost = 5
 		prerequisite = { focus = RUS_land_doctrine }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			remove_ideas = rus_officer_discontent
-			army_experience = 50
-			add_war_support = 0.05
+			add_manpower = 60000
+			army_experience = 15
 		}
 	}
 
 	focus = {
 		id = RUS_mechanized_army
 		icon = GFX_goal_generic_army_motorized
-		x = 28
-		y = 4
+		x = 26
+		y = 5
 		cost = 10
 		prerequisite = { focus = RUS_armored_corps }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
+			rus_ad_step_RUS_mechanized_army = yes
 			random_owned_controlled_state = {
 				limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
 				add_extra_state_shared_building_slots = 2
@@ -983,14 +1243,117 @@ focus_tree = {
 	focus = {
 		id = RUS_army_of_the_republic
 		icon = GFX_goal_generic_army_doctrines
-		x = 27
-		y = 5
-		cost = 12
-		prerequisite = { focus = RUS_officer_corps }
+		x = 26
+		y = 6
+		cost = 10
+		prerequisite = { focus = RUS_land_doctrine }
 		prerequisite = { focus = RUS_mechanized_army }
+		prerequisite = { focus = RUS_training_camps }
+		available = {
+			has_country_flag = rus_war_debts_settled
+		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
+			rus_army_disarray_clear = yes
 			add_ideas = rus_army_of_the_republic
+			army_experience = 50
+		}
+	}
+
+	focus = {
+		id = RUS_air_force
+		icon = GFX_goal_generic_air_fighter
+		x = 31
+		y = 1
+		cost = 7
+		prerequisite = { focus = RUS_army_reform }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			rus_ad_step_RUS_air_force = yes
+			air_experience = 25
+			random_owned_controlled_state = {
+				limit = { is_capital = yes }
+				add_building_construction = { type = air_base level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_fighter_program
+		icon = GFX_goal_generic_air_fighter
+		x = 30
+		y = 2
+		cost = 7
+		prerequisite = { focus = RUS_air_force }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			rus_ad_step_RUS_fighter_program = yes
+			add_tech_bonus = { name = RUS_fighter_program bonus = 0.5 uses = 2 category = light_fighter }
+		}
+	}
+
+	focus = {
+		id = RUS_sikorsky_bombers
+		icon = GFX_goal_generic_air_bomber
+		x = 32
+		y = 2
+		cost = 8
+		prerequisite = { focus = RUS_air_force }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			rus_ad_step_RUS_sikorsky_bombers = yes
+			add_tech_bonus = { name = RUS_sikorsky_bombers bonus = 0.5 uses = 2 category = cat_strategic_bomber }
+			air_experience = 15
+		}
+	}
+
+	focus = {
+		id = RUS_air_modernization
+		icon = GFX_goal_generic_air_production
+		x = 31
+		y = 3
+		cost = 8
+		prerequisite = { focus = RUS_fighter_program }
+		prerequisite = { focus = RUS_sikorsky_bombers }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			rus_ad_step_RUS_air_modernization = yes
+			air_experience = 25
+			add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 100 producer = ROOT }
+		}
+	}
+
+	focus = {
+		id = RUS_aviation_industry
+		icon = GFX_goal_generic_air_bomber
+		x = 31
+		y = 4
+		cost = 10
+		prerequisite = { focus = RUS_air_modernization }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			air_experience = 25
+			add_tech_bonus = { name = RUS_aviation_industry bonus = 0.5 uses = 2 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = RUS_air_force_of_the_republic
+		icon = GFX_goal_generic_air_fighter
+		x = 31
+		y = 5
+		cost = 10
+		prerequisite = { focus = RUS_aviation_industry }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			rus_air_obsolete_clear = yes
+			add_ideas = rus_air_force_of_the_republic
+			air_experience = 50
 		}
 	}
 

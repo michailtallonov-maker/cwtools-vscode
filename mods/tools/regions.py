@@ -2,24 +2,12 @@
 import sys, re
 M = sys.argv[1]
 SE = f"{M}/common/scripted_effects/RUS_scripted_effects.txt"
-PARTIES = {1:"kadets", 2:"esers", 3:"agrarians", 4:"patriots", 5:"nationals"}
-NAT_DUMA, NAT_GOS = 346, 122
-
-# id: (название, мест в Думе, мест в Госсовете, теги для восстаний, стартовый победитель, лидер-флейвор,
-#      {номер: (партия, базовый вес)})
-REG = {
- "ukr": ("Украинская автономия", 45, 10, ["UKR"], 2, "Михаил Грушевский",
-   {1:("Украинские социалисты-федералисты",20), 2:("Украинская партия социалистов-революционеров",40), 3:("Украинская демократическая хлеборобская партия",20), 5:("Самостийники",20)}),
- "blr": ("Белорусская автономия", 12, 4, ["BLR"], 2, "Антон Луцкевич",
-   {1:("Краевцы",15), 2:("Белорусская социалистическая громада",45), 3:("Белорусская христианская демократия",20), 5:("Белорусская народная партия",20)}),
- "cau": ("Закавказская автономия", 22, 6, ["GEO","ARM","AZR"], 2, "Ной Жордания",
-   {1:("Мусават",25), 2:("Грузинские социал-демократы",40), 4:("Горский союз",10), 5:("Дашнакцутюн и сепаратисты",25)}),
- "alash": ("Алаш-Орда", 10, 3, ["KAZ"], 1, "Алихан Букейханов",
-   {1:("Партия «Алаш»",50), 2:("«Уш-жуз»",20), 3:("Аульные хозяева",15), 5:("Сторонники независимости",15)}),
- "turk": ("Туркестанская автономия", 15, 5, ["UZB"], 1, "Мустафа Шокай",
-   {1:("«Шура-и-Исламия»",35), 2:("Туркестанские социалисты",15), 4:("«Шура-и-Улема»",30), 5:("Басмачи и сепаратисты",20)}),
-}
-assert sum(r[1] for r in REG.values()) == 450-NAT_DUMA and sum(r[2] for r in REG.values()) == 150-NAT_GOS
+import os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import autonomies as _A
+PARTIES, NAT_DUMA, NAT_GOS = _A.PARTIES, _A.NAT_DUMA, _A.NAT_GOS
+# id: (название, мест в Думе, мест в Госсовете, теги, стартовый победитель, лидер победителя, {номер: (партия, вес)})
+REG = {r: (v[0], v[1], v[2], v[3], v[4], v[6][v[4]][2], {n: (pp[0], pp[1]) for n, pp in v[6].items()}) for r, v in _A.REG.items()}
 L = {}
 NPN = {"kadets":"Кадеты","esers":"правые эсеры","agrarians":"Аграрная партия","patriots":"ВПС","nationals":"национальные фракции"}
 
@@ -119,6 +107,7 @@ for r,(n,d,g,tags,w,lead,ps) in REG.items():
             el += f"\t\t\tmodifier = {{ factor = 0.6 has_idea = rus_federal_state }}\n"
             el += f"\t\t\tmodifier = {{ factor = 0.4 has_country_flag = rus_reg_{r}_concessions }}\n"
             el += f"\t\t\tmodifier = {{ factor = 1.5 has_country_flag = rus_reg_{r}_separatist }}\n"
+            el += "".join(f"\t\t\tmodifier = {{ factor = 0.85 check_variable = {{ rus_reg_{r}_loyalty > {k} }} }}\n" for k in range(_A.LOYALTY_MAX))
             el += "\t\t\tmodifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }\n"
             el += "\t\t\tmodifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }\n"
         el += f"\t\t\tset_variable = {{ rus_reg_{r}_winner = {num} }}\n\t\t}}\n"
@@ -258,6 +247,49 @@ for r,(n,d_,g,tags,w,lead,ps) in REG.items():
 		}}
 		ai_will_do = {{ factor = 1 }}
 	}}""")
+    core = _A.core_or(r)
+    dec.append(f"""	rus_reg_{r}_invest_industry = {{
+		icon = generic_construction
+		cost = 75
+		days_re_enable = 180
+		available = {{ any_owned_state = {{ {core} }} }}
+		complete_effect = {{
+			random_owned_controlled_state = {{
+				limit = {{ {core} free_building_slots = {{ building = industrial_complex size > 0 include_locked = yes }} }}
+				add_building_construction = {{ type = industrial_complex level = 1 instant_build = yes }}
+			}}
+			add_to_variable = {{ rus_reg_{r}_loyalty = 1 }}
+			clamp_variable = {{ var = rus_reg_{r}_loyalty max = {_A.LOYALTY_MAX} }}
+			set_temp_variable = {{ rus_inv = 0.02 }}
+			rus_investment_start = yes
+		}}
+		ai_will_do = {{ factor = 1 modifier = {{ factor = 0 has_war = yes }} }}
+	}}
+	rus_reg_{r}_invest_infra = {{
+		icon = generic_construction
+		cost = 40
+		days_re_enable = 120
+		available = {{ any_owned_state = {{ {core} }} }}
+		complete_effect = {{
+			random_owned_controlled_state = {{
+				limit = {{ {core} infrastructure < 5 }}
+				add_building_construction = {{ type = infrastructure level = 1 instant_build = yes }}
+			}}
+			random_owned_controlled_state = {{
+				limit = {{ {core} infrastructure < 5 }}
+				add_building_construction = {{ type = infrastructure level = 1 instant_build = yes }}
+			}}
+			add_to_variable = {{ rus_reg_{r}_loyalty = 1 }}
+			clamp_variable = {{ var = rus_reg_{r}_loyalty max = {_A.LOYALTY_MAX} }}
+			set_temp_variable = {{ rus_inv = 0.01 }}
+			rus_investment_start = yes
+		}}
+		ai_will_do = {{ factor = 1 modifier = {{ factor = 0 has_war = yes }} }}
+	}}""")
+    L[f"rus_reg_{r}_invest_industry"] = f"Промышленные инвестиции: {n}"
+    L[f"rus_reg_{r}_invest_industry_desc"] = "Федеральные деньги на новый завод в автономии. Лояльность автономии растёт, сепаратисты слабеют, но полгода инвестиции съедают §Y2%§! потребительских товаров."
+    L[f"rus_reg_{r}_invest_infra"] = f"Дороги и связь: {n}"
+    L[f"rus_reg_{r}_invest_infra_desc"] = "Строим дороги, телеграф и мосты в автономии. Лояльность растёт, но полгода стройки съедают §Y1%§! потребительских товаров."
     L[f"rus_reg_{r}_concessions_decision"] = f"Уступки автономии: {n}"
     L[f"rus_reg_{r}_concessions_decision_desc"] = "Языковые и бюджетные уступки ослабят сепаратистов на ближайших выборах."
 dec.append("}\n")
@@ -267,14 +299,14 @@ L["rus_reg_concessions_tt"] = "На ближайших выборах в авт�
 
 lines = []
 for r,(n,d,g,tags,w,lead,ps) in REG.items():
-    lines.append(f" §Y{n}§! ({d} мест в Думе, {g} в Госсовете): [RUS_Reg_{r}_winner]")
+    lines.append(f" §Y{n}§! ({d} мест в Думе, {g} в Госсовете): [RUS_Reg_{r}_winner]\\n    сепаратисты: §R[?global.rus_reg_{r}_p5|0]%§! ([RUS_RegS_{r}_sep]), лояльность: [?rus_reg_{r}_loyalty|0]/{_A.LOYALTY_MAX}")
 clines = [f" {REG[r][0]}: [RUS_Reg_{r}_campaign]" for r in REG]
 L["rus_autonomies_category"] = "Национальные автономии"
 L["rus_autonomies_category_desc"] = ("Автономии избирают свои парламенты одновременно с общероссийскими выборами. Партия-победитель в автономии получает её квоту мест в §YДуме§! и §YГосударственном Совете§!: эти места достаются её общероссийскому союзнику. Если побеждают сепаратисты, места уходят §Rнациональным фракциям§! в оппозиции, а риск восстаний растёт.\\n\\n"
-  + "\\n".join(lines) + "\\n\\n§RНациональные фракции§!: Дума [?rus_duma_nationals|0], Госсовет [?rus_gos_nationals|0]\\n\\n§YПредвыборная кампания§! ([RUS_CampaignSeason]):\\n" + "\\n".join(clines))
+  + "\\n".join(lines) + "\\n\\nЛояльность автономии растёт от инвестиций и уступок и ослабляет сепаратистов (каждый уровень −15%).\\n\\n§RНациональные фракции§!: Дума [?rus_duma_nationals|0], Госсовет [?rus_gos_nationals|0]\\n\\n§YПредвыборная кампания§! ([RUS_CampaignSeason]):\\n" + "\\n".join(clines))
 L["rus_regions.2.t"] = "Выборы в автономиях"
 L["rus_regions.2.d"] = ("Национальные автономии избрали свои парламенты. Их депутаты займут региональные квоты в Думе и Государственном Совете.\\n\\n"
-  + "\\n".join(lines) + "\\n\\nВ Киеве лидер автономистов §H"+REG['ukr'][5]+"§!, в Тифлисе §H"+REG['cau'][5]+"§!, в Семипалатинске §H"+REG['alash'][5]+"§!, в Коканде §H"+REG['turk'][5]+"§!, в Минске §H"+REG['blr'][5]+"§! поздравили сторонников с итогами голосования.")
+  + "\\n".join(lines) + "\\n\\nВ Киеве, Минске, Тифлисе, Эривани, Баку, Семипалатинске и Коканде победители поздравили сторонников с итогами голосования.")
 L["rus_regions.2.a"] = "Теперь — общероссийские итоги."
 for lang in ("russian","english"):
     with open(f"{M}/localisation/{lang}/rus_regions_l_{lang}.yml","w",encoding="utf-8-sig") as f:

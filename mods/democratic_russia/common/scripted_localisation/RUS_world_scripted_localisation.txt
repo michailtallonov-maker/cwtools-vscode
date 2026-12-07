@@ -493,85 +493,85 @@ defined_text = {
 }
 
 defined_text = {
-	name = RUS_RegS_cau_winner
+	name = RUS_RegS_geo_winner
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_winner = 1 } }
-		localization_key = RUS_regs_cau_winner1
+		trigger = { check_variable = { global.rus_reg_geo_winner = 1 } }
+		localization_key = RUS_regs_geo_winner1
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_winner = 2 } }
-		localization_key = RUS_regs_cau_winner2
+		trigger = { check_variable = { global.rus_reg_geo_winner = 2 } }
+		localization_key = RUS_regs_geo_winner2
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_winner = 4 } }
-		localization_key = RUS_regs_cau_winner4
+		trigger = { check_variable = { global.rus_reg_geo_winner = 3 } }
+		localization_key = RUS_regs_geo_winner3
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_winner = 5 } }
-		localization_key = RUS_regs_cau_winner5
-	}
-}
-
-defined_text = {
-	name = RUS_RegS_cau_leader
-	text = {
-		trigger = { check_variable = { global.rus_reg_cau_winner = 1 } }
-		localization_key = RUS_regs_cau_leader1
-	}
-	text = {
-		trigger = { check_variable = { global.rus_reg_cau_winner = 2 } }
-		localization_key = RUS_regs_cau_leader2
-	}
-	text = {
-		trigger = { check_variable = { global.rus_reg_cau_winner = 4 } }
-		localization_key = RUS_regs_cau_leader4
-	}
-	text = {
-		trigger = { check_variable = { global.rus_reg_cau_winner = 5 } }
-		localization_key = RUS_regs_cau_leader5
+		trigger = { check_variable = { global.rus_reg_geo_winner = 5 } }
+		localization_key = RUS_regs_geo_winner5
 	}
 }
 
 defined_text = {
-	name = RUS_RegS_cau_bar1
+	name = RUS_RegS_geo_leader
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p1 > 94 } }
+		trigger = { check_variable = { global.rus_reg_geo_winner = 1 } }
+		localization_key = RUS_regs_geo_leader1
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_geo_winner = 2 } }
+		localization_key = RUS_regs_geo_leader2
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_geo_winner = 3 } }
+		localization_key = RUS_regs_geo_leader3
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_geo_winner = 5 } }
+		localization_key = RUS_regs_geo_leader5
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_geo_bar1
+	text = {
+		trigger = { check_variable = { global.rus_reg_geo_p1 > 94 } }
 		localization_key = RUS_bar_g10
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p1 > 84 } }
+		trigger = { check_variable = { global.rus_reg_geo_p1 > 84 } }
 		localization_key = RUS_bar_g9
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p1 > 74 } }
+		trigger = { check_variable = { global.rus_reg_geo_p1 > 74 } }
 		localization_key = RUS_bar_g8
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p1 > 64 } }
+		trigger = { check_variable = { global.rus_reg_geo_p1 > 64 } }
 		localization_key = RUS_bar_g7
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p1 > 54 } }
+		trigger = { check_variable = { global.rus_reg_geo_p1 > 54 } }
 		localization_key = RUS_bar_g6
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p1 > 44 } }
+		trigger = { check_variable = { global.rus_reg_geo_p1 > 44 } }
 		localization_key = RUS_bar_g5
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p1 > 34 } }
+		trigger = { check_variable = { global.rus_reg_geo_p1 > 34 } }
 		localization_key = RUS_bar_g4
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p1 > 24 } }
+		trigger = { check_variable = { global.rus_reg_geo_p1 > 24 } }
 		localization_key = RUS_bar_g3
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p1 > 14 } }
+		trigger = { check_variable = { global.rus_reg_geo_p1 > 14 } }
 		localization_key = RUS_bar_g2
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p1 > 4 } }
+		trigger = { check_variable = { global.rus_reg_geo_p1 > 4 } }
 		localization_key = RUS_bar_g1
 	}
 	text = {
@@ -580,45 +580,45 @@ defined_text = {
 }
 
 defined_text = {
-	name = RUS_RegS_cau_bar2
+	name = RUS_RegS_geo_bar2
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p2 > 94 } }
+		trigger = { check_variable = { global.rus_reg_geo_p2 > 94 } }
 		localization_key = RUS_bar_g10
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p2 > 84 } }
+		trigger = { check_variable = { global.rus_reg_geo_p2 > 84 } }
 		localization_key = RUS_bar_g9
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p2 > 74 } }
+		trigger = { check_variable = { global.rus_reg_geo_p2 > 74 } }
 		localization_key = RUS_bar_g8
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p2 > 64 } }
+		trigger = { check_variable = { global.rus_reg_geo_p2 > 64 } }
 		localization_key = RUS_bar_g7
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p2 > 54 } }
+		trigger = { check_variable = { global.rus_reg_geo_p2 > 54 } }
 		localization_key = RUS_bar_g6
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p2 > 44 } }
+		trigger = { check_variable = { global.rus_reg_geo_p2 > 44 } }
 		localization_key = RUS_bar_g5
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p2 > 34 } }
+		trigger = { check_variable = { global.rus_reg_geo_p2 > 34 } }
 		localization_key = RUS_bar_g4
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p2 > 24 } }
+		trigger = { check_variable = { global.rus_reg_geo_p2 > 24 } }
 		localization_key = RUS_bar_g3
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p2 > 14 } }
+		trigger = { check_variable = { global.rus_reg_geo_p2 > 14 } }
 		localization_key = RUS_bar_g2
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p2 > 4 } }
+		trigger = { check_variable = { global.rus_reg_geo_p2 > 4 } }
 		localization_key = RUS_bar_g1
 	}
 	text = {
@@ -627,45 +627,45 @@ defined_text = {
 }
 
 defined_text = {
-	name = RUS_RegS_cau_bar4
+	name = RUS_RegS_geo_bar3
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p4 > 94 } }
+		trigger = { check_variable = { global.rus_reg_geo_p3 > 94 } }
 		localization_key = RUS_bar_g10
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p4 > 84 } }
+		trigger = { check_variable = { global.rus_reg_geo_p3 > 84 } }
 		localization_key = RUS_bar_g9
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p4 > 74 } }
+		trigger = { check_variable = { global.rus_reg_geo_p3 > 74 } }
 		localization_key = RUS_bar_g8
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p4 > 64 } }
+		trigger = { check_variable = { global.rus_reg_geo_p3 > 64 } }
 		localization_key = RUS_bar_g7
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p4 > 54 } }
+		trigger = { check_variable = { global.rus_reg_geo_p3 > 54 } }
 		localization_key = RUS_bar_g6
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p4 > 44 } }
+		trigger = { check_variable = { global.rus_reg_geo_p3 > 44 } }
 		localization_key = RUS_bar_g5
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p4 > 34 } }
+		trigger = { check_variable = { global.rus_reg_geo_p3 > 34 } }
 		localization_key = RUS_bar_g4
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p4 > 24 } }
+		trigger = { check_variable = { global.rus_reg_geo_p3 > 24 } }
 		localization_key = RUS_bar_g3
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p4 > 14 } }
+		trigger = { check_variable = { global.rus_reg_geo_p3 > 14 } }
 		localization_key = RUS_bar_g2
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p4 > 4 } }
+		trigger = { check_variable = { global.rus_reg_geo_p3 > 4 } }
 		localization_key = RUS_bar_g1
 	}
 	text = {
@@ -674,45 +674,45 @@ defined_text = {
 }
 
 defined_text = {
-	name = RUS_RegS_cau_bar5
+	name = RUS_RegS_geo_bar5
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p5 > 94 } }
+		trigger = { check_variable = { global.rus_reg_geo_p5 > 94 } }
 		localization_key = RUS_bar_r10
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p5 > 84 } }
+		trigger = { check_variable = { global.rus_reg_geo_p5 > 84 } }
 		localization_key = RUS_bar_r9
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p5 > 74 } }
+		trigger = { check_variable = { global.rus_reg_geo_p5 > 74 } }
 		localization_key = RUS_bar_r8
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p5 > 64 } }
+		trigger = { check_variable = { global.rus_reg_geo_p5 > 64 } }
 		localization_key = RUS_bar_r7
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p5 > 54 } }
+		trigger = { check_variable = { global.rus_reg_geo_p5 > 54 } }
 		localization_key = RUS_bar_r6
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p5 > 44 } }
+		trigger = { check_variable = { global.rus_reg_geo_p5 > 44 } }
 		localization_key = RUS_bar_r5
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p5 > 34 } }
+		trigger = { check_variable = { global.rus_reg_geo_p5 > 34 } }
 		localization_key = RUS_bar_r4
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p5 > 24 } }
+		trigger = { check_variable = { global.rus_reg_geo_p5 > 24 } }
 		localization_key = RUS_bar_r3
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p5 > 14 } }
+		trigger = { check_variable = { global.rus_reg_geo_p5 > 14 } }
 		localization_key = RUS_bar_r2
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p5 > 4 } }
+		trigger = { check_variable = { global.rus_reg_geo_p5 > 4 } }
 		localization_key = RUS_bar_r1
 	}
 	text = {
@@ -721,17 +721,511 @@ defined_text = {
 }
 
 defined_text = {
-	name = RUS_RegS_cau_sep
+	name = RUS_RegS_geo_sep
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p5 > 44 } }
+		trigger = { check_variable = { global.rus_reg_geo_p5 > 44 } }
 		localization_key = RUS_sep_crit
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p5 > 29 } }
+		trigger = { check_variable = { global.rus_reg_geo_p5 > 29 } }
 		localization_key = RUS_sep_high
 	}
 	text = {
-		trigger = { check_variable = { global.rus_reg_cau_p5 > 14 } }
+		trigger = { check_variable = { global.rus_reg_geo_p5 > 14 } }
+		localization_key = RUS_sep_mid
+	}
+	text = {
+		localization_key = RUS_sep_low
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_arm_winner
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_winner = 1 } }
+		localization_key = RUS_regs_arm_winner1
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_winner = 2 } }
+		localization_key = RUS_regs_arm_winner2
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_winner = 3 } }
+		localization_key = RUS_regs_arm_winner3
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_winner = 5 } }
+		localization_key = RUS_regs_arm_winner5
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_arm_leader
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_winner = 1 } }
+		localization_key = RUS_regs_arm_leader1
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_winner = 2 } }
+		localization_key = RUS_regs_arm_leader2
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_winner = 3 } }
+		localization_key = RUS_regs_arm_leader3
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_winner = 5 } }
+		localization_key = RUS_regs_arm_leader5
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_arm_bar1
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p1 > 94 } }
+		localization_key = RUS_bar_g10
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p1 > 84 } }
+		localization_key = RUS_bar_g9
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p1 > 74 } }
+		localization_key = RUS_bar_g8
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p1 > 64 } }
+		localization_key = RUS_bar_g7
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p1 > 54 } }
+		localization_key = RUS_bar_g6
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p1 > 44 } }
+		localization_key = RUS_bar_g5
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p1 > 34 } }
+		localization_key = RUS_bar_g4
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p1 > 24 } }
+		localization_key = RUS_bar_g3
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p1 > 14 } }
+		localization_key = RUS_bar_g2
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p1 > 4 } }
+		localization_key = RUS_bar_g1
+	}
+	text = {
+		localization_key = RUS_bar_g0
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_arm_bar2
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p2 > 94 } }
+		localization_key = RUS_bar_g10
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p2 > 84 } }
+		localization_key = RUS_bar_g9
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p2 > 74 } }
+		localization_key = RUS_bar_g8
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p2 > 64 } }
+		localization_key = RUS_bar_g7
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p2 > 54 } }
+		localization_key = RUS_bar_g6
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p2 > 44 } }
+		localization_key = RUS_bar_g5
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p2 > 34 } }
+		localization_key = RUS_bar_g4
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p2 > 24 } }
+		localization_key = RUS_bar_g3
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p2 > 14 } }
+		localization_key = RUS_bar_g2
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p2 > 4 } }
+		localization_key = RUS_bar_g1
+	}
+	text = {
+		localization_key = RUS_bar_g0
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_arm_bar3
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p3 > 94 } }
+		localization_key = RUS_bar_g10
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p3 > 84 } }
+		localization_key = RUS_bar_g9
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p3 > 74 } }
+		localization_key = RUS_bar_g8
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p3 > 64 } }
+		localization_key = RUS_bar_g7
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p3 > 54 } }
+		localization_key = RUS_bar_g6
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p3 > 44 } }
+		localization_key = RUS_bar_g5
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p3 > 34 } }
+		localization_key = RUS_bar_g4
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p3 > 24 } }
+		localization_key = RUS_bar_g3
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p3 > 14 } }
+		localization_key = RUS_bar_g2
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p3 > 4 } }
+		localization_key = RUS_bar_g1
+	}
+	text = {
+		localization_key = RUS_bar_g0
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_arm_bar5
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p5 > 94 } }
+		localization_key = RUS_bar_r10
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p5 > 84 } }
+		localization_key = RUS_bar_r9
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p5 > 74 } }
+		localization_key = RUS_bar_r8
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p5 > 64 } }
+		localization_key = RUS_bar_r7
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p5 > 54 } }
+		localization_key = RUS_bar_r6
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p5 > 44 } }
+		localization_key = RUS_bar_r5
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p5 > 34 } }
+		localization_key = RUS_bar_r4
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p5 > 24 } }
+		localization_key = RUS_bar_r3
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p5 > 14 } }
+		localization_key = RUS_bar_r2
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p5 > 4 } }
+		localization_key = RUS_bar_r1
+	}
+	text = {
+		localization_key = RUS_bar_r0
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_arm_sep
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p5 > 44 } }
+		localization_key = RUS_sep_crit
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p5 > 29 } }
+		localization_key = RUS_sep_high
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_arm_p5 > 14 } }
+		localization_key = RUS_sep_mid
+	}
+	text = {
+		localization_key = RUS_sep_low
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_azr_winner
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_winner = 1 } }
+		localization_key = RUS_regs_azr_winner1
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_winner = 2 } }
+		localization_key = RUS_regs_azr_winner2
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_winner = 4 } }
+		localization_key = RUS_regs_azr_winner4
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_winner = 5 } }
+		localization_key = RUS_regs_azr_winner5
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_azr_leader
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_winner = 1 } }
+		localization_key = RUS_regs_azr_leader1
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_winner = 2 } }
+		localization_key = RUS_regs_azr_leader2
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_winner = 4 } }
+		localization_key = RUS_regs_azr_leader4
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_winner = 5 } }
+		localization_key = RUS_regs_azr_leader5
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_azr_bar1
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p1 > 94 } }
+		localization_key = RUS_bar_g10
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p1 > 84 } }
+		localization_key = RUS_bar_g9
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p1 > 74 } }
+		localization_key = RUS_bar_g8
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p1 > 64 } }
+		localization_key = RUS_bar_g7
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p1 > 54 } }
+		localization_key = RUS_bar_g6
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p1 > 44 } }
+		localization_key = RUS_bar_g5
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p1 > 34 } }
+		localization_key = RUS_bar_g4
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p1 > 24 } }
+		localization_key = RUS_bar_g3
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p1 > 14 } }
+		localization_key = RUS_bar_g2
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p1 > 4 } }
+		localization_key = RUS_bar_g1
+	}
+	text = {
+		localization_key = RUS_bar_g0
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_azr_bar2
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p2 > 94 } }
+		localization_key = RUS_bar_g10
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p2 > 84 } }
+		localization_key = RUS_bar_g9
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p2 > 74 } }
+		localization_key = RUS_bar_g8
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p2 > 64 } }
+		localization_key = RUS_bar_g7
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p2 > 54 } }
+		localization_key = RUS_bar_g6
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p2 > 44 } }
+		localization_key = RUS_bar_g5
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p2 > 34 } }
+		localization_key = RUS_bar_g4
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p2 > 24 } }
+		localization_key = RUS_bar_g3
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p2 > 14 } }
+		localization_key = RUS_bar_g2
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p2 > 4 } }
+		localization_key = RUS_bar_g1
+	}
+	text = {
+		localization_key = RUS_bar_g0
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_azr_bar4
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p4 > 94 } }
+		localization_key = RUS_bar_g10
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p4 > 84 } }
+		localization_key = RUS_bar_g9
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p4 > 74 } }
+		localization_key = RUS_bar_g8
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p4 > 64 } }
+		localization_key = RUS_bar_g7
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p4 > 54 } }
+		localization_key = RUS_bar_g6
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p4 > 44 } }
+		localization_key = RUS_bar_g5
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p4 > 34 } }
+		localization_key = RUS_bar_g4
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p4 > 24 } }
+		localization_key = RUS_bar_g3
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p4 > 14 } }
+		localization_key = RUS_bar_g2
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p4 > 4 } }
+		localization_key = RUS_bar_g1
+	}
+	text = {
+		localization_key = RUS_bar_g0
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_azr_bar5
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p5 > 94 } }
+		localization_key = RUS_bar_r10
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p5 > 84 } }
+		localization_key = RUS_bar_r9
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p5 > 74 } }
+		localization_key = RUS_bar_r8
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p5 > 64 } }
+		localization_key = RUS_bar_r7
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p5 > 54 } }
+		localization_key = RUS_bar_r6
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p5 > 44 } }
+		localization_key = RUS_bar_r5
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p5 > 34 } }
+		localization_key = RUS_bar_r4
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p5 > 24 } }
+		localization_key = RUS_bar_r3
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p5 > 14 } }
+		localization_key = RUS_bar_r2
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p5 > 4 } }
+		localization_key = RUS_bar_r1
+	}
+	text = {
+		localization_key = RUS_bar_r0
+	}
+}
+
+defined_text = {
+	name = RUS_RegS_azr_sep
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p5 > 44 } }
+		localization_key = RUS_sep_crit
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p5 > 29 } }
+		localization_key = RUS_sep_high
+	}
+	text = {
+		trigger = { check_variable = { global.rus_reg_azr_p5 > 14 } }
 		localization_key = RUS_sep_mid
 	}
 	text = {

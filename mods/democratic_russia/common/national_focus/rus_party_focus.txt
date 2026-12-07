@@ -54,7 +54,7 @@ shared_focus = {
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-			remove_ideas = rus_war_debts
+			rus_settle_war_debts = yes
 			random_owned_controlled_state = {
 				limit = { free_building_slots = { building = industrial_complex size > 1 include_locked = yes } }
 				add_extra_state_shared_building_slots = 2
@@ -613,7 +613,7 @@ shared_focus = {
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-			remove_ideas = rus_war_debts
+			rus_settle_war_debts = yes
 			add_political_power = 50
 	}
 }
@@ -879,7 +879,7 @@ shared_focus = {
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-			remove_ideas = rus_officer_discontent
+			rus_ad_officers_honor = yes
 			army_experience = 25
 	}
 }

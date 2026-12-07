@@ -16,14 +16,14 @@ rus_reforms_category = {
 	rus_debt_restructuring = {
 		icon = generic_civil_support
 		cost = 100
-		visible = { has_idea = rus_war_debts }
+		visible = { NOT = { has_country_flag = rus_war_debts_settled } }
 		available = {
 			rus_parliament_active = yes
 			rus_has_majority = yes
 			has_stability > 0.45
 		}
 		complete_effect = {
-			remove_ideas = rus_war_debts
+			rus_settle_war_debts = yes
 		}
 		ai_will_do = { factor = 1 }
 	}

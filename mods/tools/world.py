@@ -87,8 +87,6 @@ CH = [
  # id, имя, страна, идеология, подидеология
  ("MON_RUS_peljidiin_genden", "Пэлжидийн Гэндэн", "democratic", "socialism"),
  ("MON_RUS_tseren_ochiryn_dambadorj", "Цэрэн-Очирын Дамбадорж", "neutrality", "moderatism"),
- ("TAN_RUS_donduk_kuular", "Донгак Куулар", "democratic", "conservatism"),
- ("TAN_RUS_buyan_badyrgy", "Монгуш Буян-Бадыргы", "neutrality", "despotism"),
 ]
 chars = "characters = {\n"
 for cid, name, ide, sub in CH:
@@ -114,53 +112,42 @@ PN = {
  "MON": {"democratic": ("Монгольская народная партия", "МНП"), "neutrality": ("Партия буддийского духовенства", "Ламы"), "communism": ("Монгольская народно-революционная партия", "МНРП")},
  "TAN": {"democratic": ("Тувинская народная партия", "ТНП"), "neutrality": ("Ламы и нойоны", "Нойоны"), "communism": ("Тувинская народно-революционная партия", "ТНРП")},
 }
-setup = "rus_world_setup = {\n"
-for tag, pop, lead in (("MON", "democratic = 62 neutrality = 23 communism = 15", ["MON_RUS_peljidiin_genden","MON_RUS_tseren_ochiryn_dambadorj"]),
-                       ("TAN", "democratic = 70 neutrality = 20 communism = 10", ["TAN_RUS_donduk_kuular","TAN_RUS_buyan_badyrgy"])):
-    setup += f"\t{tag} = {{\n"
+# Россия получает больше гражданских фабрик (часть съедают проблемы через потребительские товары)
+CIV = {219:2, 195:2, 202:1, 221:1, 192:1, 206:1, 252:1, 653:1, 229:1, 231:1, 405:1, 586:1, 218:1, 249:1, 251:1, 227:1, 570:1}
+setup = "rus_world_setup = {\n\tif = {\n\t\tlimit = { NOT = { has_global_flag = rus_world_setup_done } }\n\t\tset_global_flag = rus_world_setup_done\n"
+for tag, pop, lead in (("MON", "democratic = 62 neutrality = 23 communism = 15", ["MON_RUS_peljidiin_genden","MON_RUS_tseren_ochiryn_dambadorj"]),):
+    setup += f"\t\t{tag} = {{\n"
     for ide,(ln,sn) in PN[tag].items():
-        setup += f"\t\tset_party_name = {{ ideology = {ide} long_name = {tag}_RUS_party_{ide}_long name = {tag}_RUS_party_{ide} }}\n"
+        setup += f"\t\t\tset_party_name = {{ ideology = {ide} long_name = {tag}_RUS_party_{ide}_long name = {tag}_RUS_party_{ide} }}\n"
         L[f"{tag}_RUS_party_{ide}_long"] = ln; L[f"{tag}_RUS_party_{ide}"] = sn
-    for c in lead: setup += f"\t\trecruit_character = {c}\n"
-    setup += f"""		set_politics = {{ ruling_party = democratic last_election = "1935.6.1" election_frequency = 48 elections_allowed = yes }}
-		set_popularities = {{ {pop} }}
-		promote_character = {lead[0]}
-	}}
+    for c in lead: setup += f"\t\t\tif = {{ limit = {{ NOT = {{ has_character = {c} }} }} recruit_character = {c} }}\n"
+    setup += f"""			set_politics = {{ ruling_party = democratic last_election = "1935.6.1" election_frequency = 48 elections_allowed = yes }}
+			set_popularities = {{ {pop} }}
+			promote_character = {lead[0]}
+		}}
 """
-setup += """	# Тува — марионетка РДФР
-	SOV = { set_autonomy = { target = TAN autonomy_state = autonomy_puppet } }
-	SOV = { country_event = { id = rus_world.100 days = 2 } }
-}
-"""
-
+setup += "\t\tSOV = { rus_army_setup = yes }\n"
+setup += "\t\t# Тува входит в состав РДФР\n\t\tif = {\n\t\t\tlimit = { country_exists = TAN }\n\t\t\tSOV = { annex_country = { target = TAN transfer_troops = yes } }\n\t\t\t329 = { add_core_of = SOV }\n\t\t}\n"
+setup += "\t\t# Новые гражданские фабрики в крупных центрах\n"
+for st, n in CIV.items():
+    setup += f"\t\t{st} = {{\n\t\t\tif = {{\n\t\t\t\tlimit = {{ is_owned_by = SOV }}\n\t\t\t\tadd_extra_state_shared_building_slots = {n}\n\t\t\t\tadd_building_construction = {{ type = industrial_complex level = {n} instant_build = yes }}\n\t\t\t}}\n\t\t}}\n"
+setup += "\t\tSOV = { country_event = { id = rus_world.100 days = 2 } }\n\t}\n}\n"
 # ---------------- автономии: сведения на штатах ----------------
-# (из tools/regions.py) id: (название, теги ядер, парламент, {номер: (партия, базовый вес, лидер)})
-REG = {
- "ukr": ("Украинская автономия", ["UKR"], "Украинская Центральная Рада",
-   {1:("Украинские социалисты-федералисты",20,"Сергей Ефремов"), 2:("Украинская партия социалистов-революционеров",40,"Михаил Грушевский"),
-    3:("Украинская демократическая хлеборобская партия",20,"Павел Скоропадский"), 5:("Самостийники",20,"Дмитрий Донцов")}),
- "blr": ("Белорусская автономия", ["BLR"], "Рада Белорусской автономии",
-   {1:("Краевцы",15,"Роман Скирмунт"), 2:("Белорусская социалистическая громада",45,"Антон Луцкевич"),
-    3:("Белорусская христианская демократия",20,"Адам Станкевич"), 5:("Белорусская народная партия",20,"Вацлав Ластовский")}),
- "cau": ("Закавказская автономия", ["GEO","ARM","AZR"], "Закавказский сейм",
-   {1:("Мусават",25,"Мамед Эмин Расулзаде"), 2:("Грузинские социал-демократы",40,"Ной Жордания"),
-    4:("Горский союз",10,"Тапа Чермоев"), 5:("Дашнакцутюн и сепаратисты",25,"Симон Врацян")}),
- "alash": ("Алаш-Орда", ["KAZ"], "Народный совет Алаш-Орды",
-   {1:("Партия «Алаш»",50,"Алихан Букейханов"), 2:("«Уш-жуз»",20,"Колбай Тогусов"),
-    3:("Аульные хозяева",15,"Мухамеджан Тынышпаев"), 5:("Сторонники независимости",15,"Жаханша Досмухамедов")}),
- "turk": ("Туркестанская автономия", ["UZB","TMS","TAJ","KYR"], "Курултай Туркестана",
-   {1:("«Шура-и-Исламия»",35,"Мустафа Шокай"), 2:("Туркестанские социалисты",15,"Убайдулла Ходжаев"),
-    4:("«Шура-и-Улема»",30,"Шир Али Лапин"), 5:("Басмачи и сепаратисты",20,"Курширмат")}),
-}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import autonomies as _A
+# id: (название, теги ядер, парламент, {номер: (партия, базовый вес, лидер)}, модификаторы штата)
+REG = {r: (v[0], v[3], v[5], v[6], v[7]) for r, v in _A.REG.items()}
+MODNAMES = {"local_building_slots": "§G+{v}§! слот застройки", "state_production_speed_buildings_factor": "скорость строительства {v:+.0%}",
+            "state_resources_factor": "ресурсы {v:+.0%}", "local_manpower": "призывники §R{v:+.0%}§!"}
 PARTIES = {1:"kadets", 2:"esers", 3:"agrarians", 4:"patriots", 5:"nationals"}
 dm = ""
 info = "rus_autonomy_info_update = {\n"
 sl = []
-for r,(name, tags, sejm, ps) in REG.items():
+for r,(name, tags, sejm, ps, mods) in REG.items():
+    mod_txt = "\n".join(f"\t{k} = {v}" for k, v in mods.items())
     dm += f"""rus_autonomy_{r} = {{
 	enable = {{ always = yes }}
-	local_manpower = -0.10
-	state_production_speed_buildings_factor = 0.05
+{mod_txt}
 }}
 
 rus_separatism_{r} = {{
@@ -184,13 +171,14 @@ rus_separatism_{r} = {{
         else:
             for cond, k in (("has_idea = rus_restless_borderlands",1.8),("has_country_flag = rus_federal_law",0.4),("has_idea = rus_federal_state",0.6),
                             (f"has_country_flag = rus_reg_{r}_concessions",0.4),(f"has_country_flag = rus_reg_{r}_separatist",1.5),
+                            *[(f"check_variable = {{ rus_reg_{r}_loyalty > {k} }}",0.85) for k in range(_A.LOYALTY_MAX)],
                             ("has_game_rule = { rule = RUS_autonomies option = LOYAL }",0),("has_game_rule = { rule = RUS_autonomies option = SEPARATIST }",2.5)):
                 info += f"\tif = {{ limit = {{ {cond} }} multiply_temp_variable = {{ {v} = {k} }} }}\n"
         info += f"\tadd_to_temp_variable = {{ rus_wsum = {v} }}\n"
     info += "\tif = { limit = { check_variable = { rus_wsum < 1 } } set_temp_variable = { rus_wsum = 1 } }\n"
     for num in ps:
         info += f"\tset_variable = {{ global.rus_reg_{r}_p{num} = rus_w{num} }}\n\tmultiply_variable = {{ global.rus_reg_{r}_p{num} = 100 }}\n\tdivide_variable = {{ global.rus_reg_{r}_p{num} = rus_wsum }}\n\tround_variable = global.rus_reg_{r}_p{num}\n"
-    info += f"\tset_variable = {{ global.rus_reg_{r}_winner = rus_reg_{r}_winner }}\n"
+    info += f"\tset_variable = {{ global.rus_reg_{r}_winner = rus_reg_{r}_winner }}\n\tset_variable = {{ global.rus_reg_{r}_loyalty = rus_reg_{r}_loyalty }}\n"
     core = "OR = { " + " ".join(f"is_core_of = {t}" for t in tags) + " }"
     info += f"""	every_state = {{
 		limit = {{ {core} is_owned_by = SOV NOT = {{ has_dynamic_modifier = {{ modifier = rus_autonomy_{r} }} }} }}
@@ -238,7 +226,7 @@ rus_separatism_{r} = {{
     bars = "\\n".join(f" [RUS_RegS_{r}_bar{num}] {pn}: [?global.rus_reg_{r}_p{num}|0]%" for num,(pn,base,lead) in ps.items())
     L[f"rus_autonomy_{r}"] = name
     L[f"rus_autonomy_{r}_desc"] = (f"§Y{name}§! — национальная автономия в составе РДФР.\\nПарламент: §H{sejm}§!\\nПравящая партия: [RUS_RegS_{r}_winner]\\n"
-        f"Глава автономии: §H[RUS_RegS_{r}_leader]§!\\n\\n§YПопулярность партий§!:\\n{bars}\\n\\nАктивность сепаратистов: [RUS_RegS_{r}_sep]")
+        f"Глава автономии: §H[RUS_RegS_{r}_leader]§!\\n\\n§YПопулярность партий§!:\\n{bars}\\n\\nАктивность сепаратистов: [RUS_RegS_{r}_sep] (§R[?global.rus_reg_{r}_p5|0]%§!)\\nЛояльность к федерации: [?global.rus_reg_{r}_loyalty|0]/{_A.LOYALTY_MAX}\\n\\n{"; ".join(MODNAMES[k].format(v=v) for k, v in mods.items())}")
     L[f"rus_separatism_{r}"] = f"Сепаратистское движение ({name})"
     L[f"rus_separatism_{r}_desc"] = f"Сепаратисты в автономии набрали силу ([?global.rus_reg_{r}_p5|0]%). Призывники уклоняются от службы, на рудниках и заводах саботаж."
 info += "}\n"
@@ -246,6 +234,14 @@ for k in range(11):
     L[f"RUS_bar_g{k}"] = ("§G" + "|"*k + "§!" if k else "") + "§g" + "|"*(10-k) + "§!"
     L[f"RUS_bar_r{k}"] = ("§R" + "|"*k + "§!" if k else "") + "§g" + "|"*(10-k) + "§!"
 L.update({"RUS_sep_low":"§Gнизкая§!","RUS_sep_mid":"§Yумеренная§!","RUS_sep_high":"§Rвысокая§!","RUS_sep_crit":"§Rкритическая§!"})
+dm += """rus_autonomy_investments = {
+	icon = GFX_idea_rus_corruption
+	enable = { always = yes }
+	consumer_goods_factor = rus_invest_cg
+}
+"""
+L["rus_autonomy_investments"] = "Инвестиции в автономии"
+L["rus_autonomy_investments_desc"] = "Федеральные стройки в национальных автономиях отвлекают часть гражданской промышленности."
 w("common/dynamic_modifiers/RUS_dynamic_modifiers.txt", dm)
 w("common/scripted_localisation/RUS_world_scripted_localisation.txt", "\n".join(sl))
 
@@ -254,6 +250,26 @@ w("common/scripted_localisation/RUS_world_scripted_localisation.txt", "\n".join(
 NB = {"JAP":[408,409,560,561], "MAN":[563,561], "POL":[206,204,194,201], "ROM":[834,192], "FIN":[216,213], "EST":[209],
       "LAT":[210], "TUR":[230,231], "PER":[229,584], "AFG":[742], "SIK":[586,588], "MON":[563,564]}
 nb_or = "OR = { " + " ".join(f"tag = {t}" for t in NB) + " }"
+
+# ---------------- инвестиции ----------------
+invest = """# Инвестиции в автономии: временная нагрузка на потребительские товары (temp rus_inv), снимается через 180 дней
+rus_investment_start = {
+	add_to_variable = { rus_invest_cg = rus_inv }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = rus_autonomy_investments } } }
+		add_dynamic_modifier = { modifier = rus_autonomy_investments }
+	}
+	force_update_dynamic_modifier = yes
+	if = {
+		limit = { check_variable = { rus_inv > 0.015 } }
+		country_event = { id = rus_world.110 days = 180 }
+	}
+	else = {
+		country_event = { id = rus_world.111 days = 180 }
+	}
+	rus_autonomy_info_update = yes
+}
+"""
 
 # ---------------- пульс ----------------
 pulse = f"""# Ежемесячный пульс РДФР (событие rus_world.100)
@@ -354,7 +370,7 @@ rus_world_pulse = {{
 
 {info}
 """
-w("common/scripted_effects/RUS_world_effects.txt", setup + "\n" + pulse)
+w("common/scripted_effects/RUS_world_effects.txt", setup + "\n" + invest + "\n" + pulse)
 
 # ---------------- идеи ----------------
 w("common/ideas/RUS_world_ideas.txt", """ideas = {
@@ -696,6 +712,10 @@ ev(30, "Факел свободы", "Великие демократии Зап�
 			limit = { exists = yes has_government = democratic is_in_faction = no is_subject = no NOT = { tag = ROOT } NOT = { has_war_with = ROOT } }
 			country_event = rus_alliance.1
 		}""")])
+ev(101, "", "", [("", "rus_world_setup = yes")], hidden=True,
+   extra="\tfire_only_once = yes\n\ttrigger = {\n\t\ttag = SOV\n\t\tNOT = { has_global_flag = rus_world_setup_done }\n\t}\n\tmean_time_to_happen = { days = 1 }\n")
+for n, v in ((110, 0.02), (111, 0.01)):
+    ev(n, "", "", [("", f"subtract_from_variable = {{ rus_invest_cg = {v} }}\n\t\tclamp_variable = {{ var = rus_invest_cg min = 0 }}\n\t\tforce_update_dynamic_modifier = yes")], hidden=True)
 ev(100, "", "", [("", "rus_world_pulse = yes")], hidden=True,
    extra="\timmediate = {\n\t\tcountry_event = { id = rus_world.100 days = 30 }\n\t}\n")
 w("events/RUS_world.txt", "\n".join(EV))

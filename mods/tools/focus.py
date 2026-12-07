@@ -1,4 +1,7 @@
-import sys
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from army_data import step
+from autonomies import REG as AREG, core_or
 M = sys.argv[1]
 
 def civ(n):
@@ -36,10 +39,15 @@ COST = {
  "RUS_economic_program":5, "RUS_rebuild_railways":10, "RUS_civilian_industry":10, "RUS_foreign_concessions":7,
  "RUS_trans_siberian":12, "RUS_ural_industry":10, "RUS_donbass_coal":8, "RUS_baku_oil":7, "RUS_academy_of_sciences":10,
  "RUS_heavy_industry":10, "RUS_siberian_resources":8, "RUS_scientific_institutes":10, "RUS_development_plan":10, "RUS_economic_miracle":12,
+ "RUS_federal_development_fund":5, "RUS_turkestan_cotton":8, "RUS_steppe_railway":8, "RUS_caucasus_highway":8,
+ "RUS_belarus_melioration":7, "RUS_union_economy":7,
  # армия и авиация
- "RUS_army_reform":5, "RUS_general_staff":7, "RUS_new_rifles":7, "RUS_air_force":7, "RUS_cossack_hosts":5, "RUS_artillery_school":7,
- "RUS_motorization":8, "RUS_fighter_program":7, "RUS_sikorsky_bombers":8, "RUS_land_doctrine":10, "RUS_armored_corps":10,
- "RUS_aviation_industry":10, "RUS_officer_corps":7, "RUS_mechanized_army":10, "RUS_army_of_the_republic":12,
+ "RUS_army_reform":5, "RUS_general_staff_academy":7, "RUS_rearmament":8, "RUS_federal_army":8, "RUS_general_staff":7,
+ "RUS_new_rifles":7, "RUS_motorization":8, "RUS_officer_corps":7, "RUS_artillery_school":7, "RUS_supply_service":7,
+ "RUS_land_doctrine":10, "RUS_armored_corps":10, "RUS_training_camps":7, "RUS_cossack_hosts":5, "RUS_mechanized_army":10,
+ "RUS_army_of_the_republic":10,
+ "RUS_air_force":7, "RUS_fighter_program":7, "RUS_sikorsky_bombers":8, "RUS_air_modernization":8, "RUS_aviation_industry":10,
+ "RUS_air_force_of_the_republic":10,
  # флот
  "RUS_naval_ministry":5, "RUS_baltic_fleet":7, "RUS_black_sea_fleet":7, "RUS_pacific_fleet":7, "RUS_nikolaev_shipyards":10,
  "RUS_northern_fleet":8, "RUS_destroyer_program":7, "RUS_cruiser_program":8, "RUS_submarine_program":7, "RUS_dreadnought_revival":12,
@@ -160,36 +168,76 @@ a(F("RUS_reclaim_borderlands", G+"generic_more_territorial_claims", 12, 9, """ev
 			}
 			add_war_support = 0.10""", pre=["RUS_military_dictatorship"], filt=WAR))
 # ---------------- Экономика ----------------
+def loyal(r, n=1):
+    return f"""custom_effect_tooltip = RUS_loyal_{r}_tt
+			hidden_effect = {{
+				add_to_variable = {{ rus_reg_{r}_loyalty = {n} }}
+				clamp_variable = {{ var = rus_reg_{r}_loyalty max = 5 }}
+				rus_autonomy_info_update = yes
+			}}"""
+def regciv(r, n=1, kind="industrial_complex"):
+    return f"""random_owned_controlled_state = {{
+				limit = {{ {core_or(r)} free_building_slots = {{ building = {kind} size > {n-1} include_locked = yes }} }}
+				add_extra_state_shared_building_slots = {n}
+				add_building_construction = {{ type = {kind} level = {n} instant_build = yes }}
+			}}"""
+def reginfra(r, n=2):
+    return "\n\t\t\t".join([f"""random_owned_controlled_state = {{
+				limit = {{ {core_or(r)} infrastructure < 5 }}
+				add_building_construction = {{ type = infrastructure level = 1 instant_build = yes }}
+			}}"""]*n)
 a(F("RUS_economic_program", G+"generic_production", 18, 0, "add_political_power = 50\n\t\t\t"+civ(1), filt=IND))
 a(F("RUS_rebuild_railways", G+"generic_construct_infrastructure", 16, 1, infra(3), pre=["RUS_economic_program"], filt=IND))
 a(F("RUS_civilian_industry", G+"generic_construct_civ_factory", 18, 1, civ(2)+"\n\t\t\t"+civ(1), pre=["RUS_economic_program"], filt=IND))
-a(F("RUS_foreign_concessions", G+"generic_trade", 20, 1, "remove_ideas = rus_war_debts\n\t\t\tadd_ideas = rus_foreign_concessions", pre=["RUS_economic_program"], filt=IND))
+a(F("RUS_foreign_concessions", G+"generic_trade", 20, 1, "rus_settle_war_debts = yes\n\t\t\tadd_ideas = rus_foreign_concessions", pre=["RUS_economic_program"], filt=IND))
 a(F("RUS_trans_siberian", G+"generic_construct_infrastructure", 15, 2, infra(3)+"\n\t\t\t"+civ(1), pre=["RUS_rebuild_railways"], filt=IND))
 a(F("RUS_ural_industry", G+"generic_construct_mil_factory", 17, 2, mil(2)+"\n\t\t\t"+mil(1), pre=["RUS_civilian_industry"], filt=IND))
-a(F("RUS_donbass_coal", G+"generic_production2", 19, 2, civ(2)+"\n\t\t\tremove_ideas = rus_civil_war_scars", pre=["RUS_civilian_industry"], filt=IND))
-a(F("RUS_baku_oil", G+"generic_construct_civ_factory", 21, 2, "add_ideas = rus_baku_oil_fields", pre=["RUS_foreign_concessions"], filt=IND))
+a(F("RUS_donbass_coal", G+"generic_production2", 19, 2, regciv("ukr",2)+"\n\t\t\tremove_ideas = rus_civil_war_scars\n\t\t\t"+loyal("ukr"), pre=["RUS_civilian_industry"], filt=IND))
+a(F("RUS_baku_oil", G+"generic_construct_civ_factory", 21, 2, "add_ideas = rus_baku_oil_fields\n\t\t\t"+loyal("azr"), pre=["RUS_foreign_concessions"], filt=IND))
 a(F("RUS_academy_of_sciences", G+"generic_scientific_exchange", 15, 3, "add_research_slot = 1", pre=["RUS_trans_siberian"], filt=RES))
 a(F("RUS_heavy_industry", G+"generic_production", 18, 3, mil(2)+"\n\t\t\t"+civ(2), pre=["RUS_ural_industry","RUS_donbass_coal"], filt=IND))
 a(F("RUS_siberian_resources", G+"generic_construct_civ_factory", 21, 3, civ(2)+"\n\t\t\t"+tech("industry","RUS_siberian_resources"), pre=["RUS_baku_oil"], filt=IND))
 a(F("RUS_scientific_institutes", G+"generic_secret_weapon", 16, 4, "add_research_slot = 1", pre=["RUS_academy_of_sciences","RUS_heavy_industry"], filt=RES))
 a(F("RUS_development_plan", G+"generic_construct_mil_factory", 19, 4, mil(3)+"\n\t\t\t"+civ(2), pre=["RUS_heavy_industry"], filt=IND))
-a(F("RUS_economic_miracle", G+"generic_production2", 18, 5, "add_ideas = rus_economic_miracle_idea", pre=["RUS_development_plan","RUS_scientific_institutes"], cost=12, filt=IND))
+# национальные автономии
+a(F("RUS_federal_development_fund", G+"generic_trade", 14, 1, "add_political_power = 50\n\t\t\tadd_stability = 0.02\n\t\t\tcustom_effect_tooltip = RUS_federal_development_fund_tt", pre=["RUS_economic_program"], filt=IND))
+a(F("RUS_turkestan_cotton", G+"generic_construct_civ_factory", 13, 2, regciv("turk",1)+"\n\t\t\t"+reginfra("turk",1)+"\n\t\t\t"+loyal("turk"), pre=["RUS_federal_development_fund"], filt=IND))
+a(F("RUS_steppe_railway", G+"generic_construct_infrastructure", 14, 2, reginfra("alash",2)+"\n\t\t\t"+regciv("alash",1)+"\n\t\t\t"+loyal("alash"), pre=["RUS_federal_development_fund"], filt=IND))
+a(F("RUS_caucasus_highway", G+"generic_construct_infrastructure", 13, 3, reginfra("geo",1)+"\n\t\t\t"+reginfra("arm",1)+"\n\t\t\t"+regciv("geo",1)+"\n\t\t\t"+loyal("geo")+"\n\t\t\t"+loyal("arm"), pre=["RUS_turkestan_cotton"], filt=IND))
+a(F("RUS_belarus_melioration", G+"generic_construct_civ_factory", 14, 3, regciv("blr",1)+"\n\t\t\t"+reginfra("blr",1)+"\n\t\t\t"+loyal("blr"), pre=["RUS_steppe_railway"], filt=IND))
+a(F("RUS_union_economy", G+"generic_national_unity", 13, 4, "\n\t\t\t".join(loyal(r) for r in AREG)+"\n\t\t\tadd_stability = 0.05\n\t\t\tremove_ideas = rus_restless_borderlands", pre=["RUS_caucasus_highway","RUS_belarus_melioration"], filt=IND))
+a(F("RUS_economic_miracle", G+"generic_production2", 17, 6, "add_ideas = rus_economic_miracle_idea\n\t\t\t"+civ(3)+"\n\t\t\t"+civ(2)+"\n\t\t\t"+mil(3)+"\n\t\t\t"+infra(3)+"\n\t\t\tadd_research_slot = 1\n\t\t\tadd_stability = 0.05",
+   pre=["RUS_development_plan","RUS_scientific_institutes","RUS_siberian_resources","RUS_union_economy"],
+   avail="""NOT = { has_idea = rus_corruption }
+			NOT = { has_idea = rus_unfinished_land_reform }
+			NOT = { has_idea = rus_civil_war_scars }
+			has_country_flag = rus_war_debts_settled""", filt=IND))
 # ---------------- Армия ----------------
-a(F("RUS_army_reform", G+"generic_army_doctrines", 28, 0, "army_experience = 25\n\t\t\tadd_political_power = 25", filt=ARMY))
-a(F("RUS_general_staff", G+"generic_army_doctrines", 25, 1, "add_ideas = rus_general_staff_idea", pre=["RUS_army_reform"], filt=ARMY))
-a(F("RUS_new_rifles", G+"generic_small_arms", 28, 1, tech("infantry_weapons","RUS_new_rifles",0.5,2)+"\n\t\t\tadd_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = ROOT }", pre=["RUS_army_reform"], filt=RES))
-a(F("RUS_air_force", G+"generic_air_fighter", 31, 1, "air_experience = 25\n\t\t\t"+infra(0)+"random_owned_controlled_state = {\n\t\t\t\tlimit = { is_capital = yes }\n\t\t\t\tadd_building_construction = { type = air_base level = 2 instant_build = yes }\n\t\t\t}", pre=["RUS_army_reform"], filt=AIR))
-a(F("RUS_cossack_hosts", G+"generic_army_doctrines", 24, 2, "add_manpower = 60000\n\t\t\tarmy_experience = 15", pre=["RUS_general_staff"], filt=ARMY))
-a(F("RUS_artillery_school", G+"generic_army_artillery", 26, 2, tech("artillery","RUS_artillery_school",0.5,2), pre=["RUS_general_staff"], filt=RES))
-a(F("RUS_motorization", G+"generic_army_motorized", 28, 2, tech("motorized_equipment","RUS_motorization",0.5,2), pre=["RUS_new_rifles"], filt=RES))
-a(F("RUS_fighter_program", G+"generic_air_fighter", 30, 2, tech("cat_light_fighter","RUS_fighter_program",0.5,2), pre=["RUS_air_force"], filt=AIR))
-a(F("RUS_sikorsky_bombers", G+"generic_air_bomber", 32, 2, tech("cat_heavy_bomber","RUS_sikorsky_bombers",0.5,2)+"\n\t\t\tair_experience = 15", pre=["RUS_air_force"], filt=AIR))
-a(F("RUS_land_doctrine", G+"generic_army_doctrines", 25, 3, tech("land_doctrine","RUS_land_doctrine",0.5,2)+"\n\t\t\tarmy_experience = 25", pre=["RUS_cossack_hosts","RUS_artillery_school"], filt=ARMY))
-a(F("RUS_armored_corps", G+"generic_army_tanks", 28, 3, tech("armor","RUS_armored_corps",0.5,2), pre=["RUS_motorization"], filt=RES))
-a(F("RUS_aviation_industry", G+"generic_air_bomber", 31, 3, mil(2)+"\n\t\t\tair_experience = 25", pre=["RUS_fighter_program","RUS_sikorsky_bombers"], filt=AIR))
-a(F("RUS_officer_corps", G+"generic_special_forces", 25, 4, "remove_ideas = rus_officer_discontent\n\t\t\tarmy_experience = 50\n\t\t\tadd_war_support = 0.05", pre=["RUS_land_doctrine"], filt=ARMY))
-a(F("RUS_mechanized_army", G+"generic_army_motorized", 28, 4, mil(2)+"\n\t\t\t"+tech("motorized_equipment","RUS_mechanized_army",0.5,1), pre=["RUS_armored_corps"], filt=ARMY))
-a(F("RUS_army_of_the_republic", G+"generic_army_doctrines", 27, 5, "add_ideas = rus_army_of_the_republic", pre=["RUS_officer_corps","RUS_mechanized_army"], cost=12, filt=ARMY))
+S = lambda f: step(f)
+a(F("RUS_army_reform", G+"generic_army_doctrines", 26, 0, S("RUS_army_reform")+"\n\t\t\tarmy_experience = 25\n\t\t\tadd_political_power = 25", filt=ARMY))
+a(F("RUS_general_staff_academy", G+"generic_army_doctrines", 24, 1, S("RUS_general_staff_academy")+"\n\t\t\tarmy_experience = 25", pre=["RUS_army_reform"], filt=ARMY))
+a(F("RUS_rearmament", G+"generic_small_arms", 26, 1, S("RUS_rearmament")+"\n\t\t\tadd_equipment_to_stockpile = { type = infantry_equipment_1 amount = 4000 producer = ROOT }\n\t\t\tadd_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = ROOT }\n\t\t\tadd_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = ROOT }", pre=["RUS_army_reform"], filt=ARMY))
+a(F("RUS_federal_army", G+"generic_national_unity", 28, 1, S("RUS_federal_army")+"\n\t\t\tadd_manpower = 50000\n\t\t\tadd_stability = -0.02", pre=["RUS_army_reform"], filt=ARMY))
+a(F("RUS_general_staff", G+"generic_army_doctrines", 24, 2, S("RUS_general_staff")+"\n\t\t\tadd_ideas = rus_general_staff_idea", pre=["RUS_general_staff_academy"], filt=ARMY))
+a(F("RUS_new_rifles", G+"generic_small_arms", 26, 2, tech("infantry_weapons","RUS_new_rifles",0.5,2)+"\n\t\t\tadd_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = ROOT }", pre=["RUS_rearmament"], filt=RES))
+a(F("RUS_motorization", G+"generic_army_motorized", 28, 2, S("RUS_motorization")+"\n\t\t\t"+tech("motorized_equipment","RUS_motorization",0.5,2), pre=["RUS_federal_army"], filt=RES))
+a(F("RUS_officer_corps", G+"generic_special_forces", 24, 3, S("RUS_officer_corps")+"\n\t\t\tarmy_experience = 50\n\t\t\tadd_war_support = 0.05", pre=["RUS_general_staff"], filt=ARMY))
+a(F("RUS_artillery_school", G+"generic_army_artillery", 26, 3, S("RUS_artillery_school")+"\n\t\t\t"+tech("artillery","RUS_artillery_school",0.5,2), pre=["RUS_new_rifles"], filt=RES))
+a(F("RUS_supply_service", G+"generic_construct_infrastructure", 28, 3, S("RUS_supply_service")+"\n\t\t\t"+tech("support_tech","RUS_supply_service",0.5,1), pre=["RUS_motorization"], filt=ARMY))
+a(F("RUS_land_doctrine", G+"generic_army_doctrines", 24, 4, S("RUS_land_doctrine")+"\n\t\t\t"+tech("land_doctrine","RUS_land_doctrine",0.5,2)+"\n\t\t\tarmy_experience = 25", pre=["RUS_officer_corps","RUS_artillery_school"], filt=ARMY))
+a(F("RUS_armored_corps", G+"generic_army_tanks", 26, 4, tech("armor","RUS_armored_corps",0.5,2), pre=["RUS_artillery_school","RUS_motorization"], filt=RES))
+a(F("RUS_training_camps", G+"generic_army_doctrines", 28, 4, S("RUS_training_camps")+"\n\t\t\tarmy_experience = 25", pre=["RUS_supply_service"], filt=ARMY))
+a(F("RUS_cossack_hosts", G+"generic_army_doctrines", 24, 5, "add_manpower = 60000\n\t\t\tarmy_experience = 15", pre=["RUS_land_doctrine"], filt=ARMY))
+a(F("RUS_mechanized_army", G+"generic_army_motorized", 26, 5, S("RUS_mechanized_army")+"\n\t\t\t"+mil(2)+"\n\t\t\t"+tech("motorized_equipment","RUS_mechanized_army",0.5,1), pre=["RUS_armored_corps"], filt=ARMY))
+a(F("RUS_army_of_the_republic", G+"generic_army_doctrines", 26, 6, "rus_army_disarray_clear = yes\n\t\t\tadd_ideas = rus_army_of_the_republic\n\t\t\tarmy_experience = 50",
+   pre=["RUS_land_doctrine","RUS_mechanized_army","RUS_training_camps"], avail="has_country_flag = rus_war_debts_settled", filt=ARMY))
+# ---------------- Авиация ----------------
+a(F("RUS_air_force", G+"generic_air_fighter", 31, 1, S("RUS_air_force")+"\n\t\t\tair_experience = 25\n\t\t\trandom_owned_controlled_state = {\n\t\t\t\tlimit = { is_capital = yes }\n\t\t\t\tadd_building_construction = { type = air_base level = 2 instant_build = yes }\n\t\t\t}", pre=["RUS_army_reform"], filt=AIR))
+a(F("RUS_fighter_program", G+"generic_air_fighter", 30, 2, S("RUS_fighter_program")+"\n\t\t\t"+tech("light_fighter","RUS_fighter_program",0.5,2), pre=["RUS_air_force"], filt=AIR))
+a(F("RUS_sikorsky_bombers", G+"generic_air_bomber", 32, 2, S("RUS_sikorsky_bombers")+"\n\t\t\t"+tech("cat_strategic_bomber","RUS_sikorsky_bombers",0.5,2)+"\n\t\t\tair_experience = 15", pre=["RUS_air_force"], filt=AIR))
+a(F("RUS_air_modernization", G+"generic_air_production", 31, 3, S("RUS_air_modernization")+"\n\t\t\tair_experience = 25\n\t\t\tadd_equipment_to_stockpile = { type = fighter_equipment_1 amount = 100 producer = ROOT }", pre=["RUS_fighter_program","RUS_sikorsky_bombers"], filt=AIR))
+a(F("RUS_aviation_industry", G+"generic_air_bomber", 31, 4, mil(2)+"\n\t\t\tair_experience = 25\n\t\t\t"+tech("air_equipment","RUS_aviation_industry",0.5,2), pre=["RUS_air_modernization"], filt=AIR))
+a(F("RUS_air_force_of_the_republic", G+"generic_air_fighter", 31, 5, "rus_air_obsolete_clear = yes\n\t\t\tadd_ideas = rus_air_force_of_the_republic\n\t\t\tair_experience = 50", pre=["RUS_aviation_industry"], filt=AIR))
 
 # ---------------- Флот ----------------
 def dock(n):

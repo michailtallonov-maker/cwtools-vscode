@@ -186,6 +186,46 @@ country_event = {
 }
 
 country_event = {
+	id = rus_world.101
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = SOV
+		NOT = { has_global_flag = rus_world_setup_done }
+	}
+	mean_time_to_happen = { days = 1 }
+	option = {
+		name = rus_world.101.a
+		rus_world_setup = yes
+	}
+}
+
+country_event = {
+	id = rus_world.110
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		name = rus_world.110.a
+		subtract_from_variable = { rus_invest_cg = 0.02 }
+		clamp_variable = { var = rus_invest_cg min = 0 }
+		force_update_dynamic_modifier = yes
+	}
+}
+
+country_event = {
+	id = rus_world.111
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		name = rus_world.111.a
+		subtract_from_variable = { rus_invest_cg = 0.01 }
+		clamp_variable = { var = rus_invest_cg min = 0 }
+		force_update_dynamic_modifier = yes
+	}
+}
+
+country_event = {
 	id = rus_world.100
 	hidden = yes
 	is_triggered_only = yes

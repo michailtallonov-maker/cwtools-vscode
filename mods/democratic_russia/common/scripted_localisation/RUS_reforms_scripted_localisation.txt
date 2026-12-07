@@ -43,20 +43,9 @@ defined_text = {
 }
 
 defined_text = {
-	name = RUS_Problem_rus_war_debts
+	name = RUS_Problem_rus_army_disarray
 	text = {
-		trigger = { has_idea = rus_war_debts }
-		localization_key = RUS_problem_open
-	}
-	text = {
-		localization_key = RUS_problem_solved
-	}
-}
-
-defined_text = {
-	name = RUS_Problem_rus_officer_discontent
-	text = {
-		trigger = { has_idea = rus_officer_discontent }
+		trigger = { has_dynamic_modifier = { modifier = rus_army_disarray } }
 		localization_key = RUS_problem_open
 	}
 	text = {

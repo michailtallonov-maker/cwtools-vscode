@@ -174,7 +174,7 @@ rus_parliament_category = {
 			rus_has_majority = yes
 		}
 		complete_effect = {
-			remove_ideas = rus_officer_discontent
+			rus_ad_officers_honor = yes
 			army_experience = 25
 			random_owned_controlled_state = {
 				limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } }

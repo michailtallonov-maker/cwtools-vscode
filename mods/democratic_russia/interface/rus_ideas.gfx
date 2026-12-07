@@ -76,6 +76,18 @@ spriteTypes = {
 		texturefile = "gfx/interface/ideas/rus_army_of_the_republic.dds"
 	}
 	spriteType = {
+		name = "GFX_idea_rus_army_disarray"
+		texturefile = "gfx/interface/ideas/rus_army_disarray.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_air_obsolete"
+		texturefile = "gfx/interface/ideas/rus_air_obsolete.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_air_force_of_the_republic"
+		texturefile = "gfx/interface/ideas/rus_air_force_of_the_republic.dds"
+	}
+	spriteType = {
 		name = "GFX_idea_rus_makarov_legacy"
 		texturefile = "gfx/interface/ideas/rus_makarov_legacy.dds"
 	}
@@ -98,14 +110,6 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_idea_rus_restless_borderlands"
 		texturefile = "gfx/interface/ideas/rus_restless_borderlands.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_rus_war_debts"
-		texturefile = "gfx/interface/ideas/rus_war_debts.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_rus_officer_discontent"
-		texturefile = "gfx/interface/ideas/rus_officer_discontent.dds"
 	}
 	spriteType = {
 		name = "GFX_idea_rus_economic_giant"

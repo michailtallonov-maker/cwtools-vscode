@@ -1,7 +1,9 @@
 rus_autonomy_ukr = {
 	enable = { always = yes }
-	local_manpower = -0.10
-	state_production_speed_buildings_factor = 0.05
+	local_building_slots = 1
+	state_production_speed_buildings_factor = 0.1
+	state_resources_factor = 0.1
+	local_manpower = -0.15
 }
 
 rus_separatism_ukr = {
@@ -13,8 +15,9 @@ rus_separatism_ukr = {
 
 rus_autonomy_blr = {
 	enable = { always = yes }
-	local_manpower = -0.10
-	state_production_speed_buildings_factor = 0.05
+	local_building_slots = 1
+	state_production_speed_buildings_factor = 0.15
+	local_manpower = -0.1
 }
 
 rus_separatism_blr = {
@@ -24,13 +27,42 @@ rus_separatism_blr = {
 	state_production_speed_buildings_factor = -0.10
 }
 
-rus_autonomy_cau = {
+rus_autonomy_geo = {
 	enable = { always = yes }
-	local_manpower = -0.10
-	state_production_speed_buildings_factor = 0.05
+	state_production_speed_buildings_factor = 0.1
+	state_resources_factor = 0.15
+	local_manpower = -0.2
 }
 
-rus_separatism_cau = {
+rus_separatism_geo = {
+	enable = { always = yes }
+	local_manpower = -0.15
+	state_resources_factor = -0.10
+	state_production_speed_buildings_factor = -0.10
+}
+
+rus_autonomy_arm = {
+	enable = { always = yes }
+	local_building_slots = 1
+	state_production_speed_buildings_factor = 0.1
+	local_manpower = -0.15
+}
+
+rus_separatism_arm = {
+	enable = { always = yes }
+	local_manpower = -0.15
+	state_resources_factor = -0.10
+	state_production_speed_buildings_factor = -0.10
+}
+
+rus_autonomy_azr = {
+	enable = { always = yes }
+	state_resources_factor = 0.25
+	state_production_speed_buildings_factor = 0.05
+	local_manpower = -0.2
+}
+
+rus_separatism_azr = {
 	enable = { always = yes }
 	local_manpower = -0.15
 	state_resources_factor = -0.10
@@ -39,8 +71,9 @@ rus_separatism_cau = {
 
 rus_autonomy_alash = {
 	enable = { always = yes }
-	local_manpower = -0.10
-	state_production_speed_buildings_factor = 0.05
+	local_building_slots = 1
+	state_resources_factor = 0.1
+	local_manpower = -0.25
 }
 
 rus_separatism_alash = {
@@ -52,8 +85,9 @@ rus_separatism_alash = {
 
 rus_autonomy_turk = {
 	enable = { always = yes }
-	local_manpower = -0.10
+	local_building_slots = 1
 	state_production_speed_buildings_factor = 0.05
+	local_manpower = -0.25
 }
 
 rus_separatism_turk = {
@@ -63,3 +97,8 @@ rus_separatism_turk = {
 	state_production_speed_buildings_factor = -0.10
 }
 
+rus_autonomy_investments = {
+	icon = GFX_idea_rus_corruption
+	enable = { always = yes }
+	consumer_goods_factor = rus_invest_cg
+}

@@ -1,27 +1,164 @@
 rus_world_setup = {
-	MON = {
-		set_party_name = { ideology = democratic long_name = MON_RUS_party_democratic_long name = MON_RUS_party_democratic }
-		set_party_name = { ideology = neutrality long_name = MON_RUS_party_neutrality_long name = MON_RUS_party_neutrality }
-		set_party_name = { ideology = communism long_name = MON_RUS_party_communism_long name = MON_RUS_party_communism }
-		recruit_character = MON_RUS_peljidiin_genden
-		recruit_character = MON_RUS_tseren_ochiryn_dambadorj
-		set_politics = { ruling_party = democratic last_election = "1935.6.1" election_frequency = 48 elections_allowed = yes }
-		set_popularities = { democratic = 62 neutrality = 23 communism = 15 }
-		promote_character = MON_RUS_peljidiin_genden
+	if = {
+		limit = { NOT = { has_global_flag = rus_world_setup_done } }
+		set_global_flag = rus_world_setup_done
+		MON = {
+			set_party_name = { ideology = democratic long_name = MON_RUS_party_democratic_long name = MON_RUS_party_democratic }
+			set_party_name = { ideology = neutrality long_name = MON_RUS_party_neutrality_long name = MON_RUS_party_neutrality }
+			set_party_name = { ideology = communism long_name = MON_RUS_party_communism_long name = MON_RUS_party_communism }
+			if = { limit = { NOT = { has_character = MON_RUS_peljidiin_genden } } recruit_character = MON_RUS_peljidiin_genden }
+			if = { limit = { NOT = { has_character = MON_RUS_tseren_ochiryn_dambadorj } } recruit_character = MON_RUS_tseren_ochiryn_dambadorj }
+			set_politics = { ruling_party = democratic last_election = "1935.6.1" election_frequency = 48 elections_allowed = yes }
+			set_popularities = { democratic = 62 neutrality = 23 communism = 15 }
+			promote_character = MON_RUS_peljidiin_genden
+		}
+		SOV = { rus_army_setup = yes }
+		# Тува входит в состав РДФР
+		if = {
+			limit = { country_exists = TAN }
+			SOV = { annex_country = { target = TAN transfer_troops = yes } }
+			329 = { add_core_of = SOV }
+		}
+		# Новые гражданские фабрики в крупных центрах
+		219 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+		195 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+		202 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		221 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		192 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		206 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		252 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		653 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		229 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		231 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		405 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		586 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		218 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		249 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		251 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		227 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		570 = {
+			if = {
+				limit = { is_owned_by = SOV }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		SOV = { country_event = { id = rus_world.100 days = 2 } }
 	}
-	TAN = {
-		set_party_name = { ideology = democratic long_name = TAN_RUS_party_democratic_long name = TAN_RUS_party_democratic }
-		set_party_name = { ideology = neutrality long_name = TAN_RUS_party_neutrality_long name = TAN_RUS_party_neutrality }
-		set_party_name = { ideology = communism long_name = TAN_RUS_party_communism_long name = TAN_RUS_party_communism }
-		recruit_character = TAN_RUS_donduk_kuular
-		recruit_character = TAN_RUS_buyan_badyrgy
-		set_politics = { ruling_party = democratic last_election = "1935.6.1" election_frequency = 48 elections_allowed = yes }
-		set_popularities = { democratic = 70 neutrality = 20 communism = 10 }
-		promote_character = TAN_RUS_donduk_kuular
+}
+
+# Инвестиции в автономии: временная нагрузка на потребительские товары (temp rus_inv), снимается через 180 дней
+rus_investment_start = {
+	add_to_variable = { rus_invest_cg = rus_inv }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = rus_autonomy_investments } } }
+		add_dynamic_modifier = { modifier = rus_autonomy_investments }
 	}
-	# Тува — марионетка РДФР
-	SOV = { set_autonomy = { target = TAN autonomy_state = autonomy_puppet } }
-	SOV = { country_event = { id = rus_world.100 days = 2 } }
+	force_update_dynamic_modifier = yes
+	if = {
+		limit = { check_variable = { rus_inv > 0.015 } }
+		country_event = { id = rus_world.110 days = 180 }
+	}
+	else = {
+		country_event = { id = rus_world.111 days = 180 }
+	}
+	rus_autonomy_info_update = yes
 }
 
 # Ежемесячный пульс РДФР (событие rus_world.100)
@@ -143,6 +280,11 @@ rus_autonomy_info_update = {
 	if = { limit = { has_idea = rus_federal_state } multiply_temp_variable = { rus_w5 = 0.6 } }
 	if = { limit = { has_country_flag = rus_reg_ukr_concessions } multiply_temp_variable = { rus_w5 = 0.4 } }
 	if = { limit = { has_country_flag = rus_reg_ukr_separatist } multiply_temp_variable = { rus_w5 = 1.5 } }
+	if = { limit = { check_variable = { rus_reg_ukr_loyalty > 0 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_ukr_loyalty > 1 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_ukr_loyalty > 2 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_ukr_loyalty > 3 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_ukr_loyalty > 4 } } multiply_temp_variable = { rus_w5 = 0.85 } }
 	if = { limit = { has_game_rule = { rule = RUS_autonomies option = LOYAL } } multiply_temp_variable = { rus_w5 = 0 } }
 	if = { limit = { has_game_rule = { rule = RUS_autonomies option = SEPARATIST } } multiply_temp_variable = { rus_w5 = 2.5 } }
 	add_to_temp_variable = { rus_wsum = rus_w5 }
@@ -164,6 +306,7 @@ rus_autonomy_info_update = {
 	divide_variable = { global.rus_reg_ukr_p5 = rus_wsum }
 	round_variable = global.rus_reg_ukr_p5
 	set_variable = { global.rus_reg_ukr_winner = rus_reg_ukr_winner }
+	set_variable = { global.rus_reg_ukr_loyalty = rus_reg_ukr_loyalty }
 	every_state = {
 		limit = { OR = { is_core_of = UKR } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_ukr } } }
 		add_dynamic_modifier = { modifier = rus_autonomy_ukr }
@@ -211,6 +354,11 @@ rus_autonomy_info_update = {
 	if = { limit = { has_idea = rus_federal_state } multiply_temp_variable = { rus_w5 = 0.6 } }
 	if = { limit = { has_country_flag = rus_reg_blr_concessions } multiply_temp_variable = { rus_w5 = 0.4 } }
 	if = { limit = { has_country_flag = rus_reg_blr_separatist } multiply_temp_variable = { rus_w5 = 1.5 } }
+	if = { limit = { check_variable = { rus_reg_blr_loyalty > 0 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_blr_loyalty > 1 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_blr_loyalty > 2 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_blr_loyalty > 3 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_blr_loyalty > 4 } } multiply_temp_variable = { rus_w5 = 0.85 } }
 	if = { limit = { has_game_rule = { rule = RUS_autonomies option = LOYAL } } multiply_temp_variable = { rus_w5 = 0 } }
 	if = { limit = { has_game_rule = { rule = RUS_autonomies option = SEPARATIST } } multiply_temp_variable = { rus_w5 = 2.5 } }
 	add_to_temp_variable = { rus_wsum = rus_w5 }
@@ -232,6 +380,7 @@ rus_autonomy_info_update = {
 	divide_variable = { global.rus_reg_blr_p5 = rus_wsum }
 	round_variable = global.rus_reg_blr_p5
 	set_variable = { global.rus_reg_blr_winner = rus_reg_blr_winner }
+	set_variable = { global.rus_reg_blr_loyalty = rus_reg_blr_loyalty }
 	every_state = {
 		limit = { OR = { is_core_of = BLR } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_blr } } }
 		add_dynamic_modifier = { modifier = rus_autonomy_blr }
@@ -257,73 +406,227 @@ rus_autonomy_info_update = {
 		}
 		remove_dynamic_modifier = { modifier = rus_separatism_blr }
 	}
-	# --- Закавказская автономия ---
+	# --- Грузинская автономия ---
 	set_temp_variable = { rus_wsum = 0 }
-	set_temp_variable = { rus_w1 = 25 }
+	set_temp_variable = { rus_w1 = 20 }
 	if = { limit = { has_country_flag = rus_ruling_kadets } multiply_temp_variable = { rus_w1 = 1.3 } }
-	if = { limit = { has_country_flag = rus_reg_cau_camp_1 } multiply_temp_variable = { rus_w1 = 2 } }
+	if = { limit = { has_country_flag = rus_reg_geo_camp_1 } multiply_temp_variable = { rus_w1 = 2 } }
 	if = { limit = { has_country_flag = rus_federal_law } multiply_temp_variable = { rus_w1 = 1.3 } }
 	add_to_temp_variable = { rus_wsum = rus_w1 }
-	set_temp_variable = { rus_w2 = 40 }
+	set_temp_variable = { rus_w2 = 50 }
 	if = { limit = { has_country_flag = rus_ruling_esers } multiply_temp_variable = { rus_w2 = 1.3 } }
-	if = { limit = { has_country_flag = rus_reg_cau_camp_2 } multiply_temp_variable = { rus_w2 = 2 } }
+	if = { limit = { has_country_flag = rus_reg_geo_camp_2 } multiply_temp_variable = { rus_w2 = 2 } }
 	if = { limit = { has_country_flag = rus_federal_law } multiply_temp_variable = { rus_w2 = 1.3 } }
 	add_to_temp_variable = { rus_wsum = rus_w2 }
-	set_temp_variable = { rus_w4 = 10 }
+	set_temp_variable = { rus_w3 = 10 }
+	if = { limit = { has_country_flag = rus_ruling_agrarians } multiply_temp_variable = { rus_w3 = 1.3 } }
+	if = { limit = { has_country_flag = rus_reg_geo_camp_3 } multiply_temp_variable = { rus_w3 = 2 } }
+	add_to_temp_variable = { rus_wsum = rus_w3 }
+	set_temp_variable = { rus_w5 = 20 }
+	if = { limit = { has_idea = rus_restless_borderlands } multiply_temp_variable = { rus_w5 = 1.8 } }
+	if = { limit = { has_country_flag = rus_federal_law } multiply_temp_variable = { rus_w5 = 0.4 } }
+	if = { limit = { has_idea = rus_federal_state } multiply_temp_variable = { rus_w5 = 0.6 } }
+	if = { limit = { has_country_flag = rus_reg_geo_concessions } multiply_temp_variable = { rus_w5 = 0.4 } }
+	if = { limit = { has_country_flag = rus_reg_geo_separatist } multiply_temp_variable = { rus_w5 = 1.5 } }
+	if = { limit = { check_variable = { rus_reg_geo_loyalty > 0 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_geo_loyalty > 1 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_geo_loyalty > 2 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_geo_loyalty > 3 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_geo_loyalty > 4 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { has_game_rule = { rule = RUS_autonomies option = LOYAL } } multiply_temp_variable = { rus_w5 = 0 } }
+	if = { limit = { has_game_rule = { rule = RUS_autonomies option = SEPARATIST } } multiply_temp_variable = { rus_w5 = 2.5 } }
+	add_to_temp_variable = { rus_wsum = rus_w5 }
+	if = { limit = { check_variable = { rus_wsum < 1 } } set_temp_variable = { rus_wsum = 1 } }
+	set_variable = { global.rus_reg_geo_p1 = rus_w1 }
+	multiply_variable = { global.rus_reg_geo_p1 = 100 }
+	divide_variable = { global.rus_reg_geo_p1 = rus_wsum }
+	round_variable = global.rus_reg_geo_p1
+	set_variable = { global.rus_reg_geo_p2 = rus_w2 }
+	multiply_variable = { global.rus_reg_geo_p2 = 100 }
+	divide_variable = { global.rus_reg_geo_p2 = rus_wsum }
+	round_variable = global.rus_reg_geo_p2
+	set_variable = { global.rus_reg_geo_p3 = rus_w3 }
+	multiply_variable = { global.rus_reg_geo_p3 = 100 }
+	divide_variable = { global.rus_reg_geo_p3 = rus_wsum }
+	round_variable = global.rus_reg_geo_p3
+	set_variable = { global.rus_reg_geo_p5 = rus_w5 }
+	multiply_variable = { global.rus_reg_geo_p5 = 100 }
+	divide_variable = { global.rus_reg_geo_p5 = rus_wsum }
+	round_variable = global.rus_reg_geo_p5
+	set_variable = { global.rus_reg_geo_winner = rus_reg_geo_winner }
+	set_variable = { global.rus_reg_geo_loyalty = rus_reg_geo_loyalty }
+	every_state = {
+		limit = { OR = { is_core_of = GEO } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_geo } } }
+		add_dynamic_modifier = { modifier = rus_autonomy_geo }
+	}
+	every_state = {
+		limit = { has_dynamic_modifier = { modifier = rus_autonomy_geo } NOT = { is_owned_by = SOV } }
+		remove_dynamic_modifier = { modifier = rus_autonomy_geo }
+	}
+	if = {
+		limit = { check_variable = { global.rus_reg_geo_p5 > 29 } }
+		every_state = {
+			limit = { has_dynamic_modifier = { modifier = rus_autonomy_geo } NOT = { has_dynamic_modifier = { modifier = rus_separatism_geo } } }
+			add_dynamic_modifier = { modifier = rus_separatism_geo }
+		}
+	}
+	every_state = {
+		limit = {
+			has_dynamic_modifier = { modifier = rus_separatism_geo }
+			OR = {
+				NOT = { has_dynamic_modifier = { modifier = rus_autonomy_geo } }
+				check_variable = { global.rus_reg_geo_p5 < 30 }
+			}
+		}
+		remove_dynamic_modifier = { modifier = rus_separatism_geo }
+	}
+	# --- Армянская автономия ---
+	set_temp_variable = { rus_wsum = 0 }
+	set_temp_variable = { rus_w1 = 20 }
+	if = { limit = { has_country_flag = rus_ruling_kadets } multiply_temp_variable = { rus_w1 = 1.3 } }
+	if = { limit = { has_country_flag = rus_reg_arm_camp_1 } multiply_temp_variable = { rus_w1 = 2 } }
+	if = { limit = { has_country_flag = rus_federal_law } multiply_temp_variable = { rus_w1 = 1.3 } }
+	add_to_temp_variable = { rus_wsum = rus_w1 }
+	set_temp_variable = { rus_w2 = 45 }
+	if = { limit = { has_country_flag = rus_ruling_esers } multiply_temp_variable = { rus_w2 = 1.3 } }
+	if = { limit = { has_country_flag = rus_reg_arm_camp_2 } multiply_temp_variable = { rus_w2 = 2 } }
+	if = { limit = { has_country_flag = rus_federal_law } multiply_temp_variable = { rus_w2 = 1.3 } }
+	add_to_temp_variable = { rus_wsum = rus_w2 }
+	set_temp_variable = { rus_w3 = 10 }
+	if = { limit = { has_country_flag = rus_ruling_agrarians } multiply_temp_variable = { rus_w3 = 1.3 } }
+	if = { limit = { has_country_flag = rus_reg_arm_camp_3 } multiply_temp_variable = { rus_w3 = 2 } }
+	add_to_temp_variable = { rus_wsum = rus_w3 }
+	set_temp_variable = { rus_w5 = 25 }
+	if = { limit = { has_idea = rus_restless_borderlands } multiply_temp_variable = { rus_w5 = 1.8 } }
+	if = { limit = { has_country_flag = rus_federal_law } multiply_temp_variable = { rus_w5 = 0.4 } }
+	if = { limit = { has_idea = rus_federal_state } multiply_temp_variable = { rus_w5 = 0.6 } }
+	if = { limit = { has_country_flag = rus_reg_arm_concessions } multiply_temp_variable = { rus_w5 = 0.4 } }
+	if = { limit = { has_country_flag = rus_reg_arm_separatist } multiply_temp_variable = { rus_w5 = 1.5 } }
+	if = { limit = { check_variable = { rus_reg_arm_loyalty > 0 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_arm_loyalty > 1 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_arm_loyalty > 2 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_arm_loyalty > 3 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_arm_loyalty > 4 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { has_game_rule = { rule = RUS_autonomies option = LOYAL } } multiply_temp_variable = { rus_w5 = 0 } }
+	if = { limit = { has_game_rule = { rule = RUS_autonomies option = SEPARATIST } } multiply_temp_variable = { rus_w5 = 2.5 } }
+	add_to_temp_variable = { rus_wsum = rus_w5 }
+	if = { limit = { check_variable = { rus_wsum < 1 } } set_temp_variable = { rus_wsum = 1 } }
+	set_variable = { global.rus_reg_arm_p1 = rus_w1 }
+	multiply_variable = { global.rus_reg_arm_p1 = 100 }
+	divide_variable = { global.rus_reg_arm_p1 = rus_wsum }
+	round_variable = global.rus_reg_arm_p1
+	set_variable = { global.rus_reg_arm_p2 = rus_w2 }
+	multiply_variable = { global.rus_reg_arm_p2 = 100 }
+	divide_variable = { global.rus_reg_arm_p2 = rus_wsum }
+	round_variable = global.rus_reg_arm_p2
+	set_variable = { global.rus_reg_arm_p3 = rus_w3 }
+	multiply_variable = { global.rus_reg_arm_p3 = 100 }
+	divide_variable = { global.rus_reg_arm_p3 = rus_wsum }
+	round_variable = global.rus_reg_arm_p3
+	set_variable = { global.rus_reg_arm_p5 = rus_w5 }
+	multiply_variable = { global.rus_reg_arm_p5 = 100 }
+	divide_variable = { global.rus_reg_arm_p5 = rus_wsum }
+	round_variable = global.rus_reg_arm_p5
+	set_variable = { global.rus_reg_arm_winner = rus_reg_arm_winner }
+	set_variable = { global.rus_reg_arm_loyalty = rus_reg_arm_loyalty }
+	every_state = {
+		limit = { OR = { is_core_of = ARM } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_arm } } }
+		add_dynamic_modifier = { modifier = rus_autonomy_arm }
+	}
+	every_state = {
+		limit = { has_dynamic_modifier = { modifier = rus_autonomy_arm } NOT = { is_owned_by = SOV } }
+		remove_dynamic_modifier = { modifier = rus_autonomy_arm }
+	}
+	if = {
+		limit = { check_variable = { global.rus_reg_arm_p5 > 29 } }
+		every_state = {
+			limit = { has_dynamic_modifier = { modifier = rus_autonomy_arm } NOT = { has_dynamic_modifier = { modifier = rus_separatism_arm } } }
+			add_dynamic_modifier = { modifier = rus_separatism_arm }
+		}
+	}
+	every_state = {
+		limit = {
+			has_dynamic_modifier = { modifier = rus_separatism_arm }
+			OR = {
+				NOT = { has_dynamic_modifier = { modifier = rus_autonomy_arm } }
+				check_variable = { global.rus_reg_arm_p5 < 30 }
+			}
+		}
+		remove_dynamic_modifier = { modifier = rus_separatism_arm }
+	}
+	# --- Азербайджанская автономия ---
+	set_temp_variable = { rus_wsum = 0 }
+	set_temp_variable = { rus_w1 = 40 }
+	if = { limit = { has_country_flag = rus_ruling_kadets } multiply_temp_variable = { rus_w1 = 1.3 } }
+	if = { limit = { has_country_flag = rus_reg_azr_camp_1 } multiply_temp_variable = { rus_w1 = 2 } }
+	if = { limit = { has_country_flag = rus_federal_law } multiply_temp_variable = { rus_w1 = 1.3 } }
+	add_to_temp_variable = { rus_wsum = rus_w1 }
+	set_temp_variable = { rus_w2 = 15 }
+	if = { limit = { has_country_flag = rus_ruling_esers } multiply_temp_variable = { rus_w2 = 1.3 } }
+	if = { limit = { has_country_flag = rus_reg_azr_camp_2 } multiply_temp_variable = { rus_w2 = 2 } }
+	if = { limit = { has_country_flag = rus_federal_law } multiply_temp_variable = { rus_w2 = 1.3 } }
+	add_to_temp_variable = { rus_wsum = rus_w2 }
+	set_temp_variable = { rus_w4 = 20 }
 	if = { limit = { has_country_flag = rus_ruling_patriots } multiply_temp_variable = { rus_w4 = 1.3 } }
-	if = { limit = { has_country_flag = rus_reg_cau_camp_4 } multiply_temp_variable = { rus_w4 = 2 } }
+	if = { limit = { has_country_flag = rus_reg_azr_camp_4 } multiply_temp_variable = { rus_w4 = 2 } }
 	add_to_temp_variable = { rus_wsum = rus_w4 }
 	set_temp_variable = { rus_w5 = 25 }
 	if = { limit = { has_idea = rus_restless_borderlands } multiply_temp_variable = { rus_w5 = 1.8 } }
 	if = { limit = { has_country_flag = rus_federal_law } multiply_temp_variable = { rus_w5 = 0.4 } }
 	if = { limit = { has_idea = rus_federal_state } multiply_temp_variable = { rus_w5 = 0.6 } }
-	if = { limit = { has_country_flag = rus_reg_cau_concessions } multiply_temp_variable = { rus_w5 = 0.4 } }
-	if = { limit = { has_country_flag = rus_reg_cau_separatist } multiply_temp_variable = { rus_w5 = 1.5 } }
+	if = { limit = { has_country_flag = rus_reg_azr_concessions } multiply_temp_variable = { rus_w5 = 0.4 } }
+	if = { limit = { has_country_flag = rus_reg_azr_separatist } multiply_temp_variable = { rus_w5 = 1.5 } }
+	if = { limit = { check_variable = { rus_reg_azr_loyalty > 0 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_azr_loyalty > 1 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_azr_loyalty > 2 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_azr_loyalty > 3 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_azr_loyalty > 4 } } multiply_temp_variable = { rus_w5 = 0.85 } }
 	if = { limit = { has_game_rule = { rule = RUS_autonomies option = LOYAL } } multiply_temp_variable = { rus_w5 = 0 } }
 	if = { limit = { has_game_rule = { rule = RUS_autonomies option = SEPARATIST } } multiply_temp_variable = { rus_w5 = 2.5 } }
 	add_to_temp_variable = { rus_wsum = rus_w5 }
 	if = { limit = { check_variable = { rus_wsum < 1 } } set_temp_variable = { rus_wsum = 1 } }
-	set_variable = { global.rus_reg_cau_p1 = rus_w1 }
-	multiply_variable = { global.rus_reg_cau_p1 = 100 }
-	divide_variable = { global.rus_reg_cau_p1 = rus_wsum }
-	round_variable = global.rus_reg_cau_p1
-	set_variable = { global.rus_reg_cau_p2 = rus_w2 }
-	multiply_variable = { global.rus_reg_cau_p2 = 100 }
-	divide_variable = { global.rus_reg_cau_p2 = rus_wsum }
-	round_variable = global.rus_reg_cau_p2
-	set_variable = { global.rus_reg_cau_p4 = rus_w4 }
-	multiply_variable = { global.rus_reg_cau_p4 = 100 }
-	divide_variable = { global.rus_reg_cau_p4 = rus_wsum }
-	round_variable = global.rus_reg_cau_p4
-	set_variable = { global.rus_reg_cau_p5 = rus_w5 }
-	multiply_variable = { global.rus_reg_cau_p5 = 100 }
-	divide_variable = { global.rus_reg_cau_p5 = rus_wsum }
-	round_variable = global.rus_reg_cau_p5
-	set_variable = { global.rus_reg_cau_winner = rus_reg_cau_winner }
+	set_variable = { global.rus_reg_azr_p1 = rus_w1 }
+	multiply_variable = { global.rus_reg_azr_p1 = 100 }
+	divide_variable = { global.rus_reg_azr_p1 = rus_wsum }
+	round_variable = global.rus_reg_azr_p1
+	set_variable = { global.rus_reg_azr_p2 = rus_w2 }
+	multiply_variable = { global.rus_reg_azr_p2 = 100 }
+	divide_variable = { global.rus_reg_azr_p2 = rus_wsum }
+	round_variable = global.rus_reg_azr_p2
+	set_variable = { global.rus_reg_azr_p4 = rus_w4 }
+	multiply_variable = { global.rus_reg_azr_p4 = 100 }
+	divide_variable = { global.rus_reg_azr_p4 = rus_wsum }
+	round_variable = global.rus_reg_azr_p4
+	set_variable = { global.rus_reg_azr_p5 = rus_w5 }
+	multiply_variable = { global.rus_reg_azr_p5 = 100 }
+	divide_variable = { global.rus_reg_azr_p5 = rus_wsum }
+	round_variable = global.rus_reg_azr_p5
+	set_variable = { global.rus_reg_azr_winner = rus_reg_azr_winner }
+	set_variable = { global.rus_reg_azr_loyalty = rus_reg_azr_loyalty }
 	every_state = {
-		limit = { OR = { is_core_of = GEO is_core_of = ARM is_core_of = AZR } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_cau } } }
-		add_dynamic_modifier = { modifier = rus_autonomy_cau }
+		limit = { OR = { is_core_of = AZR } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_azr } } }
+		add_dynamic_modifier = { modifier = rus_autonomy_azr }
 	}
 	every_state = {
-		limit = { has_dynamic_modifier = { modifier = rus_autonomy_cau } NOT = { is_owned_by = SOV } }
-		remove_dynamic_modifier = { modifier = rus_autonomy_cau }
+		limit = { has_dynamic_modifier = { modifier = rus_autonomy_azr } NOT = { is_owned_by = SOV } }
+		remove_dynamic_modifier = { modifier = rus_autonomy_azr }
 	}
 	if = {
-		limit = { check_variable = { global.rus_reg_cau_p5 > 29 } }
+		limit = { check_variable = { global.rus_reg_azr_p5 > 29 } }
 		every_state = {
-			limit = { has_dynamic_modifier = { modifier = rus_autonomy_cau } NOT = { has_dynamic_modifier = { modifier = rus_separatism_cau } } }
-			add_dynamic_modifier = { modifier = rus_separatism_cau }
+			limit = { has_dynamic_modifier = { modifier = rus_autonomy_azr } NOT = { has_dynamic_modifier = { modifier = rus_separatism_azr } } }
+			add_dynamic_modifier = { modifier = rus_separatism_azr }
 		}
 	}
 	every_state = {
 		limit = {
-			has_dynamic_modifier = { modifier = rus_separatism_cau }
+			has_dynamic_modifier = { modifier = rus_separatism_azr }
 			OR = {
-				NOT = { has_dynamic_modifier = { modifier = rus_autonomy_cau } }
-				check_variable = { global.rus_reg_cau_p5 < 30 }
+				NOT = { has_dynamic_modifier = { modifier = rus_autonomy_azr } }
+				check_variable = { global.rus_reg_azr_p5 < 30 }
 			}
 		}
-		remove_dynamic_modifier = { modifier = rus_separatism_cau }
+		remove_dynamic_modifier = { modifier = rus_separatism_azr }
 	}
 	# --- Алаш-Орда ---
 	set_temp_variable = { rus_wsum = 0 }
@@ -347,6 +650,11 @@ rus_autonomy_info_update = {
 	if = { limit = { has_idea = rus_federal_state } multiply_temp_variable = { rus_w5 = 0.6 } }
 	if = { limit = { has_country_flag = rus_reg_alash_concessions } multiply_temp_variable = { rus_w5 = 0.4 } }
 	if = { limit = { has_country_flag = rus_reg_alash_separatist } multiply_temp_variable = { rus_w5 = 1.5 } }
+	if = { limit = { check_variable = { rus_reg_alash_loyalty > 0 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_alash_loyalty > 1 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_alash_loyalty > 2 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_alash_loyalty > 3 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_alash_loyalty > 4 } } multiply_temp_variable = { rus_w5 = 0.85 } }
 	if = { limit = { has_game_rule = { rule = RUS_autonomies option = LOYAL } } multiply_temp_variable = { rus_w5 = 0 } }
 	if = { limit = { has_game_rule = { rule = RUS_autonomies option = SEPARATIST } } multiply_temp_variable = { rus_w5 = 2.5 } }
 	add_to_temp_variable = { rus_wsum = rus_w5 }
@@ -368,6 +676,7 @@ rus_autonomy_info_update = {
 	divide_variable = { global.rus_reg_alash_p5 = rus_wsum }
 	round_variable = global.rus_reg_alash_p5
 	set_variable = { global.rus_reg_alash_winner = rus_reg_alash_winner }
+	set_variable = { global.rus_reg_alash_loyalty = rus_reg_alash_loyalty }
 	every_state = {
 		limit = { OR = { is_core_of = KAZ } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_alash } } }
 		add_dynamic_modifier = { modifier = rus_autonomy_alash }
@@ -415,6 +724,11 @@ rus_autonomy_info_update = {
 	if = { limit = { has_idea = rus_federal_state } multiply_temp_variable = { rus_w5 = 0.6 } }
 	if = { limit = { has_country_flag = rus_reg_turk_concessions } multiply_temp_variable = { rus_w5 = 0.4 } }
 	if = { limit = { has_country_flag = rus_reg_turk_separatist } multiply_temp_variable = { rus_w5 = 1.5 } }
+	if = { limit = { check_variable = { rus_reg_turk_loyalty > 0 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_turk_loyalty > 1 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_turk_loyalty > 2 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_turk_loyalty > 3 } } multiply_temp_variable = { rus_w5 = 0.85 } }
+	if = { limit = { check_variable = { rus_reg_turk_loyalty > 4 } } multiply_temp_variable = { rus_w5 = 0.85 } }
 	if = { limit = { has_game_rule = { rule = RUS_autonomies option = LOYAL } } multiply_temp_variable = { rus_w5 = 0 } }
 	if = { limit = { has_game_rule = { rule = RUS_autonomies option = SEPARATIST } } multiply_temp_variable = { rus_w5 = 2.5 } }
 	add_to_temp_variable = { rus_wsum = rus_w5 }
@@ -436,6 +750,7 @@ rus_autonomy_info_update = {
 	divide_variable = { global.rus_reg_turk_p5 = rus_wsum }
 	round_variable = global.rus_reg_turk_p5
 	set_variable = { global.rus_reg_turk_winner = rus_reg_turk_winner }
+	set_variable = { global.rus_reg_turk_loyalty = rus_reg_turk_loyalty }
 	every_state = {
 		limit = { OR = { is_core_of = UZB is_core_of = TMS is_core_of = TAJ is_core_of = KYR } is_owned_by = SOV NOT = { has_dynamic_modifier = { modifier = rus_autonomy_turk } } }
 		add_dynamic_modifier = { modifier = rus_autonomy_turk }
