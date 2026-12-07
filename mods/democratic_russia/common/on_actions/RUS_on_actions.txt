@@ -21,6 +21,7 @@ on_actions = {
 					tag = SOV
 					NOT = { has_country_flag = rus_denikin_regime }
 					NOT = { has_country_flag = rus_second_civil_war }
+					NOT = { has_country_flag = rus_state_council }
 				}
 				if = {
 					limit = {

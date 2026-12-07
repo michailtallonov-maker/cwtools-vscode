@@ -603,6 +603,12 @@ rus_create_naval_variants = {
 
 
 
+
+
+
+
+
+
 # Кампании (генерируется tools/campaigns.py)
 rus_campaign_reset = {
 	clr_country_flag = rus_campaign_started

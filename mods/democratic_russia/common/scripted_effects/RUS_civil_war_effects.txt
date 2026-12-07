@@ -166,6 +166,8 @@ rus_start_three_way_civil_war = {
 		}
 		promote_character = RUS_leon_trotsky
 	}
+	# Деникин распускает Государственный совет и берёт власть
+	rus_denikin_seizes_power = yes
 	country_event = { id = rus_civilwar.2 days = 1 }
 }
 
@@ -328,8 +330,8 @@ rus_start_black_uprising = {
 		promote_character = RUS_konstantin_rodzaevsky
 	}
 	set_popularities = {
-		democratic = 75
-		neutrality = 13
+		democratic = 45
+		neutrality = 43
 		communism = 6
 		fascism = 6
 	}

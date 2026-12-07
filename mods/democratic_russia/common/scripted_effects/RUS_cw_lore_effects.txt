@@ -24,6 +24,24 @@ rus_cw_lore_schedule = {
 	}
 }
 
+# «Последний конец»: Деникин распускает Государственный совет и берёт власть
+rus_denikin_seizes_power = {
+	clr_country_flag = rus_state_council
+	set_country_flag = rus_denikin_regime
+	add_ideas = rus_denikin_regime
+	if = {
+		limit = { NOT = { has_character = RUS_anton_denikin } }
+		recruit_character = RUS_anton_denikin
+	}
+	set_party_name = { ideology = neutrality long_name = RUS_party_military_long name = RUS_party_military }
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	promote_character = RUS_anton_denikin
+	if = {
+		limit = { has_character = RUS_state_council }
+		retire_character = RUS_state_council
+	}
+}
+
 # Победа Российского государства: красные уходят в подполье
 rus_left_resistance_start = {
 	set_country_flag = rus_left_resistance_active

@@ -389,7 +389,9 @@ rus_start_three_way_civil_war = {{
 		fascism = 24
 		neutrality = 4
 	}}
-{split("communism", 0.33, RED_STATES, "Советская Россия: Урал и Поволжье")}{setup("red")}	country_event = {{ id = rus_civilwar.2 days = 1 }}
+{split("communism", 0.33, RED_STATES, "Советская Россия: Урал и Поволжье")}{setup("red")}	# Деникин распускает Государственный совет и берёт власть
+	rus_denikin_seizes_power = yes
+	country_event = {{ id = rus_civilwar.2 days = 1 }}
 }}
 
 rus_start_black_uprising = {{
@@ -401,8 +403,8 @@ rus_start_black_uprising = {{
 		neutrality = 4
 	}}
 {split("fascism", 0.3, BLK_STATES, "Российское государство: юг и Дальний Восток")}{setup("black")}	set_popularities = {{
-		democratic = 75
-		neutrality = 13
+		democratic = 45
+		neutrality = 43
 		communism = 6
 		fascism = 6
 	}}

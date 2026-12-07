@@ -126,7 +126,7 @@ ev("rus_cw", 4, REP,
    "Казаки Дона",
    "Войсковой круг Всевеликого Войска Донского после долгих споров решил выступить за Республику. Атаман обещает двадцать полков.",
    [("Казаки с нами!", "add_manpower = 60000\n\t\tarmy_experience = 15", 1)], mtth=40)
-ev("rus_cw", 5, REP + "\n\t\thas_completed_focus = RUS_call_denikin",
+ev("rus_cw", 5, REP + "\n\t\thas_completed_focus = RUS_call_denikin\n\t\tNOT = { has_country_flag = rus_denikin_regime }",
    "Деникин требует полномочий",
    "Генерал Деникин явился к правительству и потребовал полной власти над армией и прифронтовыми губерниями. «Кабинет не может управлять войной через Думу», — заявил он. Министры колеблются.",
    [("Дать Деникину чрезвычайные полномочия.", "add_ideas = rus_defenders_of_the_republic\n\t\tadd_popularity = { ideology = neutrality popularity = 0.08 }\n\t\tadd_popularity = { ideology = democratic popularity = -0.05 }", 2),

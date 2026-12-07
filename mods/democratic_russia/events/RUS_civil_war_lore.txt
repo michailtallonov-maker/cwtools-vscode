@@ -93,6 +93,7 @@ country_event = {
 		has_country_flag = rus_second_civil_war
 		has_war = yes
 		has_completed_focus = RUS_call_denikin
+		NOT = { has_country_flag = rus_denikin_regime }
 	}
 	mean_time_to_happen = { days = 25 }
 	option = {

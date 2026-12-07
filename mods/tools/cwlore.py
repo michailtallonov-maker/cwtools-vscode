@@ -238,7 +238,7 @@ ev(63, "Расовые законы",
 # путь монархии
 ev(70, "Земский собор",
    "Впервые с 1613 года в Москве собран Земский собор: дворяне, духовенство, казаки, купцы и крестьяне. После трёх дней споров собор единогласно призывает на престол Николая Александровича Романова, пережившего революцию в датском изгнании.",
-   "royal_parade",
+   "rus_state_council",
    [("Боже, царя храни!", "add_stability = 0.05\nadd_political_power = 50", None)])
 ev(71, "Царь возвращается",
    "Царский поезд прибыл на Николаевский вокзал. Николай II, постаревший и седой, выходит на перрон — и толпа опускается на колени. Многие плачут: для них это конец двадцатилетней Смуты.",
@@ -249,6 +249,31 @@ ev(72, "Коронация",
    "royal_parade",
    [("Манифест о незыблемости самодержавия", "add_political_power = 100\nadd_popularity = { ideology = neutrality popularity = 0.05 }", 60),
     ("Манифест о созыве Государственной думы", "add_stability = 0.05\nadd_popularity = { ideology = democratic popularity = 0.05 }", 40)])
+
+# =====================================================================
+# Кризис: убийство Керенского и Государственный совет
+# =====================================================================
+ev(90, "Убийство Керенского",
+   "Таврический дворец, заседание Государственного совета. Когда президент Керенский поднялся на трибуну, молодой офицер в штатском выстрелил в него трижды из браунинга. Керенский скончался по дороге в Мариинскую больницу. Убийцу растерзала толпа — кто стоял за ним, чернорубашечники или красные, так и не узнали.\n\n"
+   "По Конституции 1918 года власть переходит к §YГосударственному совету§!: председателям обеих палат, министрам и Верховному главнокомандующему. Объявлено чрезвычайное положение, выборы отложены до его отмены.",
+   "rus_state_council",
+   [("Республика осиротела", """if = {
+	limit = { has_character = RUS_alexander_kerensky }
+	retire_character = RUS_alexander_kerensky
+}
+if = {
+	limit = { check_variable = { rus_esers_leader = 0 } }
+	set_variable = { rus_esers_leader = 1 }
+}
+set_country_flag = rus_state_council
+if = {
+	limit = { NOT = { has_character = RUS_state_council } }
+	recruit_character = RUS_state_council
+}
+set_politics = { ruling_party = democratic elections_allowed = yes }
+promote_character = RUS_state_council
+add_stability = -0.05
+add_war_support = 0.05""", None)])
 
 # =====================================================================
 # Механика «Левое подполье» (после победы Российского государства)
@@ -300,6 +325,24 @@ rus_cw_lore_schedule = {{
 			country_event = {{ id = {NS}.22 days = 75 }}
 			country_event = {{ id = {NS}.23 days = 140 }}
 		}}
+	}}
+}}
+
+# «Последний конец»: Деникин распускает Государственный совет и берёт власть
+rus_denikin_seizes_power = {{
+	clr_country_flag = rus_state_council
+	set_country_flag = rus_denikin_regime
+	add_ideas = rus_denikin_regime
+	if = {{
+		limit = {{ NOT = {{ has_character = RUS_anton_denikin }} }}
+		recruit_character = RUS_anton_denikin
+	}}
+	set_party_name = {{ ideology = neutrality long_name = RUS_party_military_long name = RUS_party_military }}
+	set_politics = {{ ruling_party = neutrality elections_allowed = no }}
+	promote_character = RUS_anton_denikin
+	if = {{
+		limit = {{ has_character = RUS_state_council }}
+		retire_character = RUS_state_council
 	}}
 }}
 
@@ -406,6 +449,95 @@ k = ce.index(old, a)
 if "rus_cw_lore_schedule = yes" not in ce:
     ce = ce[:k] + "\trus_cw_lore_schedule = yes\n" + ce[k:]
     open(CE, "w", encoding="utf-8").write(ce)
+
+from PIL import Image, ImageDraw, ImageFilter
+import random
+def sepia(im):
+    g = im.convert("L")
+    return Image.merge("RGB", [g.point(lambda v: min(255, int(v * 1.07 + 18))), g.point(lambda v: int(v * 0.92 + 8)), g.point(lambda v: int(v * 0.72))])
+def council_picture(W=210, H=176, seed=1613):
+    rnd = random.Random(seed)
+    im = Image.new("RGB", (W, H), (70, 52, 36)); d = ImageDraw.Draw(im)
+    for y in range(H):  # свет из окон сверху
+        c = int(95 - 50 * y / H); d.line([(0, y), (W, y)], fill=(c + 30, c + 15, c))
+    # своды и колонны палаты
+    for k, x in enumerate((0, 52, 105, 158)):
+        d.pieslice([x - 10, -40, x + 62, 60], 0, 180, fill=(110, 85, 60), outline=(40, 28, 18), width=2)
+    for x in (0, 52, 105, 158, 210):
+        d.rectangle([x - 5, 20, x + 5, H], fill=(55, 40, 28))
+    # окна со светом
+    for x in (26, 79, 132, 185):
+        d.ellipse([x - 9, 18, x + 9, 48], fill=(215, 190, 140))
+    # помост, стол под красным сукном, царское место
+    d.rectangle([60, 78, 150, 92], fill=(150, 40, 35))
+    d.rectangle([97, 52, 113, 78], fill=(120, 90, 40)); d.ellipse([99, 46, 111, 58], fill=(185, 150, 70))
+    d.ellipse([101, 62, 109, 70], fill=(225, 200, 170))
+    # ряды делегатов (дальние — мельче)
+    for row in range(5):
+        y = 92 + row * 17; r = 4 + row * 1.6
+        n = int(W / (2.6 * r)) + 2
+        for i in range(n):
+            x = i * W / (n - 1) + rnd.uniform(-2, 2)
+            robe = rnd.choice([(60, 40, 30), (35, 30, 28), (95, 30, 28), (80, 70, 50), (45, 45, 60)])
+            d.pieslice([x - r * 1.5, y + r * 0.6, x + r * 1.5, y + r * 4], 180, 360, fill=robe)
+            d.ellipse([x - r * 0.7, y - r * 0.4, x + r * 0.7, y + r], fill=(205, 170, 140))
+            if rnd.random() < 0.5:
+                d.pieslice([x - r * 0.7, y + r * 0.2, x + r * 0.7, y + r * 1.8], 0, 180, fill=(110, 95, 80))  # бороды
+    im = im.filter(ImageFilter.GaussianBlur(0.6))
+    px = im.load()
+    for y in range(H):
+        for x in range(W):
+            dx, dy = (x - W / 2) / (W / 2), (y - H / 2) / (H / 2)
+            v = max(0.35, 1 - 0.45 * (dx * dx + dy * dy)); n_ = rnd.randint(-10, 10)
+            r_, g_, b_ = px[x, y]; px[x, y] = (int(r_ * v) + n_, int(g_ * v) + n_, int(b_ * v) + n_)
+    return sepia(im)
+def council_portrait(W=156, H=210):
+    im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
+    for y in range(H):
+        c = int(40 + 50 * y / H); d.line([(0, y), (W, y)], fill=(c, c + 8, c + 22))
+    # Таврический дворец: купол, фронтон, колоннада, крылья
+    d.ellipse([58, 40, 98, 80], fill=(215, 210, 195)); d.rectangle([75, 28, 81, 42], fill=(200, 190, 160))
+    d.rectangle([20, 100, 136, 150], fill=(225, 215, 190))
+    d.polygon([(40, 92), (78, 66), (116, 92)], fill=(235, 225, 200), outline=(120, 110, 90))
+    d.rectangle([40, 92, 116, 100], fill=(210, 200, 175))
+    for x in range(44, 116, 12):
+        d.rectangle([x, 100, x + 5, 150], fill=(250, 245, 230)); d.line([(x + 6, 100), (x + 6, 150)], fill=(150, 140, 120))
+    d.rectangle([14, 150, 142, 158], fill=(170, 160, 140))
+    for i, c in enumerate(((255, 255, 255), (0, 57, 166), (213, 43, 30))):
+        d.rectangle([0, 172 + i * 12, W, 184 + i * 12], fill=c)
+    return im
+os.makedirs(f"{M}/gfx/event_pictures", exist_ok=True)
+council_picture().convert("RGBA").save(f"{M}/gfx/event_pictures/rus_state_council.dds")
+os.makedirs(f"{M}/gfx/leaders/RUS/small", exist_ok=True)
+pt = council_portrait()
+pt.convert("RGBA").save(f"{M}/gfx/leaders/RUS/RUS_state_council.dds")
+pt.crop((14, 26, 142, 158)).resize((65, 67), Image.LANCZOS).convert("RGBA").save(f"{M}/gfx/leaders/RUS/small/RUS_state_council.dds")
+w("interface/RUS_event_pictures.gfx", """spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_rus_state_council"
+		texturefile = "gfx/event_pictures/rus_state_council.dds"
+	}
+}
+""")
+w("common/characters/RUS_state_council.txt", """characters = {
+	# Коллективное руководство Республики после убийства Керенского
+	RUS_state_council = {
+		name = RUS_state_council
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_state_council.dds"
+				small = "gfx/leaders/RUS/small/RUS_state_council.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}
+""")
+L["RUS_state_council"] = "Государственный совет"
 
 def esc(v): return v.replace("\n", "\\n").replace('"', "'")
 for lang in ("russian", "english"):

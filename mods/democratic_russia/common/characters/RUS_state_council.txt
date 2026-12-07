@@ -1,0 +1,17 @@
+characters = {
+	# Коллективное руководство Республики после убийства Керенского
+	RUS_state_council = {
+		name = RUS_state_council
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_state_council.dds"
+				small = "gfx/leaders/RUS/small/RUS_state_council.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

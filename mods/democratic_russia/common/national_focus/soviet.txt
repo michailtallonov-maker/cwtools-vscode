@@ -393,6 +393,7 @@ focus_tree = {
 			add_stability = -0.05
 			add_war_support = 0.05
 			custom_effect_tooltip = RUS_army_split_tt
+			country_event = rus_cwlore.90
 		}
 	}
 

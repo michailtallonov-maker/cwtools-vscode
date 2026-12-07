@@ -150,7 +150,7 @@ a(F("RUS_red_threat", G+"support_communism", 11, 2, "add_ideas = rus_red_agitati
 a(F("RUS_national_union_rises", G+"support_fascism", 11, 3, "add_ideas = rus_national_union_marches\n\t\t\tadd_popularity = { ideology = fascism popularity = 0.08 }\n\t\t\tadd_stability = -0.03", pre=["RUS_red_threat"]))
 a(F("RUS_workers_soviets", G+"support_communism", 11, 4, "add_popularity = { ideology = communism popularity = 0.08 }\n\t\t\tadd_stability = -0.05\n\t\t\tadd_political_power = -50", pre=["RUS_national_union_rises"]))
 a(F("RUS_march_on_petrograd", G+"support_fascism", 11, 5, "add_popularity = { ideology = fascism popularity = 0.08 }\n\t\t\tadd_stability = -0.05\n\t\t\tadd_war_support = 0.05", pre=["RUS_workers_soviets"]))
-a(F("RUS_army_split", G+"generic_army_doctrines", 11, 6, "add_stability = -0.05\n\t\t\tadd_war_support = 0.05\n\t\t\tcustom_effect_tooltip = RUS_army_split_tt", pre=["RUS_march_on_petrograd"], filt=ARMY))
+a(F("RUS_army_split", G+"generic_army_doctrines", 11, 6, "add_stability = -0.05\n\t\t\tadd_war_support = 0.05\n\t\t\tcustom_effect_tooltip = RUS_army_split_tt\n\t\t\tcountry_event = rus_cwlore.90", pre=["RUS_march_on_petrograd"], filt=ARMY))
 a(F("RUS_the_last_end", G+"generic_occupy_states_ongoing_war", 11, 7, "country_event = rus_civilwar.1", pre=["RUS_army_split"], filt=WAR))
 # защита Республики
 a(F("RUS_defend_the_republic", G+"generic_army_doctrines", 11, 8, "add_ideas = rus_defenders_of_the_republic\n\t\t\tadd_manpower = 100000"+DIRTY, pre=["RUS_the_last_end"],

@@ -636,7 +636,7 @@ country_event = {
 	id = rus_cwlore.70
 	title = rus_cwlore.70.t
 	desc = rus_cwlore.70.d
-	picture = GFX_report_event_royal_parade
+	picture = GFX_report_event_rus_state_council
 	is_triggered_only = yes
 	option = {
 		name = rus_cwlore.70.a
@@ -675,6 +675,34 @@ country_event = {
 		ai_chance = { base = 40 }
 		add_stability = 0.05
 		add_popularity = { ideology = democratic popularity = 0.05 }
+	}
+}
+
+country_event = {
+	id = rus_cwlore.90
+	title = rus_cwlore.90.t
+	desc = rus_cwlore.90.d
+	picture = GFX_report_event_rus_state_council
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.90.a
+		if = {
+			limit = { has_character = RUS_alexander_kerensky }
+			retire_character = RUS_alexander_kerensky
+		}
+		if = {
+			limit = { check_variable = { rus_esers_leader = 0 } }
+			set_variable = { rus_esers_leader = 1 }
+		}
+		set_country_flag = rus_state_council
+		if = {
+			limit = { NOT = { has_character = RUS_state_council } }
+			recruit_character = RUS_state_council
+		}
+		set_politics = { ruling_party = democratic elections_allowed = yes }
+		promote_character = RUS_state_council
+		add_stability = -0.05
+		add_war_support = 0.05
 	}
 }
 
