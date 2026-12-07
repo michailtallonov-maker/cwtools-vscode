@@ -1,0 +1,58 @@
+characters = {
+	MON_RUS_peljidiin_genden = {
+		name = MON_RUS_peljidiin_genden
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/MON_RUS_peljidiin_genden.dds"
+				small = "gfx/leaders/RUS/small/MON_RUS_peljidiin_genden.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	MON_RUS_tseren_ochiryn_dambadorj = {
+		name = MON_RUS_tseren_ochiryn_dambadorj
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/MON_RUS_tseren_ochiryn_dambadorj.dds"
+				small = "gfx/leaders/RUS/small/MON_RUS_tseren_ochiryn_dambadorj.dds"
+			}
+		}
+		country_leader = {
+			ideology = moderatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	TAN_RUS_donduk_kuular = {
+		name = TAN_RUS_donduk_kuular
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/TAN_RUS_donduk_kuular.dds"
+				small = "gfx/leaders/RUS/small/TAN_RUS_donduk_kuular.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	TAN_RUS_buyan_badyrgy = {
+		name = TAN_RUS_buyan_badyrgy
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/TAN_RUS_buyan_badyrgy.dds"
+				small = "gfx/leaders/RUS/small/TAN_RUS_buyan_badyrgy.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

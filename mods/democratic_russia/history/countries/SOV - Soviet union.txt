@@ -377,8 +377,8 @@ set_party_name = {
 }
 set_party_name = {
 	ideology = neutrality
-	long_name = RUS_party_agrarians_long
-	name = RUS_party_agrarians
+	long_name = RUS_party_patriots_long
+	name = RUS_party_patriots
 }
 set_party_name = {
 	ideology = fascism
@@ -390,6 +390,11 @@ set_party_name = {
 	long_name = RUS_party_communists_long
 	name = RUS_party_communists
 }
+
+### Союз Свободных Народов: РДФР, Монголия и Тува ###
+create_faction_from_template = faction_template_rus_free_peoples
+add_to_faction = MON
+add_to_faction = TAN
 
 ### Лидеры ###
 recruit_character = RUS_alexander_kerensky

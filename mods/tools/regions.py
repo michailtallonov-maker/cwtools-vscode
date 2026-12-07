@@ -82,11 +82,11 @@ out = ["\n############################################################\n# Авт
 init = "rus_regions_init = {\n"
 for r,(n,d,g,tags,w,lead,ps) in REG.items():
     init += f"\tset_variable = {{ rus_reg_{r}_winner = {w} }}\n"
-# национальные части согласованы со стартовыми итогами (Дума 130/165/95/60, Госсовет 45/45/30/30)
+# национальные части согласованы со стартовыми итогами (Дума 130/165/60/95, Госсовет 45/45/25/35)
 reg_d = {p:0 for p in PARTIES.values()}; reg_g = {p:0 for p in PARTIES.values()}
 for r,(n,d,g,tags,w,lead,ps) in REG.items():
     reg_d[PARTIES[w]] += d; reg_g[PARTIES[w]] += g
-tot_d = {"kadets":130,"esers":165,"agrarians":95,"patriots":60}; tot_g = {"kadets":45,"esers":45,"agrarians":30,"patriots":30}
+tot_d = {"kadets":130,"esers":165,"agrarians":60,"patriots":95}; tot_g = {"kadets":45,"esers":45,"agrarians":25,"patriots":35}
 for p in tot_d:
     init += f"\tset_variable = {{ rus_dn_{p} = {tot_d[p]-reg_d[p]} }}\n\tset_variable = {{ rus_gn_{p} = {tot_g[p]-reg_g[p]} }}\n"
 assert sum(tot_d[p]-reg_d[p] for p in tot_d) == NAT_DUMA and sum(tot_g[p]-reg_g[p] for p in tot_g) == NAT_GOS

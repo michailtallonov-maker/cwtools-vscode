@@ -1,0 +1,199 @@
+add_namespace = rus_world
+
+country_event = {
+	id = rus_world.1
+	title = rus_world.1.t
+	desc = rus_world.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_world.1.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.6 tag = POL }
+			modifier = { factor = 0.3 tag = CZE }
+			modifier = { factor = 1.5 has_opinion = { target = FROM value > 49 } }
+			modifier = { factor = 2 GER = { has_government = fascism } threat > 0.4 }
+		}
+		set_country_flag = rus_under_rus_protection
+		add_opinion_modifier = { target = FROM modifier = rus_csto_partner }
+		FROM = { give_guarantee = ROOT country_event = rus_world.2 }
+	}
+	option = {
+		name = rus_world.1.b
+		ai_chance = { base = 50 }
+		set_country_flag = { flag = rus_protection_offered days = 365 }
+		FROM = { country_event = rus_world.3 }
+	}
+}
+
+country_event = {
+	id = rus_world.2
+	title = rus_world.2.t
+	desc = rus_world.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_world.2.a
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = rus_world.3
+	title = rus_world.3.t
+	desc = rus_world.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_world.3.a
+		add_political_power = -10
+	}
+}
+
+country_event = {
+	id = rus_world.5
+	title = rus_world.5.t
+	desc = rus_world.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_world.5.a
+		ai_chance = { base = 40 modifier = { factor = 2 GER = { has_government = fascism } threat > 0.5 } }
+		set_global_flag = rus_polish_exchange_treaty
+		FROM = { country_event = rus_world.6 }
+	}
+	option = {
+		name = rus_world.5.b
+		ai_chance = { base = 60 }
+		FROM = { set_country_flag = { flag = rus_polish_treaty_refused days = 365 } country_event = rus_world.7 }
+	}
+}
+
+country_event = {
+	id = rus_world.6
+	title = rus_world.6.t
+	desc = rus_world.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_world.6.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = rus_world.7
+	title = rus_world.7.t
+	desc = rus_world.7.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_world.7.a
+		add_political_power = -10
+	}
+}
+
+country_event = {
+	id = rus_world.8
+	title = rus_world.8.t
+	desc = rus_world.8.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_world.8.a
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = rus_world.9
+	title = rus_world.9.t
+	desc = rus_world.9.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_world.9.a
+		add_stability = 0.10
+	}
+}
+
+country_event = {
+	id = rus_world.20
+	title = rus_world.20.t
+	desc = rus_world.20.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_world.20.a
+		trigger = { any_country = { original_tag = SOV NOT = { tag = SOV } has_war_with = SOV has_government = ROOT } }
+		ai_chance = { base = 50 }
+		random_country = {
+			limit = { original_tag = SOV NOT = { tag = SOV } has_war_with = SOV has_government = ROOT }
+			ROOT = { add_to_war = { targeted_alliance = PREV enemy = SOV } }
+		}
+	}
+	option = {
+		name = rus_world.20.b
+		ai_chance = { base = 30 modifier = { factor = 2 tag = JAP } }
+		if = { limit = { tag = JAP } declare_war_on = { target = SOV type = take_state_focus generator = { 408 409 560 561 } } }
+		if = { limit = { tag = MAN } declare_war_on = { target = SOV type = take_state_focus generator = { 563 561 } } }
+		if = { limit = { tag = POL } declare_war_on = { target = SOV type = take_state_focus generator = { 206 204 194 201 } } }
+		if = { limit = { tag = ROM } declare_war_on = { target = SOV type = take_state_focus generator = { 834 192 } } }
+		if = { limit = { tag = FIN } declare_war_on = { target = SOV type = take_state_focus generator = { 216 213 } } }
+		if = { limit = { tag = EST } declare_war_on = { target = SOV type = take_state_focus generator = { 209 } } }
+		if = { limit = { tag = LAT } declare_war_on = { target = SOV type = take_state_focus generator = { 210 } } }
+		if = { limit = { tag = TUR } declare_war_on = { target = SOV type = take_state_focus generator = { 230 231 } } }
+		if = { limit = { tag = PER } declare_war_on = { target = SOV type = take_state_focus generator = { 229 584 } } }
+		if = { limit = { tag = AFG } declare_war_on = { target = SOV type = take_state_focus generator = { 742 } } }
+		if = { limit = { tag = SIK } declare_war_on = { target = SOV type = take_state_focus generator = { 586 588 } } }
+		if = { limit = { tag = MON } declare_war_on = { target = SOV type = take_state_focus generator = { 563 564 } } }
+	}
+	option = {
+		name = rus_world.20.c
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = rus_world.30
+	title = rus_world.30.t
+	desc = rus_world.30.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_world.30.a
+		add_ideas = rus_torch_of_liberty
+		set_country_flag = rus_torch_of_liberty
+		if = {
+			limit = { is_faction_leader = yes }
+			set_faction_name = RUS_faction_free_world
+		}
+		else_if = {
+			limit = { is_in_faction = no }
+			create_faction_from_template = faction_template_rus_free_world
+		}
+		else = {
+			# Россия возглавляет альянс, в котором состоит (главная роль — у неё, а не у США)
+			set_faction_leader = yes
+			set_faction_name = RUS_faction_free_world
+		}
+		every_country = {
+			limit = { exists = yes has_government = democratic is_in_faction = no is_subject = no NOT = { tag = ROOT } NOT = { has_war_with = ROOT } }
+			country_event = rus_alliance.1
+		}
+	}
+}
+
+country_event = {
+	id = rus_world.100
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		country_event = { id = rus_world.100 days = 30 }
+	}
+	option = {
+		name = rus_world.100.a
+		rus_world_pulse = yes
+	}
+}

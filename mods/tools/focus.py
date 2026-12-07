@@ -21,7 +21,33 @@ def infra(n=2):
 def tech(cat, name, bonus=0.5, uses=1):
     return f"add_tech_bonus = {{ name = {name} bonus = {bonus} uses = {uses} category = {cat} }}"
 
+# Длительность фокусов (в неделях: 5 = 35 дней, 7 = 49, 10 = 70, 12 = 84)
+COST = {
+ # политика
+ "RUS_legacy_of_february":5, "RUS_constituent_assembly":7, "RUS_shadows_of_october":7, "RUS_parliamentary_reform":7,
+ "RUS_free_press":5, "RUS_elections_1937":3, "RUS_kadet_program":7, "RUS_eser_program":7, "RUS_federal_constitution":5,
+ "RUS_land_to_peasants":10, "RUS_rights_of_nations":8, "RUS_petrograd_friendship":5, "RUS_free_peoples_union":7,
+ "RUS_reform_csto":7, "RUS_join_allies":5, "RUS_csto_expansion":7,
+ # путь кризиса: ~50 дней, сам переворот — 35
+ "RUS_red_threat":7, "RUS_national_union_rises":7, "RUS_workers_soviets":7, "RUS_march_on_petrograd":7,
+ "RUS_second_october":5, "RUS_national_putsch":5,
+ "RUS_military_dictatorship":5, "RUS_order_and_unity":7, "RUS_reclaim_borderlands":7,
+ # экономика
+ "RUS_economic_program":5, "RUS_rebuild_railways":10, "RUS_civilian_industry":10, "RUS_foreign_concessions":7,
+ "RUS_trans_siberian":12, "RUS_ural_industry":10, "RUS_donbass_coal":8, "RUS_baku_oil":7, "RUS_academy_of_sciences":10,
+ "RUS_heavy_industry":10, "RUS_siberian_resources":8, "RUS_scientific_institutes":10, "RUS_development_plan":10, "RUS_economic_miracle":12,
+ # армия и авиация
+ "RUS_army_reform":5, "RUS_general_staff":7, "RUS_new_rifles":7, "RUS_air_force":7, "RUS_cossack_hosts":5, "RUS_artillery_school":7,
+ "RUS_motorization":8, "RUS_fighter_program":7, "RUS_sikorsky_bombers":8, "RUS_land_doctrine":10, "RUS_armored_corps":10,
+ "RUS_aviation_industry":10, "RUS_officer_corps":7, "RUS_mechanized_army":10, "RUS_army_of_the_republic":12,
+ # флот
+ "RUS_naval_ministry":5, "RUS_baltic_fleet":7, "RUS_black_sea_fleet":7, "RUS_pacific_fleet":7, "RUS_nikolaev_shipyards":10,
+ "RUS_northern_fleet":8, "RUS_destroyer_program":7, "RUS_cruiser_program":8, "RUS_submarine_program":7, "RUS_dreadnought_revival":12,
+ "RUS_naval_aviation":10, "RUS_makarov_legacy":8, "RUS_ocean_navy":12,
+}
+
 def F(id, icon, x, y, eff, pre=(), mx=(), avail=None, cost=10, bypass=None, filt="FOCUS_FILTER_POLITICAL", ai=None):
+    cost = COST.get(id, cost)
     s = f"\tfocus = {{\n\t\tid = {id}\n\t\ticon = {icon}\n\t\tx = {x}\n\t\ty = {y}\n\t\tcost = {cost}\n"
     for p in pre:
         if isinstance(p, tuple):
@@ -72,7 +98,7 @@ a(F("RUS_petrograd_friendship", G+"generic_alliance", 2, 7, """FIN = {
 a(F("RUS_free_peoples_union", G+"generic_major_alliance", 6, 7, "add_political_power = 100\n\t\t\tevery_country = {\n\t\t\t\tlimit = { is_in_faction_with = ROOT NOT = { tag = ROOT } }\n\t\t\t\tadd_opinion_modifier = { target = ROOT modifier = rus_csto_partner }\n\t\t\t}", pre=["RUS_rights_of_nations"], filt=ALLY))
 a(F("RUS_reform_csto", G+"generic_major_alliance", 5, 8, """if = {
 				limit = { is_faction_leader = no }
-				create_faction = RUS_faction_csto
+				create_faction_from_template = faction_template_rus_csto
 			}
 			else = {
 				set_faction_name = RUS_faction_csto
@@ -91,6 +117,7 @@ a(F("RUS_join_allies", G+"generic_alliance", 7, 8, """if = {
 				limit = { FRA = { is_faction_leader = yes } }
 				FRA = { add_to_faction = ROOT }
 			}
+			set_country_flag = rus_joined_allies
 			add_war_support = 0.05""", pre=["RUS_free_peoples_union"], mx=["RUS_reform_csto"],
     avail="OR = { ENG = { is_faction_leader = yes } FRA = { is_faction_leader = yes } }\n\t\t\tNOT = { has_war_with = ENG }", filt=ALLY, ai="factor = 1 modifier = { factor = 20 has_game_rule = { rule = RUS_ai_alliance option = ALLIES } } modifier = { factor = 0 has_game_rule = { rule = RUS_ai_alliance option = CSTO } }"))
 a(F("RUS_csto_expansion", G+"generic_more_territorial_claims", 5, 9, """every_country = {
@@ -203,7 +230,7 @@ hdr = """focus_tree = {
 	}
 
 	default = no
-	continuous_focus_position = { x = 50 y = 1200 }
+	continuous_focus_position = { x = 50 y = 1750 }
 
 """
 import json as _j, os as _o

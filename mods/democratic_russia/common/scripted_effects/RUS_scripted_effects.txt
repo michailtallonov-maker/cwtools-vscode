@@ -12,11 +12,9 @@ rus_game_setup = {
 		}
 	}
 
-	# Союз Свободных Народов
+	# Союз Свободных Народов создаётся в history/countries (шаблон фракции); Монголия и Тува — демократии
+	rus_world_setup = yes
 	SOV = {
-		create_faction = RUS_faction_free_peoples
-		if = { limit = { country_exists = MON } add_to_faction = MON }
-		if = { limit = { country_exists = TAN } add_to_faction = TAN }
 		set_country_flag = rus_faction_free_peoples
 
 		# Финляндия помогла освободить Петроград от большевиков
@@ -37,18 +35,18 @@ rus_game_setup = {
 ############################################################
 rus_parliament_init = {
 	# Доли внутри идеологий (0..1)
-	set_variable = { rus_kadet_share = 0.45 }   # доля Кадетов среди демократов (остальное — правые эсеры)
-	set_variable = { rus_agrarian_share = 0.60 } # доля Аграриев среди нейтралов (остальное — ВПС)
+	set_variable = { rus_kadet_share = 0.42 }   # доля Кадетов среди демократов (остальное — правые эсеры); растёт до выборов 1937, пока эсеры не завершат реформы
+	set_variable = { rus_agrarian_share = 0.40 } # доля Аграриев среди нейтралов (остальное — ВПС)
 
 	set_variable = { rus_duma_kadets = 130 }
 	set_variable = { rus_duma_esers = 165 }
-	set_variable = { rus_duma_agrarians = 95 }
-	set_variable = { rus_duma_patriots = 60 }
+	set_variable = { rus_duma_agrarians = 60 }
+	set_variable = { rus_duma_patriots = 95 }
 
 	set_variable = { rus_gos_kadets = 45 }
 	set_variable = { rus_gos_esers = 45 }
-	set_variable = { rus_gos_agrarians = 30 }
-	set_variable = { rus_gos_patriots = 30 }
+	set_variable = { rus_gos_agrarians = 25 }
+	set_variable = { rus_gos_patriots = 35 }
 
 	# До выборов 1937 года правят правые эсеры, президент — Керенский
 	set_country_flag = rus_ruling_esers
@@ -610,6 +608,314 @@ rus_create_naval_variants = {
 
 
 
+
+
+
+
+
+
+
+
+
+
+# Кампании (генерируется tools/campaigns.py)
+rus_campaign_reset = {
+	rus_campaign_events_reset = yes
+	set_variable = { rus_camp_kadets = 0 }
+	set_variable = { rus_camp_esers = 0 }
+	set_variable = { rus_camp_agrarians = 0 }
+	set_variable = { rus_camp_patriots = 0 }
+}
+# Конец кампаний
+
+
+############################################################
+# Автономии (генерируется tools/regions.py)
+############################################################
+rus_regions_init = {
+	set_variable = { rus_reg_ukr_winner = 2 }
+	set_variable = { rus_reg_blr_winner = 2 }
+	set_variable = { rus_reg_cau_winner = 2 }
+	set_variable = { rus_reg_alash_winner = 1 }
+	set_variable = { rus_reg_turk_winner = 1 }
+	set_variable = { rus_dn_kadets = 105 }
+	set_variable = { rus_gn_kadets = 37 }
+	set_variable = { rus_dn_esers = 86 }
+	set_variable = { rus_gn_esers = 25 }
+	set_variable = { rus_dn_agrarians = 60 }
+	set_variable = { rus_gn_agrarians = 25 }
+	set_variable = { rus_dn_patriots = 95 }
+	set_variable = { rus_gn_patriots = 35 }
+	rus_apply_regional_seats = yes
+}
+
+rus_apply_regional_seats = {
+	set_variable = { rus_duma_kadets = rus_dn_kadets }
+	set_variable = { rus_gos_kadets = rus_gn_kadets }
+	set_variable = { rus_duma_esers = rus_dn_esers }
+	set_variable = { rus_gos_esers = rus_gn_esers }
+	set_variable = { rus_duma_agrarians = rus_dn_agrarians }
+	set_variable = { rus_gos_agrarians = rus_gn_agrarians }
+	set_variable = { rus_duma_patriots = rus_dn_patriots }
+	set_variable = { rus_gos_patriots = rus_gn_patriots }
+	set_variable = { rus_duma_nationals = 0 }
+	set_variable = { rus_gos_nationals = 0 }
+	if = { limit = { check_variable = { rus_reg_ukr_winner = 1 } } add_to_variable = { rus_duma_kadets = 45 } add_to_variable = { rus_gos_kadets = 10 } }
+	if = { limit = { check_variable = { rus_reg_ukr_winner = 2 } } add_to_variable = { rus_duma_esers = 45 } add_to_variable = { rus_gos_esers = 10 } }
+	if = { limit = { check_variable = { rus_reg_ukr_winner = 3 } } add_to_variable = { rus_duma_agrarians = 45 } add_to_variable = { rus_gos_agrarians = 10 } }
+	if = { limit = { check_variable = { rus_reg_ukr_winner = 4 } } add_to_variable = { rus_duma_patriots = 45 } add_to_variable = { rus_gos_patriots = 10 } }
+	if = { limit = { check_variable = { rus_reg_ukr_winner = 5 } } add_to_variable = { rus_duma_nationals = 45 } add_to_variable = { rus_gos_nationals = 10 } }
+	if = { limit = { check_variable = { rus_reg_blr_winner = 1 } } add_to_variable = { rus_duma_kadets = 12 } add_to_variable = { rus_gos_kadets = 4 } }
+	if = { limit = { check_variable = { rus_reg_blr_winner = 2 } } add_to_variable = { rus_duma_esers = 12 } add_to_variable = { rus_gos_esers = 4 } }
+	if = { limit = { check_variable = { rus_reg_blr_winner = 3 } } add_to_variable = { rus_duma_agrarians = 12 } add_to_variable = { rus_gos_agrarians = 4 } }
+	if = { limit = { check_variable = { rus_reg_blr_winner = 4 } } add_to_variable = { rus_duma_patriots = 12 } add_to_variable = { rus_gos_patriots = 4 } }
+	if = { limit = { check_variable = { rus_reg_blr_winner = 5 } } add_to_variable = { rus_duma_nationals = 12 } add_to_variable = { rus_gos_nationals = 4 } }
+	if = { limit = { check_variable = { rus_reg_cau_winner = 1 } } add_to_variable = { rus_duma_kadets = 22 } add_to_variable = { rus_gos_kadets = 6 } }
+	if = { limit = { check_variable = { rus_reg_cau_winner = 2 } } add_to_variable = { rus_duma_esers = 22 } add_to_variable = { rus_gos_esers = 6 } }
+	if = { limit = { check_variable = { rus_reg_cau_winner = 3 } } add_to_variable = { rus_duma_agrarians = 22 } add_to_variable = { rus_gos_agrarians = 6 } }
+	if = { limit = { check_variable = { rus_reg_cau_winner = 4 } } add_to_variable = { rus_duma_patriots = 22 } add_to_variable = { rus_gos_patriots = 6 } }
+	if = { limit = { check_variable = { rus_reg_cau_winner = 5 } } add_to_variable = { rus_duma_nationals = 22 } add_to_variable = { rus_gos_nationals = 6 } }
+	if = { limit = { check_variable = { rus_reg_alash_winner = 1 } } add_to_variable = { rus_duma_kadets = 10 } add_to_variable = { rus_gos_kadets = 3 } }
+	if = { limit = { check_variable = { rus_reg_alash_winner = 2 } } add_to_variable = { rus_duma_esers = 10 } add_to_variable = { rus_gos_esers = 3 } }
+	if = { limit = { check_variable = { rus_reg_alash_winner = 3 } } add_to_variable = { rus_duma_agrarians = 10 } add_to_variable = { rus_gos_agrarians = 3 } }
+	if = { limit = { check_variable = { rus_reg_alash_winner = 4 } } add_to_variable = { rus_duma_patriots = 10 } add_to_variable = { rus_gos_patriots = 3 } }
+	if = { limit = { check_variable = { rus_reg_alash_winner = 5 } } add_to_variable = { rus_duma_nationals = 10 } add_to_variable = { rus_gos_nationals = 3 } }
+	if = { limit = { check_variable = { rus_reg_turk_winner = 1 } } add_to_variable = { rus_duma_kadets = 15 } add_to_variable = { rus_gos_kadets = 5 } }
+	if = { limit = { check_variable = { rus_reg_turk_winner = 2 } } add_to_variable = { rus_duma_esers = 15 } add_to_variable = { rus_gos_esers = 5 } }
+	if = { limit = { check_variable = { rus_reg_turk_winner = 3 } } add_to_variable = { rus_duma_agrarians = 15 } add_to_variable = { rus_gos_agrarians = 5 } }
+	if = { limit = { check_variable = { rus_reg_turk_winner = 4 } } add_to_variable = { rus_duma_patriots = 15 } add_to_variable = { rus_gos_patriots = 5 } }
+	if = { limit = { check_variable = { rus_reg_turk_winner = 5 } } add_to_variable = { rus_duma_nationals = 15 } add_to_variable = { rus_gos_nationals = 5 } }
+	rus_calc_government = yes
+}
+
+rus_regional_elections = {
+	set_variable = { rus_separatist_regions = 0 }
+	random_list = {
+		20 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_kadets }
+			modifier = { factor = 2 has_country_flag = rus_reg_ukr_camp_1 }
+			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
+			set_variable = { rus_reg_ukr_winner = 1 }
+		}
+		40 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_esers }
+			modifier = { factor = 2 has_country_flag = rus_reg_ukr_camp_2 }
+			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
+			set_variable = { rus_reg_ukr_winner = 2 }
+		}
+		20 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_agrarians }
+			modifier = { factor = 2 has_country_flag = rus_reg_ukr_camp_3 }
+			set_variable = { rus_reg_ukr_winner = 3 }
+		}
+		20 = {
+			modifier = { factor = 1.8 has_idea = rus_restless_borderlands }
+			modifier = { factor = 0.4 has_country_flag = rus_federal_law }
+			modifier = { factor = 0.6 has_idea = rus_federal_state }
+			modifier = { factor = 0.4 has_country_flag = rus_reg_ukr_concessions }
+			modifier = { factor = 1.5 has_country_flag = rus_reg_ukr_separatist }
+			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
+			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
+			set_variable = { rus_reg_ukr_winner = 5 }
+		}
+	}
+	clr_country_flag = rus_reg_ukr_camp_1
+	clr_country_flag = rus_reg_ukr_camp_2
+	clr_country_flag = rus_reg_ukr_camp_3
+	clr_country_flag = rus_reg_ukr_concessions
+	if = {
+		limit = { check_variable = { rus_reg_ukr_winner = 5 } }
+		set_country_flag = rus_reg_ukr_separatist
+		add_to_variable = { rus_separatist_regions = 1 }
+	}
+	else = { clr_country_flag = rus_reg_ukr_separatist }
+	if = { limit = { check_variable = { rus_reg_ukr_winner = 1 } } add_to_variable = { rus_kadet_share = 0.01 } }
+	if = { limit = { check_variable = { rus_reg_ukr_winner = 2 } } add_to_variable = { rus_kadet_share = -0.01 } }
+	if = { limit = { check_variable = { rus_reg_ukr_winner = 3 } } add_to_variable = { rus_agrarian_share = 0.01 } }
+	if = { limit = { check_variable = { rus_reg_ukr_winner = 4 } } add_to_variable = { rus_agrarian_share = -0.01 } }
+	random_list = {
+		15 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_kadets }
+			modifier = { factor = 2 has_country_flag = rus_reg_blr_camp_1 }
+			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
+			set_variable = { rus_reg_blr_winner = 1 }
+		}
+		45 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_esers }
+			modifier = { factor = 2 has_country_flag = rus_reg_blr_camp_2 }
+			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
+			set_variable = { rus_reg_blr_winner = 2 }
+		}
+		20 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_agrarians }
+			modifier = { factor = 2 has_country_flag = rus_reg_blr_camp_3 }
+			set_variable = { rus_reg_blr_winner = 3 }
+		}
+		20 = {
+			modifier = { factor = 1.8 has_idea = rus_restless_borderlands }
+			modifier = { factor = 0.4 has_country_flag = rus_federal_law }
+			modifier = { factor = 0.6 has_idea = rus_federal_state }
+			modifier = { factor = 0.4 has_country_flag = rus_reg_blr_concessions }
+			modifier = { factor = 1.5 has_country_flag = rus_reg_blr_separatist }
+			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
+			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
+			set_variable = { rus_reg_blr_winner = 5 }
+		}
+	}
+	clr_country_flag = rus_reg_blr_camp_1
+	clr_country_flag = rus_reg_blr_camp_2
+	clr_country_flag = rus_reg_blr_camp_3
+	clr_country_flag = rus_reg_blr_concessions
+	if = {
+		limit = { check_variable = { rus_reg_blr_winner = 5 } }
+		set_country_flag = rus_reg_blr_separatist
+		add_to_variable = { rus_separatist_regions = 1 }
+	}
+	else = { clr_country_flag = rus_reg_blr_separatist }
+	if = { limit = { check_variable = { rus_reg_blr_winner = 1 } } add_to_variable = { rus_kadet_share = 0.01 } }
+	if = { limit = { check_variable = { rus_reg_blr_winner = 2 } } add_to_variable = { rus_kadet_share = -0.01 } }
+	if = { limit = { check_variable = { rus_reg_blr_winner = 3 } } add_to_variable = { rus_agrarian_share = 0.01 } }
+	if = { limit = { check_variable = { rus_reg_blr_winner = 4 } } add_to_variable = { rus_agrarian_share = -0.01 } }
+	random_list = {
+		25 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_kadets }
+			modifier = { factor = 2 has_country_flag = rus_reg_cau_camp_1 }
+			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
+			set_variable = { rus_reg_cau_winner = 1 }
+		}
+		40 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_esers }
+			modifier = { factor = 2 has_country_flag = rus_reg_cau_camp_2 }
+			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
+			set_variable = { rus_reg_cau_winner = 2 }
+		}
+		10 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_patriots }
+			modifier = { factor = 2 has_country_flag = rus_reg_cau_camp_4 }
+			set_variable = { rus_reg_cau_winner = 4 }
+		}
+		25 = {
+			modifier = { factor = 1.8 has_idea = rus_restless_borderlands }
+			modifier = { factor = 0.4 has_country_flag = rus_federal_law }
+			modifier = { factor = 0.6 has_idea = rus_federal_state }
+			modifier = { factor = 0.4 has_country_flag = rus_reg_cau_concessions }
+			modifier = { factor = 1.5 has_country_flag = rus_reg_cau_separatist }
+			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
+			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
+			set_variable = { rus_reg_cau_winner = 5 }
+		}
+	}
+	clr_country_flag = rus_reg_cau_camp_1
+	clr_country_flag = rus_reg_cau_camp_2
+	clr_country_flag = rus_reg_cau_camp_4
+	clr_country_flag = rus_reg_cau_concessions
+	if = {
+		limit = { check_variable = { rus_reg_cau_winner = 5 } }
+		set_country_flag = rus_reg_cau_separatist
+		add_to_variable = { rus_separatist_regions = 1 }
+	}
+	else = { clr_country_flag = rus_reg_cau_separatist }
+	if = { limit = { check_variable = { rus_reg_cau_winner = 1 } } add_to_variable = { rus_kadet_share = 0.01 } }
+	if = { limit = { check_variable = { rus_reg_cau_winner = 2 } } add_to_variable = { rus_kadet_share = -0.01 } }
+	if = { limit = { check_variable = { rus_reg_cau_winner = 3 } } add_to_variable = { rus_agrarian_share = 0.01 } }
+	if = { limit = { check_variable = { rus_reg_cau_winner = 4 } } add_to_variable = { rus_agrarian_share = -0.01 } }
+	random_list = {
+		50 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_kadets }
+			modifier = { factor = 2 has_country_flag = rus_reg_alash_camp_1 }
+			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
+			set_variable = { rus_reg_alash_winner = 1 }
+		}
+		20 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_esers }
+			modifier = { factor = 2 has_country_flag = rus_reg_alash_camp_2 }
+			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
+			set_variable = { rus_reg_alash_winner = 2 }
+		}
+		15 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_agrarians }
+			modifier = { factor = 2 has_country_flag = rus_reg_alash_camp_3 }
+			set_variable = { rus_reg_alash_winner = 3 }
+		}
+		15 = {
+			modifier = { factor = 1.8 has_idea = rus_restless_borderlands }
+			modifier = { factor = 0.4 has_country_flag = rus_federal_law }
+			modifier = { factor = 0.6 has_idea = rus_federal_state }
+			modifier = { factor = 0.4 has_country_flag = rus_reg_alash_concessions }
+			modifier = { factor = 1.5 has_country_flag = rus_reg_alash_separatist }
+			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
+			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
+			set_variable = { rus_reg_alash_winner = 5 }
+		}
+	}
+	clr_country_flag = rus_reg_alash_camp_1
+	clr_country_flag = rus_reg_alash_camp_2
+	clr_country_flag = rus_reg_alash_camp_3
+	clr_country_flag = rus_reg_alash_concessions
+	if = {
+		limit = { check_variable = { rus_reg_alash_winner = 5 } }
+		set_country_flag = rus_reg_alash_separatist
+		add_to_variable = { rus_separatist_regions = 1 }
+	}
+	else = { clr_country_flag = rus_reg_alash_separatist }
+	if = { limit = { check_variable = { rus_reg_alash_winner = 1 } } add_to_variable = { rus_kadet_share = 0.01 } }
+	if = { limit = { check_variable = { rus_reg_alash_winner = 2 } } add_to_variable = { rus_kadet_share = -0.01 } }
+	if = { limit = { check_variable = { rus_reg_alash_winner = 3 } } add_to_variable = { rus_agrarian_share = 0.01 } }
+	if = { limit = { check_variable = { rus_reg_alash_winner = 4 } } add_to_variable = { rus_agrarian_share = -0.01 } }
+	random_list = {
+		35 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_kadets }
+			modifier = { factor = 2 has_country_flag = rus_reg_turk_camp_1 }
+			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
+			set_variable = { rus_reg_turk_winner = 1 }
+		}
+		15 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_esers }
+			modifier = { factor = 2 has_country_flag = rus_reg_turk_camp_2 }
+			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
+			set_variable = { rus_reg_turk_winner = 2 }
+		}
+		30 = {
+			modifier = { factor = 1.3 has_country_flag = rus_ruling_patriots }
+			modifier = { factor = 2 has_country_flag = rus_reg_turk_camp_4 }
+			set_variable = { rus_reg_turk_winner = 4 }
+		}
+		20 = {
+			modifier = { factor = 1.8 has_idea = rus_restless_borderlands }
+			modifier = { factor = 0.4 has_country_flag = rus_federal_law }
+			modifier = { factor = 0.6 has_idea = rus_federal_state }
+			modifier = { factor = 0.4 has_country_flag = rus_reg_turk_concessions }
+			modifier = { factor = 1.5 has_country_flag = rus_reg_turk_separatist }
+			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
+			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
+			set_variable = { rus_reg_turk_winner = 5 }
+		}
+	}
+	clr_country_flag = rus_reg_turk_camp_1
+	clr_country_flag = rus_reg_turk_camp_2
+	clr_country_flag = rus_reg_turk_camp_4
+	clr_country_flag = rus_reg_turk_concessions
+	if = {
+		limit = { check_variable = { rus_reg_turk_winner = 5 } }
+		set_country_flag = rus_reg_turk_separatist
+		add_to_variable = { rus_separatist_regions = 1 }
+	}
+	else = { clr_country_flag = rus_reg_turk_separatist }
+	if = { limit = { check_variable = { rus_reg_turk_winner = 1 } } add_to_variable = { rus_kadet_share = 0.01 } }
+	if = { limit = { check_variable = { rus_reg_turk_winner = 2 } } add_to_variable = { rus_kadet_share = -0.01 } }
+	if = { limit = { check_variable = { rus_reg_turk_winner = 3 } } add_to_variable = { rus_agrarian_share = 0.01 } }
+	if = { limit = { check_variable = { rus_reg_turk_winner = 4 } } add_to_variable = { rus_agrarian_share = -0.01 } }
+	clamp_variable = { var = rus_kadet_share min = 0.1 max = 0.9 }
+	clamp_variable = { var = rus_agrarian_share min = 0.1 max = 0.9 }
+	# две и более автономии за сепаратистами — окраины снова неспокойны
+	if = {
+		limit = { check_variable = { rus_separatist_regions > 1 } NOT = { has_idea = rus_restless_borderlands } }
+		add_ideas = rus_restless_borderlands
+	}
+}
+
+# Конец автономий
+
 ############################################################
 # Кандидаты партий (генерируется tools/leaders.py)
 ############################################################
@@ -935,6 +1241,19 @@ rus_leaders_post_election = {
 		if = { limit = { has_country_flag = rus_ruling_agrarians } set_country_flag = rus_won_1945_agrarians }
 		if = { limit = { has_country_flag = rus_ruling_patriots } set_country_flag = rus_won_1945_patriots }
 	}
+	# Кабинет победившей партии формируется сразу после объявления итогов
+	if = { limit = { has_country_flag = rus_won_1937_kadets NOT = { has_completed_focus = RUS_K37_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_K37_cabinet }
+	if = { limit = { has_country_flag = rus_won_1937_esers NOT = { has_completed_focus = RUS_E37_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_E37_cabinet }
+	if = { limit = { has_country_flag = rus_won_1937_agrarians NOT = { has_completed_focus = RUS_A37_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_A37_cabinet }
+	if = { limit = { has_country_flag = rus_won_1937_patriots NOT = { has_completed_focus = RUS_V37_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_V37_cabinet }
+	if = { limit = { has_country_flag = rus_won_1941_kadets NOT = { has_completed_focus = RUS_K41_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_K41_cabinet }
+	if = { limit = { has_country_flag = rus_won_1941_esers NOT = { has_completed_focus = RUS_E41_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_E41_cabinet }
+	if = { limit = { has_country_flag = rus_won_1941_agrarians NOT = { has_completed_focus = RUS_A41_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_A41_cabinet }
+	if = { limit = { has_country_flag = rus_won_1941_patriots NOT = { has_completed_focus = RUS_V41_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_V41_cabinet }
+	if = { limit = { has_country_flag = rus_won_1945_kadets NOT = { has_completed_focus = RUS_K45_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_K45_cabinet }
+	if = { limit = { has_country_flag = rus_won_1945_esers NOT = { has_completed_focus = RUS_E45_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_E45_cabinet }
+	if = { limit = { has_country_flag = rus_won_1945_agrarians NOT = { has_completed_focus = RUS_A45_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_A45_cabinet }
+	if = { limit = { has_country_flag = rus_won_1945_patriots NOT = { has_completed_focus = RUS_V45_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_V45_cabinet }
 	if = {
 		limit = { has_country_flag = rus_prev_ruling_kadets has_country_flag = rus_ruling_kadets }
 		add_to_variable = { rus_kadets_terms = 1 }
@@ -1000,22 +1319,6 @@ rus_leaders_init = {
 
 # Конец кандидатов
 
-
-
-
-
-
-
-# Кампании (генерируется tools/campaigns.py)
-rus_campaign_reset = {
-	rus_campaign_events_reset = yes
-	set_variable = { rus_camp_kadets = 0 }
-	set_variable = { rus_camp_esers = 0 }
-	set_variable = { rus_camp_agrarians = 0 }
-	set_variable = { rus_camp_patriots = 0 }
-}
-# Конец кампаний
-
 # Правила (генерируется tools/rules.py)
 rus_rule_election_boost = {
 	if = { limit = { has_game_rule = { rule = RUS_elections option = KADETS } } add_to_variable = { rus_camp_kadets = 6 } }
@@ -1039,290 +1342,3 @@ rus_campaign_events_reset = {
 	clr_country_flag = rus_cev_13
 }
 # Конец правил
-
-############################################################
-# Автономии (генерируется tools/regions.py)
-############################################################
-rus_regions_init = {
-	set_variable = { rus_reg_ukr_winner = 2 }
-	set_variable = { rus_reg_blr_winner = 2 }
-	set_variable = { rus_reg_cau_winner = 2 }
-	set_variable = { rus_reg_alash_winner = 1 }
-	set_variable = { rus_reg_turk_winner = 1 }
-	set_variable = { rus_dn_kadets = 105 }
-	set_variable = { rus_gn_kadets = 37 }
-	set_variable = { rus_dn_esers = 86 }
-	set_variable = { rus_gn_esers = 25 }
-	set_variable = { rus_dn_agrarians = 95 }
-	set_variable = { rus_gn_agrarians = 30 }
-	set_variable = { rus_dn_patriots = 60 }
-	set_variable = { rus_gn_patriots = 30 }
-	rus_apply_regional_seats = yes
-}
-
-rus_apply_regional_seats = {
-	set_variable = { rus_duma_kadets = rus_dn_kadets }
-	set_variable = { rus_gos_kadets = rus_gn_kadets }
-	set_variable = { rus_duma_esers = rus_dn_esers }
-	set_variable = { rus_gos_esers = rus_gn_esers }
-	set_variable = { rus_duma_agrarians = rus_dn_agrarians }
-	set_variable = { rus_gos_agrarians = rus_gn_agrarians }
-	set_variable = { rus_duma_patriots = rus_dn_patriots }
-	set_variable = { rus_gos_patriots = rus_gn_patriots }
-	set_variable = { rus_duma_nationals = 0 }
-	set_variable = { rus_gos_nationals = 0 }
-	if = { limit = { check_variable = { rus_reg_ukr_winner = 1 } } add_to_variable = { rus_duma_kadets = 45 } add_to_variable = { rus_gos_kadets = 10 } }
-	if = { limit = { check_variable = { rus_reg_ukr_winner = 2 } } add_to_variable = { rus_duma_esers = 45 } add_to_variable = { rus_gos_esers = 10 } }
-	if = { limit = { check_variable = { rus_reg_ukr_winner = 3 } } add_to_variable = { rus_duma_agrarians = 45 } add_to_variable = { rus_gos_agrarians = 10 } }
-	if = { limit = { check_variable = { rus_reg_ukr_winner = 4 } } add_to_variable = { rus_duma_patriots = 45 } add_to_variable = { rus_gos_patriots = 10 } }
-	if = { limit = { check_variable = { rus_reg_ukr_winner = 5 } } add_to_variable = { rus_duma_nationals = 45 } add_to_variable = { rus_gos_nationals = 10 } }
-	if = { limit = { check_variable = { rus_reg_blr_winner = 1 } } add_to_variable = { rus_duma_kadets = 12 } add_to_variable = { rus_gos_kadets = 4 } }
-	if = { limit = { check_variable = { rus_reg_blr_winner = 2 } } add_to_variable = { rus_duma_esers = 12 } add_to_variable = { rus_gos_esers = 4 } }
-	if = { limit = { check_variable = { rus_reg_blr_winner = 3 } } add_to_variable = { rus_duma_agrarians = 12 } add_to_variable = { rus_gos_agrarians = 4 } }
-	if = { limit = { check_variable = { rus_reg_blr_winner = 4 } } add_to_variable = { rus_duma_patriots = 12 } add_to_variable = { rus_gos_patriots = 4 } }
-	if = { limit = { check_variable = { rus_reg_blr_winner = 5 } } add_to_variable = { rus_duma_nationals = 12 } add_to_variable = { rus_gos_nationals = 4 } }
-	if = { limit = { check_variable = { rus_reg_cau_winner = 1 } } add_to_variable = { rus_duma_kadets = 22 } add_to_variable = { rus_gos_kadets = 6 } }
-	if = { limit = { check_variable = { rus_reg_cau_winner = 2 } } add_to_variable = { rus_duma_esers = 22 } add_to_variable = { rus_gos_esers = 6 } }
-	if = { limit = { check_variable = { rus_reg_cau_winner = 3 } } add_to_variable = { rus_duma_agrarians = 22 } add_to_variable = { rus_gos_agrarians = 6 } }
-	if = { limit = { check_variable = { rus_reg_cau_winner = 4 } } add_to_variable = { rus_duma_patriots = 22 } add_to_variable = { rus_gos_patriots = 6 } }
-	if = { limit = { check_variable = { rus_reg_cau_winner = 5 } } add_to_variable = { rus_duma_nationals = 22 } add_to_variable = { rus_gos_nationals = 6 } }
-	if = { limit = { check_variable = { rus_reg_alash_winner = 1 } } add_to_variable = { rus_duma_kadets = 10 } add_to_variable = { rus_gos_kadets = 3 } }
-	if = { limit = { check_variable = { rus_reg_alash_winner = 2 } } add_to_variable = { rus_duma_esers = 10 } add_to_variable = { rus_gos_esers = 3 } }
-	if = { limit = { check_variable = { rus_reg_alash_winner = 3 } } add_to_variable = { rus_duma_agrarians = 10 } add_to_variable = { rus_gos_agrarians = 3 } }
-	if = { limit = { check_variable = { rus_reg_alash_winner = 4 } } add_to_variable = { rus_duma_patriots = 10 } add_to_variable = { rus_gos_patriots = 3 } }
-	if = { limit = { check_variable = { rus_reg_alash_winner = 5 } } add_to_variable = { rus_duma_nationals = 10 } add_to_variable = { rus_gos_nationals = 3 } }
-	if = { limit = { check_variable = { rus_reg_turk_winner = 1 } } add_to_variable = { rus_duma_kadets = 15 } add_to_variable = { rus_gos_kadets = 5 } }
-	if = { limit = { check_variable = { rus_reg_turk_winner = 2 } } add_to_variable = { rus_duma_esers = 15 } add_to_variable = { rus_gos_esers = 5 } }
-	if = { limit = { check_variable = { rus_reg_turk_winner = 3 } } add_to_variable = { rus_duma_agrarians = 15 } add_to_variable = { rus_gos_agrarians = 5 } }
-	if = { limit = { check_variable = { rus_reg_turk_winner = 4 } } add_to_variable = { rus_duma_patriots = 15 } add_to_variable = { rus_gos_patriots = 5 } }
-	if = { limit = { check_variable = { rus_reg_turk_winner = 5 } } add_to_variable = { rus_duma_nationals = 15 } add_to_variable = { rus_gos_nationals = 5 } }
-	rus_calc_government = yes
-}
-
-rus_regional_elections = {
-	set_variable = { rus_separatist_regions = 0 }
-	random_list = {
-		20 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_kadets }
-			modifier = { factor = 2 has_country_flag = rus_reg_ukr_camp_1 }
-			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
-			set_variable = { rus_reg_ukr_winner = 1 }
-		}
-		40 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_esers }
-			modifier = { factor = 2 has_country_flag = rus_reg_ukr_camp_2 }
-			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
-			set_variable = { rus_reg_ukr_winner = 2 }
-		}
-		20 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_agrarians }
-			modifier = { factor = 2 has_country_flag = rus_reg_ukr_camp_3 }
-			set_variable = { rus_reg_ukr_winner = 3 }
-		}
-		20 = {
-			modifier = { factor = 1.8 has_idea = rus_restless_borderlands }
-			modifier = { factor = 0.4 has_country_flag = rus_federal_law }
-			modifier = { factor = 0.6 has_idea = rus_federal_state }
-			modifier = { factor = 0.4 has_country_flag = rus_reg_ukr_concessions }
-			modifier = { factor = 1.5 has_country_flag = rus_reg_ukr_separatist }
-			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
-			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
-			set_variable = { rus_reg_ukr_winner = 5 }
-		}
-	}
-	clr_country_flag = rus_reg_ukr_camp_1
-	clr_country_flag = rus_reg_ukr_camp_2
-	clr_country_flag = rus_reg_ukr_camp_3
-	clr_country_flag = rus_reg_ukr_concessions
-	if = {
-		limit = { check_variable = { rus_reg_ukr_winner = 5 } }
-		set_country_flag = rus_reg_ukr_separatist
-		add_to_variable = { rus_separatist_regions = 1 }
-	}
-	else = { clr_country_flag = rus_reg_ukr_separatist }
-	if = { limit = { check_variable = { rus_reg_ukr_winner = 1 } } add_to_variable = { rus_kadet_share = 0.01 } }
-	if = { limit = { check_variable = { rus_reg_ukr_winner = 2 } } add_to_variable = { rus_kadet_share = -0.01 } }
-	if = { limit = { check_variable = { rus_reg_ukr_winner = 3 } } add_to_variable = { rus_agrarian_share = 0.01 } }
-	if = { limit = { check_variable = { rus_reg_ukr_winner = 4 } } add_to_variable = { rus_agrarian_share = -0.01 } }
-	random_list = {
-		15 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_kadets }
-			modifier = { factor = 2 has_country_flag = rus_reg_blr_camp_1 }
-			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
-			set_variable = { rus_reg_blr_winner = 1 }
-		}
-		45 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_esers }
-			modifier = { factor = 2 has_country_flag = rus_reg_blr_camp_2 }
-			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
-			set_variable = { rus_reg_blr_winner = 2 }
-		}
-		20 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_agrarians }
-			modifier = { factor = 2 has_country_flag = rus_reg_blr_camp_3 }
-			set_variable = { rus_reg_blr_winner = 3 }
-		}
-		20 = {
-			modifier = { factor = 1.8 has_idea = rus_restless_borderlands }
-			modifier = { factor = 0.4 has_country_flag = rus_federal_law }
-			modifier = { factor = 0.6 has_idea = rus_federal_state }
-			modifier = { factor = 0.4 has_country_flag = rus_reg_blr_concessions }
-			modifier = { factor = 1.5 has_country_flag = rus_reg_blr_separatist }
-			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
-			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
-			set_variable = { rus_reg_blr_winner = 5 }
-		}
-	}
-	clr_country_flag = rus_reg_blr_camp_1
-	clr_country_flag = rus_reg_blr_camp_2
-	clr_country_flag = rus_reg_blr_camp_3
-	clr_country_flag = rus_reg_blr_concessions
-	if = {
-		limit = { check_variable = { rus_reg_blr_winner = 5 } }
-		set_country_flag = rus_reg_blr_separatist
-		add_to_variable = { rus_separatist_regions = 1 }
-	}
-	else = { clr_country_flag = rus_reg_blr_separatist }
-	if = { limit = { check_variable = { rus_reg_blr_winner = 1 } } add_to_variable = { rus_kadet_share = 0.01 } }
-	if = { limit = { check_variable = { rus_reg_blr_winner = 2 } } add_to_variable = { rus_kadet_share = -0.01 } }
-	if = { limit = { check_variable = { rus_reg_blr_winner = 3 } } add_to_variable = { rus_agrarian_share = 0.01 } }
-	if = { limit = { check_variable = { rus_reg_blr_winner = 4 } } add_to_variable = { rus_agrarian_share = -0.01 } }
-	random_list = {
-		25 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_kadets }
-			modifier = { factor = 2 has_country_flag = rus_reg_cau_camp_1 }
-			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
-			set_variable = { rus_reg_cau_winner = 1 }
-		}
-		40 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_esers }
-			modifier = { factor = 2 has_country_flag = rus_reg_cau_camp_2 }
-			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
-			set_variable = { rus_reg_cau_winner = 2 }
-		}
-		10 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_patriots }
-			modifier = { factor = 2 has_country_flag = rus_reg_cau_camp_4 }
-			set_variable = { rus_reg_cau_winner = 4 }
-		}
-		25 = {
-			modifier = { factor = 1.8 has_idea = rus_restless_borderlands }
-			modifier = { factor = 0.4 has_country_flag = rus_federal_law }
-			modifier = { factor = 0.6 has_idea = rus_federal_state }
-			modifier = { factor = 0.4 has_country_flag = rus_reg_cau_concessions }
-			modifier = { factor = 1.5 has_country_flag = rus_reg_cau_separatist }
-			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
-			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
-			set_variable = { rus_reg_cau_winner = 5 }
-		}
-	}
-	clr_country_flag = rus_reg_cau_camp_1
-	clr_country_flag = rus_reg_cau_camp_2
-	clr_country_flag = rus_reg_cau_camp_4
-	clr_country_flag = rus_reg_cau_concessions
-	if = {
-		limit = { check_variable = { rus_reg_cau_winner = 5 } }
-		set_country_flag = rus_reg_cau_separatist
-		add_to_variable = { rus_separatist_regions = 1 }
-	}
-	else = { clr_country_flag = rus_reg_cau_separatist }
-	if = { limit = { check_variable = { rus_reg_cau_winner = 1 } } add_to_variable = { rus_kadet_share = 0.01 } }
-	if = { limit = { check_variable = { rus_reg_cau_winner = 2 } } add_to_variable = { rus_kadet_share = -0.01 } }
-	if = { limit = { check_variable = { rus_reg_cau_winner = 3 } } add_to_variable = { rus_agrarian_share = 0.01 } }
-	if = { limit = { check_variable = { rus_reg_cau_winner = 4 } } add_to_variable = { rus_agrarian_share = -0.01 } }
-	random_list = {
-		50 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_kadets }
-			modifier = { factor = 2 has_country_flag = rus_reg_alash_camp_1 }
-			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
-			set_variable = { rus_reg_alash_winner = 1 }
-		}
-		20 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_esers }
-			modifier = { factor = 2 has_country_flag = rus_reg_alash_camp_2 }
-			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
-			set_variable = { rus_reg_alash_winner = 2 }
-		}
-		15 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_agrarians }
-			modifier = { factor = 2 has_country_flag = rus_reg_alash_camp_3 }
-			set_variable = { rus_reg_alash_winner = 3 }
-		}
-		15 = {
-			modifier = { factor = 1.8 has_idea = rus_restless_borderlands }
-			modifier = { factor = 0.4 has_country_flag = rus_federal_law }
-			modifier = { factor = 0.6 has_idea = rus_federal_state }
-			modifier = { factor = 0.4 has_country_flag = rus_reg_alash_concessions }
-			modifier = { factor = 1.5 has_country_flag = rus_reg_alash_separatist }
-			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
-			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
-			set_variable = { rus_reg_alash_winner = 5 }
-		}
-	}
-	clr_country_flag = rus_reg_alash_camp_1
-	clr_country_flag = rus_reg_alash_camp_2
-	clr_country_flag = rus_reg_alash_camp_3
-	clr_country_flag = rus_reg_alash_concessions
-	if = {
-		limit = { check_variable = { rus_reg_alash_winner = 5 } }
-		set_country_flag = rus_reg_alash_separatist
-		add_to_variable = { rus_separatist_regions = 1 }
-	}
-	else = { clr_country_flag = rus_reg_alash_separatist }
-	if = { limit = { check_variable = { rus_reg_alash_winner = 1 } } add_to_variable = { rus_kadet_share = 0.01 } }
-	if = { limit = { check_variable = { rus_reg_alash_winner = 2 } } add_to_variable = { rus_kadet_share = -0.01 } }
-	if = { limit = { check_variable = { rus_reg_alash_winner = 3 } } add_to_variable = { rus_agrarian_share = 0.01 } }
-	if = { limit = { check_variable = { rus_reg_alash_winner = 4 } } add_to_variable = { rus_agrarian_share = -0.01 } }
-	random_list = {
-		35 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_kadets }
-			modifier = { factor = 2 has_country_flag = rus_reg_turk_camp_1 }
-			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
-			set_variable = { rus_reg_turk_winner = 1 }
-		}
-		15 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_esers }
-			modifier = { factor = 2 has_country_flag = rus_reg_turk_camp_2 }
-			modifier = { factor = 1.3 has_country_flag = rus_federal_law }
-			set_variable = { rus_reg_turk_winner = 2 }
-		}
-		30 = {
-			modifier = { factor = 1.3 has_country_flag = rus_ruling_patriots }
-			modifier = { factor = 2 has_country_flag = rus_reg_turk_camp_4 }
-			set_variable = { rus_reg_turk_winner = 4 }
-		}
-		20 = {
-			modifier = { factor = 1.8 has_idea = rus_restless_borderlands }
-			modifier = { factor = 0.4 has_country_flag = rus_federal_law }
-			modifier = { factor = 0.6 has_idea = rus_federal_state }
-			modifier = { factor = 0.4 has_country_flag = rus_reg_turk_concessions }
-			modifier = { factor = 1.5 has_country_flag = rus_reg_turk_separatist }
-			modifier = { factor = 0 has_game_rule = { rule = RUS_autonomies option = LOYAL } }
-			modifier = { factor = 2.5 has_game_rule = { rule = RUS_autonomies option = SEPARATIST } }
-			set_variable = { rus_reg_turk_winner = 5 }
-		}
-	}
-	clr_country_flag = rus_reg_turk_camp_1
-	clr_country_flag = rus_reg_turk_camp_2
-	clr_country_flag = rus_reg_turk_camp_4
-	clr_country_flag = rus_reg_turk_concessions
-	if = {
-		limit = { check_variable = { rus_reg_turk_winner = 5 } }
-		set_country_flag = rus_reg_turk_separatist
-		add_to_variable = { rus_separatist_regions = 1 }
-	}
-	else = { clr_country_flag = rus_reg_turk_separatist }
-	if = { limit = { check_variable = { rus_reg_turk_winner = 1 } } add_to_variable = { rus_kadet_share = 0.01 } }
-	if = { limit = { check_variable = { rus_reg_turk_winner = 2 } } add_to_variable = { rus_kadet_share = -0.01 } }
-	if = { limit = { check_variable = { rus_reg_turk_winner = 3 } } add_to_variable = { rus_agrarian_share = 0.01 } }
-	if = { limit = { check_variable = { rus_reg_turk_winner = 4 } } add_to_variable = { rus_agrarian_share = -0.01 } }
-	clamp_variable = { var = rus_kadet_share min = 0.1 max = 0.9 }
-	clamp_variable = { var = rus_agrarian_share min = 0.1 max = 0.9 }
-	# две и более автономии за сепаратистами — окраины снова неспокойны
-	if = {
-		limit = { check_variable = { rus_separatist_regions > 1 } NOT = { has_idea = rus_restless_borderlands } }
-		add_ideas = rus_restless_borderlands
-	}
-}
-
-# Конец автономий

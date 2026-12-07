@@ -176,7 +176,7 @@ for (party, term), fs in P.items():
     for i,(suf,name,desc,icon,eff) in enumerate(fs):
         fid = ids[i]
         avail = f"has_country_flag = rus_won_{term}_{party}\n\t\t\tdate > {term}.1.1\n\t\t\t{NOCW}"
-        s = f"shared_focus = {{\n\tid = {fid}\n\ticon = {G}{icon}\n\tx = {pos[i][0]}\n\ty = {pos[i][1]}\n\tcost = {7 if i==0 else 10}\n"
+        s = f"shared_focus = {{\n\tid = {fid}\n\ticon = {G}{icon}\n\tx = {pos[i][0]}\n\ty = {pos[i][1]}\n\tcost = {1 if i==0 else (10 if suf in ('black_repartition','land') else 7)}\n"
         for p_ in pre_[i]: s += f"\tprerequisite = {{ focus = {p_} }}\n"
         s += f"\tavailable = {{\n\t\t\t{avail}\n\t}}\n"
         s += "\tsearch_filters = { FOCUS_FILTER_POLITICAL }\n"

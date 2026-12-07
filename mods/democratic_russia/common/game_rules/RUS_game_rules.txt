@@ -132,6 +132,24 @@ RUS_reforms = {
 	}
 }
 
+RUS_civil_war_interventions = {
+	name = "RUS_civil_war_interventions_NAME"
+	desc = "RUS_civil_war_interventions_DESC"
+	group = "RULE_GROUP_GAMEPLAY"
+	default = {
+		name = ON
+		text = "RUS_civil_war_interventions_ON"
+		desc = "RUS_civil_war_interventions_ON_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = OFF
+		text = "RUS_civil_war_interventions_OFF"
+		desc = "RUS_civil_war_interventions_OFF_DESC"
+		allow_achievements = yes
+	}
+}
+
 RUS_autonomies = {
 	name = "RUS_autonomies_NAME"
 	desc = "RUS_autonomies_DESC"

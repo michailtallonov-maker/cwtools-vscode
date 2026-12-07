@@ -5,7 +5,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 43
 	y = 0
-	cost = 7
+	cost = 1
 	available = {
 			has_country_flag = rus_won_1937_kadets
 			date > 1937.1.1
@@ -24,7 +24,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 42
 	y = 1
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_K37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_kadets
@@ -44,7 +44,7 @@ shared_focus = {
 	icon = GFX_goal_generic_trade
 	x = 44
 	y = 1
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_K37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_kadets
@@ -68,7 +68,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 43
 	y = 2
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_K37_rule_of_law }
 	prerequisite = { focus = RUS_K37_property }
 	available = {
@@ -89,7 +89,7 @@ shared_focus = {
 	icon = GFX_goal_support_democracy
 	x = 43
 	y = 3
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_K37_civil_service }
 	available = {
 			has_country_flag = rus_won_1937_kadets
@@ -108,7 +108,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 43
 	y = 5
-	cost = 7
+	cost = 1
 	available = {
 			has_country_flag = rus_won_1941_kadets
 			date > 1941.1.1
@@ -126,7 +126,7 @@ shared_focus = {
 	icon = GFX_goal_generic_trade
 	x = 42
 	y = 6
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_K41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_kadets
@@ -149,7 +149,7 @@ shared_focus = {
 	icon = GFX_goal_generic_scientific_exchange
 	x = 44
 	y = 6
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_K41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_kadets
@@ -168,7 +168,7 @@ shared_focus = {
 	icon = GFX_goal_generic_construct_mil_factory
 	x = 43
 	y = 7
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_K41_stock_exchange }
 	prerequisite = { focus = RUS_K41_universities }
 	available = {
@@ -192,7 +192,7 @@ shared_focus = {
 	icon = GFX_goal_support_democracy
 	x = 43
 	y = 8
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_K41_allied_credits }
 	available = {
 			has_country_flag = rus_won_1941_kadets
@@ -211,7 +211,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 43
 	y = 10
-	cost = 7
+	cost = 1
 	available = {
 			has_country_flag = rus_won_1945_kadets
 			date > 1945.1.1
@@ -229,7 +229,7 @@ shared_focus = {
 	icon = GFX_goal_generic_construct_civ_factory
 	x = 43
 	y = 11
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_K45_cabinet }
 	available = {
 			has_country_flag = rus_won_1945_kadets
@@ -260,7 +260,7 @@ shared_focus = {
 	icon = GFX_goal_support_democracy
 	x = 43
 	y = 12
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_K45_reconstruction }
 	available = {
 			has_country_flag = rus_won_1945_kadets
@@ -279,7 +279,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 48
 	y = 0
-	cost = 7
+	cost = 1
 	available = {
 			has_country_flag = rus_won_1937_esers
 			date > 1937.1.1
@@ -319,7 +319,7 @@ shared_focus = {
 	icon = GFX_goal_generic_national_unity
 	x = 49
 	y = 1
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_E37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_esers
@@ -339,7 +339,7 @@ shared_focus = {
 	icon = GFX_goal_generic_construct_civ_factory
 	x = 48
 	y = 2
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_E37_black_repartition }
 	prerequisite = { focus = RUS_E37_zemstvo }
 	available = {
@@ -371,7 +371,7 @@ shared_focus = {
 	icon = GFX_goal_support_democracy
 	x = 48
 	y = 3
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_E37_cooperatives }
 	available = {
 			has_country_flag = rus_won_1937_esers
@@ -390,7 +390,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 48
 	y = 5
-	cost = 7
+	cost = 1
 	available = {
 			has_country_flag = rus_won_1941_esers
 			date > 1941.1.1
@@ -408,7 +408,7 @@ shared_focus = {
 	icon = GFX_goal_generic_national_unity
 	x = 47
 	y = 6
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_E41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_esers
@@ -428,7 +428,7 @@ shared_focus = {
 	icon = GFX_goal_generic_construct_infrastructure
 	x = 49
 	y = 6
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_E41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_esers
@@ -459,7 +459,7 @@ shared_focus = {
 	icon = GFX_goal_generic_allies_build_infantry
 	x = 48
 	y = 7
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_E41_labor_code }
 	prerequisite = { focus = RUS_E41_electrification }
 	available = {
@@ -480,7 +480,7 @@ shared_focus = {
 	icon = GFX_goal_support_democracy
 	x = 48
 	y = 8
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_E41_peoples_militia }
 	available = {
 			has_country_flag = rus_won_1941_esers
@@ -499,7 +499,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 48
 	y = 10
-	cost = 7
+	cost = 1
 	available = {
 			has_country_flag = rus_won_1945_esers
 			date > 1945.1.1
@@ -517,7 +517,7 @@ shared_focus = {
 	icon = GFX_goal_generic_construct_civ_factory
 	x = 48
 	y = 11
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_E45_cabinet }
 	available = {
 			has_country_flag = rus_won_1945_esers
@@ -541,7 +541,7 @@ shared_focus = {
 	icon = GFX_goal_generic_national_unity
 	x = 48
 	y = 12
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_E45_rebuild_villages }
 	available = {
 			has_country_flag = rus_won_1945_esers
@@ -560,7 +560,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 53
 	y = 0
-	cost = 7
+	cost = 1
 	available = {
 			has_country_flag = rus_won_1937_agrarians
 			date > 1937.1.1
@@ -579,7 +579,7 @@ shared_focus = {
 	icon = GFX_goal_generic_trade
 	x = 52
 	y = 1
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_A37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_agrarians
@@ -603,7 +603,7 @@ shared_focus = {
 	icon = GFX_goal_generic_trade
 	x = 54
 	y = 1
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_A37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_agrarians
@@ -623,7 +623,7 @@ shared_focus = {
 	icon = GFX_goal_generic_production
 	x = 53
 	y = 2
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_A37_peasant_bank }
 	prerequisite = { focus = RUS_A37_grain_exports }
 	available = {
@@ -647,7 +647,7 @@ shared_focus = {
 	icon = GFX_goal_generic_national_unity
 	x = 53
 	y = 3
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_A37_mechanization }
 	available = {
 			has_country_flag = rus_won_1937_agrarians
@@ -666,7 +666,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 53
 	y = 5
-	cost = 7
+	cost = 1
 	available = {
 			has_country_flag = rus_won_1941_agrarians
 			date > 1941.1.1
@@ -684,7 +684,7 @@ shared_focus = {
 	icon = GFX_goal_generic_national_unity
 	x = 52
 	y = 6
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_A41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_agrarians
@@ -704,7 +704,7 @@ shared_focus = {
 	icon = GFX_goal_generic_construct_mil_factory
 	x = 54
 	y = 6
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_A41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_agrarians
@@ -727,7 +727,7 @@ shared_focus = {
 	icon = GFX_goal_generic_allies_build_infantry
 	x = 53
 	y = 7
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_A41_food_reserves }
 	prerequisite = { focus = RUS_A41_tractor_plants }
 	available = {
@@ -747,7 +747,7 @@ shared_focus = {
 	icon = GFX_goal_generic_production
 	x = 53
 	y = 8
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_A41_rural_conscription }
 	available = {
 			has_country_flag = rus_won_1941_agrarians
@@ -766,7 +766,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 53
 	y = 10
-	cost = 7
+	cost = 1
 	available = {
 			has_country_flag = rus_won_1945_agrarians
 			date > 1945.1.1
@@ -784,7 +784,7 @@ shared_focus = {
 	icon = GFX_goal_generic_construct_civ_factory
 	x = 53
 	y = 11
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_A45_cabinet }
 	available = {
 			has_country_flag = rus_won_1945_agrarians
@@ -811,7 +811,7 @@ shared_focus = {
 	icon = GFX_goal_generic_national_unity
 	x = 53
 	y = 12
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_A45_land_restoration }
 	available = {
 			has_country_flag = rus_won_1945_agrarians
@@ -830,7 +830,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 58
 	y = 0
-	cost = 7
+	cost = 1
 	available = {
 			has_country_flag = rus_won_1937_patriots
 			date > 1937.1.1
@@ -849,7 +849,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 57
 	y = 1
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_V37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_patriots
@@ -869,7 +869,7 @@ shared_focus = {
 	icon = GFX_goal_generic_army_doctrines
 	x = 59
 	y = 1
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_V37_cabinet }
 	available = {
 			has_country_flag = rus_won_1937_patriots
@@ -889,7 +889,7 @@ shared_focus = {
 	icon = GFX_goal_generic_national_unity
 	x = 58
 	y = 2
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_V37_strong_executive }
 	prerequisite = { focus = RUS_V37_officers_honor }
 	available = {
@@ -910,7 +910,7 @@ shared_focus = {
 	icon = GFX_goal_generic_national_unity
 	x = 58
 	y = 3
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_V37_indivisible }
 	available = {
 			has_country_flag = rus_won_1937_patriots
@@ -929,7 +929,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 58
 	y = 5
-	cost = 7
+	cost = 1
 	available = {
 			has_country_flag = rus_won_1941_patriots
 			date > 1941.1.1
@@ -947,7 +947,7 @@ shared_focus = {
 	icon = GFX_goal_generic_construct_mil_factory
 	x = 57
 	y = 6
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_V41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_patriots
@@ -970,7 +970,7 @@ shared_focus = {
 	icon = GFX_goal_generic_army_doctrines
 	x = 59
 	y = 6
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_V41_cabinet }
 	available = {
 			has_country_flag = rus_won_1941_patriots
@@ -989,7 +989,7 @@ shared_focus = {
 	icon = GFX_goal_generic_national_unity
 	x = 58
 	y = 7
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_V41_defense_industry }
 	prerequisite = { focus = RUS_V41_border_guard }
 	available = {
@@ -1009,7 +1009,7 @@ shared_focus = {
 	icon = GFX_goal_generic_army_doctrines
 	x = 58
 	y = 8
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_V41_orthodox_revival }
 	available = {
 			has_country_flag = rus_won_1941_patriots
@@ -1028,7 +1028,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 58
 	y = 10
-	cost = 7
+	cost = 1
 	available = {
 			has_country_flag = rus_won_1945_patriots
 			date > 1945.1.1
@@ -1046,7 +1046,7 @@ shared_focus = {
 	icon = GFX_goal_generic_political_pressure
 	x = 58
 	y = 11
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_V45_cabinet }
 	available = {
 			has_country_flag = rus_won_1945_patriots
@@ -1065,7 +1065,7 @@ shared_focus = {
 	icon = GFX_goal_generic_national_unity
 	x = 58
 	y = 12
-	cost = 10
+	cost = 7
 	prerequisite = { focus = RUS_V45_postwar_order }
 	available = {
 			has_country_flag = rus_won_1945_patriots

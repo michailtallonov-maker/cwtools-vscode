@@ -1,0 +1,65 @@
+rus_autonomy_ukr = {
+	enable = { always = yes }
+	local_manpower = -0.10
+	state_production_speed_buildings_factor = 0.05
+}
+
+rus_separatism_ukr = {
+	enable = { always = yes }
+	local_manpower = -0.15
+	state_resources_factor = -0.10
+	state_production_speed_buildings_factor = -0.10
+}
+
+rus_autonomy_blr = {
+	enable = { always = yes }
+	local_manpower = -0.10
+	state_production_speed_buildings_factor = 0.05
+}
+
+rus_separatism_blr = {
+	enable = { always = yes }
+	local_manpower = -0.15
+	state_resources_factor = -0.10
+	state_production_speed_buildings_factor = -0.10
+}
+
+rus_autonomy_cau = {
+	enable = { always = yes }
+	local_manpower = -0.10
+	state_production_speed_buildings_factor = 0.05
+}
+
+rus_separatism_cau = {
+	enable = { always = yes }
+	local_manpower = -0.15
+	state_resources_factor = -0.10
+	state_production_speed_buildings_factor = -0.10
+}
+
+rus_autonomy_alash = {
+	enable = { always = yes }
+	local_manpower = -0.10
+	state_production_speed_buildings_factor = 0.05
+}
+
+rus_separatism_alash = {
+	enable = { always = yes }
+	local_manpower = -0.15
+	state_resources_factor = -0.10
+	state_production_speed_buildings_factor = -0.10
+}
+
+rus_autonomy_turk = {
+	enable = { always = yes }
+	local_manpower = -0.10
+	state_production_speed_buildings_factor = 0.05
+}
+
+rus_separatism_turk = {
+	enable = { always = yes }
+	local_manpower = -0.15
+	state_resources_factor = -0.10
+	state_production_speed_buildings_factor = -0.10
+}
+

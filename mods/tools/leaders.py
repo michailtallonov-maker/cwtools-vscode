@@ -86,7 +86,7 @@ for k,(n,mods) in TRAITS.items():
 open(tf,"w",encoding="utf-8").write(t)
 
 # ---------- история: найм ----------
-hf = f"{M}/history/countries/SOV - Soviet Union.txt"
+hf = f"{M}/history/countries/SOV - Soviet union.txt"
 h = open(hf, encoding="utf-8").read()
 for p,(ide,pool) in POOLS.items():
     for cid,_,_,_ in pool:
@@ -152,6 +152,19 @@ post = """rus_leaders_post_election = {
 		if = { limit = { has_country_flag = rus_ruling_agrarians } set_country_flag = rus_won_1945_agrarians }
 		if = { limit = { has_country_flag = rus_ruling_patriots } set_country_flag = rus_won_1945_patriots }
 	}
+	# Кабинет победившей партии формируется сразу после объявления итогов
+	if = { limit = { has_country_flag = rus_won_1937_kadets NOT = { has_completed_focus = RUS_K37_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_K37_cabinet }
+	if = { limit = { has_country_flag = rus_won_1937_esers NOT = { has_completed_focus = RUS_E37_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_E37_cabinet }
+	if = { limit = { has_country_flag = rus_won_1937_agrarians NOT = { has_completed_focus = RUS_A37_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_A37_cabinet }
+	if = { limit = { has_country_flag = rus_won_1937_patriots NOT = { has_completed_focus = RUS_V37_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_V37_cabinet }
+	if = { limit = { has_country_flag = rus_won_1941_kadets NOT = { has_completed_focus = RUS_K41_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_K41_cabinet }
+	if = { limit = { has_country_flag = rus_won_1941_esers NOT = { has_completed_focus = RUS_E41_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_E41_cabinet }
+	if = { limit = { has_country_flag = rus_won_1941_agrarians NOT = { has_completed_focus = RUS_A41_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_A41_cabinet }
+	if = { limit = { has_country_flag = rus_won_1941_patriots NOT = { has_completed_focus = RUS_V41_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_V41_cabinet }
+	if = { limit = { has_country_flag = rus_won_1945_kadets NOT = { has_completed_focus = RUS_K45_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_K45_cabinet }
+	if = { limit = { has_country_flag = rus_won_1945_esers NOT = { has_completed_focus = RUS_E45_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_E45_cabinet }
+	if = { limit = { has_country_flag = rus_won_1945_agrarians NOT = { has_completed_focus = RUS_A45_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_A45_cabinet }
+	if = { limit = { has_country_flag = rus_won_1945_patriots NOT = { has_completed_focus = RUS_V45_cabinet } NOT = { has_country_flag = rus_second_civil_war } } complete_national_focus = RUS_V45_cabinet }
 """
 for p in POOLS:
     pre += f"""	clr_country_flag = rus_{p}_term_limited

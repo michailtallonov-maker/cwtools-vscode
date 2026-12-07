@@ -213,7 +213,7 @@ if len(sys.argv) > 3:
         if isinstance(v, list) and v and isinstance(v[0], (int, float)): return tuple(v)
         if isinstance(v, list): return [tup(x) if isinstance(x, list) and x and isinstance(x[0], list) else (tuple(x) if isinstance(x, list) and x and isinstance(x[0], (int,float)) else x) for x in v]
         return v
-    for k, sp in json.load(open(sys.argv[3])).items():
+    for k, sp in [kv for f in sys.argv[3:] for kv in json.load(open(f)).items()]:
         sp = {kk: (tuple(tuple(c) for c in vv) if kk == "bg" else tup(vv)) for kk, vv in sp.items()}
         P[k] = sp
 lg = os.path.join(OUT, "gfx/leaders/RUS"); sm = os.path.join(lg, "small")

@@ -1,0 +1,417 @@
+rus_protection_category = {
+	rus_offer_protection = {
+		icon = generic_defend_ally
+		cost = 50
+		targets = { POL EST LAT LIT ROM YUG CZE }
+		target_trigger = {
+			FROM = {
+				exists = yes
+				OR = { has_government = democratic has_government = neutrality }
+				is_subject = no
+				NOT = { has_country_flag = rus_protection_offered }
+				NOT = { has_country_flag = rus_under_rus_protection }
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		visible = { OR = { has_government = democratic has_government = neutrality } }
+		complete_effect = {
+			FROM = {
+				set_country_flag = rus_protection_offered
+				country_event = rus_world.1
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	rus_polish_treaty = {
+		icon = generic_diplomacy
+		cost = 75
+		visible = {
+			POL = { has_country_flag = rus_under_rus_protection OR = { has_government = democratic has_government = neutrality } }
+			NOT = { has_global_flag = rus_polish_exchange_treaty }
+			NOT = { has_country_flag = rus_polish_treaty_refused }
+		}
+		complete_effect = {
+			POL = { country_event = rus_world.5 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	rus_polish_exchange_execute = {
+		icon = generic_territory
+		cost = 0
+		fire_only_once = yes
+		visible = { has_global_flag = rus_polish_exchange_treaty }
+		available = {
+			has_global_flag = rus_helped_poland
+			country_exists = POL
+			OR = {
+				NOT = { country_exists = GER }
+				GER = { has_capitulated = yes }
+			}
+		}
+		complete_effect = {
+			rus_polish_exchange = yes
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	rus_intervention = {
+		icon = generic_prepare_civil_war
+		cost = 100
+		targets = { MAN POL ROM FIN EST LAT TUR PER AFG SIK MON LIT }
+		target_trigger = {
+			FROM = {
+				exists = yes
+				OR = { has_government = fascism has_government = communism }
+				is_major = no
+				is_subject = no
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				NOT = { any_allied_country = { is_major = yes NOT = { tag = ROOT } } }
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		visible = { OR = { has_government = democratic has_government = neutrality } }
+		available = {
+			has_war_support > 0.3
+			NOT = { any_enemy_country = { is_major = yes } }
+		}
+		complete_effect = {
+			declare_war_on = { target = FROM type = topple_government }
+			add_war_support = 0.03
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_war = yes }
+		}
+	}
+}
+
+rus_foreign_policy_category = {
+	rus_fp_econ_europe = {
+		icon = generic_industry
+		cost = 50
+		days_re_enable = 120
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				OR = { has_government = democratic has_government = neutrality }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				capital_scope = { is_on_continent = europe }
+			}
+		}
+		complete_effect = {
+			FROM = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_stability = 0.03
+				add_opinion_modifier = { target = ROOT modifier = rus_csto_partner }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	rus_fp_arms_europe = {
+		icon = generic_military
+		cost = 25
+		days_re_enable = 90
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				OR = { has_government = democratic has_government = neutrality }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				capital_scope = { is_on_continent = europe }
+			}
+		}
+		complete_effect = {
+			send_equipment = { equipment = infantry_equipment amount = 1000 target = FROM }
+			FROM = { army_experience = 10 }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+
+	rus_fp_econ_asia = {
+		icon = generic_industry
+		cost = 50
+		days_re_enable = 120
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				OR = { has_government = democratic has_government = neutrality }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				capital_scope = { OR = { is_on_continent = asia is_on_continent = australia } }
+			}
+		}
+		complete_effect = {
+			FROM = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_stability = 0.03
+				add_opinion_modifier = { target = ROOT modifier = rus_csto_partner }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	rus_fp_arms_asia = {
+		icon = generic_military
+		cost = 25
+		days_re_enable = 90
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				OR = { has_government = democratic has_government = neutrality }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				capital_scope = { OR = { is_on_continent = asia is_on_continent = australia } }
+			}
+		}
+		complete_effect = {
+			send_equipment = { equipment = infantry_equipment amount = 1000 target = FROM }
+			FROM = { army_experience = 10 }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+
+	rus_fp_econ_middle_east = {
+		icon = generic_industry
+		cost = 50
+		days_re_enable = 120
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				OR = { has_government = democratic has_government = neutrality }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				capital_scope = { is_on_continent = middle_east }
+			}
+		}
+		complete_effect = {
+			FROM = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_stability = 0.03
+				add_opinion_modifier = { target = ROOT modifier = rus_csto_partner }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	rus_fp_arms_middle_east = {
+		icon = generic_military
+		cost = 25
+		days_re_enable = 90
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				OR = { has_government = democratic has_government = neutrality }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				capital_scope = { is_on_continent = middle_east }
+			}
+		}
+		complete_effect = {
+			send_equipment = { equipment = infantry_equipment amount = 1000 target = FROM }
+			FROM = { army_experience = 10 }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+
+	rus_fp_econ_africa = {
+		icon = generic_industry
+		cost = 50
+		days_re_enable = 120
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				OR = { has_government = democratic has_government = neutrality }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				capital_scope = { is_on_continent = africa }
+			}
+		}
+		complete_effect = {
+			FROM = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_stability = 0.03
+				add_opinion_modifier = { target = ROOT modifier = rus_csto_partner }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	rus_fp_arms_africa = {
+		icon = generic_military
+		cost = 25
+		days_re_enable = 90
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				OR = { has_government = democratic has_government = neutrality }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				capital_scope = { is_on_continent = africa }
+			}
+		}
+		complete_effect = {
+			send_equipment = { equipment = infantry_equipment amount = 1000 target = FROM }
+			FROM = { army_experience = 10 }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+
+	rus_fp_econ_americas = {
+		icon = generic_industry
+		cost = 50
+		days_re_enable = 120
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				OR = { has_government = democratic has_government = neutrality }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				capital_scope = { OR = { is_on_continent = north_america is_on_continent = south_america } }
+			}
+		}
+		complete_effect = {
+			FROM = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_stability = 0.03
+				add_opinion_modifier = { target = ROOT modifier = rus_csto_partner }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	rus_fp_arms_americas = {
+		icon = generic_military
+		cost = 25
+		days_re_enable = 90
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				OR = { has_government = democratic has_government = neutrality }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				capital_scope = { OR = { is_on_continent = north_america is_on_continent = south_america } }
+			}
+		}
+		complete_effect = {
+			send_equipment = { equipment = infantry_equipment amount = 1000 target = FROM }
+			FROM = { army_experience = 10 }
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 has_war = yes } }
+	}
+
+	rus_fp_guarantee = {
+		icon = generic_defend_ally
+		cost = 25
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				OR = { has_government = democratic has_government = neutrality }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				
+			}
+			NOT = { has_guaranteed = FROM }
+		}
+		complete_effect = { give_guarantee = FROM }
+		ai_will_do = { factor = 0 }
+	}
+
+	rus_fp_advisers = {
+		icon = generic_army_support
+		cost = 35
+		days_re_enable = 180
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				OR = { has_government = democratic has_government = neutrality }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				
+			}
+		}
+		complete_effect = {
+			FROM = { army_experience = 25 add_opinion_modifier = { target = ROOT modifier = rus_csto_partner } }
+			army_experience = 5
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	rus_fp_invite = {
+		icon = generic_diplomacy
+		cost = 50
+		days_re_enable = 180
+		visible = { is_faction_leader = yes }
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				OR = { has_government = democratic has_government = neutrality }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = GER }
+				NOT = { is_in_faction_with = ITA }
+				NOT = { is_in_faction_with = JAP }
+				
+			}
+			FROM = { is_in_faction = no is_subject = no }
+		}
+		complete_effect = { FROM = { country_event = rus_alliance.1 } }
+		ai_will_do = { factor = 1 }
+	}
+}

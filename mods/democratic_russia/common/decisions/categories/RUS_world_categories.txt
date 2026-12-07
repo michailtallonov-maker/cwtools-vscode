@@ -1,0 +1,24 @@
+rus_protection_category = {
+	icon = generic_diplomacy
+	allowed = { original_tag = SOV }
+	visible = {
+		original_tag = SOV
+		OR = { has_government = democratic has_government = neutrality }
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_country_flag = rus_denikin_regime }
+	}
+	priority = 90
+}
+
+rus_foreign_policy_category = {
+	icon = generic_diplomacy
+	allowed = { original_tag = SOV }
+	visible = {
+		original_tag = SOV
+		OR = { has_government = democratic has_government = neutrality }
+		NOT = { has_country_flag = rus_second_civil_war }
+		NOT = { has_country_flag = rus_denikin_regime }
+		OR = { has_country_flag = rus_csto has_country_flag = rus_joined_allies has_country_flag = rus_torch_of_liberty }
+	}
+	priority = 89
+}
