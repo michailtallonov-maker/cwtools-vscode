@@ -58,6 +58,8 @@ on_actions = {
 				limit = {
 					original_tag = SOV
 					has_country_flag = rus_red_rebels
+					# победа — только когда не осталось других русских правительств
+					NOT = { any_other_country = { original_tag = SOV NOT = { tag = FROM } } }
 				}
 				country_event = { id = rus_civilwar.21 days = 1 }
 			}
@@ -65,6 +67,8 @@ on_actions = {
 				limit = {
 					original_tag = SOV
 					has_country_flag = rus_black_rebels
+					# победа — только когда не осталось других русских правительств
+					NOT = { any_other_country = { original_tag = SOV NOT = { tag = FROM } } }
 				}
 				country_event = { id = rus_civilwar.22 days = 1 }
 			}

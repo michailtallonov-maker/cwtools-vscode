@@ -47,6 +47,10 @@ rus_start_three_way_civil_war = {
 		save_global_event_target_as = rus_red_state
 		set_cosmetic_tag = RUS_RED_STATE
 		load_focus_tree = { tree = rus_communist_focus keep_completed = no }
+		if = {
+			limit = { owns_state = 653 }
+			set_capital = { state = 653 }
+		}
 		add_ideas = rus_red_guard_idea
 		add_ideas = rus_second_civil_war_idea
 		recruit_character = RUS_grigory_zinoviev
@@ -207,6 +211,10 @@ rus_start_black_uprising = {
 		save_global_event_target_as = rus_black_state
 		set_cosmetic_tag = RUS_BLACK_STATE
 		load_focus_tree = { tree = rus_fascist_focus keep_completed = no }
+		if = {
+			limit = { owns_state = 218 }
+			set_capital = { state = 218 }
+		}
 		add_ideas = rus_black_legion_idea
 		add_ideas = rus_second_civil_war_idea
 		recruit_character = RUS_alexander_kazembek
@@ -354,6 +362,10 @@ rus_setup_rebels = {
 		save_global_event_target_as = rus_red_state
 		set_cosmetic_tag = RUS_RED_STATE
 		load_focus_tree = { tree = rus_communist_focus keep_completed = no }
+		if = {
+			limit = { owns_state = 653 }
+			set_capital = { state = 653 }
+		}
 		add_ideas = rus_red_guard_idea
 		add_ideas = rus_second_civil_war_idea
 		recruit_character = RUS_grigory_zinoviev
@@ -480,6 +492,10 @@ rus_setup_rebels = {
 		save_global_event_target_as = rus_black_state
 		set_cosmetic_tag = RUS_BLACK_STATE
 		load_focus_tree = { tree = rus_fascist_focus keep_completed = no }
+		if = {
+			limit = { owns_state = 218 }
+			set_capital = { state = 218 }
+		}
 		add_ideas = rus_black_legion_idea
 		add_ideas = rus_second_civil_war_idea
 		recruit_character = RUS_alexander_kazembek

@@ -326,6 +326,7 @@ def setup(kind):
         "red": ("communism", "rus_red_rebels", "rus_communist_focus", "rus_red_guard_idea", "rus_red_state", "RUS_RED_STATE", RED_CH),
         "black": ("fascism", "rus_black_rebels", "rus_fascist_focus", "rus_black_legion_idea", "rus_black_state", "RUS_BLACK_STATE", BLACK_CH)}[kind]
     leader, gens = ("RUS_leon_trotsky", LEFT_GEN) if kind == "red" else ("RUS_konstantin_rodzaevsky", RIGHT_GEN)
+    cap = 653 if kind == "red" else 218   # Свердловск / Ростов
     s = f"""	every_country = {{
 		limit = {{
 			original_tag = SOV
@@ -337,6 +338,10 @@ def setup(kind):
 		save_global_event_target_as = {tgt}
 		set_cosmetic_tag = {cos}
 		load_focus_tree = {{ tree = {tree_} keep_completed = no }}
+		if = {{
+			limit = {{ owns_state = {cap} }}
+			set_capital = {{ state = {cap} }}
+		}}
 		add_ideas = {idea}
 		add_ideas = rus_second_civil_war_idea
 """ + "".join(f"\t\trecruit_character = {c}\n" for c in chs)
