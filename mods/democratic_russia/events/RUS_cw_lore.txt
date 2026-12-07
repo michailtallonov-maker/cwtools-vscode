@@ -27,7 +27,7 @@ country_event = {
 	id = rus_cwlore.2
 	title = rus_cwlore.2.t
 	desc = rus_cwlore.2.d
-	picture = GFX_report_event_sailors_in_working_rig
+	picture = GFX_report_event_spain_civil_war_volunteers_02
 	is_triggered_only = yes
 	trigger = {
 		has_war = yes
@@ -35,15 +35,14 @@ country_event = {
 	option = {
 		name = rus_cwlore.2.a
 		ai_chance = { base = 50 }
-		add_political_power = -50
-		add_stability = 0.02
+		add_manpower = 15000
+		add_war_support = 0.03
 	}
 	option = {
 		name = rus_cwlore.2.b
 		ai_chance = { base = 50 }
-		add_stability = -0.05
-		add_war_support = 0.05
-		army_experience = 10
+		add_political_power = 25
+		add_stability = 0.02
 	}
 }
 
@@ -75,7 +74,7 @@ country_event = {
 	id = rus_cwlore.4
 	title = rus_cwlore.4.t
 	desc = rus_cwlore.4.d
-	picture = GFX_report_event_generic_army
+	picture = GFX_report_event_merchant_ship_01
 	is_triggered_only = yes
 	trigger = {
 		has_war = yes
@@ -83,15 +82,14 @@ country_event = {
 	option = {
 		name = rus_cwlore.4.a
 		ai_chance = { base = 60 }
-		add_war_support = 0.10
-		add_popularity = { ideology = democratic popularity = -0.05 }
-		army_experience = 20
+		add_political_power = -50
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2500 producer = ROOT }
 	}
 	option = {
 		name = rus_cwlore.4.b
 		ai_chance = { base = 40 }
-		add_stability = 0.03
-		add_war_support = -0.05
+		add_political_power = 50
+		add_war_support = 0.03
 	}
 }
 
@@ -146,14 +144,14 @@ country_event = {
 	id = rus_cwlore.13
 	title = rus_cwlore.13.t
 	desc = rus_cwlore.13.d
-	picture = GFX_report_event_soviet_soldiers
+	picture = GFX_report_event_generic_train
 	is_triggered_only = yes
 	trigger = {
 		has_war = yes
 	}
 	option = {
 		name = rus_cwlore.13.a
-		army_experience = 30
+		army_experience = 20
 		add_war_support = 0.05
 	}
 }
@@ -185,7 +183,7 @@ country_event = {
 	id = rus_cwlore.22
 	title = rus_cwlore.22.t
 	desc = rus_cwlore.22.d
-	picture = GFX_report_event_generic_army
+	picture = GFX_report_event_tank_factory
 	is_triggered_only = yes
 	trigger = {
 		has_war = yes
@@ -193,14 +191,13 @@ country_event = {
 	option = {
 		name = rus_cwlore.22.a
 		ai_chance = { base = 60 }
-		add_manpower = 30000
-		add_political_power = -25
+		add_political_power = 75
 	}
 	option = {
 		name = rus_cwlore.22.b
 		ai_chance = { base = 40 }
-		add_stability = -0.05
-		add_political_power = 50
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2000 producer = ROOT }
+		add_stability = -0.03
 	}
 }
 
@@ -208,15 +205,22 @@ country_event = {
 	id = rus_cwlore.23
 	title = rus_cwlore.23.t
 	desc = rus_cwlore.23.d
-	picture = GFX_report_event_spain_civil_war_volunteers_01
+	picture = GFX_report_event_gathering_protest
 	is_triggered_only = yes
 	trigger = {
 		has_war = yes
 	}
 	option = {
 		name = rus_cwlore.23.a
-		add_manpower = 15000
-		army_experience = 20
+		ai_chance = { base = 50 }
+		add_war_support = 0.03
+		add_political_power = -25
+	}
+	option = {
+		name = rus_cwlore.23.b
+		ai_chance = { base = 50 }
+		add_political_power = -25
+		add_stability = 0.02
 	}
 }
 

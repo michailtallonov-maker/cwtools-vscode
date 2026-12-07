@@ -10,7 +10,7 @@ focus_tree = {
 	}
 
 	default = no
-	continuous_focus_position = { x = 50 y = 4800 }
+	continuous_focus_position = { x = 50 y = 5500 }
 
 	# Ветки правящих партий (common/national_focus/rus_party_focus.txt)
 	shared_focus = RUS_K37_cabinet

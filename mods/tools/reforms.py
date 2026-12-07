@@ -155,8 +155,8 @@ PIDEAS = {
 IDEAS.update(PIDEAS)
 
 PARTY_X = {"kadets": 3, "esers": 9, "agrarians": 15, "patriots": 21}
-TERM_Y = {1937: 16, 1941: 23, 1945: 30}
-VOTE_Y = {1937: 14, 1941: 21, 1945: 28}
+TERM_Y = {1937: 19, 1941: 26, 1945: 33}
+VOTE_Y = {1937: 17, 1941: 24, 1945: 31}
 PARTY_GEN = {"kadets":"Кадетов","esers":"правых эсеров","agrarians":"Аграрной партии","patriots":"ВПС"}
 shared = []
 roots = []
