@@ -1,0 +1,729 @@
+add_namespace = rus_cwlore
+
+country_event = {
+	id = rus_cwlore.1
+	title = rus_cwlore.1.t
+	desc = rus_cwlore.1.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+	}
+	option = {
+		name = rus_cwlore.1.a
+		ai_chance = { base = 60 }
+		add_political_power = -50
+		add_stability = 0.03
+	}
+	option = {
+		name = rus_cwlore.1.b
+		ai_chance = { base = 40 }
+		add_manpower = 20000
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = rus_cwlore.2
+	title = rus_cwlore.2.t
+	desc = rus_cwlore.2.d
+	picture = GFX_report_event_sailors_in_working_rig
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+	}
+	option = {
+		name = rus_cwlore.2.a
+		ai_chance = { base = 50 }
+		add_political_power = -50
+		add_stability = 0.02
+	}
+	option = {
+		name = rus_cwlore.2.b
+		ai_chance = { base = 50 }
+		add_stability = -0.05
+		add_war_support = 0.05
+		army_experience = 10
+	}
+}
+
+country_event = {
+	id = rus_cwlore.3
+	title = rus_cwlore.3.t
+	desc = rus_cwlore.3.d
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+	}
+	option = {
+		name = rus_cwlore.3.a
+		ai_chance = { base = 50 }
+		add_political_power = -75
+		add_stability = 0.05
+	}
+	option = {
+		name = rus_cwlore.3.b
+		ai_chance = { base = 50 }
+		add_political_power = 25
+		add_stability = -0.05
+		add_popularity = { ideology = communism popularity = 0.02 }
+	}
+}
+
+country_event = {
+	id = rus_cwlore.4
+	title = rus_cwlore.4.t
+	desc = rus_cwlore.4.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+	}
+	option = {
+		name = rus_cwlore.4.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.10
+		add_popularity = { ideology = democratic popularity = -0.05 }
+		army_experience = 20
+	}
+	option = {
+		name = rus_cwlore.4.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+		add_war_support = -0.05
+	}
+}
+
+country_event = {
+	id = rus_cwlore.11
+	title = rus_cwlore.11.t
+	desc = rus_cwlore.11.d
+	picture = GFX_report_event_soviet_purge_officers_02
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+	}
+	option = {
+		name = rus_cwlore.11.a
+		ai_chance = { base = 50 }
+		add_stability = 0.05
+		add_war_support = 0.05
+		add_political_power = -25
+	}
+	option = {
+		name = rus_cwlore.11.b
+		ai_chance = { base = 50 }
+		add_political_power = 50
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = rus_cwlore.12
+	title = rus_cwlore.12.t
+	desc = rus_cwlore.12.d
+	picture = GFX_report_event_stalin_meeting
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+	}
+	option = {
+		name = rus_cwlore.12.a
+		ai_chance = { base = 50 }
+		army_experience = 25
+		add_war_support = 0.05
+	}
+	option = {
+		name = rus_cwlore.12.b
+		ai_chance = { base = 50 }
+		add_political_power = 75
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = rus_cwlore.13
+	title = rus_cwlore.13.t
+	desc = rus_cwlore.13.d
+	picture = GFX_report_event_soviet_soldiers
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+	}
+	option = {
+		name = rus_cwlore.13.a
+		army_experience = 30
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cwlore.21
+	title = rus_cwlore.21.t
+	desc = rus_cwlore.21.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+	}
+	option = {
+		name = rus_cwlore.21.a
+		ai_chance = { base = 50 }
+		add_stability = 0.03
+		add_political_power = -50
+	}
+	option = {
+		name = rus_cwlore.21.b
+		ai_chance = { base = 50 }
+		add_war_support = 0.05
+		add_stability = -0.05
+	}
+}
+
+country_event = {
+	id = rus_cwlore.22
+	title = rus_cwlore.22.t
+	desc = rus_cwlore.22.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+	}
+	option = {
+		name = rus_cwlore.22.a
+		ai_chance = { base = 60 }
+		add_manpower = 30000
+		add_political_power = -25
+	}
+	option = {
+		name = rus_cwlore.22.b
+		ai_chance = { base = 40 }
+		add_stability = -0.05
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = rus_cwlore.23
+	title = rus_cwlore.23.t
+	desc = rus_cwlore.23.d
+	picture = GFX_report_event_spain_civil_war_volunteers_01
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+	}
+	option = {
+		name = rus_cwlore.23.a
+		add_manpower = 15000
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = rus_cwlore.40
+	title = rus_cwlore.40.t
+	desc = {
+		text = rus_cwlore.40.d0
+		trigger = { has_country_flag = rus_red_rebels }
+	}
+	desc = {
+		text = rus_cwlore.40.d1
+		trigger = { has_country_flag = rus_black_rebels }
+	}
+	desc = {
+		text = rus_cwlore.40.d2
+		trigger = { tag = SOV }
+	}
+	picture = GFX_report_event_soviet_tank_parade
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.40.a
+		trigger = { has_country_flag = rus_red_rebels }
+		add_stability = 0.10
+		add_war_support = 0.05
+		add_political_power = 100
+	}
+	option = {
+		name = rus_cwlore.40.b
+		trigger = { has_country_flag = rus_black_rebels }
+		add_stability = 0.10
+		add_war_support = 0.05
+		add_political_power = 100
+	}
+	option = {
+		name = rus_cwlore.40.c
+		trigger = { tag = SOV }
+		add_stability = 0.10
+		add_war_support = 0.05
+		add_political_power = 100
+	}
+}
+
+country_event = {
+	id = rus_cwlore.41
+	title = rus_cwlore.41.t
+	desc = {
+		text = rus_cwlore.41.d0
+		trigger = { has_country_flag = rus_red_rebels }
+	}
+	desc = {
+		text = rus_cwlore.41.d1
+		trigger = { has_country_flag = rus_black_rebels }
+	}
+	desc = {
+		text = rus_cwlore.41.d2
+		trigger = { tag = SOV }
+	}
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.41.a
+		trigger = { has_country_flag = rus_red_rebels }
+		add_stability = 0.05
+		add_political_power = 75
+	}
+	option = {
+		name = rus_cwlore.41.b
+		trigger = { has_country_flag = rus_black_rebels }
+		add_stability = 0.05
+		add_political_power = 75
+	}
+	option = {
+		name = rus_cwlore.41.c
+		trigger = { tag = SOV }
+		add_stability = 0.05
+		add_political_power = 75
+	}
+}
+
+country_event = {
+	id = rus_cwlore.42
+	title = rus_cwlore.42.t
+	desc = {
+		text = rus_cwlore.42.d0
+		trigger = { has_country_flag = rus_red_rebels }
+	}
+	desc = {
+		text = rus_cwlore.42.d1
+		trigger = { has_country_flag = rus_black_rebels }
+	}
+	desc = {
+		text = rus_cwlore.42.d2
+		trigger = { tag = SOV }
+	}
+	picture = GFX_report_event_soviet_soldiers_tank
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.42.a
+		trigger = { has_country_flag = rus_red_rebels }
+		add_political_power = 50
+		add_war_support = 0.05
+	}
+	option = {
+		name = rus_cwlore.42.b
+		trigger = { has_country_flag = rus_black_rebels }
+		add_political_power = 50
+		add_war_support = 0.05
+	}
+	option = {
+		name = rus_cwlore.42.c
+		trigger = { tag = SOV }
+		add_political_power = 50
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cwlore.43
+	title = rus_cwlore.43.t
+	desc = {
+		text = rus_cwlore.43.d0
+		trigger = { has_country_flag = rus_red_rebels }
+	}
+	desc = {
+		text = rus_cwlore.43.d1
+		trigger = { has_country_flag = rus_black_rebels }
+	}
+	desc = {
+		text = rus_cwlore.43.d2
+		trigger = { tag = SOV }
+	}
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.43.a
+		trigger = { has_country_flag = rus_red_rebels }
+		add_political_power = 50
+		add_war_support = 0.05
+	}
+	option = {
+		name = rus_cwlore.43.b
+		trigger = { has_country_flag = rus_black_rebels }
+		add_political_power = 50
+		add_war_support = 0.05
+	}
+	option = {
+		name = rus_cwlore.43.c
+		trigger = { tag = SOV }
+		add_political_power = 50
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cwlore.44
+	title = rus_cwlore.44.t
+	desc = {
+		text = rus_cwlore.44.d0
+		trigger = { has_country_flag = rus_red_rebels }
+	}
+	desc = {
+		text = rus_cwlore.44.d1
+		trigger = { has_country_flag = rus_black_rebels }
+	}
+	desc = {
+		text = rus_cwlore.44.d2
+		trigger = { tag = SOV }
+	}
+	picture = GFX_report_event_chinese_soldiers_fighting
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.44.a
+		trigger = { has_country_flag = rus_red_rebels }
+		add_political_power = 40
+		add_war_support = 0.03
+	}
+	option = {
+		name = rus_cwlore.44.b
+		trigger = { has_country_flag = rus_black_rebels }
+		add_political_power = 40
+		add_war_support = 0.03
+	}
+	option = {
+		name = rus_cwlore.44.c
+		trigger = { tag = SOV }
+		add_political_power = 40
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = rus_cwlore.45
+	title = rus_cwlore.45.t
+	desc = {
+		text = rus_cwlore.45.d0
+		trigger = { has_country_flag = rus_red_rebels }
+	}
+	desc = {
+		text = rus_cwlore.45.d1
+		trigger = { has_country_flag = rus_black_rebels }
+	}
+	desc = {
+		text = rus_cwlore.45.d2
+		trigger = { tag = SOV }
+	}
+	picture = GFX_report_event_spain_civil_war_soldiers
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.45.a
+		trigger = { has_country_flag = rus_red_rebels }
+		add_political_power = 40
+		add_stability = 0.03
+	}
+	option = {
+		name = rus_cwlore.45.b
+		trigger = { has_country_flag = rus_black_rebels }
+		add_political_power = 40
+		add_stability = 0.03
+	}
+	option = {
+		name = rus_cwlore.45.c
+		trigger = { tag = SOV }
+		add_political_power = 40
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = rus_cwlore.46
+	title = rus_cwlore.46.t
+	desc = {
+		text = rus_cwlore.46.d0
+		trigger = { has_country_flag = rus_red_rebels }
+	}
+	desc = {
+		text = rus_cwlore.46.d1
+		trigger = { has_country_flag = rus_black_rebels }
+	}
+	desc = {
+		text = rus_cwlore.46.d2
+		trigger = { tag = SOV }
+	}
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.46.a
+		trigger = { has_country_flag = rus_red_rebels }
+		add_political_power = 30
+		add_war_support = 0.03
+	}
+	option = {
+		name = rus_cwlore.46.b
+		trigger = { has_country_flag = rus_black_rebels }
+		add_political_power = 30
+		add_war_support = 0.03
+	}
+	option = {
+		name = rus_cwlore.46.c
+		trigger = { tag = SOV }
+		add_political_power = 30
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = rus_cwlore.50
+	title = rus_cwlore.50.t
+	desc = rus_cwlore.50.d
+	picture = GFX_report_event_soviet_tank_parade
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.50.a
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cwlore.51
+	title = rus_cwlore.51.t
+	desc = rus_cwlore.51.d
+	picture = GFX_report_event_soviet_purge_trial
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.51.a
+		ai_chance = { base = 60 }
+		add_stability = 0.05
+		add_political_power = 50
+		add_popularity = { ideology = democratic popularity = -0.05 }
+	}
+	option = {
+		name = rus_cwlore.51.b
+		ai_chance = { base = 40 }
+		add_political_power = -25
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = rus_cwlore.52
+	title = rus_cwlore.52.t
+	desc = rus_cwlore.52.d
+	picture = GFX_report_event_stalin_propaganda
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.52.a
+		add_war_support = 0.05
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = rus_cwlore.53
+	title = rus_cwlore.53.t
+	desc = rus_cwlore.53.d
+	picture = GFX_report_event_stalin_meeting
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.53.a
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = rus_cwlore.54
+	title = rus_cwlore.54.t
+	desc = rus_cwlore.54.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.54.a
+		add_stability = 0.05
+		add_political_power = 25
+		add_manpower = 20000
+	}
+}
+
+country_event = {
+	id = rus_cwlore.60
+	title = rus_cwlore.60.t
+	desc = rus_cwlore.60.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.60.a
+		add_war_support = 0.05
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = rus_cwlore.61
+	title = rus_cwlore.61.t
+	desc = rus_cwlore.61.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.61.a
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = rus_cwlore.62
+	title = rus_cwlore.62.t
+	desc = rus_cwlore.62.d
+	picture = GFX_report_event_soviet_purge_politicians
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.62.a
+		ai_chance = { base = 70 }
+		add_political_power = 100
+		add_stability = -0.03
+		if = {
+			limit = { has_character = RUS_alexander_kazembek }
+			retire_character = RUS_alexander_kazembek
+		}
+		if = {
+			limit = { has_character = RUS_nikolay_ustryalov }
+			retire_character = RUS_nikolay_ustryalov
+		}
+	}
+	option = {
+		name = rus_cwlore.62.b
+		ai_chance = { base = 30 }
+		add_political_power = -50
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = rus_cwlore.63
+	title = rus_cwlore.63.t
+	desc = rus_cwlore.63.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.63.a
+		ai_chance = { base = 80 }
+		add_ideas = rus_rs_racial_laws
+	}
+	option = {
+		name = rus_cwlore.63.b
+		ai_chance = { base = 20 }
+		add_political_power = -100
+		add_stability = -0.05
+	}
+}
+
+country_event = {
+	id = rus_cwlore.70
+	title = rus_cwlore.70.t
+	desc = rus_cwlore.70.d
+	picture = GFX_report_event_royal_parade
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.70.a
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = rus_cwlore.71
+	title = rus_cwlore.71.t
+	desc = rus_cwlore.71.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.71.a
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cwlore.72
+	title = rus_cwlore.72.t
+	desc = rus_cwlore.72.d
+	picture = GFX_report_event_royal_parade
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.72.a
+		ai_chance = { base = 60 }
+		add_political_power = 100
+		add_popularity = { ideology = neutrality popularity = 0.05 }
+	}
+	option = {
+		name = rus_cwlore.72.b
+		ai_chance = { base = 40 }
+		add_stability = 0.05
+		add_popularity = { ideology = democratic popularity = 0.05 }
+	}
+}
+
+country_event = {
+	id = rus_cwlore.80
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_country_flag = rus_left_resistance_active }
+			if = {
+				limit = { has_country_flag = rus_lr_informers }
+				add_to_variable = { rus_left_resistance = 2 }
+			}
+			else = {
+				add_to_variable = { rus_left_resistance = 5 }
+			}
+			if = {
+				limit = { check_variable = { rus_left_resistance > 99 } }
+				country_event = { id = rus_cwlore.81 }
+			}
+			country_event = { id = rus_cwlore.80 days = 30 }
+		}
+	}
+	option = {
+		name = rus_cwlore.80.a
+	}
+}
+
+country_event = {
+	id = rus_cwlore.81
+	title = rus_cwlore.81.t
+	desc = rus_cwlore.81.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.81.a
+		add_stability = -0.10
+		add_war_support = -0.05
+		set_variable = { rus_left_resistance = 70 }
+	}
+}
+
+country_event = {
+	id = rus_cwlore.82
+	title = rus_cwlore.82.t
+	desc = rus_cwlore.82.d
+	picture = GFX_report_event_soviet_purge_trial
+	is_triggered_only = yes
+	option = {
+		name = rus_cwlore.82.a
+		clr_country_flag = rus_left_resistance_active
+		remove_ideas = rus_left_underground
+		add_stability = 0.10
+	}
+}

@@ -236,6 +236,8 @@ focus_tree = {
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
+			country_event = { id = rus_cwlore.50 days = 1 }
+			country_event = { id = rus_cwlore.51 days = 20 }
 			add_stability = 0.15
 			add_political_power = 150
 			remove_ideas = rus_red_guard_idea
@@ -266,6 +268,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 2 }
 		completion_reward = {
+			country_event = { id = rus_cwlore.52 days = 1 }
 			rus_red_clique_left = yes
 		}
 	}
@@ -280,6 +283,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = rus_cwlore.53 days = 1 }
 			rus_red_clique_center = yes
 		}
 	}
@@ -294,6 +298,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = rus_cwlore.54 days = 1 }
 			rus_red_clique_right = yes
 		}
 	}

@@ -239,6 +239,8 @@ focus_tree = {
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
+			country_event = { id = rus_cwlore.60 days = 1 }
+			rus_left_resistance_start = yes
 			add_stability = 0.15
 			add_political_power = 150
 			remove_ideas = rus_black_legion_idea
@@ -263,6 +265,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 2 }
 		completion_reward = {
+			country_event = { id = rus_cwlore.61 days = 1 }
+			country_event = { id = rus_cwlore.62 days = 30 }
+			country_event = { id = rus_cwlore.63 days = 60 }
 			rus_black_fascist_path = yes
 		}
 	}
@@ -283,6 +288,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = rus_cwlore.70 days = 1 }
 			rus_black_monarchy_path = yes
 		}
 	}
@@ -385,6 +391,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_RS_restore_monarchy }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
+			country_event = { id = rus_cwlore.71 days = 1 }
 			add_stability = 0.10
 			add_political_power = 100
 		}
@@ -398,6 +405,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_RS_return_of_the_tsar }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
+			country_event = { id = rus_cwlore.72 days = 1 }
 			add_stability = 0.10
 			add_war_support = 0.05
 			add_political_power = 150

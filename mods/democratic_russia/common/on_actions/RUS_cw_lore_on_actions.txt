@@ -1,0 +1,63 @@
+# Взятие крупных городов во второй гражданской войне (генерируется tools/cwlore.py)
+on_actions = {
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = rus_cw_lore_ready
+					ROOT = { original_tag = SOV }
+					FROM = { original_tag = SOV }
+				}
+				if = {
+					limit = { FROM.FROM = { state = 219 } ROOT = { NOT = { has_country_flag = rus_took_219 } } }
+					ROOT = {
+						set_country_flag = rus_took_219
+						country_event = { id = rus_cwlore.40 days = 1 }
+					}
+				}
+				if = {
+					limit = { FROM.FROM = { state = 195 } ROOT = { NOT = { has_country_flag = rus_took_195 } } }
+					ROOT = {
+						set_country_flag = rus_took_195
+						country_event = { id = rus_cwlore.41 days = 1 }
+					}
+				}
+				if = {
+					limit = { FROM.FROM = { state = 653 } ROOT = { NOT = { has_country_flag = rus_took_653 } } }
+					ROOT = {
+						set_country_flag = rus_took_653
+						country_event = { id = rus_cwlore.42 days = 1 }
+					}
+				}
+				if = {
+					limit = { FROM.FROM = { state = 218 } ROOT = { NOT = { has_country_flag = rus_took_218 } } }
+					ROOT = {
+						set_country_flag = rus_took_218
+						country_event = { id = rus_cwlore.43 days = 1 }
+					}
+				}
+				if = {
+					limit = { FROM.FROM = { state = 217 } ROOT = { NOT = { has_country_flag = rus_took_217 } } }
+					ROOT = {
+						set_country_flag = rus_took_217
+						country_event = { id = rus_cwlore.44 days = 1 }
+					}
+				}
+				if = {
+					limit = { FROM.FROM = { state = 249 } ROOT = { NOT = { has_country_flag = rus_took_249 } } }
+					ROOT = {
+						set_country_flag = rus_took_249
+						country_event = { id = rus_cwlore.45 days = 1 }
+					}
+				}
+				if = {
+					limit = { FROM.FROM = { state = 408 } ROOT = { NOT = { has_country_flag = rus_took_408 } } }
+					ROOT = {
+						set_country_flag = rus_took_408
+						country_event = { id = rus_cwlore.46 days = 1 }
+					}
+				}
+			}
+		}
+	}
+}

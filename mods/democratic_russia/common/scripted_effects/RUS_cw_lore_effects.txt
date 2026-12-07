@@ -1,0 +1,41 @@
+# Лор второй гражданской войны (генерируется tools/cwlore.py)
+# Вызывается в конце раскола (скоуп — Временное правительство)
+rus_cw_lore_schedule = {
+	set_global_flag = rus_cw_lore_ready
+	country_event = { id = rus_cwlore.1 days = 20 }
+	country_event = { id = rus_cwlore.2 days = 60 }
+	country_event = { id = rus_cwlore.3 days = 120 }
+	country_event = { id = rus_cwlore.4 days = 180 }
+	if = {
+		limit = { event_target:rus_red_state = { exists = yes } }
+		event_target:rus_red_state = {
+			country_event = { id = rus_cwlore.11 days = 20 }
+			country_event = { id = rus_cwlore.12 days = 75 }
+			country_event = { id = rus_cwlore.13 days = 140 }
+		}
+	}
+	if = {
+		limit = { event_target:rus_black_state = { exists = yes } }
+		event_target:rus_black_state = {
+			country_event = { id = rus_cwlore.21 days = 20 }
+			country_event = { id = rus_cwlore.22 days = 75 }
+			country_event = { id = rus_cwlore.23 days = 140 }
+		}
+	}
+}
+
+# Победа Российского государства: красные уходят в подполье
+rus_left_resistance_start = {
+	set_country_flag = rus_left_resistance_active
+	set_variable = { rus_left_resistance = 60 }
+	add_ideas = rus_left_underground
+	country_event = { id = rus_cwlore.80 days = 30 }
+}
+# Подполье разгромлено?
+rus_lr_check = {
+	if = {
+		limit = { check_variable = { rus_left_resistance < 1 } }
+		set_variable = { rus_left_resistance = 0 }
+		country_event = { id = rus_cwlore.82 }
+	}
+}

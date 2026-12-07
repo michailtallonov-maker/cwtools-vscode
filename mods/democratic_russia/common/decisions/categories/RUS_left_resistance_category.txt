@@ -1,0 +1,6 @@
+rus_left_resistance_category = {
+	icon = generic_political_actions
+	allowed = { original_tag = SOV }
+	visible = { has_country_flag = rus_left_resistance_active }
+	priority = 101
+}

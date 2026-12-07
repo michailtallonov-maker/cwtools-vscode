@@ -336,6 +336,7 @@ rus_start_black_uprising = {
 			declare_war_on = { target = event_target:rus_black_state type = annex_everything }
 		}
 	}
+	rus_cw_lore_schedule = yes
 	country_event = { id = rus_civilwar.10 days = 3 }
 	country_event = { id = rus_civilwar.5 days = 1 }
 }
