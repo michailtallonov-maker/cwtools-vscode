@@ -111,7 +111,7 @@ for r,(n,d,g,tags,w,lead,ps) in REG.items():
         el += f"\t\t{wt} = {{\n"
         if p != "nationals":
             el += f"\t\t\tmodifier = {{ factor = 1.3 has_country_flag = rus_ruling_{p} }}\n"
-            el += f"\t\t\tmodifier = {{ factor = 2 has_country_flag = rus_reg_{r}_campaign has_country_flag = rus_ruling_{p} }}\n"
+            el += f"\t\t\tmodifier = {{ factor = 2 has_country_flag = rus_reg_{r}_camp_{num} }}\n"
             el += f"\t\t\tmodifier = {{ factor = 1.3 has_country_flag = rus_federal_law }}\n" if p in ("esers","kadets") else ""
         else:
             el += f"\t\t\tmodifier = {{ factor = 1.8 has_idea = rus_restless_borderlands }}\n"
@@ -121,7 +121,7 @@ for r,(n,d,g,tags,w,lead,ps) in REG.items():
             el += f"\t\t\tmodifier = {{ factor = 1.5 has_country_flag = rus_reg_{r}_separatist }}\n"
         el += f"\t\t\tset_variable = {{ rus_reg_{r}_winner = {num} }}\n\t\t}}\n"
     el += "\t}\n"
-    el += f"\tclr_country_flag = rus_reg_{r}_campaign\n\tclr_country_flag = rus_reg_{r}_concessions\n"
+    el += "".join(f"\tclr_country_flag = rus_reg_{r}_camp_{num}\n" for num in ps if num != 5) + f"\tclr_country_flag = rus_reg_{r}_concessions\n"
     el += f"\tif = {{\n\t\tlimit = {{ check_variable = {{ rus_reg_{r}_winner = 5 }} }}\n\t\tset_country_flag = rus_reg_{r}_separatist\n\t\tadd_to_variable = {{ rus_separatist_regions = 1 }}\n\t}}\n\telse = {{ clr_country_flag = rus_reg_{r}_separatist }}\n"
     # влияние на общие выборы: сдвиг долей
     el += f"""	if = {{ limit = {{ check_variable = {{ rus_reg_{r}_winner = 1 }} }} add_to_variable = {{ rus_kadet_share = 0.01 }} }}
@@ -201,6 +201,14 @@ for r,(n,d,g,tags,w,lead,ps) in REG.items():
         sl.append(f"\ttext = {{\n\t\ttrigger = {{ check_variable = {{ rus_reg_{r}_winner = {num} }} }}\n\t\tlocalization_key = RUS_reg_{r}_p{num}\n\t}}")
         L[f"RUS_reg_{r}_p{num}"] = f"{pname} ({'§R'+NPN['nationals']+'§!' if num==5 else 'союзники: '+NPN[PARTIES[num]]})"
     sl.append("}\n")
+for r,(n,d,g,tags,w,lead,ps) in REG.items():
+    sl.append(f"defined_text = {{\n\tname = RUS_Reg_{r}_campaign")
+    for num,(pname,wt) in ps.items():
+        if num == 5: continue
+        sl.append(f"\ttext = {{\n\t\ttrigger = {{ has_country_flag = rus_reg_{r}_camp_{num} }}\n\t\tlocalization_key = RUS_reg_{r}_camp{num}\n\t}}")
+        L[f"RUS_reg_{r}_camp{num}"] = f"кампания за «{pname}»"
+    sl.append("\ttext = {\n\t\tlocalization_key = RUS_reg_no_campaign\n\t}\n}\n")
+L["RUS_reg_no_campaign"] = "кампании нет"
 open(f"{M}/common/scripted_localisation/RUS_regions_scripted_localisation.txt","w",encoding="utf-8").write("\n".join(sl))
 
 # --- решения ---
@@ -214,17 +222,30 @@ cat = """rus_autonomies_category = {
 open(f"{M}/common/decisions/categories/RUS_autonomies_category.txt","w",encoding="utf-8").write(cat)
 dec = ["rus_autonomies_category = {"]
 for r,(n,d_,g,tags,w,lead,ps) in REG.items():
-    dec.append(f"""	rus_reg_{r}_campaign_decision = {{
+    anycamp = " ".join(f"has_country_flag = rus_reg_{r}_camp_{num}" for num in ps if num != 5)
+    for num,(pname,wt) in ps.items():
+        if num == 5: continue
+        p = PARTIES[num]
+        dec.append(f"""	rus_reg_{r}_camp_{num}_decision = {{
 		icon = generic_political_rally
 		cost = 40
-		visible = {{ NOT = {{ has_country_flag = rus_reg_{r}_campaign }} }}
+		visible = {{
+			rus_campaign_season = yes
+			NOT = {{ OR = {{ {anycamp} }} }}
+		}}
+		available = {{ rus_campaign_season = yes }}
 		complete_effect = {{
-			set_country_flag = rus_reg_{r}_campaign
+			set_country_flag = rus_reg_{r}_camp_{num}
 			custom_effect_tooltip = rus_reg_campaign_tt
 		}}
-		ai_will_do = {{ factor = 1 }}
-	}}
-	rus_reg_{r}_concessions_decision = {{
+		ai_will_do = {{
+			factor = 0
+			modifier = {{ add = 1 has_country_flag = rus_ruling_{p} }}
+		}}
+	}}""")
+        L[f"rus_reg_{r}_camp_{num}_decision"] = f"{n}: кампания за «{pname}»"
+        L[f"rus_reg_{r}_camp_{num}_decision_desc"] = f"Поддержим партию «{pname}» (союзник: {NPN[p]}) на ближайших выборах в автономии. В каждой автономии можно провести одну кампанию за выборы."
+    dec.append(f"""	rus_reg_{r}_concessions_decision = {{
 		icon = generic_civil_support
 		cost = 50
 		visible = {{ NOT = {{ has_country_flag = rus_reg_{r}_concessions }} }}
@@ -235,21 +256,20 @@ for r,(n,d_,g,tags,w,lead,ps) in REG.items():
 		}}
 		ai_will_do = {{ factor = 1 }}
 	}}""")
-    L[f"rus_reg_{r}_campaign_decision"] = f"Предвыборная кампания: {n}"
-    L[f"rus_reg_{r}_campaign_decision_desc"] = "Поддержим региональных союзников правящей партии на ближайших выборах в автономии."
     L[f"rus_reg_{r}_concessions_decision"] = f"Уступки автономии: {n}"
     L[f"rus_reg_{r}_concessions_decision_desc"] = "Языковые и бюджетные уступки ослабят сепаратистов на ближайших выборах."
 dec.append("}\n")
 open(f"{M}/common/decisions/RUS_autonomies_decisions.txt","w",encoding="utf-8").write("\n".join(dec))
-L["rus_reg_campaign_tt"] = "На ближайших выборах в автономии шансы союзников правящей партии §Gудвоятся§!."
+L["rus_reg_campaign_tt"] = "На ближайших выборах в автономии шансы этой партии §Gудвоятся§!."
 L["rus_reg_concessions_tt"] = "На ближайших выборах в автономии шансы сепаратистов §Gснизятся на 60%§!."
 
 lines = []
 for r,(n,d,g,tags,w,lead,ps) in REG.items():
     lines.append(f" §Y{n}§! ({d} мест в Думе, {g} в Госсовете): [RUS_Reg_{r}_winner]")
+clines = [f" {REG[r][0]}: [RUS_Reg_{r}_campaign]" for r in REG]
 L["rus_autonomies_category"] = "Национальные автономии"
 L["rus_autonomies_category_desc"] = ("Автономии избирают свои парламенты одновременно с общероссийскими выборами. Партия-победитель в автономии получает её квоту мест в §YДуме§! и §YГосударственном Совете§!: эти места достаются её общероссийскому союзнику. Если побеждают сепаратисты, места уходят §Rнациональным фракциям§! в оппозиции, а риск восстаний растёт.\\n\\n"
-  + "\\n".join(lines) + "\\n\\n§RНациональные фракции§!: Дума [?rus_duma_nationals|0], Госсовет [?rus_gos_nationals|0]")
+  + "\\n".join(lines) + "\\n\\n§RНациональные фракции§!: Дума [?rus_duma_nationals|0], Госсовет [?rus_gos_nationals|0]\\n\\n§YПредвыборная кампания§! ([RUS_CampaignSeason]):\\n" + "\\n".join(clines))
 L["rus_regions.2.t"] = "Выборы в автономиях"
 L["rus_regions.2.d"] = ("Национальные автономии избрали свои парламенты. Их депутаты займут региональные квоты в Думе и Государственном Совете.\\n\\n"
   + "\\n".join(lines) + "\\n\\nВ Киеве лидер автономистов §H"+REG['ukr'][5]+"§!, в Тифлисе §H"+REG['cau'][5]+"§!, в Семипалатинске §H"+REG['alash'][5]+"§!, в Коканде §H"+REG['turk'][5]+"§!, в Минске §H"+REG['blr'][5]+"§! поздравили сторонников с итогами голосования.")

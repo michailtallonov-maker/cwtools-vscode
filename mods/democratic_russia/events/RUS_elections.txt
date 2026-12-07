@@ -32,6 +32,7 @@ country_event = {
 		rus_recalc_gossovet = yes
 		rus_form_government = yes
 		rus_leaders_post_election = yes
+		rus_campaign_reset = yes
 		if = {
 			limit = { has_country_flag = rus_ruling_kadets }
 			country_event = rus_elections.2

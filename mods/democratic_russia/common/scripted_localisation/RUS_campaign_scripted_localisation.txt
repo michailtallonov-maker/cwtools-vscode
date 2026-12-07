@@ -1,0 +1,10 @@
+defined_text = {
+	name = RUS_CampaignSeason
+	text = {
+		trigger = { rus_campaign_season = yes }
+		localization_key = RUS_campaign_season_on
+	}
+	text = {
+		localization_key = RUS_campaign_season_off
+	}
+}

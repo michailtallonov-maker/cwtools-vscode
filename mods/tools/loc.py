@@ -171,6 +171,7 @@ for k,(n,d) in FN.items():
 # Решения
 add("rus_parliament_category", "Российский парламент")
 add("rus_parliament_category_desc",
+ "§YПредвыборная кампания§!: [RUS_CampaignSeason]. Проведено кампаний: Кадеты §H[?rus_camp_kadets|0]§!, правые эсеры §H[?rus_camp_esers|0]§!, аграрии §H[?rus_camp_agrarians|0]§!, ВПС §H[?rus_camp_patriots|0]§! (не больше 3 у каждой; действуют только до ближайших выборов)\\n\\n"
  "§YЛидеры партий§!: Кадеты — §H[RUS_Get_kadets_leader]§!, правые эсеры — §H[RUS_Get_esers_leader]§!, Аграрная партия — §H[RUS_Get_agrarians_leader]§!, ВПС — §H[RUS_Get_patriots_leader]§!\\n\\n"
  "§YГосударственная Дума§! (450 мест):\\n"
  " Кадеты: §H[?rus_duma_kadets|0]§!\\n Правые эсеры: §H[?rus_duma_esers|0]§!\\n Аграрная партия: §H[?rus_duma_agrarians|0]§!\\n ВПС: §H[?rus_duma_patriots|0]§!\\n Национальные фракции автономий: §R[?rus_duma_nationals|0]§!\\n\\n"
@@ -187,8 +188,6 @@ for p in PN:
     add(f"rus_invite_{p}", f"Пригласить в коалицию: {PN[p]}")
     add(f"rus_invite_{p}_desc", "Партия войдёт в правительственную коалицию, и её депутаты будут голосовать за законы правительства.")
     add(f"rus_expel_{p}", f"Исключить из коалиции: {PN[p]}")
-    add(f"rus_campaign_{p}", f"Поддержать кампанию {PN2[p]}")
-    add(f"rus_campaign_{p}_desc", "Увеличивает долю голосов партии на следующих выборах.")
 laws = {"land_reform":("Закон о земле","Окончательная передача помещичьих земель крестьянам."),
  "industrial_code":("Промышленный кодекс","Налоговые льготы для новых заводов."),
  "defense_budget":("Оборонный бюджет","Увеличение военных расходов."),

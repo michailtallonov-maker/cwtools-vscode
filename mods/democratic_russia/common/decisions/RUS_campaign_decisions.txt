@@ -1,0 +1,90 @@
+rus_parliament_category = {
+	rus_campaign_kadets = {
+		icon = generic_political_rally
+		cost = 30
+		days_re_enable = 14
+		visible = { rus_campaign_season = yes }
+		available = {
+			rus_campaign_season = yes
+			custom_trigger_tooltip = {
+				tooltip = rus_campaign_limit_tt
+				check_variable = { rus_camp_kadets < 3 }
+			}
+		}
+		complete_effect = {
+			add_to_variable = { rus_camp_kadets = 1 }
+			custom_effect_tooltip = rus_campaign_kadets_tt
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 has_country_flag = rus_ruling_kadets }
+			modifier = { add = 0.5 has_country_flag = rus_coal_kadets }
+		}
+	}
+	rus_campaign_esers = {
+		icon = generic_political_rally
+		cost = 30
+		days_re_enable = 14
+		visible = { rus_campaign_season = yes }
+		available = {
+			rus_campaign_season = yes
+			custom_trigger_tooltip = {
+				tooltip = rus_campaign_limit_tt
+				check_variable = { rus_camp_esers < 3 }
+			}
+		}
+		complete_effect = {
+			add_to_variable = { rus_camp_esers = 1 }
+			custom_effect_tooltip = rus_campaign_esers_tt
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 has_country_flag = rus_ruling_esers }
+			modifier = { add = 0.5 has_country_flag = rus_coal_esers }
+		}
+	}
+	rus_campaign_agrarians = {
+		icon = generic_political_rally
+		cost = 30
+		days_re_enable = 14
+		visible = { rus_campaign_season = yes }
+		available = {
+			rus_campaign_season = yes
+			custom_trigger_tooltip = {
+				tooltip = rus_campaign_limit_tt
+				check_variable = { rus_camp_agrarians < 3 }
+			}
+		}
+		complete_effect = {
+			add_to_variable = { rus_camp_agrarians = 1 }
+			custom_effect_tooltip = rus_campaign_agrarians_tt
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 has_country_flag = rus_ruling_agrarians }
+			modifier = { add = 0.5 has_country_flag = rus_coal_agrarians }
+		}
+	}
+	rus_campaign_patriots = {
+		icon = generic_political_rally
+		cost = 30
+		days_re_enable = 14
+		visible = { rus_campaign_season = yes }
+		available = {
+			rus_campaign_season = yes
+			custom_trigger_tooltip = {
+				tooltip = rus_campaign_limit_tt
+				check_variable = { rus_camp_patriots < 3 }
+			}
+		}
+		complete_effect = {
+			add_to_variable = { rus_camp_patriots = 1 }
+			custom_effect_tooltip = rus_campaign_patriots_tt
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 has_country_flag = rus_ruling_patriots }
+			modifier = { add = 0.5 has_country_flag = rus_coal_patriots }
+		}
+	}
+}

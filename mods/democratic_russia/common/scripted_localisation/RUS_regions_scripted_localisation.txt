@@ -97,3 +97,98 @@ defined_text = {
 		localization_key = RUS_reg_turk_p5
 	}
 }
+
+defined_text = {
+	name = RUS_Reg_ukr_campaign
+	text = {
+		trigger = { has_country_flag = rus_reg_ukr_camp_1 }
+		localization_key = RUS_reg_ukr_camp1
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_ukr_camp_2 }
+		localization_key = RUS_reg_ukr_camp2
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_ukr_camp_3 }
+		localization_key = RUS_reg_ukr_camp3
+	}
+	text = {
+		localization_key = RUS_reg_no_campaign
+	}
+}
+
+defined_text = {
+	name = RUS_Reg_blr_campaign
+	text = {
+		trigger = { has_country_flag = rus_reg_blr_camp_1 }
+		localization_key = RUS_reg_blr_camp1
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_blr_camp_2 }
+		localization_key = RUS_reg_blr_camp2
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_blr_camp_3 }
+		localization_key = RUS_reg_blr_camp3
+	}
+	text = {
+		localization_key = RUS_reg_no_campaign
+	}
+}
+
+defined_text = {
+	name = RUS_Reg_cau_campaign
+	text = {
+		trigger = { has_country_flag = rus_reg_cau_camp_1 }
+		localization_key = RUS_reg_cau_camp1
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_cau_camp_2 }
+		localization_key = RUS_reg_cau_camp2
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_cau_camp_4 }
+		localization_key = RUS_reg_cau_camp4
+	}
+	text = {
+		localization_key = RUS_reg_no_campaign
+	}
+}
+
+defined_text = {
+	name = RUS_Reg_alash_campaign
+	text = {
+		trigger = { has_country_flag = rus_reg_alash_camp_1 }
+		localization_key = RUS_reg_alash_camp1
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_alash_camp_2 }
+		localization_key = RUS_reg_alash_camp2
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_alash_camp_3 }
+		localization_key = RUS_reg_alash_camp3
+	}
+	text = {
+		localization_key = RUS_reg_no_campaign
+	}
+}
+
+defined_text = {
+	name = RUS_Reg_turk_campaign
+	text = {
+		trigger = { has_country_flag = rus_reg_turk_camp_1 }
+		localization_key = RUS_reg_turk_camp1
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_turk_camp_2 }
+		localization_key = RUS_reg_turk_camp2
+	}
+	text = {
+		trigger = { has_country_flag = rus_reg_turk_camp_4 }
+		localization_key = RUS_reg_turk_camp4
+	}
+	text = {
+		localization_key = RUS_reg_no_campaign
+	}
+}

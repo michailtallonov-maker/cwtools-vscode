@@ -116,53 +116,9 @@ rus_parliament_category = {
 		ai_will_do = { factor = 0 }
 	}
 
-	rus_campaign_kadets = {
-		icon = generic_political_rally
-		cost = 35
-		days_re_enable = 60
-		complete_effect = {
-			add_to_variable = { rus_kadet_share = 0.05 }
-			clamp_variable = { var = rus_kadet_share min = 0.1 max = 0.9 }
-			add_popularity = { ideology = democratic popularity = 0.02 }
-		}
-		ai_will_do = { factor = 0 }
-	}
 
-	rus_campaign_esers = {
-		icon = generic_political_rally
-		cost = 35
-		days_re_enable = 60
-		complete_effect = {
-			subtract_from_variable = { rus_kadet_share = 0.05 }
-			clamp_variable = { var = rus_kadet_share min = 0.1 max = 0.9 }
-			add_popularity = { ideology = democratic popularity = 0.02 }
-		}
-		ai_will_do = { factor = 0 }
-	}
 
-	rus_campaign_agrarians = {
-		icon = generic_political_rally
-		cost = 35
-		days_re_enable = 60
-		complete_effect = {
-			add_to_variable = { rus_agrarian_share = 0.05 }
-			clamp_variable = { var = rus_agrarian_share min = 0.1 max = 0.9 }
-			add_popularity = { ideology = neutrality popularity = 0.02 }
-		}
-		ai_will_do = { factor = 0 }
-	}
 
-	rus_campaign_patriots = {
-		icon = generic_political_rally
-		cost = 35
-		days_re_enable = 60
-		complete_effect = {
-			subtract_from_variable = { rus_agrarian_share = 0.05 }
-			clamp_variable = { var = rus_agrarian_share min = 0.1 max = 0.9 }
-			add_popularity = { ideology = neutrality popularity = 0.02 }
-		}
-		ai_will_do = { factor = 0 }
-	}
 
 	rus_law_land_reform = {
 		icon = generic_political_discourse
