@@ -626,6 +626,12 @@ rus_red_clique_right = {
 rus_black_fascist_path = {
 	set_country_flag = rus_black_fascist
 	add_ideas = rus_rs_vozhdism
+	if = {
+		limit = { NOT = { has_character = RUS_sergey_taboritsky } }
+		recruit_character = RUS_sergey_taboritsky
+	}
+	set_politics = { ruling_party = fascism elections_allowed = no }
+	promote_character = RUS_sergey_taboritsky
 	set_cosmetic_tag = RUS_BLACK_STATE
 }
 rus_black_monarchy_path = {

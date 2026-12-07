@@ -168,5 +168,45 @@
   ],
   "medals": true,
   "cap": "peaked"
+ },
+ "RUS_sergey_taboritsky": {
+  "seed": 614,
+  "bg": [
+   [
+    45,
+    35,
+    28
+   ],
+   [
+    14,
+    11,
+    9
+   ]
+  ],
+  "body": "blackshirt",
+  "body_col": [
+   25,
+   25,
+   25
+  ],
+  "hair": "crew",
+  "hair_col": [
+   70,
+   55,
+   45
+  ],
+  "facial": [
+   "small_mustache"
+  ],
+  "facial_col": [
+   70,
+   55,
+   45
+  ],
+  "tone": [
+   200,
+   180,
+   150
+  ]
  }
 }

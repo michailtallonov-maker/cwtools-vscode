@@ -348,6 +348,12 @@ characters = {
 			planning_skill = 3
 			logistics_skill = 3
 		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
+			traits = {  }
+		}
 	}
 	RUS_mikhail_skorodumov = {
 		name = RUS_mikhail_skorodumov
@@ -437,6 +443,21 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
+		}
+	}
+	RUS_sergey_taboritsky = {
+		name = RUS_sergey_taboritsky
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_sergey_taboritsky.dds"
+				small = "gfx/leaders/RUS/small/RUS_sergey_taboritsky.dds"
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
+			traits = {  }
 		}
 	}
 }

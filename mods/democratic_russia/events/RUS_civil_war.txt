@@ -18,6 +18,31 @@ country_event = {
 	}
 }
 
+# После победы: Вождь Родзаевский убит, временно правит генерал Штейфон
+country_event = {
+	id = rus_civilwar.30
+	title = rus_civilwar.30.t
+	desc = rus_civilwar.30.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_civilwar.30.a
+		set_country_flag = rus_vozhd_dead
+		if = {
+			limit = { NOT = { has_character = RUS_boris_shteifon } }
+			recruit_character = RUS_boris_shteifon
+		}
+		promote_character = RUS_boris_shteifon
+		if = {
+			limit = { has_character = RUS_konstantin_rodzaevsky }
+			retire_character = RUS_konstantin_rodzaevsky
+		}
+		add_stability = -0.10
+		add_war_support = 0.05
+	}
+}
+
 # Через день — мятеж Национального Союза: Российское государство
 country_event = {
 	id = rus_civilwar.2

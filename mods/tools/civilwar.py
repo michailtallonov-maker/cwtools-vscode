@@ -125,12 +125,16 @@ C("RUS_alexander_kazembek", "Александр Казем-Бек", None, "GFX_i
 C("RUS_anastasy_vonsyatsky", "Анастасий Вонсяцкий", None, "GFX_idea_SOV_anastasy_vonsyatsky", adv("RUS_anastasy_vonsyatsky", "political_advisor", "fascist_demagogue"))
 C("RUS_nikolay_ustryalov", "Николай Устрялов", None, "GFX_idea_SOV_nikolay_ustryalov", adv("RUS_nikolay_ustryalov", "political_advisor", "political_chameleon"))
 lg, sm = gen("RUS_boris_shteifon", 612, bg=MIL, body="uniform", body_col=[70, 55, 40], hair="bald", hair_col=[150, 145, 140], facial=["small_mustache"], facial_col=[120, 110, 100], medals=True, old=True)
-C("RUS_boris_shteifon", "Борис Штейфон", lg, sm, unit("field_marshal", "career_officer", 3, 3, 3, 3, 3))
+C("RUS_boris_shteifon", "Борис Штейфон", lg, sm, unit("field_marshal", "career_officer", 3, 3, 3, 3, 3) + leader("fascism_ideology"))
 lg, sm = gen("RUS_mikhail_skorodumov", 613, bg=MIL, body="uniform", body_col=[70, 55, 40], hair="crew", hair_col=[60, 50, 40], facial=["mustache"], facial_col=[60, 50, 40], medals=True, cap="peaked")
 C("RUS_mikhail_skorodumov", "Михаил Скородумов", lg, sm, unit("corps_commander", "harsh_leader", 3, 4, 2, 2, 2) + adv("RUS_mikhail_skorodumov", "army_chief", "army_chief_offensive_2", 100))
 C("RUS_andrey_vlasov", "Андрей Власов", "GFX_portrait_SOV_andrey_vlasov", None, unit("corps_commander", "infantry_officer", 3, 3, 3, 3, 2))
 C("RUS_bronislav_kaminski", "Бронислав Каминский", "GFX_portrait_SOV_bronislav_kaminski", "GFX_portrait_SOV_bronislav_kaminski_small", unit("corps_commander", "harsh_leader", 2, 3, 2, 1, 2))
 C("RUS_konstantin_voskoboinik", "Константин Воскобойник", "GFX_portrait_SOV_konstantin_voskoboinik", "GFX_portrait_SOV_konstantin_voskoboinik_small", unit("corps_commander", "trickster", 2, 2, 3, 2, 2))
+FAS = [[45, 35, 28], [14, 11, 9]]
+lg, sm = gen("RUS_sergey_taboritsky", 614, bg=FAS, body="blackshirt", body_col=[25, 25, 25], hair="crew", hair_col=[70, 55, 45],
+             facial=["small_mustache"], facial_col=[70, 55, 45], tone=[200, 180, 150])
+C("RUS_sergey_taboritsky", "Сергей Таборицкий", lg, sm, leader("fascism_ideology"), kinds=("civilian",))
 BLACK_CH = ["RUS_alexander_kazembek", "RUS_anastasy_vonsyatsky", "RUS_nikolay_ustryalov", "RUS_boris_shteifon", "RUS_mikhail_skorodumov",
             "RUS_andrey_vlasov", "RUS_bronislav_kaminski", "RUS_konstantin_voskoboinik"]
 out = "characters = {\n"
@@ -216,15 +220,17 @@ b(F("RUS_RS_foreign_volunteers", "Иностранные добровольцы"
 b(F("RUS_RS_total_mobilization", "Тотальная мобилизация", "Каждый русский — солдат.", "generic_production2", 13, 3, mil(1) + "\n\t\t\t" + eq("infantry_equipment_1", 3000) + "\n\t\t\tadd_manpower = 50000", ["RUS_RS_seize_factories", "RUS_RS_ural_arsenals"], filt=IND))
 # после войны
 b(F("RUS_RS_one_russia", "Единая Россия", "Смута окончена. Россия снова едина и свободна от красных и либералов.", "generic_national_unity", 10, 6,
-    "add_stability = 0.15\n\t\t\tadd_political_power = 150\n\t\t\tremove_ideas = rus_black_legion_idea\n\t\t\tremove_ideas = rus_second_civil_war_idea", avail=ONLY))
+    "add_stability = 0.15\n\t\t\tadd_political_power = 150\n\t\t\tremove_ideas = rus_black_legion_idea\n\t\t\tremove_ideas = rus_second_civil_war_idea\n\t\t\tcountry_event = { id = rus_civilwar.30 days = 3 }", avail=ONLY))
 PATH = ["RUS_RS_fascist_state", "RUS_RS_restore_monarchy"]
-b(F(PATH[0], "Национальное государство", "Родзаевский остаётся Вождём: Российское государство строится на фашистских началах.", "support_fascism", 7, 7,
-    "rus_black_fascist_path = yes", ["RUS_RS_one_russia"], [PATH[1]], ai="factor = 2"))
-b(F(PATH[1], "Восстановить монархию", "В этом мире Романовы пережили революцию. Николай II жив — и монархисты зовут его вернуться на престол.", "generic_political_pressure", 13, 7,
-    "rus_black_monarchy_path = yes", ["RUS_RS_one_russia"], [PATH[0]], ai="factor = 1"))
+VOZHD_DEAD = "custom_trigger_tooltip = {\n\t\t\t\ttooltip = RUS_vozhd_dead_tt\n\t\t\t\thas_country_flag = rus_vozhd_dead\n\t\t\t}"
+L["RUS_vozhd_dead_tt"] = "Вождь Родзаевский умер, и вопрос о власти открыт"
+b(F(PATH[0], "Национальное государство", "Наследником Вождя становится Сергей Таборицкий — старый соратник Родзаевского. Российское государство остаётся фашистским.", "support_fascism", 7, 7,
+    "rus_black_fascist_path = yes", ["RUS_RS_one_russia"], [PATH[1]], avail=VOZHD_DEAD, ai="factor = 2"))
+b(F(PATH[1], "Земский собор", "Как в 1613 году, в Москве созван Земский собор. В этом мире Романовы пережили революцию — и собор призывает Николая II вернуться на престол.", "generic_political_pressure", 13, 7,
+    "rus_black_monarchy_path = yes", ["RUS_RS_one_russia"], [PATH[0]], avail=VOZHD_DEAD, ai="factor = 1"))
 b(F("RUS_RS_reclaim_borderlands", "Собрать земли", "Украина, Кавказ и Туркестан — неотделимые части России.", "generic_occupy_states_ongoing_war", 10, 8,
     "every_country = {\n\t\t\t\tlimit = { OR = { tag = UKR tag = BLR tag = GEO tag = ARM tag = AZR tag = KAZ tag = UZB } exists = yes NOT = { is_in_faction_with = ROOT } }\n\t\t\t\tROOT = { create_wargoal = { type = annex_everything target = PREV } }\n\t\t\t}", ["RUS_RS_one_russia"], filt=WAR))
-b(F("RUS_RS_vozhd", "Культ Вождя", "Портреты Родзаевского — в каждом доме.", "support_fascism", 6, 8, "add_political_power = 100\n\t\t\tadd_war_support = 0.05", [PATH[0]]))
+b(F("RUS_RS_vozhd", "Культ Вождя", "Портреты Таборицкого — в каждом доме.", "support_fascism", 6, 8, "add_political_power = 100\n\t\t\tadd_war_support = 0.05", [PATH[0]]))
 b(F("RUS_RS_berlin_axis", "Ось Москва — Берлин", "Национальная Россия и национал-социалистическая Германия — союзники против большевизма и плутократий.", "generic_major_alliance", 6, 9,
     "rus_black_join_germany = yes", ["RUS_RS_vozhd"], avail="country_exists = GER\n\t\t\tGER = { has_government = fascism }"))
 b(F("RUS_RS_new_order", "Новый порядок", "Национальная Россия займёт достойное место в новом мире.", "generic_army_doctrines", 6, 10, "army_experience = 50\n\t\t\tadd_war_support = 0.10", ["RUS_RS_berlin_axis"], filt=ARMY))
@@ -445,6 +451,12 @@ rus_red_clique_right = {
 rus_black_fascist_path = {
 	set_country_flag = rus_black_fascist
 	add_ideas = rus_rs_vozhdism
+	if = {
+		limit = { NOT = { has_character = RUS_sergey_taboritsky } }
+		recruit_character = RUS_sergey_taboritsky
+	}
+	set_politics = { ruling_party = fascism elections_allowed = no }
+	promote_character = RUS_sergey_taboritsky
 	set_cosmetic_tag = RUS_BLACK_STATE
 }
 rus_black_monarchy_path = {
@@ -532,6 +544,31 @@ country_event = {
 	}
 }
 
+# После победы: Вождь Родзаевский убит, временно правит генерал Штейфон
+country_event = {
+	id = rus_civilwar.30
+	title = rus_civilwar.30.t
+	desc = rus_civilwar.30.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_civilwar.30.a
+		set_country_flag = rus_vozhd_dead
+		if = {
+			limit = { NOT = { has_character = RUS_boris_shteifon } }
+			recruit_character = RUS_boris_shteifon
+		}
+		promote_character = RUS_boris_shteifon
+		if = {
+			limit = { has_character = RUS_konstantin_rodzaevsky }
+			retire_character = RUS_konstantin_rodzaevsky
+		}
+		add_stability = -0.10
+		add_war_support = 0.05
+	}
+}
+
 # Через день — мятеж Национального Союза: Российское государство
 country_event = {
 	id = rus_civilwar.2
@@ -583,6 +620,9 @@ country_event = {
 
 """ + e[z:]
 open(EP, "w", encoding="utf-8").write(e)
+L["rus_civilwar.30.t"] = "Смерть Вождя"
+L["rus_civilwar.30.d"] = "На параде Победы на Красной площади в автомобиль Вождя бросили бомбу. Константин Родзаевский, тяжело раненный, промучился неделю — врачи боролись за его жизнь, но заражение крови оказалось сильнее. Вождь Национального Союза умер, не оставив наследника.\\n\\nВременно власть принял генерал §YБорис Штейфон§!. В Национальном Союзе раскол: одни требуют передать власть §YСергею Таборицкому§!, другие — созвать §YЗемский собор§! и вернуть на престол Николая II."
+L["rus_civilwar.30.a"] = "Вечная память Вождю."
 L["rus_civilwar.5.b"] = "Возглавить красных: играть за Советскую Россию"
 L["rus_civilwar.5.c"] = "Возглавить Национальный Союз: играть за Российское государство"
 L["rus_civilwar.1.tt"] = "Через день восстанет §OНациональный Союз§!, а через несколько дней — §Yнациональные окраины§!."

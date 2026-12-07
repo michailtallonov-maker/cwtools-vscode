@@ -243,6 +243,7 @@ focus_tree = {
 			add_political_power = 150
 			remove_ideas = rus_black_legion_idea
 			remove_ideas = rus_second_civil_war_idea
+			country_event = { id = rus_civilwar.30 days = 3 }
 		}
 	}
 	focus = {
@@ -253,6 +254,12 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = RUS_RS_one_russia }
 		mutually_exclusive = { focus = RUS_RS_restore_monarchy }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_vozhd_dead_tt
+				has_country_flag = rus_vozhd_dead
+			}
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 2 }
 		completion_reward = {
@@ -267,6 +274,12 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = RUS_RS_one_russia }
 		mutually_exclusive = { focus = RUS_RS_fascist_state }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_vozhd_dead_tt
+				has_country_flag = rus_vozhd_dead
+			}
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
