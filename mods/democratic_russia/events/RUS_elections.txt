@@ -16,7 +16,7 @@ country_event = {
 
 	option = {
 		name = rus_elections.0.a
-		country_event = rus_elections.1
+		country_event = rus_regions.1
 	}
 }
 

@@ -1,0 +1,26 @@
+add_namespace = rus_regions
+
+# Скрытое: выборы в автономиях (перед общероссийскими)
+country_event = {
+	id = rus_regions.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		rus_regional_elections = yes
+		country_event = rus_regions.2
+	}
+}
+
+# Итоги выборов в автономиях
+country_event = {
+	id = rus_regions.2
+	title = rus_regions.2.t
+	desc = rus_regions.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_regions.2.a
+		country_event = rus_elections.1
+	}
+}

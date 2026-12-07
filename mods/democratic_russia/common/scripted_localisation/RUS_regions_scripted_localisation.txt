@@ -1,0 +1,99 @@
+defined_text = {
+	name = RUS_Reg_ukr_winner
+	text = {
+		trigger = { check_variable = { rus_reg_ukr_winner = 1 } }
+		localization_key = RUS_reg_ukr_p1
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_ukr_winner = 2 } }
+		localization_key = RUS_reg_ukr_p2
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_ukr_winner = 3 } }
+		localization_key = RUS_reg_ukr_p3
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_ukr_winner = 5 } }
+		localization_key = RUS_reg_ukr_p5
+	}
+}
+
+defined_text = {
+	name = RUS_Reg_blr_winner
+	text = {
+		trigger = { check_variable = { rus_reg_blr_winner = 1 } }
+		localization_key = RUS_reg_blr_p1
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_blr_winner = 2 } }
+		localization_key = RUS_reg_blr_p2
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_blr_winner = 3 } }
+		localization_key = RUS_reg_blr_p3
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_blr_winner = 5 } }
+		localization_key = RUS_reg_blr_p5
+	}
+}
+
+defined_text = {
+	name = RUS_Reg_cau_winner
+	text = {
+		trigger = { check_variable = { rus_reg_cau_winner = 1 } }
+		localization_key = RUS_reg_cau_p1
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_cau_winner = 2 } }
+		localization_key = RUS_reg_cau_p2
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_cau_winner = 4 } }
+		localization_key = RUS_reg_cau_p4
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_cau_winner = 5 } }
+		localization_key = RUS_reg_cau_p5
+	}
+}
+
+defined_text = {
+	name = RUS_Reg_alash_winner
+	text = {
+		trigger = { check_variable = { rus_reg_alash_winner = 1 } }
+		localization_key = RUS_reg_alash_p1
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_alash_winner = 2 } }
+		localization_key = RUS_reg_alash_p2
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_alash_winner = 3 } }
+		localization_key = RUS_reg_alash_p3
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_alash_winner = 5 } }
+		localization_key = RUS_reg_alash_p5
+	}
+}
+
+defined_text = {
+	name = RUS_Reg_turk_winner
+	text = {
+		trigger = { check_variable = { rus_reg_turk_winner = 1 } }
+		localization_key = RUS_reg_turk_p1
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_turk_winner = 2 } }
+		localization_key = RUS_reg_turk_p2
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_turk_winner = 4 } }
+		localization_key = RUS_reg_turk_p4
+	}
+	text = {
+		trigger = { check_variable = { rus_reg_turk_winner = 5 } }
+		localization_key = RUS_reg_turk_p5
+	}
+}

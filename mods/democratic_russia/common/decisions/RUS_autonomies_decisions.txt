@@ -1,0 +1,107 @@
+rus_autonomies_category = {
+	rus_reg_ukr_campaign_decision = {
+		icon = generic_political_rally
+		cost = 40
+		visible = { NOT = { has_country_flag = rus_reg_ukr_campaign } }
+		complete_effect = {
+			set_country_flag = rus_reg_ukr_campaign
+			custom_effect_tooltip = rus_reg_campaign_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_reg_ukr_concessions_decision = {
+		icon = generic_civil_support
+		cost = 50
+		visible = { NOT = { has_country_flag = rus_reg_ukr_concessions } }
+		complete_effect = {
+			set_country_flag = rus_reg_ukr_concessions
+			add_stability = -0.01
+			custom_effect_tooltip = rus_reg_concessions_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_reg_blr_campaign_decision = {
+		icon = generic_political_rally
+		cost = 40
+		visible = { NOT = { has_country_flag = rus_reg_blr_campaign } }
+		complete_effect = {
+			set_country_flag = rus_reg_blr_campaign
+			custom_effect_tooltip = rus_reg_campaign_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_reg_blr_concessions_decision = {
+		icon = generic_civil_support
+		cost = 50
+		visible = { NOT = { has_country_flag = rus_reg_blr_concessions } }
+		complete_effect = {
+			set_country_flag = rus_reg_blr_concessions
+			add_stability = -0.01
+			custom_effect_tooltip = rus_reg_concessions_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_reg_cau_campaign_decision = {
+		icon = generic_political_rally
+		cost = 40
+		visible = { NOT = { has_country_flag = rus_reg_cau_campaign } }
+		complete_effect = {
+			set_country_flag = rus_reg_cau_campaign
+			custom_effect_tooltip = rus_reg_campaign_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_reg_cau_concessions_decision = {
+		icon = generic_civil_support
+		cost = 50
+		visible = { NOT = { has_country_flag = rus_reg_cau_concessions } }
+		complete_effect = {
+			set_country_flag = rus_reg_cau_concessions
+			add_stability = -0.01
+			custom_effect_tooltip = rus_reg_concessions_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_reg_alash_campaign_decision = {
+		icon = generic_political_rally
+		cost = 40
+		visible = { NOT = { has_country_flag = rus_reg_alash_campaign } }
+		complete_effect = {
+			set_country_flag = rus_reg_alash_campaign
+			custom_effect_tooltip = rus_reg_campaign_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_reg_alash_concessions_decision = {
+		icon = generic_civil_support
+		cost = 50
+		visible = { NOT = { has_country_flag = rus_reg_alash_concessions } }
+		complete_effect = {
+			set_country_flag = rus_reg_alash_concessions
+			add_stability = -0.01
+			custom_effect_tooltip = rus_reg_concessions_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_reg_turk_campaign_decision = {
+		icon = generic_political_rally
+		cost = 40
+		visible = { NOT = { has_country_flag = rus_reg_turk_campaign } }
+		complete_effect = {
+			set_country_flag = rus_reg_turk_campaign
+			custom_effect_tooltip = rus_reg_campaign_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_reg_turk_concessions_decision = {
+		icon = generic_civil_support
+		cost = 50
+		visible = { NOT = { has_country_flag = rus_reg_turk_concessions } }
+		complete_effect = {
+			set_country_flag = rus_reg_turk_concessions
+			add_stability = -0.01
+			custom_effect_tooltip = rus_reg_concessions_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
