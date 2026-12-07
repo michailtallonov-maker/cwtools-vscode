@@ -5,6 +5,7 @@ rus_start_communist_civil_war = {
 	set_global_flag = rus_civil_war_happened
 	set_global_flag = rus_red_civil_war
 	add_ideas = rus_second_civil_war_idea
+	set_cosmetic_tag = RUS_DENIKIN	# «Российское Временное правительство» до фокуса «Восстановить выборы»
 	remove_ideas = rus_red_agitation
 	remove_ideas = rus_national_union_marches
 	set_popularities = {
@@ -87,6 +88,7 @@ rus_start_fascist_civil_war = {
 	set_global_flag = rus_civil_war_happened
 	set_global_flag = rus_black_civil_war
 	add_ideas = rus_second_civil_war_idea
+	set_cosmetic_tag = RUS_DENIKIN	# «Российское Временное правительство» до фокуса «Восстановить выборы»
 	remove_ideas = rus_red_agitation
 	remove_ideas = rus_national_union_marches
 	set_popularities = {
@@ -293,5 +295,152 @@ rus_black_japan_pact = {
 			is_in_faction = no
 		}
 		JAP = { add_to_faction = ROOT }
+	}
+}
+
+# Шаблоны ополчения: 5 пехотных батальонов
+rus_militia_template = {
+	if = {
+		limit = { NOT = { has_country_flag = rus_tpl_militia } }
+		set_country_flag = rus_tpl_militia
+		division_template = {
+			name = "Opolchenie"
+			is_locked = yes
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+			}
+		}
+	}
+}
+rus_sep_militia_template = {
+	if = {
+		limit = { NOT = { has_country_flag = rus_tpl_sep_militia } }
+		set_country_flag = rus_tpl_sep_militia
+		division_template = {
+			name = "Natsionalnoe Opolchenie"
+			is_locked = yes
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+			}
+		}
+	}
+}
+
+# Вызывается в скоупе вышедшей национальной страны
+rus_separatist_rise = {
+	rus_sep_militia_template = yes
+	add_manpower = 20000
+	every_owned_state = {
+		set_temp_variable = { rus_mil_n = state_population_k }
+		divide_temp_variable = { rus_mil_n = 900 }
+		round_temp_variable = rus_mil_n
+		clamp_temp_variable = { var = rus_mil_n min = 1 max = 4 }
+		create_unit = {
+			division = "division_template = \"Natsionalnoe Opolchenie\" start_experience_factor = 0.05 start_equipment_factor = 0.8"
+			owner = PREV
+			count = rus_mil_n
+		}
+	}
+	save_event_target_as = rus_separatist
+	every_country = {
+		limit = { original_tag = SOV exists = yes NOT = { has_war_with = event_target:rus_separatist } }
+		event_target:rus_separatist = { declare_war_on = { target = PREV type = annex_everything } }
+	}
+}
+
+# Национальные восстания. Вызывается в скоупе любого русского правительства (Республика, красные, чёрные).
+# Федеративный закон снижает шанс восстания, победа сепаратистов на выборах в автономии — удваивает.
+rus_national_uprisings = {
+	if = {
+		limit = { any_owned_state = { is_core_of = UKR } NOT = { country_exists = UKR } }
+		random_list = {
+			60 = {
+				modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } }
+				modifier = { factor = 2 SOV = { has_country_flag = rus_reg_ukr_separatist } }
+				release = UKR
+				UKR = { rus_separatist_rise = yes }
+			}
+			40 = { }
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = BLR } NOT = { country_exists = BLR } }
+		random_list = {
+			40 = {
+				modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } }
+				modifier = { factor = 2 SOV = { has_country_flag = rus_reg_blr_separatist } }
+				release = BLR
+				BLR = { rus_separatist_rise = yes }
+			}
+			60 = { }
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = GEO } NOT = { country_exists = GEO } }
+		random_list = {
+			70 = {
+				modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } }
+				modifier = { factor = 2 SOV = { has_country_flag = rus_reg_geo_separatist } }
+				release = GEO
+				GEO = { rus_separatist_rise = yes }
+			}
+			30 = { }
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = ARM } NOT = { country_exists = ARM } }
+		random_list = {
+			50 = {
+				modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } }
+				modifier = { factor = 2 SOV = { has_country_flag = rus_reg_arm_separatist } }
+				release = ARM
+				ARM = { rus_separatist_rise = yes }
+			}
+			50 = { }
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = AZR } NOT = { country_exists = AZR } }
+		random_list = {
+			60 = {
+				modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } }
+				modifier = { factor = 2 SOV = { has_country_flag = rus_reg_azr_separatist } }
+				release = AZR
+				AZR = { rus_separatist_rise = yes }
+			}
+			40 = { }
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = KAZ } NOT = { country_exists = KAZ } }
+		random_list = {
+			50 = {
+				modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } }
+				modifier = { factor = 2 SOV = { has_country_flag = rus_reg_alash_separatist } }
+				release = KAZ
+				KAZ = { rus_separatist_rise = yes }
+			}
+			50 = { }
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = UZB } NOT = { country_exists = UZB } }
+		random_list = {
+			50 = {
+				modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } }
+				modifier = { factor = 2 SOV = { has_country_flag = rus_reg_turk_separatist } }
+				release = UZB
+				UZB = { rus_separatist_rise = yes }
+			}
+			50 = { }
+		}
 	}
 }

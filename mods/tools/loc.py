@@ -9,10 +9,9 @@ for ide in ["", "_democratic", "_neutrality"]:
     add(f"SOV{ide}", "Российская Демократическая Федеративная Республика")
     add(f"SOV{ide}_DEF", "Российская Демократическая Федеративная Республика")
     add(f"SOV{ide}_ADJ", "Российский")
-add("SOV_communism", "Российская Советская Республика"); add("SOV_communism_DEF", "Российская Советская Республика"); add("SOV_communism_ADJ", "Советский")
-add("SOV_fascism", "Российское Национальное Государство"); add("SOV_fascism_DEF", "Российское Национальное Государство"); add("SOV_fascism_ADJ", "Русский")
-for ide in ["", "_neutrality", "_democratic", "_fascism", "_communism"]:
-    add(f"RUS_DENIKIN{ide}", "Российская Национальная Диктатура"); add(f"RUS_DENIKIN{ide}_DEF", "Российская Национальная Диктатура"); add(f"RUS_DENIKIN{ide}_ADJ", "Российский")
+add("SOV_communism", "Советская Россия"); add("SOV_communism_DEF", "Советская Россия"); add("SOV_communism_ADJ", "Советский")
+add("SOV_fascism", "Российское государство"); add("SOV_fascism_DEF", "Российское государство"); add("SOV_fascism_ADJ", "Русский")
+# RUS_DENIKIN («Российское Временное правительство») — в tools/civilwar.py
 
 # Партии
 P = {

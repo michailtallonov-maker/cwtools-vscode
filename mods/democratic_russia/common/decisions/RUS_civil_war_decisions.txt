@@ -1,0 +1,68 @@
+rus_civil_war_category = {
+	rus_cw_general_mobilization = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		days_re_enable = 180
+		available = { has_war = yes }
+		days_remove = 120
+		complete_effect = {
+			add_manpower = 40000
+		}
+		modifier = {
+			conscription_factor = 0.25
+			training_time_factor = -0.20
+			stability_factor = -0.05
+		}
+		ai_will_do = { factor = 5 }
+	}
+	rus_cw_economic_mobilization = {
+		icon = generic_industry
+		cost = 50
+		days_re_enable = 180
+		available = { has_war = yes }
+		days_remove = 180
+		modifier = {
+			industrial_capacity_factory = 0.10
+			production_speed_arms_factory_factor = 0.25
+			consumer_goods_factor = -0.05
+			stability_factor = -0.05
+		}
+		ai_will_do = { factor = 5 }
+	}
+	rus_cw_raise_militia = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				is_controlled_by = ROOT
+				OR = { is_core_of = ROOT is_core_of = SOV }
+				NOT = { has_state_flag = rus_militia_raised }
+			}
+		}
+		available = {
+			has_war = yes
+			FROM = { NOT = { has_state_flag = rus_militia_raised } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = rus_cw_raise_militia_tt
+			hidden_effect = {
+				rus_militia_template = yes
+				FROM = {
+					set_temp_variable = { rus_mil_n = state_population_k }
+					divide_temp_variable = { rus_mil_n = 700 }
+					round_temp_variable = rus_mil_n
+					clamp_temp_variable = { var = rus_mil_n min = 1 max = 6 }
+					create_unit = {
+						division = "division_template = \"Opolchenie\" start_experience_factor = 0.05 start_equipment_factor = 0.8"
+						owner = ROOT
+						count = rus_mil_n
+					}
+				}
+				FROM = { set_state_flag = { flag = rus_militia_raised days = 365 } }
+			}
+			add_stability = -0.01
+		}
+		ai_will_do = { factor = 3 }
+	}
+}

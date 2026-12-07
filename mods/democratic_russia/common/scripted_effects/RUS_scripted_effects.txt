@@ -325,59 +325,6 @@ rus_form_government = {
 ############################################################
 
 
-# Национальные восстания. Вызывается в скоупе страны (Республика или повстанцы),
-# владеющей национальными окраинами. Федеративный закон снижает шанс восстания.
-rus_national_uprisings = {
-	if = {
-		limit = { any_owned_state = { is_core_of = UKR } NOT = { country_exists = UKR } }
-		random_list = {
-			60 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } modifier = { factor = 2 SOV = { has_country_flag = rus_reg_ukr_separatist } } release = UKR UKR = { declare_war_on = { target = PREV type = annex_everything } } }
-			40 = { }
-		}
-	}
-	if = {
-		limit = { any_owned_state = { is_core_of = BLR } NOT = { country_exists = BLR } }
-		random_list = {
-			40 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } modifier = { factor = 2 SOV = { has_country_flag = rus_reg_blr_separatist } } release = BLR BLR = { declare_war_on = { target = PREV type = annex_everything } } }
-			60 = { }
-		}
-	}
-	if = {
-		limit = { any_owned_state = { is_core_of = GEO } NOT = { country_exists = GEO } }
-		random_list = {
-			70 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } modifier = { factor = 2 SOV = { has_country_flag = rus_reg_geo_separatist } } release = GEO GEO = { declare_war_on = { target = PREV type = annex_everything } } }
-			30 = { }
-		}
-	}
-	if = {
-		limit = { any_owned_state = { is_core_of = ARM } NOT = { country_exists = ARM } }
-		random_list = {
-			50 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } modifier = { factor = 2 SOV = { has_country_flag = rus_reg_arm_separatist } } release = ARM ARM = { declare_war_on = { target = PREV type = annex_everything } } }
-			50 = { }
-		}
-	}
-	if = {
-		limit = { any_owned_state = { is_core_of = AZR } NOT = { country_exists = AZR } }
-		random_list = {
-			60 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } modifier = { factor = 2 SOV = { has_country_flag = rus_reg_azr_separatist } } release = AZR AZR = { declare_war_on = { target = PREV type = annex_everything } } }
-			40 = { }
-		}
-	}
-	if = {
-		limit = { any_owned_state = { is_core_of = KAZ } NOT = { country_exists = KAZ } }
-		random_list = {
-			50 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } modifier = { factor = 2 SOV = { has_country_flag = rus_reg_alash_separatist } } release = KAZ KAZ = { declare_war_on = { target = PREV type = annex_everything } } }
-			50 = { }
-		}
-	}
-	if = {
-		limit = { any_owned_state = { is_core_of = UZB } NOT = { country_exists = UZB } }
-		random_list = {
-			50 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } modifier = { factor = 2 SOV = { has_country_flag = rus_reg_turk_separatist } } release = UZB UZB = { declare_war_on = { target = PREV type = annex_everything } } }
-			50 = { }
-		}
-	}
-}
 
 # Победа Республики: военная диктатура Деникина
 rus_denikin_takes_power = {
@@ -534,6 +481,12 @@ rus_create_naval_variants = {
 		}
 	}
 }
+
+
+
+
+
+
 
 
 

@@ -1,0 +1,13 @@
+rus_civil_war_category = {
+	icon = generic_political_actions
+	allowed = { original_tag = SOV }
+	visible = {
+		OR = {
+				AND = { tag = SOV has_country_flag = rus_second_civil_war }
+				has_country_flag = rus_red_rebels
+				has_country_flag = rus_black_rebels
+			}
+			has_war = yes
+	}
+	priority = 100
+}

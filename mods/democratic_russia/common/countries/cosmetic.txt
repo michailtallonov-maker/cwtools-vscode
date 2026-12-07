@@ -1916,6 +1916,10 @@ RUS_RED_STATE = {
 	color = rgb { 110 12 18 }
 	color_ui = rgb { 170 52 48 }
 }
+RUS_DENIKIN = {
+	color = rgb { 46 100 58 }
+	color_ui = rgb { 106 140 88 }
+}
 RUS_BLACK_STATE = {
 	color = rgb { 82 50 24 }
 	color_ui = rgb { 142 90 54 }

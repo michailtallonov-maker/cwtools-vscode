@@ -1,5 +1,5 @@
 """Вторая гражданская война: восстают сразу красные и чёрные.
-- Красные — «Российская Советская Республика» (тёмно-красный), Троцкий; после войны — съезд партии и выбор из трёх клик.
+- Красные — «Советская Россия» (тёмно-красный), Троцкий; после войны — съезд партии и выбор из трёх клик.
 - Чёрные — «Российское государство» (тёмно-коричневый), Родзаевский; после войны — фашизм или самодержавие (Николай II).
 - Тот, чей путь выбран в фокусах, восстаёт сильнее; в начале войны можно остаться за Республику или возглавить его.
 - Если поднят Национальный союз, у красных «Расколотое движение».
@@ -258,6 +258,7 @@ def start(path):
 	set_global_flag = rus_civil_war_happened
 	set_global_flag = rus_{path}_civil_war
 	add_ideas = rus_second_civil_war_idea
+	set_cosmetic_tag = RUS_DENIKIN	# «Российское Временное правительство» до фокуса «Восстановить выборы»
 	remove_ideas = rus_red_agitation
 	remove_ideas = rus_national_union_marches
 	set_popularities = {{
@@ -420,7 +421,7 @@ country_event = {
 
 """ + e[z:]
 open(EP, "w", encoding="utf-8").write(e)
-L["rus_civilwar.5.b"] = "Возглавить красных: играть за Российскую Советскую Республику"
+L["rus_civilwar.5.b"] = "Возглавить красных: играть за Советскую Россию"
 L["rus_civilwar.5.c"] = "Возглавить Национальный Союз: играть за Российское государство"
 OA = f"{M}/common/on_actions/RUS_on_actions.txt"
 o = open(OA, encoding="utf-8").read()
@@ -431,9 +432,186 @@ assert "rus_civilwar.20" in o
 open(OA, "w", encoding="utf-8").write(o)
 
 # =====================================================================
+# Ополчения, национальные восстания и решения гражданской войны
+# =====================================================================
+SEP = [("UKR", 60), ("BLR", 40), ("GEO", 70), ("ARM", 50), ("AZR", 60), ("KAZ", 50), ("UZB", 50)]
+SEPFLAG = {"UKR": "ukr", "BLR": "blr", "GEO": "geo", "ARM": "arm", "AZR": "azr", "KAZ": "alash", "UZB": "turk"}
+def militia_in(state_scope, owner, per_k, mx, name):
+    # число дивизий по населению штата: 1 на per_k тысяч жителей, от 1 до mx
+    return f"""{state_scope} = {{
+					set_temp_variable = {{ rus_mil_n = state_population_k }}
+					divide_temp_variable = {{ rus_mil_n = {per_k} }}
+					round_temp_variable = rus_mil_n
+					clamp_temp_variable = {{ var = rus_mil_n min = 1 max = {mx} }}
+					create_unit = {{
+						division = "division_template = \\"{name}\\" start_experience_factor = 0.05 start_equipment_factor = 0.8"
+						owner = {owner}
+						count = rus_mil_n
+					}}
+				}}"""
+TPL = """	if = {{
+		limit = {{ NOT = {{ has_country_flag = rus_tpl_{flag} }} }}
+		set_country_flag = rus_tpl_{flag}
+		division_template = {{
+			name = "{name}"
+			is_locked = yes
+			regiments = {{
+				infantry = {{ x = 0 y = 0 }}
+				infantry = {{ x = 0 y = 1 }}
+				infantry = {{ x = 0 y = 2 }}
+				infantry = {{ x = 1 y = 0 }}
+				infantry = {{ x = 1 y = 1 }}
+			}}
+		}}
+	}}
+"""
+fx = "\n# Шаблоны ополчения: 5 пехотных батальонов\n"
+fx += "rus_militia_template = {\n" + TPL.format(flag="militia", name="Opolchenie") + "}\n"
+fx += "rus_sep_militia_template = {\n" + TPL.format(flag="sep_militia", name="Natsionalnoe Opolchenie") + "}\n"
+# восставшие сепаратисты: ополчения во всех их штатах и война со всеми русскими правительствами
+fx += """
+# Вызывается в скоупе вышедшей национальной страны
+rus_separatist_rise = {
+	rus_sep_militia_template = yes
+	add_manpower = 20000
+	every_owned_state = {
+		set_temp_variable = { rus_mil_n = state_population_k }
+		divide_temp_variable = { rus_mil_n = 900 }
+		round_temp_variable = rus_mil_n
+		clamp_temp_variable = { var = rus_mil_n min = 1 max = 4 }
+		create_unit = {
+			division = "division_template = \\"Natsionalnoe Opolchenie\\" start_experience_factor = 0.05 start_equipment_factor = 0.8"
+			owner = PREV
+			count = rus_mil_n
+		}
+	}
+	save_event_target_as = rus_separatist
+	every_country = {
+		limit = { original_tag = SOV exists = yes NOT = { has_war_with = event_target:rus_separatist } }
+		event_target:rus_separatist = { declare_war_on = { target = PREV type = annex_everything } }
+	}
+}
+
+# Национальные восстания. Вызывается в скоупе любого русского правительства (Республика, красные, чёрные).
+# Федеративный закон снижает шанс восстания, победа сепаратистов на выборах в автономии — удваивает.
+rus_national_uprisings = {
+"""
+for t, ch_ in SEP:
+    fx += f"""	if = {{
+		limit = {{ any_owned_state = {{ is_core_of = {t} }} NOT = {{ country_exists = {t} }} }}
+		random_list = {{
+			{ch_} = {{
+				modifier = {{ factor = 0.4 SOV = {{ has_country_flag = rus_federal_law }} }}
+				modifier = {{ factor = 2 SOV = {{ has_country_flag = rus_reg_{SEPFLAG[t]}_separatist }} }}
+				release = {t}
+				{t} = {{ rus_separatist_rise = yes }}
+			}}
+			{100 - ch_} = {{ }}
+		}}
+	}}
+"""
+fx += "}\n"
+EFF_ = f"{M}/common/scripted_effects/RUS_civil_war_effects.txt"
+open(EFF_, "a", encoding="utf-8").write(fx)
+se = open(SE, encoding="utf-8").read()
+m = re.search(r"\n(# Национальные восстания[^\n]*\n(?:#[^\n]*\n)*)?rus_national_uprisings = \{\n.*?\n\}\n", se, re.S)
+if m: se = se[:m.start()] + "\n" + se[m.end():]
+open(SE, "w", encoding="utf-8").write(se)
+
+# решения гражданской войны — для Республики, красных и чёрных
+INWAR = """OR = {
+				AND = { tag = SOV has_country_flag = rus_second_civil_war }
+				has_country_flag = rus_red_rebels
+				has_country_flag = rus_black_rebels
+			}
+			has_war = yes"""
+cat = f"""rus_civil_war_category = {{
+	icon = generic_political_actions
+	allowed = {{ original_tag = SOV }}
+	visible = {{
+		{INWAR}
+	}}
+	priority = 100
+}}
+"""
+w("common/decisions/categories/RUS_civil_war_category.txt", cat)
+dec = f"""rus_civil_war_category = {{
+	rus_cw_general_mobilization = {{
+		icon = generic_prepare_civil_war
+		cost = 50
+		days_re_enable = 180
+		available = {{ has_war = yes }}
+		days_remove = 120
+		complete_effect = {{
+			add_manpower = 40000
+		}}
+		modifier = {{
+			conscription_factor = 0.25
+			training_time_factor = -0.20
+			stability_factor = -0.05
+		}}
+		ai_will_do = {{ factor = 5 }}
+	}}
+	rus_cw_economic_mobilization = {{
+		icon = generic_industry
+		cost = 50
+		days_re_enable = 180
+		available = {{ has_war = yes }}
+		days_remove = 180
+		modifier = {{
+			industrial_capacity_factory = 0.10
+			production_speed_arms_factory_factor = 0.25
+			consumer_goods_factor = -0.05
+			stability_factor = -0.05
+		}}
+		ai_will_do = {{ factor = 5 }}
+	}}
+	rus_cw_raise_militia = {{
+		icon = generic_prepare_civil_war
+		cost = 25
+		state_target = yes
+		target_trigger = {{
+			FROM = {{
+				is_controlled_by = ROOT
+				OR = {{ is_core_of = ROOT is_core_of = SOV }}
+				NOT = {{ has_state_flag = rus_militia_raised }}
+			}}
+		}}
+		available = {{
+			has_war = yes
+			FROM = {{ NOT = {{ has_state_flag = rus_militia_raised }} }}
+		}}
+		complete_effect = {{
+			custom_effect_tooltip = rus_cw_raise_militia_tt
+			hidden_effect = {{
+				rus_militia_template = yes
+				{militia_in("FROM", "ROOT", 700, 6, "Opolchenie")}
+				FROM = {{ set_state_flag = {{ flag = rus_militia_raised days = 365 }} }}
+			}}
+			add_stability = -0.01
+		}}
+		ai_will_do = {{ factor = 3 }}
+	}}
+}}
+"""
+w("common/decisions/RUS_civil_war_decisions.txt", dec)
+L.update({
+ "rus_civil_war_category": "Гражданская война",
+ "rus_civil_war_category_desc": "Чрезвычайные меры: мобилизация людей и заводов, призыв ополчения в регионах.",
+ "rus_cw_general_mobilization": "Всеобщая мобилизация",
+ "rus_cw_general_mobilization_desc": "Под ружьё — все, кто может держать винтовку. Призыв +25%, обучение быстрее на 20% на 120 дней.",
+ "rus_cw_economic_mobilization": "Мобилизация экономики",
+ "rus_cw_economic_mobilization_desc": "Заводы переходят на военные заказы: +10% к выпуску, +25% к постройке военных заводов на 180 дней.",
+ "rus_cw_raise_militia": "Призыв ополчения: [FROM.GetName]",
+ "rus_cw_raise_militia_desc": "Местные дружины из пяти батальонов. Чем больше жителей в регионе, тем больше дивизий.",
+ "rus_cw_raise_militia_tt": "В регионе появляются дивизии §Yополчения§! (5 пехотных батальонов): 1 дивизия на 700 тыс. жителей, от 1 до 6. Повторно — через год.",
+})
+
+# =====================================================================
 # Косметические теги: название, цвет, флаг
 # =====================================================================
-COS = {"RUS_RED_STATE": ("Российская Советская Республика", "советский", (110, 12, 18)),
+COS = {"RUS_RED_STATE": ("Советская Россия", "советский", (110, 12, 18)),
+       "RUS_DENIKIN": ("Российское Временное правительство", "российский", (46, 100, 58)),
        "RUS_BLACK_STATE": ("Российское государство", "российский", (82, 50, 24)),
        "RUS_EMPIRE": ("Российская империя", "имперский", (96, 64, 30))}
 cos = open(f"{V}/common/countries/cosmetic.txt", encoding="utf-8-sig").read()
@@ -464,7 +642,11 @@ def empire_flag(w_, h_):
     d.rectangle([0, 0, w_ * 0.3, h_ * 0.45], fill=YEL + (255,))
     d.polygon([(w_ * 0.15, h_ * 0.08), (w_ * 0.07, h_ * 0.36), (w_ * 0.23, h_ * 0.36)], fill=BLK_ + (255,))
     return im
-FL = {"RUS_RED_STATE": red_flag, "RUS_BLACK_STATE": black_flag, "RUS_EMPIRE": empire_flag}
+def rdfr_flag(w_, h_):
+    im = Image.new("RGBA", (w_, h_)); d = ImageDraw.Draw(im)
+    for i, c in enumerate((WHT, (0, 57, 166), (213, 43, 30))): d.rectangle([0, h_ * i // 3, w_, h_ * (i + 1) // 3], fill=c + (255,))
+    return im
+FL = {"RUS_DENIKIN": rdfr_flag, "RUS_RED_STATE": red_flag, "RUS_BLACK_STATE": black_flag, "RUS_EMPIRE": empire_flag}
 for sub, (fw, fh) in {"": (82, 52), "medium": (41, 26), "small": (10, 7)}.items():
     dd = os.path.join(M, "gfx/flags", sub); os.makedirs(dd, exist_ok=True)
     for k, f in FL.items():
