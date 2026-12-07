@@ -1,0 +1,21 @@
+rus_parliament_active = {
+	tag = SOV
+	NOT = { has_country_flag = rus_denikin_regime }
+	NOT = { has_country_flag = rus_second_civil_war }
+	OR = {
+		has_government = democratic
+		has_government = neutrality
+	}
+}
+
+# Большинство правительственной коалиции в обеих палатах
+rus_has_majority = {
+	custom_trigger_tooltip = {
+		tooltip = rus_duma_majority_tt
+		check_variable = { rus_gov_duma > 225 }
+	}
+	custom_trigger_tooltip = {
+		tooltip = rus_gos_majority_tt
+		check_variable = { rus_gov_gos > 75 }
+	}
+}

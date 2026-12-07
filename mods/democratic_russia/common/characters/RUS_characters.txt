@@ -1,0 +1,137 @@
+characters = {
+
+	### Политики ###
+
+	# Кадеты (Конституционно-демократическая партия)
+	SOV_pavel_milyukov = {
+		name = SOV_pavel_milyukov
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_founding_father }
+		}
+	}
+
+	# Правые эсеры (Партия социалистов-революционеров)
+	SOV_alexander_kerensky = {
+		name = SOV_alexander_kerensky
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_orator }
+		}
+	}
+
+	# Аграрная партия России
+	SOV_sergey_maslov = {
+		name = SOV_sergey_maslov
+		country_leader = {
+			ideology = moderatism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_agrarian_reformer }
+		}
+	}
+
+	# Всероссийский Патриотический Союз
+	SOV_vasily_shulgin = {
+		name = SOV_vasily_shulgin
+		country_leader = {
+			ideology = oligarchism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_patriot }
+		}
+	}
+
+	# Национальный Союз
+	SOV_konstantin_rodzaevsky = {
+		name = SOV_konstantin_rodzaevsky
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Коммунисты России
+	SOV_leon_trotsky = {
+		name = SOV_leon_trotsky
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Военная диктатура
+	SOV_anton_denikin = {
+		name = SOV_anton_denikin
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_supreme_ruler }
+		}
+		field_marshal = {
+			traits = { defensive_doctrine old_guard }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+
+	### Генералы ###
+
+	SOV_mikhail_tukhachevsky = {
+		name = SOV_mikhail_tukhachevsky
+		field_marshal = {
+			traits = { offensive_doctrine }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+
+	SOV_pyotr_krasnov = {
+		name = SOV_pyotr_krasnov
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+
+	SOV_nikolai_golovin = {
+		name = SOV_nikolai_golovin
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
+		}
+	}
+
+	SOV_alexander_kolchak = {
+		name = SOV_alexander_kolchak
+		navy_leader = {
+			traits = { old_guard_navy }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			maneuvering_skill = 3
+			coordination_skill = 4
+		}
+	}
+}

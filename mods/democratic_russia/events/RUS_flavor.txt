@@ -1,0 +1,27 @@
+add_namespace = rus_flavor
+
+# Вступление: Российская Демократическая Федеративная Республика
+country_event = {
+	id = rus_flavor.1
+	title = rus_flavor.1.t
+	desc = rus_flavor.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_flavor.1.a
+	}
+}
+
+# Финляндия вспоминает освобождение Петрограда
+country_event = {
+	id = rus_flavor.2
+	title = rus_flavor.2.t
+	desc = rus_flavor.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_flavor.2.a
+	}
+}

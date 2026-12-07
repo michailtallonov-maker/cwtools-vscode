@@ -1,0 +1,103 @@
+add_namespace = rus_elections
+
+# Скрытое: подсчёт голосов
+country_event = {
+	id = rus_elections.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = rus_elections_held
+		rus_recalc_duma = yes
+		rus_recalc_gossovet = yes
+		rus_form_government = yes
+		if = {
+			limit = { has_country_flag = rus_ruling_kadets }
+			country_event = rus_elections.2
+		}
+		else_if = {
+			limit = { has_country_flag = rus_ruling_esers }
+			country_event = rus_elections.3
+		}
+		else_if = {
+			limit = { has_country_flag = rus_ruling_agrarians }
+			country_event = rus_elections.4
+		}
+		else = {
+			country_event = rus_elections.5
+		}
+	}
+}
+
+# Победа Кадетов
+country_event = {
+	id = rus_elections.2
+	title = rus_elections.2.t
+	desc = rus_elections.results.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_elections.2.a
+		add_stability = 0.03
+		add_political_power = 50
+	}
+}
+
+# Победа правых эсеров
+country_event = {
+	id = rus_elections.3
+	title = rus_elections.3.t
+	desc = rus_elections.results.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_elections.3.a
+		add_stability = 0.03
+		add_political_power = 50
+	}
+}
+
+# Победа Аграрной партии
+country_event = {
+	id = rus_elections.4
+	title = rus_elections.4.t
+	desc = rus_elections.results.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_elections.4.a
+		add_stability = 0.05
+	}
+}
+
+# Победа Всероссийского Патриотического Союза
+country_event = {
+	id = rus_elections.5
+	title = rus_elections.5.t
+	desc = rus_elections.results.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_elections.5.a
+		add_war_support = 0.05
+	}
+}
+
+# Досрочные выборы (решение «Роспуск Думы»)
+country_event = {
+	id = rus_elections.10
+	title = rus_elections.10.t
+	desc = rus_elections.10.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_elections.10.a
+		add_stability = -0.05
+		country_event = rus_elections.1
+	}
+}

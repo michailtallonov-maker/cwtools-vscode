@@ -1,0 +1,398 @@
+############################################################
+# Стартовая настройка мира
+############################################################
+rus_game_setup = {
+	# Весь Сахалин под Японией
+	if = {
+		limit = { 577 = { is_owned_by = SOV } }
+		JAP = { transfer_state = 577 }
+		577 = {
+			add_core_of = JAP
+			remove_core_of = SOV
+		}
+	}
+
+	# Союз Свободных Народов
+	SOV = {
+		create_faction = RUS_faction_free_peoples
+		if = { limit = { country_exists = MON } add_to_faction = MON }
+		if = { limit = { country_exists = TAN } add_to_faction = TAN }
+		set_country_flag = rus_faction_free_peoples
+
+		# Финляндия помогла освободить Петроград от большевиков
+		add_opinion_modifier = { target = FIN modifier = rus_petrograd_liberation }
+		add_opinion_modifier = { target = FIN modifier = rus_petrograd_friendship }
+		diplomatic_relation = { country = FIN relation = non_aggression_pact active = yes }
+
+		rus_parliament_init = yes
+	}
+	FIN = {
+		add_opinion_modifier = { target = SOV modifier = rus_petrograd_liberation }
+		add_opinion_modifier = { target = SOV modifier = rus_petrograd_friendship }
+	}
+}
+
+############################################################
+# Парламент: Государственная Дума (450) и Государственный Совет (150)
+############################################################
+rus_parliament_init = {
+	# Доли внутри идеологий (0..1)
+	set_variable = { rus_kadet_share = 0.58 }   # доля Кадетов среди демократов (остальное — правые эсеры)
+	set_variable = { rus_agrarian_share = 0.60 } # доля Аграриев среди нейтралов (остальное — ВПС)
+
+	set_variable = { rus_duma_kadets = 170 }
+	set_variable = { rus_duma_esers = 125 }
+	set_variable = { rus_duma_agrarians = 95 }
+	set_variable = { rus_duma_patriots = 60 }
+
+	set_variable = { rus_gos_kadets = 55 }
+	set_variable = { rus_gos_esers = 35 }
+	set_variable = { rus_gos_agrarians = 30 }
+	set_variable = { rus_gos_patriots = 30 }
+
+	set_country_flag = rus_ruling_kadets
+	set_country_flag = rus_coal_kadets
+	set_country_flag = rus_coal_esers
+	rus_calc_government = yes
+}
+
+# Пересчёт мест в Думе по популярности партий (парламент — только демократы и нейтралы)
+rus_recalc_duma = {
+	set_temp_variable = { rus_dem = party_popularity@democratic }
+	set_temp_variable = { rus_neu = party_popularity@neutrality }
+	set_temp_variable = { rus_tot = rus_dem }
+	add_to_temp_variable = { rus_tot = rus_neu }
+	if = {
+		limit = { check_variable = { rus_tot < 0.01 } }
+		set_temp_variable = { rus_dem = 1 }
+		set_temp_variable = { rus_tot = 2 }
+	}
+	set_temp_variable = { rus_dem_seats = rus_dem }
+	divide_temp_variable = { rus_dem_seats = rus_tot }
+	multiply_temp_variable = { rus_dem_seats = 450 }
+
+	set_variable = { rus_duma_kadets = rus_dem_seats }
+	multiply_variable = { rus_duma_kadets = rus_kadet_share }
+	round_variable = rus_duma_kadets
+
+	set_variable = { rus_duma_esers = rus_dem_seats }
+	round_variable = rus_duma_esers
+	subtract_from_variable = { rus_duma_esers = rus_duma_kadets }
+
+	set_temp_variable = { rus_neu_seats = 450 }
+	subtract_from_temp_variable = { rus_neu_seats = rus_duma_kadets }
+	subtract_from_temp_variable = { rus_neu_seats = rus_duma_esers }
+
+	set_variable = { rus_duma_agrarians = rus_neu_seats }
+	multiply_variable = { rus_duma_agrarians = rus_agrarian_share }
+	round_variable = rus_duma_agrarians
+
+	set_variable = { rus_duma_patriots = rus_neu_seats }
+	subtract_from_variable = { rus_duma_patriots = rus_duma_agrarians }
+}
+
+# Частичное обновление Госсовета: половина мест переизбирается по итогам выборов в Думу
+rus_recalc_gossovet = {
+	set_temp_variable = { rus_t = rus_duma_kadets }
+	divide_temp_variable = { rus_t = 3 }
+	add_to_variable = { rus_gos_kadets = rus_t }
+	divide_variable = { rus_gos_kadets = 2 }
+	round_variable = rus_gos_kadets
+
+	set_temp_variable = { rus_t = rus_duma_esers }
+	divide_temp_variable = { rus_t = 3 }
+	add_to_variable = { rus_gos_esers = rus_t }
+	divide_variable = { rus_gos_esers = 2 }
+	round_variable = rus_gos_esers
+
+	set_temp_variable = { rus_t = rus_duma_agrarians }
+	divide_temp_variable = { rus_t = 3 }
+	add_to_variable = { rus_gos_agrarians = rus_t }
+	divide_variable = { rus_gos_agrarians = 2 }
+	round_variable = rus_gos_agrarians
+
+	set_variable = { rus_gos_patriots = 150 }
+	subtract_from_variable = { rus_gos_patriots = rus_gos_kadets }
+	subtract_from_variable = { rus_gos_patriots = rus_gos_esers }
+	subtract_from_variable = { rus_gos_patriots = rus_gos_agrarians }
+}
+
+# Подсчёт мест правительственной коалиции
+rus_calc_government = {
+	set_variable = { rus_gov_duma = 0 }
+	set_variable = { rus_gov_gos = 0 }
+	if = {
+		limit = { has_country_flag = rus_coal_kadets }
+		add_to_variable = { rus_gov_duma = rus_duma_kadets }
+		add_to_variable = { rus_gov_gos = rus_gos_kadets }
+	}
+	if = {
+		limit = { has_country_flag = rus_coal_esers }
+		add_to_variable = { rus_gov_duma = rus_duma_esers }
+		add_to_variable = { rus_gov_gos = rus_gos_esers }
+	}
+	if = {
+		limit = { has_country_flag = rus_coal_agrarians }
+		add_to_variable = { rus_gov_duma = rus_duma_agrarians }
+		add_to_variable = { rus_gov_gos = rus_gos_agrarians }
+	}
+	if = {
+		limit = { has_country_flag = rus_coal_patriots }
+		add_to_variable = { rus_gov_duma = rus_duma_patriots }
+		add_to_variable = { rus_gov_gos = rus_gos_patriots }
+	}
+	set_variable = { rus_opp_duma = 450 }
+	subtract_from_variable = { rus_opp_duma = rus_gov_duma }
+	set_variable = { rus_opp_gos = 150 }
+	subtract_from_variable = { rus_opp_gos = rus_gov_gos }
+}
+
+rus_clear_ruling_flags = {
+	clr_country_flag = rus_ruling_kadets
+	clr_country_flag = rus_ruling_esers
+	clr_country_flag = rus_ruling_agrarians
+	clr_country_flag = rus_ruling_patriots
+	clr_country_flag = rus_coal_kadets
+	clr_country_flag = rus_coal_esers
+	clr_country_flag = rus_coal_agrarians
+	clr_country_flag = rus_coal_patriots
+}
+
+### Смена правящей партии ###
+rus_kadets_take_power = {
+	rus_clear_ruling_flags = yes
+	set_country_flag = rus_ruling_kadets
+	set_country_flag = rus_coal_kadets
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	set_party_name = { ideology = democratic long_name = RUS_party_kadets_long name = RUS_party_kadets }
+	promote_character = SOV_pavel_milyukov
+}
+rus_esers_take_power = {
+	rus_clear_ruling_flags = yes
+	set_country_flag = rus_ruling_esers
+	set_country_flag = rus_coal_esers
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	set_party_name = { ideology = democratic long_name = RUS_party_esers_long name = RUS_party_esers }
+	promote_character = SOV_alexander_kerensky
+}
+rus_agrarians_take_power = {
+	rus_clear_ruling_flags = yes
+	set_country_flag = rus_ruling_agrarians
+	set_country_flag = rus_coal_agrarians
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	set_party_name = { ideology = neutrality long_name = RUS_party_agrarians_long name = RUS_party_agrarians }
+	promote_character = SOV_sergey_maslov
+}
+rus_patriots_take_power = {
+	rus_clear_ruling_flags = yes
+	set_country_flag = rus_ruling_patriots
+	set_country_flag = rus_coal_patriots
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	set_party_name = { ideology = neutrality long_name = RUS_party_patriots_long name = RUS_party_patriots }
+	promote_character = SOV_vasily_shulgin
+}
+
+# Добор партнёров в коалицию до большинства в Думе (226 из 450)
+rus_build_coalition = {
+	rus_calc_government = yes
+	# 1) идеологический союзник
+	if = {
+		limit = { check_variable = { rus_gov_duma < 226 } }
+		if = {
+			limit = { has_country_flag = rus_ruling_kadets }
+			set_country_flag = rus_coal_esers
+		}
+		else_if = {
+			limit = { has_country_flag = rus_ruling_esers }
+			set_country_flag = rus_coal_kadets
+		}
+		else_if = {
+			limit = { has_country_flag = rus_ruling_agrarians }
+			set_country_flag = rus_coal_esers
+		}
+		else_if = {
+			limit = { has_country_flag = rus_ruling_patriots }
+			set_country_flag = rus_coal_agrarians
+		}
+		rus_calc_government = yes
+	}
+	# 2) центристы, если всё ещё нет большинства
+	if = {
+		limit = { check_variable = { rus_gov_duma < 226 } }
+		if = {
+			limit = { NOT = { has_country_flag = rus_coal_agrarians } }
+			set_country_flag = rus_coal_agrarians
+		}
+		else = {
+			set_country_flag = rus_coal_kadets
+		}
+		rus_calc_government = yes
+	}
+}
+
+# Определить сильнейшую партию после выборов и сформировать правительство
+rus_form_government = {
+	if = {
+		limit = {
+			check_variable = { rus_duma_kadets > rus_duma_esers }
+			check_variable = { rus_duma_kadets > rus_duma_agrarians }
+			check_variable = { rus_duma_kadets > rus_duma_patriots }
+		}
+		rus_kadets_take_power = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { rus_duma_esers > rus_duma_agrarians }
+			check_variable = { rus_duma_esers > rus_duma_patriots }
+		}
+		rus_esers_take_power = yes
+	}
+	else_if = {
+		limit = { check_variable = { rus_duma_agrarians > rus_duma_patriots } }
+		rus_agrarians_take_power = yes
+	}
+	else = {
+		rus_patriots_take_power = yes
+	}
+	rus_build_coalition = yes
+}
+
+############################################################
+# Вторая гражданская война
+############################################################
+rus_start_communist_civil_war = {
+	set_country_flag = rus_second_civil_war
+	set_global_flag = rus_red_civil_war
+	add_ideas = rus_second_civil_war_idea
+	remove_ideas = rus_red_agitation
+	set_popularities = {
+		democratic = 50
+		fascism = 5
+		communism = 35
+		neutrality = 10
+	}
+	start_civil_war = {
+		ideology = communism
+		size = 0.40
+	}
+	every_country = {
+		limit = {
+			original_tag = SOV
+			NOT = { tag = SOV }
+			has_government = communism
+			NOT = { has_country_flag = rus_red_rebels }
+		}
+		set_country_flag = rus_red_rebels
+		load_focus_tree = { tree = rus_communist_focus keep_completed = no }
+		add_ideas = rus_red_guard_idea
+	}
+	country_event = { id = rus_civilwar.10 days = 3 }
+	country_event = { id = rus_civilwar.5 days = 1 }
+}
+
+rus_start_fascist_civil_war = {
+	set_country_flag = rus_second_civil_war
+	set_global_flag = rus_black_civil_war
+	add_ideas = rus_second_civil_war_idea
+	remove_ideas = rus_national_union_marches
+	set_popularities = {
+		democratic = 50
+		fascism = 35
+		communism = 5
+		neutrality = 10
+	}
+	start_civil_war = {
+		ideology = fascism
+		size = 0.40
+	}
+	every_country = {
+		limit = {
+			original_tag = SOV
+			NOT = { tag = SOV }
+			has_government = fascism
+			NOT = { has_country_flag = rus_black_rebels }
+		}
+		set_country_flag = rus_black_rebels
+		load_focus_tree = { tree = rus_fascist_focus keep_completed = no }
+		add_ideas = rus_black_legion_idea
+	}
+	country_event = { id = rus_civilwar.10 days = 3 }
+	country_event = { id = rus_civilwar.5 days = 1 }
+}
+
+# Национальные восстания. Вызывается в скоупе страны (Республика или повстанцы),
+# владеющей национальными окраинами. Федеративный закон снижает шанс восстания.
+rus_national_uprisings = {
+	if = {
+		limit = { any_owned_state = { is_core_of = UKR } NOT = { country_exists = UKR } }
+		random_list = {
+			60 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } release = UKR UKR = { declare_war_on = { target = PREV type = annex_everything } } }
+			40 = { }
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = BLR } NOT = { country_exists = BLR } }
+		random_list = {
+			40 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } release = BLR BLR = { declare_war_on = { target = PREV type = annex_everything } } }
+			60 = { }
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = GEO } NOT = { country_exists = GEO } }
+		random_list = {
+			70 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } release = GEO GEO = { declare_war_on = { target = PREV type = annex_everything } } }
+			30 = { }
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = ARM } NOT = { country_exists = ARM } }
+		random_list = {
+			50 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } release = ARM ARM = { declare_war_on = { target = PREV type = annex_everything } } }
+			50 = { }
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = AZR } NOT = { country_exists = AZR } }
+		random_list = {
+			60 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } release = AZR AZR = { declare_war_on = { target = PREV type = annex_everything } } }
+			40 = { }
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = KAZ } NOT = { country_exists = KAZ } }
+		random_list = {
+			50 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } release = KAZ KAZ = { declare_war_on = { target = PREV type = annex_everything } } }
+			50 = { }
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = UZB } NOT = { country_exists = UZB } }
+		random_list = {
+			50 = { modifier = { factor = 0.4 SOV = { has_country_flag = rus_federal_law } } release = UZB UZB = { declare_war_on = { target = PREV type = annex_everything } } }
+			50 = { }
+		}
+	}
+}
+
+# Победа Республики: военная диктатура Деникина
+rus_denikin_takes_power = {
+	set_country_flag = rus_denikin_regime
+	clr_country_flag = rus_second_civil_war
+	rus_clear_ruling_flags = yes
+	remove_ideas = rus_second_civil_war_idea
+	add_ideas = rus_denikin_regime
+	if = {
+		limit = { NOT = { has_character = SOV_anton_denikin } }
+		recruit_character = SOV_anton_denikin
+	}
+	set_popularities = {
+		democratic = 25
+		fascism = 5
+		communism = 2
+		neutrality = 68
+	}
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	set_party_name = { ideology = neutrality long_name = RUS_party_military_long name = RUS_party_military }
+	promote_character = SOV_anton_denikin
+	set_cosmetic_tag = RUS_DENIKIN
+}

@@ -1,0 +1,146 @@
+add_namespace = rus_civilwar
+
+# Второй Октябрь — восстание Коммунистов России
+country_event = {
+	id = rus_civilwar.1
+	title = rus_civilwar.1.t
+	desc = rus_civilwar.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_civilwar.1.a
+		rus_start_communist_civil_war = yes
+	}
+}
+
+# Поход Национального Союза — фашистский путч
+country_event = {
+	id = rus_civilwar.2
+	title = rus_civilwar.2.t
+	desc = rus_civilwar.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_civilwar.2.a
+		rus_start_fascist_civil_war = yes
+	}
+}
+
+# Республика в опасности
+country_event = {
+	id = rus_civilwar.5
+	title = rus_civilwar.5.t
+	desc = rus_civilwar.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			# Страховка: если дерево фокусов повстанцам не загрузилось в момент раскола
+			every_country = {
+				limit = {
+					original_tag = SOV
+					NOT = { tag = SOV }
+					has_government = communism
+					NOT = { has_country_flag = rus_red_rebels }
+				}
+				set_country_flag = rus_red_rebels
+				load_focus_tree = { tree = rus_communist_focus keep_completed = no }
+				add_ideas = rus_red_guard_idea
+			}
+			every_country = {
+				limit = {
+					original_tag = SOV
+					NOT = { tag = SOV }
+					has_government = fascism
+					NOT = { has_country_flag = rus_black_rebels }
+				}
+				set_country_flag = rus_black_rebels
+				load_focus_tree = { tree = rus_fascist_focus keep_completed = no }
+				add_ideas = rus_black_legion_idea
+			}
+		}
+	}
+
+	option = {
+		name = rus_civilwar.5.a
+		add_political_power = 100
+		add_war_support = 0.10
+	}
+}
+
+# Скрытое: национальные восстания на окраинах
+country_event = {
+	id = rus_civilwar.10
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_country = {
+			limit = { original_tag = SOV }
+			rus_national_uprisings = yes
+		}
+		country_event = { id = rus_civilwar.11 days = 1 }
+	}
+}
+
+country_event = {
+	id = rus_civilwar.11
+	title = rus_civilwar.11.t
+	desc = rus_civilwar.11.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_civilwar.11.a
+		add_war_support = 0.05
+	}
+}
+
+# Победа Республики — военная диктатура Деникина
+country_event = {
+	id = rus_civilwar.20
+	title = rus_civilwar.20.t
+	desc = rus_civilwar.20.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_civilwar.20.a
+		rus_denikin_takes_power = yes
+	}
+}
+
+# Победа красных
+country_event = {
+	id = rus_civilwar.21
+	title = rus_civilwar.21.t
+	desc = rus_civilwar.21.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_civilwar.21.a
+		set_country_flag = rus_red_victory
+		add_stability = 0.15
+		set_politics = { ruling_party = communism elections_allowed = no }
+	}
+}
+
+# Победа Национального Союза
+country_event = {
+	id = rus_civilwar.22
+	title = rus_civilwar.22.t
+	desc = rus_civilwar.22.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_civilwar.22.a
+		set_country_flag = rus_black_victory
+		add_stability = 0.15
+		set_politics = { ruling_party = fascism elections_allowed = no }
+	}
+}

@@ -1,0 +1,50 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			rus_game_setup = yes
+			SOV = { country_event = { id = rus_flavor.1 days = 1 } }
+			FIN = { country_event = { id = rus_flavor.2 days = 3 } }
+		}
+	}
+
+	# Выборы в Государственную Думу (каждые 4 года, первые — в 1937 году)
+	on_new_term_election = {
+		effect = {
+			if = {
+				limit = {
+					tag = SOV
+					NOT = { has_country_flag = rus_denikin_regime }
+					NOT = { has_country_flag = rus_second_civil_war }
+				}
+				country_event = rus_elections.1
+			}
+		}
+	}
+
+	# Конец гражданской войны: ROOT — победитель, FROM — проигравший
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = {
+					tag = SOV
+					has_country_flag = rus_second_civil_war
+				}
+				country_event = { id = rus_civilwar.20 days = 1 }
+			}
+			else_if = {
+				limit = {
+					original_tag = SOV
+					has_country_flag = rus_red_rebels
+				}
+				country_event = { id = rus_civilwar.21 days = 1 }
+			}
+			else_if = {
+				limit = {
+					original_tag = SOV
+					has_country_flag = rus_black_rebels
+				}
+				country_event = { id = rus_civilwar.22 days = 1 }
+			}
+		}
+	}
+}

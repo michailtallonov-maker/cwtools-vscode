@@ -1,0 +1,12 @@
+opinion_modifiers = {
+	rus_petrograd_liberation = {
+		value = 75
+	}
+	rus_petrograd_friendship = {
+		value = 25
+		trade = yes
+	}
+	rus_csto_partner = {
+		value = 30
+	}
+}
