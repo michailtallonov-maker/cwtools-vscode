@@ -17,17 +17,11 @@ rus_game_setup = {
 	SOV = {
 		set_country_flag = rus_faction_free_peoples
 
-		# Финляндия помогла освободить Петроград от большевиков
-		add_opinion_modifier = { target = FIN modifier = rus_petrograd_liberation }
-		add_opinion_modifier = { target = FIN modifier = rus_petrograd_friendship }
-		diplomatic_relation = { country = FIN relation = non_aggression_pact active = yes }
-
 		rus_parliament_init = yes
+		# местные эффекты автономий и сведения о них — с первого дня
+		rus_autonomy_info_update = yes
 	}
-	FIN = {
-		add_opinion_modifier = { target = SOV modifier = rus_petrograd_liberation }
-		add_opinion_modifier = { target = SOV modifier = rus_petrograd_friendship }
-	}
+	# Финляндия, Монголия и Тува настраиваются в history/countries (tools/allies.py)
 }
 
 ############################################################
@@ -598,6 +592,11 @@ rus_create_naval_variants = {
 		}
 	}
 }
+
+
+
+
+
 
 
 

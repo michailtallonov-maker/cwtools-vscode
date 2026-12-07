@@ -27,4 +27,32 @@ characters = {
 			id = -1
 		}
 	}
+	TAN_RUS_donggak_kuular = {
+		name = TAN_RUS_donggak_kuular
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/TAN_RUS_donggak_kuular.dds"
+				small = "gfx/leaders/RUS/small/TAN_RUS_donggak_kuular.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	TAN_RUS_buyan_badyrgy = {
+		name = TAN_RUS_buyan_badyrgy
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/TAN_RUS_buyan_badyrgy.dds"
+				small = "gfx/leaders/RUS/small/TAN_RUS_buyan_badyrgy.dds"
+			}
+		}
+		country_leader = {
+			ideology = moderatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
 }

@@ -87,6 +87,8 @@ CH = [
  # id, имя, страна, идеология, подидеология
  ("MON_RUS_peljidiin_genden", "Пэлжидийн Гэндэн", "democratic", "socialism"),
  ("MON_RUS_tseren_ochiryn_dambadorj", "Цэрэн-Очирын Дамбадорж", "neutrality", "moderatism"),
+ ("TAN_RUS_donggak_kuular", "Донгак Куулар", "democratic", "socialism"),
+ ("TAN_RUS_buyan_badyrgy", "Буян-Бадыргы", "neutrality", "moderatism"),
 ]
 chars = "characters = {\n"
 for cid, name, ide, sub in CH:
@@ -115,19 +117,7 @@ PN = {
 # Россия получает больше гражданских фабрик (часть съедают проблемы через потребительские товары)
 CIV = {219:2, 195:2, 202:1, 221:1, 192:1, 206:1, 252:1, 653:1, 229:1, 231:1, 405:1, 586:1, 218:1, 249:1, 251:1, 227:1, 570:1}
 setup = "rus_world_setup = {\n\tif = {\n\t\tlimit = { NOT = { has_global_flag = rus_world_setup_done } }\n\t\tset_global_flag = rus_world_setup_done\n"
-for tag, pop, lead in (("MON", "democratic = 62 neutrality = 23 communism = 15", ["MON_RUS_peljidiin_genden","MON_RUS_tseren_ochiryn_dambadorj"]),):
-    setup += f"\t\t{tag} = {{\n"
-    for ide,(ln,sn) in PN[tag].items():
-        setup += f"\t\t\tset_party_name = {{ ideology = {ide} long_name = {tag}_RUS_party_{ide}_long name = {tag}_RUS_party_{ide} }}\n"
-        L[f"{tag}_RUS_party_{ide}_long"] = ln; L[f"{tag}_RUS_party_{ide}"] = sn
-    for c in lead: setup += f"\t\t\tif = {{ limit = {{ NOT = {{ has_character = {c} }} }} recruit_character = {c} }}\n"
-    setup += f"""			set_politics = {{ ruling_party = democratic last_election = "1935.6.1" election_frequency = 48 elections_allowed = yes }}
-			set_popularities = {{ {pop} }}
-			promote_character = {lead[0]}
-		}}
-"""
 setup += "\t\tSOV = { rus_army_setup = yes }\n"
-setup += "\t\t# Тува входит в состав РДФР\n\t\tif = {\n\t\t\tlimit = { country_exists = TAN }\n\t\t\tSOV = { annex_country = { target = TAN transfer_troops = yes } }\n\t\t\t329 = { add_core_of = SOV }\n\t\t}\n"
 setup += "\t\t# Новые гражданские фабрики в крупных центрах\n"
 for st, n in CIV.items():
     setup += f"\t\t{st} = {{\n\t\t\tif = {{\n\t\t\t\tlimit = {{ is_owned_by = SOV }}\n\t\t\t\tadd_extra_state_shared_building_slots = {n}\n\t\t\t\tadd_building_construction = {{ type = industrial_complex level = {n} instant_build = yes }}\n\t\t\t}}\n\t\t}}\n"

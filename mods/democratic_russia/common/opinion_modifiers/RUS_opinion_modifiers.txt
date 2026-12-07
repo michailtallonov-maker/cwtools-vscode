@@ -1,6 +1,6 @@
 opinion_modifiers = {
-	rus_petrograd_liberation = {
-		value = 75
+	rus_finland_friendship = {
+		value = 80
 	}
 	rus_petrograd_friendship = {
 		value = 25

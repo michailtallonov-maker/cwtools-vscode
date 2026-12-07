@@ -251,6 +251,12 @@ ideas = {
 
 
 
+
+
+
+
+
+
 		### Проблемы и партийные духи (генерируется) ###
 		rus_unfinished_land_reform = {
 			picture = rus_unfinished_land_reform

@@ -2,23 +2,7 @@ rus_world_setup = {
 	if = {
 		limit = { NOT = { has_global_flag = rus_world_setup_done } }
 		set_global_flag = rus_world_setup_done
-		MON = {
-			set_party_name = { ideology = democratic long_name = MON_RUS_party_democratic_long name = MON_RUS_party_democratic }
-			set_party_name = { ideology = neutrality long_name = MON_RUS_party_neutrality_long name = MON_RUS_party_neutrality }
-			set_party_name = { ideology = communism long_name = MON_RUS_party_communism_long name = MON_RUS_party_communism }
-			if = { limit = { NOT = { has_character = MON_RUS_peljidiin_genden } } recruit_character = MON_RUS_peljidiin_genden }
-			if = { limit = { NOT = { has_character = MON_RUS_tseren_ochiryn_dambadorj } } recruit_character = MON_RUS_tseren_ochiryn_dambadorj }
-			set_politics = { ruling_party = democratic last_election = "1935.6.1" election_frequency = 48 elections_allowed = yes }
-			set_popularities = { democratic = 62 neutrality = 23 communism = 15 }
-			promote_character = MON_RUS_peljidiin_genden
-		}
 		SOV = { rus_army_setup = yes }
-		# Тува входит в состав РДФР
-		if = {
-			limit = { country_exists = TAN }
-			SOV = { annex_country = { target = TAN transfer_troops = yes } }
-			329 = { add_core_of = SOV }
-		}
 		# Новые гражданские фабрики в крупных центрах
 		219 = {
 			if = {
