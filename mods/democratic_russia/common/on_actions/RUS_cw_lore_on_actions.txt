@@ -5,8 +5,8 @@ on_actions = {
 			if = {
 				limit = {
 					has_global_flag = rus_cw_lore_ready
-					ROOT = { original_tag = SOV }
-					FROM = { original_tag = SOV }
+					ROOT = { rus_is_russian_gov = yes }
+					FROM = { rus_is_russian_gov = yes }
 				}
 				if = {
 					limit = { FROM.FROM = { state = 219 } ROOT = { NOT = { has_country_flag = rus_took_219 } } }

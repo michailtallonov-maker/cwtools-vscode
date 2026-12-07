@@ -2,7 +2,7 @@ ideas = {
 	country = {
 		rus_torch_of_liberty = {
 			picture = rus_february_legacy
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			removal_cost = -1
 			modifier = {
 				political_power_factor = 0.15

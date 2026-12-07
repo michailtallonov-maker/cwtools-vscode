@@ -146,7 +146,7 @@ ev("rus_cw", 8, REP,
    [("Вся Россия — за Республику!", "add_stability = 0.03\n\t\tadd_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = ROOT }", 1)], mtth=30)
 
 # ======================= Красные =======================
-RED = "original_tag = SOV\n\t\tNOT = { tag = SOV }\n\t\thas_country_flag = rus_red_rebels\n\t\thas_war = yes"
+RED = "rus_is_russian_gov = yes\n\t\tNOT = { tag = SOV }\n\t\thas_country_flag = rus_red_rebels\n\t\thas_war = yes"
 ev("rus_cw", 20, RED,
    "Провозглашена Советская Россия",
    "В Свердловске, в зале Уральского облисполкома, провозглашена Советская Россия. Лев Троцкий, двадцать лет проживший в подполье и эмиграции, объявляет: «Мы закончим то, что начали в Октябре!»",
@@ -179,7 +179,7 @@ ev("rus_cw", 26, RED + "\n\t\tSOV = { has_country_flag = rus_second_civil_war }"
    [("Полундра!", "navy_experience = 20\n\t\tadd_war_support = 0.04", 1)], mtth=50)
 
 # ======================= Национальный Союз =======================
-BLK = "original_tag = SOV\n\t\tNOT = { tag = SOV }\n\t\thas_country_flag = rus_black_rebels\n\t\thas_war = yes"
+BLK = "rus_is_russian_gov = yes\n\t\tNOT = { tag = SOV }\n\t\thas_country_flag = rus_black_rebels\n\t\thas_war = yes"
 ev("rus_cw", 40, BLK,
    "Национальная революция",
    "Константин Родзаевский, вернувшийся из Харбина, с балкона ростовской городской думы провозгласил Российское Национальное Государство. Под чёрно-жёлто-белыми знамёнами маршируют колонны чернорубашечников.",

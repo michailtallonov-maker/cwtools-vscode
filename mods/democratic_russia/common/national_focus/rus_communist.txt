@@ -231,7 +231,7 @@ focus_tree = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = RUS_only_russia_tt
-				NOT = { any_other_country = { original_tag = SOV } }
+				NOT = { any_other_country = { rus_is_russian_gov = yes } }
 			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }

@@ -2,7 +2,7 @@ ideas = {
 	country = {
 		rus_red_split = {
 			picture = rus_army_disarray
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			removal_cost = -1
 			modifier = {
 				army_org_factor = -0.12
@@ -15,7 +15,7 @@ ideas = {
 		}
 		rus_rr_world_revolution = {
 			picture = rus_red_guard_idea
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			removal_cost = -1
 			modifier = {
 				justify_war_goal_time = -0.5
@@ -26,7 +26,7 @@ ideas = {
 		}
 		rus_rr_collective_leadership = {
 			picture = rus_red_agitation
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.1
@@ -36,7 +36,7 @@ ideas = {
 		}
 		rus_rr_nep = {
 			picture = rus_economic_miracle_idea
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.05
@@ -47,7 +47,7 @@ ideas = {
 		}
 		rus_rs_vozhdism = {
 			picture = rus_black_legion_idea
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			removal_cost = -1
 			modifier = {
 				political_power_gain = 0.2
@@ -58,7 +58,7 @@ ideas = {
 		}
 		rus_rs_autocracy = {
 			picture = rus_denikin_regime
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.15

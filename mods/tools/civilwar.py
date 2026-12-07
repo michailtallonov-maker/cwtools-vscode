@@ -19,7 +19,7 @@ def mil(n): return f"random_owned_controlled_state = {{\n\t\t\t\tlimit = {{ free
 def tech(cat, name, bonus=0.5, uses=1): return f"add_tech_bonus = {{ name = {name} bonus = {bonus} uses = {uses} category = {cat} }}"
 def eq(t, n): return f"add_equipment_to_stockpile = {{ type = {t} amount = {n} producer = ROOT }}"
 G = "GFX_goal_"
-ONLY = "custom_trigger_tooltip = {\n\t\t\t\ttooltip = RUS_only_russia_tt\n\t\t\t\tNOT = { any_other_country = { original_tag = SOV } }\n\t\t\t}"
+ONLY = "custom_trigger_tooltip = {\n\t\t\t\ttooltip = RUS_only_russia_tt\n\t\t\t\tNOT = { any_other_country = { rus_is_russian_gov = yes } }\n\t\t\t}"
 L["RUS_only_russia_tt"] = "Гражданская война окончена: в России не осталось других правительств"
 
 def F(fid, name, desc, icon, x, y, eff, pre=(), mx=(), avail=None, cost=5, filt="FOCUS_FILTER_POLITICAL", ai=None):
@@ -305,9 +305,10 @@ LEFT_GEN = ["RUS_mikhail_tukhachevsky", "RUS_alexander_yegorov", "RUS_semyon_bud
             "RUS_georgy_zhukov", "RUS_pavel_rybalko", "RUS_mikhail_kedrov", "RUS_filipp_oktyabrsky"]
 RIGHT_GEN = ["RUS_pyotr_wrangel", "RUS_pyotr_krasnov", "RUS_alexander_kutepov", "RUS_mikhail_diterikhs", "RUS_vladimir_kappel",
              "RUS_anton_turkul", "RUS_andrey_shkuro", "RUS_grigory_semyonov", "RUS_alexander_rodzyanko"]
-# Урал и Поволжье — красные; Дон, Кубань, Ставрополье, Царицын и Дальний Восток — чёрные
-RED_STATES = [653, 398, 399, 651, 652, 572, 249, 251, 250, 239]
-BLK_STATES = [218, 234, 235, 238, 217, 408, 409, 563, 561]
+# Урал — красные (Свердловск); юг и Поволжье — чёрные (Ростов)
+RED_STATES = [653, 398, 399, 651, 652, 572, 400]
+# Российское государство (тег RSG): восток Украины, Дон, Кубань, Ставрополье, Северный Кавказ, Волга от Астрахани до Казани
+BLK_STATES = [218, 238, 234, 235, 227, 228, 221, 232, 821, 827, 828, 236, 237, 217, 239, 251, 250, 249]
 def move(ch):
     # персонаж Республики переходит к повстанцам (скоуп: страна-повстанец)
     return f"""		SOV = {{
@@ -348,6 +349,55 @@ def setup(kind):
     s += move(leader) + "".join(move(g) for g in gens)
     s += f"\t\tpromote_character = {leader}\n"
     return s + "\t}\n"
+def setup_rsg():
+    """скоуп: страна RSG (внутри эффекта Временного правительства)"""
+    s = """		set_country_flag = rus_black_rebels
+		save_global_event_target_as = rus_black_state
+		inherit_technology = SOV
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		set_popularities = { fascism = 70 neutrality = 20 democratic = 5 communism = 5 }
+		load_focus_tree = { tree = rus_fascist_focus keep_completed = no }
+		if = {
+			limit = { owns_state = 218 }
+			set_capital = { state = 218 }
+		}
+		add_ideas = rus_black_legion_idea
+		add_ideas = rus_second_civil_war_idea
+		add_manpower = 150000
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 20000 producer = SOV }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1200 producer = SOV }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 600 producer = SOV }
+		if = {
+			limit = { NOT = { has_country_flag = rus_tpl_black_guard } }
+			set_country_flag = rus_tpl_black_guard
+			division_template = {
+				name = "Chernaya Gvardiya"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+				}
+				support = { artillery = { x = 0 y = 0 } }
+			}
+		}
+		# армия: 1 дивизия на 500 тыс. жителей штата, от 1 до 4
+		every_owned_state = {
+			set_temp_variable = { rus_mil_n = state_population_k }
+			divide_temp_variable = { rus_mil_n = 500 }
+			round_temp_variable = rus_mil_n
+			clamp_temp_variable = { var = rus_mil_n min = 1 max = 4 }
+			create_unit = {
+				division = "division_template = \\"Chernaya Gvardiya\\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = PREV
+				count = rus_mil_n
+			}
+		}
+""" + "".join(f"\t\trecruit_character = {c}\n" for c in BLACK_CH)
+    s += move("RUS_konstantin_rodzaevsky") + "".join(move(g) for g in RIGHT_GEN)
+    return s + "\t\tpromote_character = RUS_konstantin_rodzaevsky\n"
 def split(ide, size, states, label):
     filt = " ".join(f"state = {x}" for x in states)
     return f"""	# {label}
@@ -375,8 +425,9 @@ def split(ide, size, states, label):
 	}}
 """
 eff = "# Вторая гражданская война (генерируется tools/civilwar.py)\n"
-eff += f"""# «Последний конец»: первыми восстают красные (Советская Россия), через день — чёрные (Российское государство).
-# Два раскола разнесены по времени, чтобы второй гарантированно сработал.
+BS = " ".join(f"state = {x}" for x in BLK_STATES)
+eff += f"""# «Последний конец»: красные восстают (раскол Советская Россия), Деникин берёт власть,
+# а Национальный Союз отделяется как отдельная страна RSG «Российское государство» и объявляет войну всем.
 rus_start_three_way_civil_war = {{
 	set_country_flag = rus_second_civil_war
 	set_global_flag = rus_civil_war_happened
@@ -384,46 +435,66 @@ rus_start_three_way_civil_war = {{
 	set_cosmetic_tag = RUS_DENIKIN	# «Российское Временное правительство» до фокуса «Восстановить выборы»
 	remove_ideas = rus_red_agitation
 	set_popularities = {{
-		democratic = 40
+		democratic = 48
 		communism = 32
-		fascism = 24
+		fascism = 16
 		neutrality = 4
 	}}
-{split("communism", 0.33, RED_STATES, "Советская Россия: Урал и Поволжье")}{setup("red")}	# Деникин распускает Государственный совет и берёт власть
+{split("communism", 0.25, RED_STATES, "Советская Россия: Урал")}{setup("red")}	# Деникин распускает Государственный совет и берёт власть
 	rus_denikin_seizes_power = yes
+	# в тот же день — Российское государство
+	rus_start_black_uprising = yes
 	country_event = {{ id = rus_civilwar.2 days = 1 }}
 }}
 
 rus_start_black_uprising = {{
 	remove_ideas = rus_national_union_marches
-	set_popularities = {{
-		democratic = 58
-		fascism = 36
-		communism = 2
-		neutrality = 4
+	every_owned_state = {{
+		limit = {{
+			OR = {{ {BS} }}
+			is_controlled_by = ROOT
+		}}
+		add_core_of = RSG
+		transfer_state_to = RSG
 	}}
-{split("fascism", 0.3, BLK_STATES, "Российское государство: юг и Дальний Восток")}{setup("black")}	set_popularities = {{
+	if = {{
+		limit = {{ NOT = {{ country_exists = RSG }} }}
+		release = RSG
+	}}
+	if = {{
+		limit = {{ country_exists = RSG }}
+		RSG = {{
+{setup_rsg()}		}}
+		RSG = {{
+			declare_war_on = {{ target = SOV type = annex_everything }}
+			if = {{
+				limit = {{ event_target:rus_red_state = {{ exists = yes }} }}
+				declare_war_on = {{ target = event_target:rus_red_state type = annex_everything }}
+			}}
+		}}
+	}}
+	set_popularities = {{
 		democratic = 45
 		neutrality = 43
 		communism = 6
 		fascism = 6
 	}}
-	# красные и чёрные — тоже враги
-	event_target:rus_red_state = {{
-		if = {{
-			limit = {{
-				exists = yes
-				event_target:rus_black_state = {{ exists = yes }}
-				NOT = {{ has_war_with = event_target:rus_black_state }}
-			}}
-			declare_war_on = {{ target = event_target:rus_black_state type = annex_everything }}
-		}}
+	rus_cw_lore_schedule = yes
+	# еженедельная проверка: кто победил в войне трёх сторон
+	country_event = {{ id = rus_civilwar.40 days = 7 }}
+	if = {{
+		limit = {{ event_target:rus_red_state = {{ exists = yes }} }}
+		event_target:rus_red_state = {{ country_event = {{ id = rus_civilwar.40 days = 7 }} }}
+	}}
+	if = {{
+		limit = {{ country_exists = RSG }}
+		RSG = {{ country_event = {{ id = rus_civilwar.40 days = 7 }} }}
 	}}
 	country_event = {{ id = rus_civilwar.10 days = 3 }}
 	country_event = {{ id = rus_civilwar.5 days = 1 }}
 }}
 """
-eff += "\n# Страховка: повторная настройка повстанцев (если не сработала при расколе)\nrus_setup_rebels = {\n" + setup("red") + setup("black") + "}\n"
+eff += "\n# Страховка: повторная настройка повстанцев (если не сработала при расколе)\nrus_setup_rebels = {\n" + setup("red") + "\tif = {\n\t\tlimit = { country_exists = RSG RSG = { NOT = { has_country_flag = rus_black_rebels } } }\n\t\tRSG = {\n" + setup_rsg() + "\t\t}\n\t}\n}\n"
 eff += """
 # Послевоенный съезд красных
 rus_red_clique_left = {
@@ -576,7 +647,7 @@ country_event = {
 	}
 }
 
-# Через день — мятеж Национального Союза: Российское государство
+# Национальный Союз отделился: Российское государство объявляет войну
 country_event = {
 	id = rus_civilwar.2
 	title = rus_civilwar.2.t
@@ -584,12 +655,44 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
 
+	option = {
+		name = rus_civilwar.2.a
+	}
+}
+
+# Скрытая еженедельная проверка: осталось ли одно русское правительство
+country_event = {
+	id = rus_civilwar.40
+	hidden = yes
+	is_triggered_only = yes
+
 	immediate = {
-		rus_start_black_uprising = yes
+		if = {
+			limit = { NOT = { has_global_flag = rus_cw_over } }
+			if = {
+				limit = { NOT = { any_other_country = { rus_is_russian_gov = yes } } }
+				set_global_flag = rus_cw_over
+				if = {
+					limit = { tag = SOV }
+					country_event = { id = rus_civilwar.20 days = 1 }
+				}
+				else_if = {
+					limit = { has_country_flag = rus_red_rebels }
+					country_event = { id = rus_civilwar.21 days = 1 }
+				}
+				else_if = {
+					limit = { has_country_flag = rus_black_rebels }
+					country_event = { id = rus_civilwar.22 days = 1 }
+				}
+			}
+			else = {
+				country_event = { id = rus_civilwar.40 days = 7 }
+			}
+		}
 	}
 
 	option = {
-		name = rus_civilwar.2.a
+		name = rus_civilwar.40.a
 	}
 }
 
@@ -632,13 +735,14 @@ L["rus_civilwar.30.d"] = "На параде Победы на Красной п�
 L["rus_civilwar.30.a"] = "Вечная память Вождю."
 L["rus_civilwar.5.b"] = "Возглавить красных: играть за Советскую Россию"
 L["rus_civilwar.5.c"] = "Возглавить Национальный Союз: играть за Российское государство"
-L["rus_civilwar.1.tt"] = "Через день восстанет §OНациональный Союз§!, а через несколько дней — §Yнациональные окраины§!."
+L["rus_civilwar.1.tt"] = "В тот же день от России отделится §OРоссийское государство§! Национального Союза и объявит войну всем, а через несколько дней восстанут §Yнациональные окраины§!."
+L["rus_civilwar.40.a"] = "ОК"
 OA = f"{M}/common/on_actions/RUS_on_actions.txt"
 o = open(OA, encoding="utf-8").read()
-old = "\t\t\t\t\ttag = SOV\n\t\t\t\t\thas_country_flag = rus_second_civil_war\n\t\t\t\t}\n\t\t\t\tcountry_event = { id = rus_civilwar.20 days = 1 }"
-if old in o:
-    o = o.replace(old, "\t\t\t\t\ttag = SOV\n\t\t\t\t\thas_country_flag = rus_second_civil_war\n\t\t\t\t\t# Деникин берёт власть, только когда разбиты обе стороны\n\t\t\t\t\tNOT = { any_other_country = { original_tag = SOV NOT = { tag = FROM } } }\n\t\t\t\t}\n\t\t\t\tcountry_event = { id = rus_civilwar.20 days = 1 }")
-assert "rus_civilwar.20" in o
+# победу в войне трёх сторон теперь определяет еженедельная проверка rus_civilwar.40 (война с RSG — не гражданская)
+m = re.search(r"\n\t# Конец гражданской войны[^\n]*\n\ton_civil_war_end = \{\n.*?\n\t\}\n", o, re.S)
+if m:
+    o = o[:m.start()] + "\n" + o[m.end():]
 open(OA, "w", encoding="utf-8").write(o)
 
 # =====================================================================
@@ -686,7 +790,7 @@ rus_separatist_rise = {
 	rus_sep_militia_template = yes
 	add_manpower = 20000
 	every_owned_state = {
-		set_temp_variable = { rus_mil_n = THIS.state_population_k }
+		set_temp_variable = { rus_mil_n = state_population_k }
 		divide_temp_variable = { rus_mil_n = 900 }
 		round_temp_variable = rus_mil_n
 		clamp_temp_variable = { var = rus_mil_n min = 1 max = 4 }
@@ -698,7 +802,7 @@ rus_separatist_rise = {
 	}
 	save_event_target_as = rus_separatist
 	every_country = {
-		limit = { original_tag = SOV exists = yes NOT = { has_war_with = event_target:rus_separatist } }
+		limit = { rus_is_russian_gov = yes exists = yes NOT = { has_war_with = event_target:rus_separatist } }
 		event_target:rus_separatist = { declare_war_on = { target = PREV type = annex_everything } }
 	}
 }
@@ -857,7 +961,7 @@ def rdfr_flag(w_, h_):
     im = Image.new("RGBA", (w_, h_)); d = ImageDraw.Draw(im)
     for i, c in enumerate((WHT, (0, 57, 166), (213, 43, 30))): d.rectangle([0, h_ * i // 3, w_, h_ * (i + 1) // 3], fill=c + (255,))
     return im
-FL = {"RUS_DENIKIN": rdfr_flag, "RUS_RED_STATE": red_flag, "RUS_BLACK_STATE": black_flag, "RUS_EMPIRE": empire_flag}
+FL = {"RSG": black_flag, "RUS_DENIKIN": rdfr_flag, "RUS_RED_STATE": red_flag, "RUS_BLACK_STATE": black_flag, "RUS_EMPIRE": empire_flag}
 for sub, (fw, fh) in {"": (82, 52), "medium": (41, 26), "small": (10, 7)}.items():
     dd = os.path.join(M, "gfx/flags", sub); os.makedirs(dd, exist_ok=True)
     for k, f in FL.items():

@@ -1,6 +1,6 @@
 rus_civil_war_category = {
 	icon = generic_political_actions
-	allowed = { original_tag = SOV }
+	allowed = { OR = { original_tag = SOV original_tag = RSG } }
 	visible = {
 		OR = {
 				AND = { tag = SOV has_country_flag = rus_second_civil_war }

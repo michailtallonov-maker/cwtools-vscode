@@ -134,7 +134,7 @@ characters = {
 			slot = army_chief
 			idea_token = RUS_anton_denikin_army_chief
 			cost = 0
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { rus_denikin_commander }
 			ai_will_do = { base = 1 }
 		}
@@ -164,7 +164,7 @@ characters = {
 			slot = army_chief
 			idea_token = RUS_mikhail_tukhachevsky_army_chief
 			cost = 100
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { army_chief_offensive_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -210,7 +210,7 @@ characters = {
 			slot = army_chief
 			idea_token = RUS_nikolai_golovin_army_chief
 			cost = 100
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { army_chief_reform_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -238,7 +238,7 @@ characters = {
 			slot = navy_chief
 			idea_token = RUS_alexander_kolchak_navy_chief
 			cost = 100
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { navy_chief_decisive_battle_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -267,7 +267,7 @@ characters = {
 			idea_token = RUS_alexander_nemitts_theorist
 			ledger = navy
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { naval_theorist }
 			ai_will_do = { base = 1 }
 		}
@@ -294,7 +294,7 @@ characters = {
 			slot = political_advisor
 			idea_token = RUS_vladimir_nabokov_political_advisor
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { silent_workhorse }
 			ai_will_do = { base = 1 }
 		}
@@ -319,7 +319,7 @@ characters = {
 			slot = political_advisor
 			idea_token = RUS_pyotr_struve_political_advisor
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { democratic_reformer }
 			ai_will_do = { base = 1 }
 		}
@@ -434,7 +434,7 @@ characters = {
 			slot = political_advisor
 			idea_token = RUS_pitirim_sorokin_political_advisor
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { popular_figurehead }
 			ai_will_do = { base = 1 }
 		}
@@ -489,7 +489,7 @@ characters = {
 			slot = political_advisor
 			idea_token = RUS_alexander_chayanov_political_advisor
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { compassionate_gentleman }
 			ai_will_do = { base = 1 }
 		}
@@ -514,7 +514,7 @@ characters = {
 			slot = political_advisor
 			idea_token = RUS_nikolai_kondratiev_political_advisor
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { economic_reformer }
 			ai_will_do = { base = 1 }
 		}
@@ -624,7 +624,7 @@ characters = {
 			slot = political_advisor
 			idea_token = RUS_ivan_solonevich_political_advisor
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { liberal_journalist }
 			ai_will_do = { base = 1 }
 		}

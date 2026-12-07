@@ -1,6 +1,6 @@
 # Вторая гражданская война (генерируется tools/civilwar.py)
-# «Последний конец»: первыми восстают красные (Советская Россия), через день — чёрные (Российское государство).
-# Два раскола разнесены по времени, чтобы второй гарантированно сработал.
+# «Последний конец»: красные восстают (раскол Советская Россия), Деникин берёт власть,
+# а Национальный Союз отделяется как отдельная страна RSG «Российское государство» и объявляет войну всем.
 rus_start_three_way_civil_war = {
 	set_country_flag = rus_second_civil_war
 	set_global_flag = rus_civil_war_happened
@@ -8,20 +8,20 @@ rus_start_three_way_civil_war = {
 	set_cosmetic_tag = RUS_DENIKIN	# «Российское Временное правительство» до фокуса «Восстановить выборы»
 	remove_ideas = rus_red_agitation
 	set_popularities = {
-		democratic = 40
+		democratic = 48
 		communism = 32
-		fascism = 24
+		fascism = 16
 		neutrality = 4
 	}
-	# Советская Россия: Урал и Поволжье
+	# Советская Россия: Урал
 	if = {
-		limit = { any_owned_state = { OR = { state = 653 state = 398 state = 399 state = 651 state = 652 state = 572 state = 249 state = 251 state = 250 state = 239 } is_fully_controlled_by = ROOT } }
+		limit = { any_owned_state = { OR = { state = 653 state = 398 state = 399 state = 651 state = 652 state = 572 state = 400 } is_fully_controlled_by = ROOT } }
 		start_civil_war = {
 			ideology = communism
-			size = 0.33
+			size = 0.25
 			states = all
 			states_filter = {
-				OR = { state = 653 state = 398 state = 399 state = 651 state = 652 state = 572 state = 249 state = 251 state = 250 state = 239 }
+				OR = { state = 653 state = 398 state = 399 state = 651 state = 652 state = 572 state = 400 }
 				is_fully_controlled_by = ROOT
 			}
 			keep_all_characters = yes
@@ -31,7 +31,7 @@ rus_start_three_way_civil_war = {
 	else = {
 		start_civil_war = {
 			ideology = communism
-			size = 0.33
+			size = 0.25
 			keep_all_characters = yes
 			keep_unit_leaders_trigger = { always = yes }
 		}
@@ -168,50 +168,33 @@ rus_start_three_way_civil_war = {
 	}
 	# Деникин распускает Государственный совет и берёт власть
 	rus_denikin_seizes_power = yes
+	# в тот же день — Российское государство
+	rus_start_black_uprising = yes
 	country_event = { id = rus_civilwar.2 days = 1 }
 }
 
 rus_start_black_uprising = {
 	remove_ideas = rus_national_union_marches
-	set_popularities = {
-		democratic = 58
-		fascism = 36
-		communism = 2
-		neutrality = 4
-	}
-	# Российское государство: юг и Дальний Восток
-	if = {
-		limit = { any_owned_state = { OR = { state = 218 state = 234 state = 235 state = 238 state = 217 state = 408 state = 409 state = 563 state = 561 } is_fully_controlled_by = ROOT } }
-		start_civil_war = {
-			ideology = fascism
-			size = 0.3
-			states = all
-			states_filter = {
-				OR = { state = 218 state = 234 state = 235 state = 238 state = 217 state = 408 state = 409 state = 563 state = 561 }
-				is_fully_controlled_by = ROOT
-			}
-			keep_all_characters = yes
-			keep_unit_leaders_trigger = { always = yes }
-		}
-	}
-	else = {
-		start_civil_war = {
-			ideology = fascism
-			size = 0.3
-			keep_all_characters = yes
-			keep_unit_leaders_trigger = { always = yes }
-		}
-	}
-	every_country = {
+	every_owned_state = {
 		limit = {
-			original_tag = SOV
-			NOT = { tag = SOV }
-			has_government = fascism
-			NOT = { has_country_flag = rus_black_rebels }
+			OR = { state = 218 state = 238 state = 234 state = 235 state = 227 state = 228 state = 221 state = 232 state = 821 state = 827 state = 828 state = 236 state = 237 state = 217 state = 239 state = 251 state = 250 state = 249 }
+			is_controlled_by = ROOT
 		}
+		add_core_of = RSG
+		transfer_state_to = RSG
+	}
+	if = {
+		limit = { NOT = { country_exists = RSG } }
+		release = RSG
+	}
+	if = {
+		limit = { country_exists = RSG }
+		RSG = {
 		set_country_flag = rus_black_rebels
 		save_global_event_target_as = rus_black_state
-		set_cosmetic_tag = RUS_BLACK_STATE
+		inherit_technology = SOV
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		set_popularities = { fascism = 70 neutrality = 20 democratic = 5 communism = 5 }
 		load_focus_tree = { tree = rus_fascist_focus keep_completed = no }
 		if = {
 			limit = { owns_state = 218 }
@@ -219,6 +202,38 @@ rus_start_black_uprising = {
 		}
 		add_ideas = rus_black_legion_idea
 		add_ideas = rus_second_civil_war_idea
+		add_manpower = 150000
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 20000 producer = SOV }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1200 producer = SOV }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 600 producer = SOV }
+		if = {
+			limit = { NOT = { has_country_flag = rus_tpl_black_guard } }
+			set_country_flag = rus_tpl_black_guard
+			division_template = {
+				name = "Chernaya Gvardiya"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+				}
+				support = { artillery = { x = 0 y = 0 } }
+			}
+		}
+		# армия: 1 дивизия на 500 тыс. жителей штата, от 1 до 4
+		every_owned_state = {
+			set_temp_variable = { rus_mil_n = state_population_k }
+			divide_temp_variable = { rus_mil_n = 500 }
+			round_temp_variable = rus_mil_n
+			clamp_temp_variable = { var = rus_mil_n min = 1 max = 4 }
+			create_unit = {
+				division = "division_template = \"Chernaya Gvardiya\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = PREV
+				count = rus_mil_n
+			}
+		}
 		recruit_character = RUS_alexander_kazembek
 		recruit_character = RUS_anastasy_vonsyatsky
 		recruit_character = RUS_nikolay_ustryalov
@@ -328,6 +343,14 @@ rus_start_black_uprising = {
 			}
 		}
 		promote_character = RUS_konstantin_rodzaevsky
+		}
+		RSG = {
+			declare_war_on = { target = SOV type = annex_everything }
+			if = {
+				limit = { event_target:rus_red_state = { exists = yes } }
+				declare_war_on = { target = event_target:rus_red_state type = annex_everything }
+			}
+		}
 	}
 	set_popularities = {
 		democratic = 45
@@ -335,18 +358,17 @@ rus_start_black_uprising = {
 		communism = 6
 		fascism = 6
 	}
-	# красные и чёрные — тоже враги
-	event_target:rus_red_state = {
-		if = {
-			limit = {
-				exists = yes
-				event_target:rus_black_state = { exists = yes }
-				NOT = { has_war_with = event_target:rus_black_state }
-			}
-			declare_war_on = { target = event_target:rus_black_state type = annex_everything }
-		}
-	}
 	rus_cw_lore_schedule = yes
+	# еженедельная проверка: кто победил в войне трёх сторон
+	country_event = { id = rus_civilwar.40 days = 7 }
+	if = {
+		limit = { event_target:rus_red_state = { exists = yes } }
+		event_target:rus_red_state = { country_event = { id = rus_civilwar.40 days = 7 } }
+	}
+	if = {
+		limit = { country_exists = RSG }
+		RSG = { country_event = { id = rus_civilwar.40 days = 7 } }
+	}
 	country_event = { id = rus_civilwar.10 days = 3 }
 	country_event = { id = rus_civilwar.5 days = 1 }
 }
@@ -483,16 +505,14 @@ rus_setup_rebels = {
 		}
 		promote_character = RUS_leon_trotsky
 	}
-	every_country = {
-		limit = {
-			original_tag = SOV
-			NOT = { tag = SOV }
-			has_government = fascism
-			NOT = { has_country_flag = rus_black_rebels }
-		}
+	if = {
+		limit = { country_exists = RSG RSG = { NOT = { has_country_flag = rus_black_rebels } } }
+		RSG = {
 		set_country_flag = rus_black_rebels
 		save_global_event_target_as = rus_black_state
-		set_cosmetic_tag = RUS_BLACK_STATE
+		inherit_technology = SOV
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		set_popularities = { fascism = 70 neutrality = 20 democratic = 5 communism = 5 }
 		load_focus_tree = { tree = rus_fascist_focus keep_completed = no }
 		if = {
 			limit = { owns_state = 218 }
@@ -500,6 +520,38 @@ rus_setup_rebels = {
 		}
 		add_ideas = rus_black_legion_idea
 		add_ideas = rus_second_civil_war_idea
+		add_manpower = 150000
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 20000 producer = SOV }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1200 producer = SOV }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 600 producer = SOV }
+		if = {
+			limit = { NOT = { has_country_flag = rus_tpl_black_guard } }
+			set_country_flag = rus_tpl_black_guard
+			division_template = {
+				name = "Chernaya Gvardiya"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+				}
+				support = { artillery = { x = 0 y = 0 } }
+			}
+		}
+		# армия: 1 дивизия на 500 тыс. жителей штата, от 1 до 4
+		every_owned_state = {
+			set_temp_variable = { rus_mil_n = state_population_k }
+			divide_temp_variable = { rus_mil_n = 500 }
+			round_temp_variable = rus_mil_n
+			clamp_temp_variable = { var = rus_mil_n min = 1 max = 4 }
+			create_unit = {
+				division = "division_template = \"Chernaya Gvardiya\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = PREV
+				count = rus_mil_n
+			}
+		}
 		recruit_character = RUS_alexander_kazembek
 		recruit_character = RUS_anastasy_vonsyatsky
 		recruit_character = RUS_nikolay_ustryalov
@@ -609,6 +661,7 @@ rus_setup_rebels = {
 			}
 		}
 		promote_character = RUS_konstantin_rodzaevsky
+		}
 	}
 }
 
@@ -739,7 +792,7 @@ rus_separatist_rise = {
 	rus_sep_militia_template = yes
 	add_manpower = 20000
 	every_owned_state = {
-		set_temp_variable = { rus_mil_n = THIS.state_population_k }
+		set_temp_variable = { rus_mil_n = state_population_k }
 		divide_temp_variable = { rus_mil_n = 900 }
 		round_temp_variable = rus_mil_n
 		clamp_temp_variable = { var = rus_mil_n min = 1 max = 4 }
@@ -751,7 +804,7 @@ rus_separatist_rise = {
 	}
 	save_event_target_as = rus_separatist
 	every_country = {
-		limit = { original_tag = SOV exists = yes NOT = { has_war_with = event_target:rus_separatist } }
+		limit = { rus_is_russian_gov = yes exists = yes NOT = { has_war_with = event_target:rus_separatist } }
 		event_target:rus_separatist = { declare_war_on = { target = PREV type = annex_everything } }
 	}
 }

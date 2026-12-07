@@ -43,7 +43,7 @@ country_event = {
 	}
 }
 
-# Через день — мятеж Национального Союза: Российское государство
+# Национальный Союз отделился: Российское государство объявляет войну
 country_event = {
 	id = rus_civilwar.2
 	title = rus_civilwar.2.t
@@ -51,12 +51,44 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
 
+	option = {
+		name = rus_civilwar.2.a
+	}
+}
+
+# Скрытая еженедельная проверка: осталось ли одно русское правительство
+country_event = {
+	id = rus_civilwar.40
+	hidden = yes
+	is_triggered_only = yes
+
 	immediate = {
-		rus_start_black_uprising = yes
+		if = {
+			limit = { NOT = { has_global_flag = rus_cw_over } }
+			if = {
+				limit = { NOT = { any_other_country = { rus_is_russian_gov = yes } } }
+				set_global_flag = rus_cw_over
+				if = {
+					limit = { tag = SOV }
+					country_event = { id = rus_civilwar.20 days = 1 }
+				}
+				else_if = {
+					limit = { has_country_flag = rus_red_rebels }
+					country_event = { id = rus_civilwar.21 days = 1 }
+				}
+				else_if = {
+					limit = { has_country_flag = rus_black_rebels }
+					country_event = { id = rus_civilwar.22 days = 1 }
+				}
+			}
+			else = {
+				country_event = { id = rus_civilwar.40 days = 7 }
+			}
+		}
 	}
 
 	option = {
-		name = rus_civilwar.2.a
+		name = rus_civilwar.40.a
 	}
 }
 
@@ -100,7 +132,7 @@ country_event = {
 
 	immediate = {
 		every_country = {
-			limit = { original_tag = SOV }
+			limit = { rus_is_russian_gov = yes }
 			rus_national_uprisings = yes
 		}
 		country_event = { id = rus_civilwar.11 days = 1 }

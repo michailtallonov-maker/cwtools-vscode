@@ -170,8 +170,8 @@ on_actions = {{
 			if = {{
 				limit = {{
 					has_global_flag = rus_cw_lore_ready
-					ROOT = {{ original_tag = SOV }}
-					FROM = {{ original_tag = SOV }}
+					ROOT = {{ rus_is_russian_gov = yes }}
+					FROM = {{ rus_is_russian_gov = yes }}
 				}}
 {CITY_ON}			}}
 		}}

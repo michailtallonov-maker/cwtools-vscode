@@ -50,6 +50,8 @@ rus_has_majority = {
 
 
 
+
+
 # Сезон предвыборной кампании (генерируется tools/campaigns.py)
 rus_campaign_season = {
 	custom_trigger_tooltip = {
@@ -83,3 +85,11 @@ rus_support_focus_used = {
 	}
 }
 # Конец фокуса поддержки
+
+# Любое из русских правительств (РДФР, Советская Россия, Российское государство)
+rus_is_russian_gov = {
+	OR = {
+		original_tag = SOV
+		original_tag = RSG
+	}
+}

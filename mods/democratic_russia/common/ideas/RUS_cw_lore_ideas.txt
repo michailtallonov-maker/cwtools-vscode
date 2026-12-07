@@ -2,7 +2,7 @@ ideas = {
 	country = {
 		rus_left_underground = {
 			picture = rus_red_agitation
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			removal_cost = -1
 			modifier = {
 				stability_factor = -0.1
@@ -12,7 +12,7 @@ ideas = {
 		}
 		rus_rs_racial_laws = {
 			picture = rus_black_legion_idea
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.03

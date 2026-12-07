@@ -126,10 +126,10 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = rus_world.20.a
-		trigger = { any_country = { original_tag = SOV NOT = { tag = SOV } has_war_with = SOV has_government = ROOT } }
+		trigger = { any_country = { rus_is_russian_gov = yes NOT = { tag = SOV } has_war_with = SOV has_government = ROOT } }
 		ai_chance = { base = 50 }
 		random_country = {
-			limit = { original_tag = SOV NOT = { tag = SOV } has_war_with = SOV has_government = ROOT }
+			limit = { rus_is_russian_gov = yes NOT = { tag = SOV } has_war_with = SOV has_government = ROOT }
 			ROOT = { add_to_war = { targeted_alliance = PREV enemy = SOV } }
 		}
 	}

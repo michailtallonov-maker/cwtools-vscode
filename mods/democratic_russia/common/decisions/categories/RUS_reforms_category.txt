@@ -1,6 +1,6 @@
 rus_reforms_category = {
 	icon = generic_political_actions
-	allowed = { original_tag = SOV }
+	allowed = { OR = { original_tag = SOV original_tag = RSG } }
 	visible = {
 		tag = SOV
 		NOT = { has_global_flag = rus_civil_war_happened }

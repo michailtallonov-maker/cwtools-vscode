@@ -718,10 +718,10 @@ ev(7, "Польша отвергла договор", "Варшава не го�
 ev(8, "Новые границы Польши", "Договор выполнен. Польша получила Силезию, Померанию со Штеттином и всю Восточную Пруссию с Кёнигсбергом. Восточные воеводства отошли к украинской и белорусской автономиям РДФР.", [("Новая Польша.", "add_stability = 0.05")])
 ev(9, "Вильно возвращается", "По русско-польскому договору Вильно возвращается Литве. Древняя столица снова литовская.", [("Vilnius mūsų!", "add_stability = 0.10")])
 ev(20, "Смута в России", "В России снова гражданская война. Правительство в Москве слабо, и многие советуют воспользоваться моментом.",
-   [("Поддержать единомышленников в России.", """trigger = { any_country = { original_tag = SOV NOT = { tag = SOV } has_war_with = SOV has_government = ROOT } }
+   [("Поддержать единомышленников в России.", """trigger = { any_country = { rus_is_russian_gov = yes NOT = { tag = SOV } has_war_with = SOV has_government = ROOT } }
 		ai_chance = { base = 50 }
 		random_country = {
-			limit = { original_tag = SOV NOT = { tag = SOV } has_war_with = SOV has_government = ROOT }
+			limit = { rus_is_russian_gov = yes NOT = { tag = SOV } has_war_with = SOV has_government = ROOT }
 			ROOT = { add_to_war = { targeted_alliance = PREV enemy = SOV } }
 		}"""),
     ("Занять приграничные земли.", "ai_chance = { base = 30 modifier = { factor = 2 tag = JAP } }\n\t\t" + "\n\t\t".join(

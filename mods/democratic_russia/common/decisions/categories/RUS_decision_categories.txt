@@ -1,14 +1,14 @@
 rus_parliament_category = {
 	icon = generic_political_actions
 	picture = GFX_decision_cat_picture_generic_political_actions
-	allowed = { original_tag = SOV }
+	allowed = { OR = { original_tag = SOV original_tag = RSG } }
 	visible = { rus_parliament_active = yes }
 	priority = 100
 }
 
 rus_extremists_category = {
 	icon = generic_political_actions
-	allowed = { original_tag = SOV }
+	allowed = { OR = { original_tag = SOV original_tag = RSG } }
 	visible = {
 		tag = SOV
 		NOT = { has_country_flag = rus_second_civil_war }

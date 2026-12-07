@@ -19,7 +19,7 @@ characters = {
 			slot = army_chief
 			idea_token = RUS_boris_shaposhnikov_army_chief
 			cost = 100
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { army_chief_planning_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -79,7 +79,7 @@ characters = {
 			idea_token = RUS_konstantin_rokossovsky_high_command
 			ledger = army
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { army_armored_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -105,7 +105,7 @@ characters = {
 			idea_token = RUS_alexander_vasilevsky_high_command
 			ledger = army
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { army_regrouping_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -131,7 +131,7 @@ characters = {
 			idea_token = RUS_ivan_konev_high_command
 			ledger = army
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { army_infantry_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -237,7 +237,7 @@ characters = {
 			idea_token = RUS_semyon_budyonny_high_command
 			ledger = army
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { army_cavalry_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -312,7 +312,7 @@ characters = {
 			idea_token = RUS_dmitry_karbyshev_high_command
 			ledger = army
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { army_entrenchment_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -371,7 +371,7 @@ characters = {
 			slot = army_chief
 			idea_token = RUS_alexander_kutepov_army_chief
 			cost = 100
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { army_chief_drill_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -397,7 +397,7 @@ characters = {
 			idea_token = RUS_evgeny_miller_high_command
 			ledger = army
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { army_logistics_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -558,7 +558,7 @@ characters = {
 			slot = navy_chief
 			idea_token = RUS_mikhail_kedrov_navy_chief
 			cost = 100
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { navy_chief_reform_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -584,7 +584,7 @@ characters = {
 			idea_token = RUS_ivan_isakov_high_command
 			ledger = navy
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { navy_amphibious_assault_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -626,7 +626,7 @@ characters = {
 			idea_token = RUS_arseny_golovko_high_command
 			ledger = navy
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { navy_fleet_logistics_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -659,7 +659,7 @@ characters = {
 			slot = air_chief
 			idea_token = RUS_vyacheslav_tkachyov_air_chief
 			cost = 100
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { air_chief_reform_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -676,7 +676,7 @@ characters = {
 			idea_token = RUS_alexander_seversky_theorist
 			ledger = air
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { air_warfare_theorist }
 			ai_will_do = { base = 1 }
 		}
@@ -692,7 +692,7 @@ characters = {
 			slot = air_chief
 			idea_token = RUS_alexander_novikov_air_chief
 			cost = 100
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { air_chief_ground_support_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -708,7 +708,7 @@ characters = {
 			slot = air_chief
 			idea_token = RUS_sergey_khudyakov_air_chief
 			cost = 100
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { air_chief_safety_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -725,7 +725,7 @@ characters = {
 			idea_token = RUS_sergey_rudenko_high_command
 			ledger = air
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { air_close_air_support_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -742,7 +742,7 @@ characters = {
 			idea_token = RUS_alexander_golovanov_high_command
 			ledger = air
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { air_strategic_bombing_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -758,7 +758,7 @@ characters = {
 			slot = navy_chief
 			idea_token = RUS_nikolay_kuznetsov_navy_chief
 			cost = 100
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { navy_chief_maneuver_2 }
 			ai_will_do = { base = 1 }
 		}
@@ -776,7 +776,7 @@ characters = {
 			idea_token = RUS_alexander_svechin_theorist
 			ledger = army
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { military_theorist }
 			ai_will_do = { base = 1 }
 		}
@@ -794,7 +794,7 @@ characters = {
 			idea_token = RUS_vladimir_triandafillov_theorist
 			ledger = army
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { mobile_warfare_expert }
 			ai_will_do = { base = 1 }
 		}
@@ -812,7 +812,7 @@ characters = {
 			idea_token = RUS_georgy_isserson_theorist
 			ledger = army
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { grand_battle_plan_expert }
 			ai_will_do = { base = 1 }
 		}
@@ -829,7 +829,7 @@ characters = {
 			slot = political_advisor
 			idea_token = RUS_pavel_ryabushinsky_political_advisor
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { captain_of_industry }
 			ai_will_do = { base = 1 }
 		}
@@ -846,7 +846,7 @@ characters = {
 			slot = political_advisor
 			idea_token = RUS_alexei_putilov_political_advisor
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { war_industrialist }
 			ai_will_do = { base = 1 }
 		}
@@ -863,7 +863,7 @@ characters = {
 			slot = political_advisor
 			idea_token = RUS_sergey_prokopovich_political_advisor
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { armaments_organizer }
 			ai_will_do = { base = 1 }
 		}
@@ -880,7 +880,7 @@ characters = {
 			slot = political_advisor
 			idea_token = RUS_vladimir_burtsev_political_advisor
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { head_of_intelligence }
 			ai_will_do = { base = 1 }
 		}
@@ -897,7 +897,7 @@ characters = {
 			slot = political_advisor
 			idea_token = RUS_mikhail_tereshchenko_political_advisor
 			cost = 150
-			allowed = { original_tag = SOV }
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
 			traits = { quartermaster_general }
 			ai_will_do = { base = 1 }
 		}
