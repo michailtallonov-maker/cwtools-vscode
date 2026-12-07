@@ -12,6 +12,20 @@ focus_tree = {
 	default = no
 	continuous_focus_position = { x = 50 y = 1200 }
 
+	# Ветки правящих партий (common/national_focus/rus_party_focus.txt)
+	shared_focus = RUS_K37_cabinet
+	shared_focus = RUS_K41_cabinet
+	shared_focus = RUS_K45_cabinet
+	shared_focus = RUS_E37_cabinet
+	shared_focus = RUS_E41_cabinet
+	shared_focus = RUS_E45_cabinet
+	shared_focus = RUS_A37_cabinet
+	shared_focus = RUS_A41_cabinet
+	shared_focus = RUS_A45_cabinet
+	shared_focus = RUS_V37_cabinet
+	shared_focus = RUS_V41_cabinet
+	shared_focus = RUS_V45_cabinet
+
 	focus = {
 		id = RUS_legacy_of_february
 		icon = GFX_goal_generic_political_pressure
@@ -65,6 +79,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_constituent_assembly }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
+			remove_ideas = rus_ministerial_leapfrog
 			add_political_power = 75
 			custom_effect_tooltip = RUS_parliamentary_reform_tt
 		}
@@ -159,6 +174,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_eser_program }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
+			remove_ideas = rus_unfinished_land_reform
 			add_stability = 0.05
 			add_popularity = { ideology = communism popularity = -0.04 }
 			add_manpower = 50000
@@ -174,6 +190,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_federal_constitution focus = RUS_land_to_peasants }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
+			remove_ideas = rus_restless_borderlands
 			add_ideas = rus_federal_state
 			set_country_flag = rus_federal_law
 		}
@@ -564,6 +581,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_economic_program }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
+			remove_ideas = rus_war_debts
 			add_ideas = rus_foreign_concessions
 		}
 	}
@@ -934,6 +952,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_land_doctrine }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
+			remove_ideas = rus_officer_discontent
 			army_experience = 50
 			add_war_support = 0.05
 		}

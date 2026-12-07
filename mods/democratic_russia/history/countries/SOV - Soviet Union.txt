@@ -344,6 +344,12 @@ add_ideas = {
 	rus_february_legacy
 	rus_fragile_republic
 	rus_civil_war_scars
+	rus_unfinished_land_reform
+	rus_ministerial_leapfrog
+	rus_corruption
+	rus_restless_borderlands
+	rus_war_debts
+	rus_officer_discontent
 	limited_conscription
 	civilian_economy
 	export_focus
@@ -366,8 +372,8 @@ set_popularities = {
 
 set_party_name = {
 	ideology = democratic
-	long_name = RUS_party_kadets_long
-	name = RUS_party_kadets
+	long_name = RUS_party_esers_long
+	name = RUS_party_esers
 }
 set_party_name = {
 	ideology = neutrality
@@ -386,8 +392,8 @@ set_party_name = {
 }
 
 ### Лидеры ###
-recruit_character = RUS_pavel_milyukov
 recruit_character = RUS_alexander_kerensky
+recruit_character = RUS_pavel_milyukov
 recruit_character = RUS_sergey_maslov
 recruit_character = RUS_vasily_shulgin
 recruit_character = RUS_vladimir_nabokov

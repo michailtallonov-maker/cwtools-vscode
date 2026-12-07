@@ -37,12 +37,10 @@ country_event = {
 				country_exists = USA
 				USA = { has_government = democratic }
 			}
-			rus_esers_next_leader = yes
 			country_event = rus_leaders.3
 			USA = { country_event = { id = rus_leaders.4 days = 7 } }
 		}
 		else = {
-			rus_esers_next_leader = yes
 			country_event = rus_leaders.5
 		}
 	}

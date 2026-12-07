@@ -27,6 +27,10 @@ I = {
  "rus_makarov_legacy": (((30,50,100),(10,15,40)), "⚓", (255,215,0)),
  "rus_ocean_navy": ("tri", "⚓", (30,30,30)),
 }
+if len(sys.argv) > 3:
+    import json
+    for k, (bg, g, gc) in json.load(open(sys.argv[3])).items():
+        I[k] = ("tri" if bg == "tri" else tuple(tuple(c) for c in bg), g, tuple(gc))
 os.makedirs(f"{M}/gfx/interface/ideas", exist_ok=True)
 gfx = ["spriteTypes = {"]
 prev = Image.new("RGBA", (70*len(I), 70), (60,60,60,255))
@@ -65,4 +69,4 @@ for n,(k,(bg,glyph,gc)) in enumerate(I.items()):
 gfx.append("}")
 os.makedirs(f"{M}/interface", exist_ok=True)
 open(f"{M}/interface/rus_ideas.gfx","w").write("\n".join(gfx)+"\n")
-prev.resize((prev.width*2, 140)).save(sys.argv[2])
+prev.save(sys.argv[2])

@@ -175,6 +175,7 @@ rus_parliament_category = {
 			rus_has_majority = yes
 		}
 		complete_effect = {
+			remove_ideas = rus_unfinished_land_reform
 			add_stability = 0.05
 			add_popularity = { ideology = democratic popularity = 0.03 }
 			add_popularity = { ideology = communism popularity = -0.03 }
@@ -217,6 +218,7 @@ rus_parliament_category = {
 			rus_has_majority = yes
 		}
 		complete_effect = {
+			remove_ideas = rus_officer_discontent
 			army_experience = 25
 			random_owned_controlled_state = {
 				limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
@@ -289,6 +291,7 @@ rus_parliament_category = {
 		}
 		complete_effect = {
 			set_country_flag = rus_federal_law
+			remove_ideas = rus_restless_borderlands
 			add_stability = 0.05
 		}
 		ai_will_do = { factor = 1 }

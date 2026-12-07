@@ -117,7 +117,42 @@ for p,(ide,pool) in POOLS.items():
     s += "}\n"
     out.append(s)
 pre = "rus_leaders_pre_election = {\n"
-post = "rus_leaders_post_election = {\n"
+post = """rus_leaders_post_election = {
+	# 1937: при поражении правых эсеров Керенский уходит в отставку (и, возможно, уезжает в США)
+	if = {
+		limit = {
+			NOT = { has_country_flag = rus_first_election_done }
+			NOT = { has_country_flag = rus_ruling_esers }
+			check_variable = { rus_esers_leader = 0 }
+		}
+		country_event = { id = rus_leaders.2 days = 2 }
+		if = {
+			limit = { NOT = { has_country_flag = rus_prev_ruling_esers } }
+			rus_esers_next_leader = yes
+		}
+	}
+	# Победители выборов по срокам: 1937–1940, 1941–1944, 1945+
+	if = {
+		limit = { date < 1941.1.1 }
+		if = { limit = { has_country_flag = rus_ruling_kadets } set_country_flag = rus_won_1937_kadets }
+		if = { limit = { has_country_flag = rus_ruling_esers } set_country_flag = rus_won_1937_esers }
+		if = { limit = { has_country_flag = rus_ruling_agrarians } set_country_flag = rus_won_1937_agrarians }
+		if = { limit = { has_country_flag = rus_ruling_patriots } set_country_flag = rus_won_1937_patriots }
+	}
+	else_if = {
+		limit = { date < 1945.1.1 }
+		if = { limit = { has_country_flag = rus_ruling_kadets } set_country_flag = rus_won_1941_kadets }
+		if = { limit = { has_country_flag = rus_ruling_esers } set_country_flag = rus_won_1941_esers }
+		if = { limit = { has_country_flag = rus_ruling_agrarians } set_country_flag = rus_won_1941_agrarians }
+		if = { limit = { has_country_flag = rus_ruling_patriots } set_country_flag = rus_won_1941_patriots }
+	}
+	else = {
+		if = { limit = { has_country_flag = rus_ruling_kadets } set_country_flag = rus_won_1945_kadets }
+		if = { limit = { has_country_flag = rus_ruling_esers } set_country_flag = rus_won_1945_esers }
+		if = { limit = { has_country_flag = rus_ruling_agrarians } set_country_flag = rus_won_1945_agrarians }
+		if = { limit = { has_country_flag = rus_ruling_patriots } set_country_flag = rus_won_1945_patriots }
+	}
+"""
 for p in POOLS:
     pre += f"""	clr_country_flag = rus_{p}_term_limited
 	clr_country_flag = rus_prev_ruling_{p}
@@ -144,21 +179,12 @@ for p in POOLS:
 		set_variable = {{ rus_{p}_terms = 1 }}
 	}}
 """
-post += """	# 1937: при поражении правых эсеров Керенский уходит в отставку
-	if = {
-		limit = {
-			NOT = { has_country_flag = rus_first_election_done }
-			NOT = { has_country_flag = rus_ruling_esers }
-			check_variable = { rus_esers_leader = 0 }
-		}
-		country_event = { id = rus_leaders.2 days = 2 }
-	}
-	set_country_flag = rus_first_election_done
+post += """	set_country_flag = rus_first_election_done
 }
 """
 pre += "}\n"
 out.append(pre); out.append(post)
-init = "rus_leaders_init = {\n" + "".join(f"\tset_variable = {{ rus_{p}_leader = 0 }}\n\tset_variable = {{ rus_{p}_terms = 0 }}\n" for p in POOLS) + "\tset_variable = { rus_kadets_terms = 1 }\n}\n"
+init = "rus_leaders_init = {\n" + "".join(f"\tset_variable = {{ rus_{p}_leader = 0 }}\n\tset_variable = {{ rus_{p}_terms = 0 }}\n" for p in POOLS) + "\tset_variable = { rus_esers_terms = 1 }\n}\n"
 out.append(init)
 out.append("# Конец кандидатов\n")
 se = se.rstrip("\n") + "\n" + "\n".join(out)
@@ -184,7 +210,8 @@ open(f"{M}/common/scripted_localisation/RUS_scripted_localisation.txt","w",encod
 # ---------- локализация (дописываем отдельный файл) ----------
 L = {}
 for p,(ide,pool) in POOLS.items():
-    for cid,name,_,_ in pool: L[cid] = name
+    for cid,name,_,spec in pool:
+        if spec: L[cid] = name
 for k,(n,_) in TRAITS.items(): L[k] = n
 L["RUS_term_limited_note"] = " §O(прежний лидер отслужил два срока подряд)§!"
 L["RUS_empty"] = ""
@@ -197,13 +224,13 @@ L["rus_elections.0.d"] = ("Россия идёт на выборы. Партии
   "Глава правительства может занимать пост не более двух сроков подряд. Лидер правящей партии, проигравшей выборы, уходит в отставку.")
 L["rus_elections.0.a"] = "Подсчитать голоса."
 L["rus_leaders.1.t"] = "Милюков уходит в отставку"
-L["rus_leaders.1.d"] = ("Патриарх русского либерализма Павел Николаевич Милюков объявил, что не будет участвовать в выборах 1937 года. «Республика построена, и строить её дальше должны молодые», — сказал он, слагая полномочия. Кадеты выдвинули нового лидера — §H[RUS_Get_kadets_leader]§!.")
+L["rus_leaders.1.d"] = ("Патриарх русского либерализма Павел Николаевич Милюков объявил, что не будет участвовать в выборах 1937 года. «Республика построена, и строить её дальше должны молодые», — сказал он, слагая полномочия председателя партии. Кадеты выдвинули нового лидера — §H[RUS_Get_kadets_leader]§!.")
 L["rus_leaders.1.a"] = "Спасибо за всё, Павел Николаевич."
 L["rus_leaders.2.t"] = "Керенский уходит в отставку"
-L["rus_leaders.2.d"] = ("После поражения правых эсеров на выборах Александр Фёдорович Керенский сложил с себя руководство партией и объявил об уходе из политики. Новым лидером эсеров стал §H[RUS_Get_esers_leader]§!.")
+L["rus_leaders.2.d"] = ("После поражения правых эсеров на выборах президент Александр Фёдорович Керенский сложил с себя руководство партией и объявил об уходе из политики. Новым лидером эсеров стал §H[RUS_Get_esers_leader]§!.")
 L["rus_leaders.2.a"] = "Эпоха Керенского закончилась."
 L["rus_leaders.3.t"] = "Керенский уезжает в Америку"
-L["rus_leaders.3.d"] = ("После поражения правых эсеров на выборах Александр Фёдорович Керенский ушёл в отставку и, приняв приглашение американских университетов, уехал в Соединённые Штаты читать лекции о русской революции. Новым лидером эсеров стал §H[RUS_Get_esers_leader]§!.")
+L["rus_leaders.3.d"] = ("После поражения правых эсеров на выборах президент Александр Фёдорович Керенский ушёл в отставку и, приняв приглашение американских университетов, уехал в Соединённые Штаты читать лекции о русской революции. Новым лидером эсеров стал §H[RUS_Get_esers_leader]§!.")
 L["rus_leaders.3.a"] = "Счастливого пути."
 L["rus_leaders.4.t"] = "Керенский в Нью-Йорке"
 L["rus_leaders.4.d"] = "Бывший глава Временного правительства России Александр Керенский прибыл в Нью-Йорк. Он будет читать лекции в американских университетах и писать мемуары."

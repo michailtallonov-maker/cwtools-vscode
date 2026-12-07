@@ -83,4 +83,84 @@ spriteTypes = {
 		name = "GFX_idea_rus_ocean_navy"
 		texturefile = "gfx/interface/ideas/rus_ocean_navy.dds"
 	}
+	spriteType = {
+		name = "GFX_idea_rus_unfinished_land_reform"
+		texturefile = "gfx/interface/ideas/rus_unfinished_land_reform.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_ministerial_leapfrog"
+		texturefile = "gfx/interface/ideas/rus_ministerial_leapfrog.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_corruption"
+		texturefile = "gfx/interface/ideas/rus_corruption.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_restless_borderlands"
+		texturefile = "gfx/interface/ideas/rus_restless_borderlands.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_war_debts"
+		texturefile = "gfx/interface/ideas/rus_war_debts.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_officer_discontent"
+		texturefile = "gfx/interface/ideas/rus_officer_discontent.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_economic_giant"
+		texturefile = "gfx/interface/ideas/rus_economic_giant.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_catching_up"
+		texturefile = "gfx/interface/ideas/rus_catching_up.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_kadet_liberal_economy"
+		texturefile = "gfx/interface/ideas/rus_kadet_liberal_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_kadet_modern_state"
+		texturefile = "gfx/interface/ideas/rus_kadet_modern_state.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_kadet_european_russia"
+		texturefile = "gfx/interface/ideas/rus_kadet_european_russia.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_eser_peoples_republic"
+		texturefile = "gfx/interface/ideas/rus_eser_peoples_republic.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_eser_social_republic"
+		texturefile = "gfx/interface/ideas/rus_eser_social_republic.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_eser_federation"
+		texturefile = "gfx/interface/ideas/rus_eser_federation.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_agrarian_prosperity"
+		texturefile = "gfx/interface/ideas/rus_agrarian_prosperity.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_agrarian_breadbasket"
+		texturefile = "gfx/interface/ideas/rus_agrarian_breadbasket.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_agrarian_green_russia"
+		texturefile = "gfx/interface/ideas/rus_agrarian_green_russia.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_patriot_great_russia"
+		texturefile = "gfx/interface/ideas/rus_patriot_great_russia.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_patriot_national_power"
+		texturefile = "gfx/interface/ideas/rus_patriot_national_power.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rus_patriot_russian_world"
+		texturefile = "gfx/interface/ideas/rus_patriot_russian_world.dds"
+	}
 }

@@ -1,0 +1,48 @@
+rus_reforms_category = {
+	rus_anticorruption_campaign = {
+		icon = generic_police_action
+		cost = 100
+		visible = { has_idea = rus_corruption }
+		available = {
+			rus_parliament_active = yes
+			rus_has_majority = yes
+		}
+		complete_effect = {
+			remove_ideas = rus_corruption
+			add_stability = -0.02
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_debt_restructuring = {
+		icon = generic_civil_support
+		cost = 100
+		visible = { has_idea = rus_war_debts }
+		available = {
+			rus_parliament_active = yes
+			rus_has_majority = yes
+			has_stability > 0.45
+		}
+		complete_effect = {
+			remove_ideas = rus_war_debts
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rus_grand_coalition = {
+		icon = generic_political_discourse
+		cost = 75
+		visible = { has_idea = rus_ministerial_leapfrog }
+		available = {
+			rus_parliament_active = yes
+			custom_trigger_tooltip = {
+				tooltip = rus_grand_coalition_tt
+				check_variable = { rus_gov_duma > 299 }
+				check_variable = { rus_gov_gos > 99 }
+			}
+		}
+		complete_effect = {
+			remove_ideas = rus_ministerial_leapfrog
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

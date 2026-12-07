@@ -1,0 +1,119 @@
+add_namespace = rus_reforms
+
+# Скрытое: итоги реформ к 1941 году
+country_event = {
+	id = rus_reforms.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = rus_economic_check_done
+		set_temp_variable = { rus_solved = 0 }
+		if = { limit = { NOT = { has_idea = rus_unfinished_land_reform } } add_to_temp_variable = { rus_solved = 1 } }
+		if = { limit = { NOT = { has_idea = rus_ministerial_leapfrog } } add_to_temp_variable = { rus_solved = 1 } }
+		if = { limit = { NOT = { has_idea = rus_corruption } } add_to_temp_variable = { rus_solved = 1 } }
+		if = { limit = { NOT = { has_idea = rus_restless_borderlands } } add_to_temp_variable = { rus_solved = 1 } }
+		if = { limit = { NOT = { has_idea = rus_war_debts } } add_to_temp_variable = { rus_solved = 1 } }
+		if = { limit = { NOT = { has_idea = rus_officer_discontent } } add_to_temp_variable = { rus_solved = 1 } }
+		if = {
+			limit = {
+				NOT = { has_global_flag = rus_civil_war_happened }
+				NOT = { has_country_flag = rus_denikin_regime }
+				NOT = { has_idea = rus_unfinished_land_reform }
+				check_variable = { rus_solved > 4 }
+			}
+			country_event = rus_reforms.2
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = rus_civil_war_happened }
+				check_variable = { rus_solved > 2 }
+			}
+			country_event = rus_reforms.3
+		}
+		else = {
+			country_event = rus_reforms.4
+		}
+	}
+}
+
+# Экономический гигант
+country_event = {
+	id = rus_reforms.2
+	title = rus_reforms.2.t
+	desc = rus_reforms.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_reforms.2.a
+		remove_ideas = rus_civil_war_scars
+		remove_ideas = rus_catching_up
+		add_ideas = rus_economic_giant
+		add_research_slot = 1
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = industrial_complex size > 2 include_locked = yes } }
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = industrial_complex size > 2 include_locked = yes } }
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = industrial_complex size > 1 include_locked = yes } }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = arms_factory size > 2 include_locked = yes } }
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = arms_factory size > 2 include_locked = yes } }
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+		}
+		add_stability = 0.05
+	}
+}
+
+# Догоняющая модернизация
+country_event = {
+	id = rus_reforms.3
+	title = rus_reforms.3.t
+	desc = rus_reforms.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_reforms.3.a
+		add_ideas = rus_catching_up
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = industrial_complex size > 1 include_locked = yes } }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+	}
+}
+
+# Упущенные возможности
+country_event = {
+	id = rus_reforms.4
+	title = rus_reforms.4.t
+	desc = rus_reforms.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_reforms.4.a
+		add_stability = -0.05
+	}
+}

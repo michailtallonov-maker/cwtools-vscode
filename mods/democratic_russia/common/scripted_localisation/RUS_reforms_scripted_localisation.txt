@@ -1,0 +1,65 @@
+defined_text = {
+	name = RUS_Problem_rus_unfinished_land_reform
+	text = {
+		trigger = { has_idea = rus_unfinished_land_reform }
+		localization_key = RUS_problem_open
+	}
+	text = {
+		localization_key = RUS_problem_solved
+	}
+}
+
+defined_text = {
+	name = RUS_Problem_rus_ministerial_leapfrog
+	text = {
+		trigger = { has_idea = rus_ministerial_leapfrog }
+		localization_key = RUS_problem_open
+	}
+	text = {
+		localization_key = RUS_problem_solved
+	}
+}
+
+defined_text = {
+	name = RUS_Problem_rus_corruption
+	text = {
+		trigger = { has_idea = rus_corruption }
+		localization_key = RUS_problem_open
+	}
+	text = {
+		localization_key = RUS_problem_solved
+	}
+}
+
+defined_text = {
+	name = RUS_Problem_rus_restless_borderlands
+	text = {
+		trigger = { has_idea = rus_restless_borderlands }
+		localization_key = RUS_problem_open
+	}
+	text = {
+		localization_key = RUS_problem_solved
+	}
+}
+
+defined_text = {
+	name = RUS_Problem_rus_war_debts
+	text = {
+		trigger = { has_idea = rus_war_debts }
+		localization_key = RUS_problem_open
+	}
+	text = {
+		localization_key = RUS_problem_solved
+	}
+}
+
+defined_text = {
+	name = RUS_Problem_rus_officer_discontent
+	text = {
+		trigger = { has_idea = rus_officer_discontent }
+		localization_key = RUS_problem_open
+	}
+	text = {
+		localization_key = RUS_problem_solved
+	}
+}

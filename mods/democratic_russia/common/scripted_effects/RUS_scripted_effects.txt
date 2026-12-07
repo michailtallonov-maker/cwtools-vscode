@@ -37,25 +37,26 @@ rus_game_setup = {
 ############################################################
 rus_parliament_init = {
 	# Доли внутри идеологий (0..1)
-	set_variable = { rus_kadet_share = 0.58 }   # доля Кадетов среди демократов (остальное — правые эсеры)
+	set_variable = { rus_kadet_share = 0.45 }   # доля Кадетов среди демократов (остальное — правые эсеры)
 	set_variable = { rus_agrarian_share = 0.60 } # доля Аграриев среди нейтралов (остальное — ВПС)
 
-	set_variable = { rus_duma_kadets = 170 }
-	set_variable = { rus_duma_esers = 125 }
+	set_variable = { rus_duma_kadets = 130 }
+	set_variable = { rus_duma_esers = 165 }
 	set_variable = { rus_duma_agrarians = 95 }
 	set_variable = { rus_duma_patriots = 60 }
 
-	set_variable = { rus_gos_kadets = 55 }
-	set_variable = { rus_gos_esers = 35 }
+	set_variable = { rus_gos_kadets = 45 }
+	set_variable = { rus_gos_esers = 45 }
 	set_variable = { rus_gos_agrarians = 30 }
 	set_variable = { rus_gos_patriots = 30 }
 
-	set_country_flag = rus_ruling_kadets
-	set_country_flag = rus_coal_kadets
+	# До выборов 1937 года правят правые эсеры, президент — Керенский
+	set_country_flag = rus_ruling_esers
 	set_country_flag = rus_coal_esers
+	set_country_flag = rus_coal_kadets
 	rus_calc_government = yes
 	rus_leaders_init = yes
-	rus_kadets_promote_leader = yes
+	rus_esers_promote_leader = yes
 }
 
 # Пересчёт мест в Думе по популярности партий (парламент — только демократы и нейтралы)
@@ -264,6 +265,7 @@ rus_form_government = {
 ############################################################
 rus_start_communist_civil_war = {
 	set_country_flag = rus_second_civil_war
+	set_global_flag = rus_civil_war_happened
 	set_global_flag = rus_red_civil_war
 	add_ideas = rus_second_civil_war_idea
 	remove_ideas = rus_red_agitation
@@ -294,6 +296,7 @@ rus_start_communist_civil_war = {
 
 rus_start_fascist_civil_war = {
 	set_country_flag = rus_second_civil_war
+	set_global_flag = rus_civil_war_happened
 	set_global_flag = rus_black_civil_war
 	add_ideas = rus_second_civil_war_idea
 	remove_ideas = rus_national_union_marches
@@ -893,6 +896,786 @@ rus_leaders_init = {
 	set_variable = { rus_patriots_leader = 0 }
 	set_variable = { rus_patriots_terms = 0 }
 	set_variable = { rus_kadets_terms = 1 }
+}
+
+# Конец кандидатов
+
+############################################################
+# Кандидаты партий (генерируется tools/leaders.py)
+############################################################
+rus_kadets_promote_leader = {
+	if = {
+		limit = { check_variable = { rus_kadets_leader = 0 } }
+		promote_character = RUS_pavel_milyukov
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 1 } }
+		promote_character = RUS_vladimir_nabokov
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 2 } }
+		promote_character = RUS_pyotr_struve
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 3 } }
+		promote_character = RUS_vasily_maklakov
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 4 } }
+		promote_character = RUS_ariadna_tyrkova
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 5 } }
+		promote_character = RUS_andrei_shingarev
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 6 } }
+		promote_character = RUS_georgy_vernadsky
+	}
+}
+rus_kadets_next_leader = {
+	if = {
+		limit = { check_variable = { rus_kadets_leader = 0 } }
+		if = { limit = { has_character = RUS_pavel_milyukov } retire_character = RUS_pavel_milyukov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 1 } }
+		if = { limit = { has_character = RUS_vladimir_nabokov } retire_character = RUS_vladimir_nabokov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 2 } }
+		if = { limit = { has_character = RUS_pyotr_struve } retire_character = RUS_pyotr_struve }
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 3 } }
+		if = { limit = { has_character = RUS_vasily_maklakov } retire_character = RUS_vasily_maklakov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 4 } }
+		if = { limit = { has_character = RUS_ariadna_tyrkova } retire_character = RUS_ariadna_tyrkova }
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 5 } }
+		if = { limit = { has_character = RUS_andrei_shingarev } retire_character = RUS_andrei_shingarev }
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 6 } }
+		if = { limit = { has_character = RUS_georgy_vernadsky } retire_character = RUS_georgy_vernadsky }
+	}
+	if = {
+		limit = { check_variable = { rus_kadets_leader < 6 } }
+		add_to_variable = { rus_kadets_leader = 1 }
+	}
+	set_variable = { rus_kadets_terms = 0 }
+	if = {
+		limit = { has_country_flag = rus_ruling_kadets }
+		rus_kadets_promote_leader = yes
+	}
+}
+
+rus_esers_promote_leader = {
+	if = {
+		limit = { check_variable = { rus_esers_leader = 0 } }
+		promote_character = RUS_alexander_kerensky
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 1 } }
+		promote_character = RUS_viktor_chernov
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 2 } }
+		promote_character = RUS_nikolai_avksentiev
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 3 } }
+		promote_character = RUS_pitirim_sorokin
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 4 } }
+		promote_character = RUS_vladimir_zenzinov
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 5 } }
+		promote_character = RUS_mark_vishnyak
+	}
+}
+rus_esers_next_leader = {
+	if = {
+		limit = { check_variable = { rus_esers_leader = 0 } }
+		if = { limit = { has_character = RUS_alexander_kerensky } retire_character = RUS_alexander_kerensky }
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 1 } }
+		if = { limit = { has_character = RUS_viktor_chernov } retire_character = RUS_viktor_chernov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 2 } }
+		if = { limit = { has_character = RUS_nikolai_avksentiev } retire_character = RUS_nikolai_avksentiev }
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 3 } }
+		if = { limit = { has_character = RUS_pitirim_sorokin } retire_character = RUS_pitirim_sorokin }
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 4 } }
+		if = { limit = { has_character = RUS_vladimir_zenzinov } retire_character = RUS_vladimir_zenzinov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 5 } }
+		if = { limit = { has_character = RUS_mark_vishnyak } retire_character = RUS_mark_vishnyak }
+	}
+	if = {
+		limit = { check_variable = { rus_esers_leader < 5 } }
+		add_to_variable = { rus_esers_leader = 1 }
+	}
+	set_variable = { rus_esers_terms = 0 }
+	if = {
+		limit = { has_country_flag = rus_ruling_esers }
+		rus_esers_promote_leader = yes
+	}
+}
+
+rus_agrarians_promote_leader = {
+	if = {
+		limit = { check_variable = { rus_agrarians_leader = 0 } }
+		promote_character = RUS_sergey_maslov
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 1 } }
+		promote_character = RUS_alexander_chayanov
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 2 } }
+		promote_character = RUS_nikolai_kondratiev
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 3 } }
+		promote_character = RUS_alexander_chelintsev
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 4 } }
+		promote_character = RUS_nikolai_makarov
+	}
+}
+rus_agrarians_next_leader = {
+	if = {
+		limit = { check_variable = { rus_agrarians_leader = 0 } }
+		if = { limit = { has_character = RUS_sergey_maslov } retire_character = RUS_sergey_maslov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 1 } }
+		if = { limit = { has_character = RUS_alexander_chayanov } retire_character = RUS_alexander_chayanov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 2 } }
+		if = { limit = { has_character = RUS_nikolai_kondratiev } retire_character = RUS_nikolai_kondratiev }
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 3 } }
+		if = { limit = { has_character = RUS_alexander_chelintsev } retire_character = RUS_alexander_chelintsev }
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 4 } }
+		if = { limit = { has_character = RUS_nikolai_makarov } retire_character = RUS_nikolai_makarov }
+	}
+	if = {
+		limit = { check_variable = { rus_agrarians_leader < 4 } }
+		add_to_variable = { rus_agrarians_leader = 1 }
+	}
+	set_variable = { rus_agrarians_terms = 0 }
+	if = {
+		limit = { has_country_flag = rus_ruling_agrarians }
+		rus_agrarians_promote_leader = yes
+	}
+}
+
+rus_patriots_promote_leader = {
+	if = {
+		limit = { check_variable = { rus_patriots_leader = 0 } }
+		promote_character = RUS_vasily_shulgin
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 1 } }
+		promote_character = RUS_pyotr_wrangel
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 2 } }
+		promote_character = RUS_ivan_ilyin
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 3 } }
+		promote_character = RUS_anton_kartashev
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 4 } }
+		promote_character = RUS_ivan_solonevich
+	}
+}
+rus_patriots_next_leader = {
+	if = {
+		limit = { check_variable = { rus_patriots_leader = 0 } }
+		if = { limit = { has_character = RUS_vasily_shulgin } retire_character = RUS_vasily_shulgin }
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 1 } }
+		if = { limit = { has_character = RUS_pyotr_wrangel } retire_character = RUS_pyotr_wrangel }
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 2 } }
+		if = { limit = { has_character = RUS_ivan_ilyin } retire_character = RUS_ivan_ilyin }
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 3 } }
+		if = { limit = { has_character = RUS_anton_kartashev } retire_character = RUS_anton_kartashev }
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 4 } }
+		if = { limit = { has_character = RUS_ivan_solonevich } retire_character = RUS_ivan_solonevich }
+	}
+	if = {
+		limit = { check_variable = { rus_patriots_leader < 4 } }
+		add_to_variable = { rus_patriots_leader = 1 }
+	}
+	set_variable = { rus_patriots_terms = 0 }
+	if = {
+		limit = { has_country_flag = rus_ruling_patriots }
+		rus_patriots_promote_leader = yes
+	}
+}
+
+rus_leaders_pre_election = {
+	clr_country_flag = rus_kadets_term_limited
+	clr_country_flag = rus_prev_ruling_kadets
+	if = {
+		limit = { has_country_flag = rus_ruling_kadets }
+		set_country_flag = rus_prev_ruling_kadets
+		if = {
+			limit = { check_variable = { rus_kadets_terms > 1 } }
+			set_country_flag = rus_kadets_term_limited
+			rus_kadets_next_leader = yes
+		}
+	}
+	clr_country_flag = rus_esers_term_limited
+	clr_country_flag = rus_prev_ruling_esers
+	if = {
+		limit = { has_country_flag = rus_ruling_esers }
+		set_country_flag = rus_prev_ruling_esers
+		if = {
+			limit = { check_variable = { rus_esers_terms > 1 } }
+			set_country_flag = rus_esers_term_limited
+			rus_esers_next_leader = yes
+		}
+	}
+	clr_country_flag = rus_agrarians_term_limited
+	clr_country_flag = rus_prev_ruling_agrarians
+	if = {
+		limit = { has_country_flag = rus_ruling_agrarians }
+		set_country_flag = rus_prev_ruling_agrarians
+		if = {
+			limit = { check_variable = { rus_agrarians_terms > 1 } }
+			set_country_flag = rus_agrarians_term_limited
+			rus_agrarians_next_leader = yes
+		}
+	}
+	clr_country_flag = rus_patriots_term_limited
+	clr_country_flag = rus_prev_ruling_patriots
+	if = {
+		limit = { has_country_flag = rus_ruling_patriots }
+		set_country_flag = rus_prev_ruling_patriots
+		if = {
+			limit = { check_variable = { rus_patriots_terms > 1 } }
+			set_country_flag = rus_patriots_term_limited
+			rus_patriots_next_leader = yes
+		}
+	}
+}
+
+rus_leaders_post_election = {
+	# 1937: при поражении правых эсеров Керенский уходит в отставку (и, возможно, уезжает в США)
+	if = {
+		limit = {
+			NOT = { has_country_flag = rus_first_election_done }
+			NOT = { has_country_flag = rus_ruling_esers }
+			check_variable = { rus_esers_leader = 0 }
+		}
+		country_event = { id = rus_leaders.2 days = 2 }
+		if = {
+			limit = { NOT = { has_country_flag = rus_prev_ruling_esers } }
+			rus_esers_next_leader = yes
+		}
+	}
+	# Победители выборов по срокам: 1937–1940, 1941–1944, 1945+
+	if = {
+		limit = { date < 1941.1.1 }
+		if = { limit = { has_country_flag = rus_ruling_kadets } set_country_flag = rus_won_1937_kadets }
+		if = { limit = { has_country_flag = rus_ruling_esers } set_country_flag = rus_won_1937_esers }
+		if = { limit = { has_country_flag = rus_ruling_agrarians } set_country_flag = rus_won_1937_agrarians }
+		if = { limit = { has_country_flag = rus_ruling_patriots } set_country_flag = rus_won_1937_patriots }
+	}
+	else_if = {
+		limit = { date < 1945.1.1 }
+		if = { limit = { has_country_flag = rus_ruling_kadets } set_country_flag = rus_won_1941_kadets }
+		if = { limit = { has_country_flag = rus_ruling_esers } set_country_flag = rus_won_1941_esers }
+		if = { limit = { has_country_flag = rus_ruling_agrarians } set_country_flag = rus_won_1941_agrarians }
+		if = { limit = { has_country_flag = rus_ruling_patriots } set_country_flag = rus_won_1941_patriots }
+	}
+	else = {
+		if = { limit = { has_country_flag = rus_ruling_kadets } set_country_flag = rus_won_1945_kadets }
+		if = { limit = { has_country_flag = rus_ruling_esers } set_country_flag = rus_won_1945_esers }
+		if = { limit = { has_country_flag = rus_ruling_agrarians } set_country_flag = rus_won_1945_agrarians }
+		if = { limit = { has_country_flag = rus_ruling_patriots } set_country_flag = rus_won_1945_patriots }
+	}
+	if = {
+		limit = { has_country_flag = rus_prev_ruling_kadets has_country_flag = rus_ruling_kadets }
+		add_to_variable = { rus_kadets_terms = 1 }
+	}
+	else_if = {
+		limit = { has_country_flag = rus_prev_ruling_kadets NOT = { has_country_flag = rus_ruling_kadets } }
+		rus_kadets_next_leader = yes
+	}
+	else_if = {
+		limit = { has_country_flag = rus_ruling_kadets }
+		set_variable = { rus_kadets_terms = 1 }
+	}
+	if = {
+		limit = { has_country_flag = rus_prev_ruling_esers has_country_flag = rus_ruling_esers }
+		add_to_variable = { rus_esers_terms = 1 }
+	}
+	else_if = {
+		limit = { has_country_flag = rus_prev_ruling_esers NOT = { has_country_flag = rus_ruling_esers } }
+		rus_esers_next_leader = yes
+	}
+	else_if = {
+		limit = { has_country_flag = rus_ruling_esers }
+		set_variable = { rus_esers_terms = 1 }
+	}
+	if = {
+		limit = { has_country_flag = rus_prev_ruling_agrarians has_country_flag = rus_ruling_agrarians }
+		add_to_variable = { rus_agrarians_terms = 1 }
+	}
+	else_if = {
+		limit = { has_country_flag = rus_prev_ruling_agrarians NOT = { has_country_flag = rus_ruling_agrarians } }
+		rus_agrarians_next_leader = yes
+	}
+	else_if = {
+		limit = { has_country_flag = rus_ruling_agrarians }
+		set_variable = { rus_agrarians_terms = 1 }
+	}
+	if = {
+		limit = { has_country_flag = rus_prev_ruling_patriots has_country_flag = rus_ruling_patriots }
+		add_to_variable = { rus_patriots_terms = 1 }
+	}
+	else_if = {
+		limit = { has_country_flag = rus_prev_ruling_patriots NOT = { has_country_flag = rus_ruling_patriots } }
+		rus_patriots_next_leader = yes
+	}
+	else_if = {
+		limit = { has_country_flag = rus_ruling_patriots }
+		set_variable = { rus_patriots_terms = 1 }
+	}
+	set_country_flag = rus_first_election_done
+}
+
+rus_leaders_init = {
+	set_variable = { rus_kadets_leader = 0 }
+	set_variable = { rus_kadets_terms = 0 }
+	set_variable = { rus_esers_leader = 0 }
+	set_variable = { rus_esers_terms = 0 }
+	set_variable = { rus_agrarians_leader = 0 }
+	set_variable = { rus_agrarians_terms = 0 }
+	set_variable = { rus_patriots_leader = 0 }
+	set_variable = { rus_patriots_terms = 0 }
+	set_variable = { rus_esers_terms = 1 }
+}
+
+# Конец кандидатов
+
+############################################################
+# Кандидаты партий (генерируется tools/leaders.py)
+############################################################
+rus_kadets_promote_leader = {
+	if = {
+		limit = { check_variable = { rus_kadets_leader = 0 } }
+		promote_character = RUS_pavel_milyukov
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 1 } }
+		promote_character = RUS_vladimir_nabokov
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 2 } }
+		promote_character = RUS_pyotr_struve
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 3 } }
+		promote_character = RUS_vasily_maklakov
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 4 } }
+		promote_character = RUS_ariadna_tyrkova
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 5 } }
+		promote_character = RUS_andrei_shingarev
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 6 } }
+		promote_character = RUS_georgy_vernadsky
+	}
+}
+rus_kadets_next_leader = {
+	if = {
+		limit = { check_variable = { rus_kadets_leader = 0 } }
+		if = { limit = { has_character = RUS_pavel_milyukov } retire_character = RUS_pavel_milyukov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 1 } }
+		if = { limit = { has_character = RUS_vladimir_nabokov } retire_character = RUS_vladimir_nabokov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 2 } }
+		if = { limit = { has_character = RUS_pyotr_struve } retire_character = RUS_pyotr_struve }
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 3 } }
+		if = { limit = { has_character = RUS_vasily_maklakov } retire_character = RUS_vasily_maklakov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 4 } }
+		if = { limit = { has_character = RUS_ariadna_tyrkova } retire_character = RUS_ariadna_tyrkova }
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 5 } }
+		if = { limit = { has_character = RUS_andrei_shingarev } retire_character = RUS_andrei_shingarev }
+	}
+	else_if = {
+		limit = { check_variable = { rus_kadets_leader = 6 } }
+		if = { limit = { has_character = RUS_georgy_vernadsky } retire_character = RUS_georgy_vernadsky }
+	}
+	if = {
+		limit = { check_variable = { rus_kadets_leader < 6 } }
+		add_to_variable = { rus_kadets_leader = 1 }
+	}
+	set_variable = { rus_kadets_terms = 0 }
+	if = {
+		limit = { has_country_flag = rus_ruling_kadets }
+		rus_kadets_promote_leader = yes
+	}
+}
+
+rus_esers_promote_leader = {
+	if = {
+		limit = { check_variable = { rus_esers_leader = 0 } }
+		promote_character = RUS_alexander_kerensky
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 1 } }
+		promote_character = RUS_viktor_chernov
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 2 } }
+		promote_character = RUS_nikolai_avksentiev
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 3 } }
+		promote_character = RUS_pitirim_sorokin
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 4 } }
+		promote_character = RUS_vladimir_zenzinov
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 5 } }
+		promote_character = RUS_mark_vishnyak
+	}
+}
+rus_esers_next_leader = {
+	if = {
+		limit = { check_variable = { rus_esers_leader = 0 } }
+		if = { limit = { has_character = RUS_alexander_kerensky } retire_character = RUS_alexander_kerensky }
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 1 } }
+		if = { limit = { has_character = RUS_viktor_chernov } retire_character = RUS_viktor_chernov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 2 } }
+		if = { limit = { has_character = RUS_nikolai_avksentiev } retire_character = RUS_nikolai_avksentiev }
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 3 } }
+		if = { limit = { has_character = RUS_pitirim_sorokin } retire_character = RUS_pitirim_sorokin }
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 4 } }
+		if = { limit = { has_character = RUS_vladimir_zenzinov } retire_character = RUS_vladimir_zenzinov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_esers_leader = 5 } }
+		if = { limit = { has_character = RUS_mark_vishnyak } retire_character = RUS_mark_vishnyak }
+	}
+	if = {
+		limit = { check_variable = { rus_esers_leader < 5 } }
+		add_to_variable = { rus_esers_leader = 1 }
+	}
+	set_variable = { rus_esers_terms = 0 }
+	if = {
+		limit = { has_country_flag = rus_ruling_esers }
+		rus_esers_promote_leader = yes
+	}
+}
+
+rus_agrarians_promote_leader = {
+	if = {
+		limit = { check_variable = { rus_agrarians_leader = 0 } }
+		promote_character = RUS_sergey_maslov
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 1 } }
+		promote_character = RUS_alexander_chayanov
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 2 } }
+		promote_character = RUS_nikolai_kondratiev
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 3 } }
+		promote_character = RUS_alexander_chelintsev
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 4 } }
+		promote_character = RUS_nikolai_makarov
+	}
+}
+rus_agrarians_next_leader = {
+	if = {
+		limit = { check_variable = { rus_agrarians_leader = 0 } }
+		if = { limit = { has_character = RUS_sergey_maslov } retire_character = RUS_sergey_maslov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 1 } }
+		if = { limit = { has_character = RUS_alexander_chayanov } retire_character = RUS_alexander_chayanov }
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 2 } }
+		if = { limit = { has_character = RUS_nikolai_kondratiev } retire_character = RUS_nikolai_kondratiev }
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 3 } }
+		if = { limit = { has_character = RUS_alexander_chelintsev } retire_character = RUS_alexander_chelintsev }
+	}
+	else_if = {
+		limit = { check_variable = { rus_agrarians_leader = 4 } }
+		if = { limit = { has_character = RUS_nikolai_makarov } retire_character = RUS_nikolai_makarov }
+	}
+	if = {
+		limit = { check_variable = { rus_agrarians_leader < 4 } }
+		add_to_variable = { rus_agrarians_leader = 1 }
+	}
+	set_variable = { rus_agrarians_terms = 0 }
+	if = {
+		limit = { has_country_flag = rus_ruling_agrarians }
+		rus_agrarians_promote_leader = yes
+	}
+}
+
+rus_patriots_promote_leader = {
+	if = {
+		limit = { check_variable = { rus_patriots_leader = 0 } }
+		promote_character = RUS_vasily_shulgin
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 1 } }
+		promote_character = RUS_pyotr_wrangel
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 2 } }
+		promote_character = RUS_ivan_ilyin
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 3 } }
+		promote_character = RUS_anton_kartashev
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 4 } }
+		promote_character = RUS_ivan_solonevich
+	}
+}
+rus_patriots_next_leader = {
+	if = {
+		limit = { check_variable = { rus_patriots_leader = 0 } }
+		if = { limit = { has_character = RUS_vasily_shulgin } retire_character = RUS_vasily_shulgin }
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 1 } }
+		if = { limit = { has_character = RUS_pyotr_wrangel } retire_character = RUS_pyotr_wrangel }
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 2 } }
+		if = { limit = { has_character = RUS_ivan_ilyin } retire_character = RUS_ivan_ilyin }
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 3 } }
+		if = { limit = { has_character = RUS_anton_kartashev } retire_character = RUS_anton_kartashev }
+	}
+	else_if = {
+		limit = { check_variable = { rus_patriots_leader = 4 } }
+		if = { limit = { has_character = RUS_ivan_solonevich } retire_character = RUS_ivan_solonevich }
+	}
+	if = {
+		limit = { check_variable = { rus_patriots_leader < 4 } }
+		add_to_variable = { rus_patriots_leader = 1 }
+	}
+	set_variable = { rus_patriots_terms = 0 }
+	if = {
+		limit = { has_country_flag = rus_ruling_patriots }
+		rus_patriots_promote_leader = yes
+	}
+}
+
+rus_leaders_pre_election = {
+	clr_country_flag = rus_kadets_term_limited
+	clr_country_flag = rus_prev_ruling_kadets
+	if = {
+		limit = { has_country_flag = rus_ruling_kadets }
+		set_country_flag = rus_prev_ruling_kadets
+		if = {
+			limit = { check_variable = { rus_kadets_terms > 1 } }
+			set_country_flag = rus_kadets_term_limited
+			rus_kadets_next_leader = yes
+		}
+	}
+	clr_country_flag = rus_esers_term_limited
+	clr_country_flag = rus_prev_ruling_esers
+	if = {
+		limit = { has_country_flag = rus_ruling_esers }
+		set_country_flag = rus_prev_ruling_esers
+		if = {
+			limit = { check_variable = { rus_esers_terms > 1 } }
+			set_country_flag = rus_esers_term_limited
+			rus_esers_next_leader = yes
+		}
+	}
+	clr_country_flag = rus_agrarians_term_limited
+	clr_country_flag = rus_prev_ruling_agrarians
+	if = {
+		limit = { has_country_flag = rus_ruling_agrarians }
+		set_country_flag = rus_prev_ruling_agrarians
+		if = {
+			limit = { check_variable = { rus_agrarians_terms > 1 } }
+			set_country_flag = rus_agrarians_term_limited
+			rus_agrarians_next_leader = yes
+		}
+	}
+	clr_country_flag = rus_patriots_term_limited
+	clr_country_flag = rus_prev_ruling_patriots
+	if = {
+		limit = { has_country_flag = rus_ruling_patriots }
+		set_country_flag = rus_prev_ruling_patriots
+		if = {
+			limit = { check_variable = { rus_patriots_terms > 1 } }
+			set_country_flag = rus_patriots_term_limited
+			rus_patriots_next_leader = yes
+		}
+	}
+}
+
+rus_leaders_post_election = {
+	# 1937: при поражении правых эсеров Керенский уходит в отставку (и, возможно, уезжает в США)
+	if = {
+		limit = {
+			NOT = { has_country_flag = rus_first_election_done }
+			NOT = { has_country_flag = rus_ruling_esers }
+			check_variable = { rus_esers_leader = 0 }
+		}
+		country_event = { id = rus_leaders.2 days = 2 }
+		if = {
+			limit = { NOT = { has_country_flag = rus_prev_ruling_esers } }
+			rus_esers_next_leader = yes
+		}
+	}
+	# Победители выборов по срокам: 1937–1940, 1941–1944, 1945+
+	if = {
+		limit = { date < 1941.1.1 }
+		if = { limit = { has_country_flag = rus_ruling_kadets } set_country_flag = rus_won_1937_kadets }
+		if = { limit = { has_country_flag = rus_ruling_esers } set_country_flag = rus_won_1937_esers }
+		if = { limit = { has_country_flag = rus_ruling_agrarians } set_country_flag = rus_won_1937_agrarians }
+		if = { limit = { has_country_flag = rus_ruling_patriots } set_country_flag = rus_won_1937_patriots }
+	}
+	else_if = {
+		limit = { date < 1945.1.1 }
+		if = { limit = { has_country_flag = rus_ruling_kadets } set_country_flag = rus_won_1941_kadets }
+		if = { limit = { has_country_flag = rus_ruling_esers } set_country_flag = rus_won_1941_esers }
+		if = { limit = { has_country_flag = rus_ruling_agrarians } set_country_flag = rus_won_1941_agrarians }
+		if = { limit = { has_country_flag = rus_ruling_patriots } set_country_flag = rus_won_1941_patriots }
+	}
+	else = {
+		if = { limit = { has_country_flag = rus_ruling_kadets } set_country_flag = rus_won_1945_kadets }
+		if = { limit = { has_country_flag = rus_ruling_esers } set_country_flag = rus_won_1945_esers }
+		if = { limit = { has_country_flag = rus_ruling_agrarians } set_country_flag = rus_won_1945_agrarians }
+		if = { limit = { has_country_flag = rus_ruling_patriots } set_country_flag = rus_won_1945_patriots }
+	}
+	if = {
+		limit = { has_country_flag = rus_prev_ruling_kadets has_country_flag = rus_ruling_kadets }
+		add_to_variable = { rus_kadets_terms = 1 }
+	}
+	else_if = {
+		limit = { has_country_flag = rus_prev_ruling_kadets NOT = { has_country_flag = rus_ruling_kadets } }
+		rus_kadets_next_leader = yes
+	}
+	else_if = {
+		limit = { has_country_flag = rus_ruling_kadets }
+		set_variable = { rus_kadets_terms = 1 }
+	}
+	if = {
+		limit = { has_country_flag = rus_prev_ruling_esers has_country_flag = rus_ruling_esers }
+		add_to_variable = { rus_esers_terms = 1 }
+	}
+	else_if = {
+		limit = { has_country_flag = rus_prev_ruling_esers NOT = { has_country_flag = rus_ruling_esers } }
+		rus_esers_next_leader = yes
+	}
+	else_if = {
+		limit = { has_country_flag = rus_ruling_esers }
+		set_variable = { rus_esers_terms = 1 }
+	}
+	if = {
+		limit = { has_country_flag = rus_prev_ruling_agrarians has_country_flag = rus_ruling_agrarians }
+		add_to_variable = { rus_agrarians_terms = 1 }
+	}
+	else_if = {
+		limit = { has_country_flag = rus_prev_ruling_agrarians NOT = { has_country_flag = rus_ruling_agrarians } }
+		rus_agrarians_next_leader = yes
+	}
+	else_if = {
+		limit = { has_country_flag = rus_ruling_agrarians }
+		set_variable = { rus_agrarians_terms = 1 }
+	}
+	if = {
+		limit = { has_country_flag = rus_prev_ruling_patriots has_country_flag = rus_ruling_patriots }
+		add_to_variable = { rus_patriots_terms = 1 }
+	}
+	else_if = {
+		limit = { has_country_flag = rus_prev_ruling_patriots NOT = { has_country_flag = rus_ruling_patriots } }
+		rus_patriots_next_leader = yes
+	}
+	else_if = {
+		limit = { has_country_flag = rus_ruling_patriots }
+		set_variable = { rus_patriots_terms = 1 }
+	}
+	set_country_flag = rus_first_election_done
+}
+
+rus_leaders_init = {
+	set_variable = { rus_kadets_leader = 0 }
+	set_variable = { rus_kadets_terms = 0 }
+	set_variable = { rus_esers_leader = 0 }
+	set_variable = { rus_esers_terms = 0 }
+	set_variable = { rus_agrarians_leader = 0 }
+	set_variable = { rus_agrarians_terms = 0 }
+	set_variable = { rus_patriots_leader = 0 }
+	set_variable = { rus_patriots_terms = 0 }
+	set_variable = { rus_esers_terms = 1 }
 }
 
 # Конец кандидатов

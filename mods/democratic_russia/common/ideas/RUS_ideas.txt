@@ -237,5 +237,221 @@ ideas = {
 				navy_max_range_factor = 0.15
 			}
 		}
+
+
+		### Проблемы и партийные духи (генерируется) ###
+		rus_unfinished_land_reform = {
+			picture = rus_unfinished_land_reform
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.08
+				communism_drift = 0.02
+				industrial_capacity_factory = -0.05
+				monthly_population = -0.10
+			}
+		}
+
+		rus_ministerial_leapfrog = {
+			picture = rus_ministerial_leapfrog
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = -0.15
+				stability_factor = -0.03
+			}
+		}
+
+		rus_corruption = {
+			picture = rus_corruption
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = -0.10
+				consumer_goods_factor = 0.03
+			}
+		}
+
+		rus_restless_borderlands = {
+			picture = rus_restless_borderlands
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				conscription_factor = -0.05
+				resistance_growth = 0.10
+			}
+		}
+
+		rus_war_debts = {
+			picture = rus_war_debts
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.05
+				political_power_factor = -0.05
+			}
+		}
+
+		rus_officer_discontent = {
+			picture = rus_officer_discontent
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.05
+				fascism_drift = 0.02
+				experience_gain_army = -0.10
+			}
+		}
+
+		rus_economic_giant = {
+			picture = rus_economic_giant
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.15
+				industrial_capacity_dockyard = 0.10
+				production_speed_buildings_factor = 0.15
+				research_speed_factor = 0.10
+				consumer_goods_factor = -0.05
+				stability_factor = 0.05
+			}
+		}
+
+		rus_catching_up = {
+			picture = rus_catching_up
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		rus_kadet_liberal_economy = {
+			picture = rus_kadet_liberal_economy
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = -0.03
+				research_speed_factor = 0.03
+			}
+		}
+
+		rus_kadet_modern_state = {
+			picture = rus_kadet_modern_state
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				stability_factor = 0.05
+			}
+		}
+
+		rus_kadet_european_russia = {
+			picture = rus_kadet_european_russia
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				research_speed_factor = 0.05
+			}
+		}
+
+		rus_eser_peoples_republic = {
+			picture = rus_eser_peoples_republic
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.08
+				monthly_population = 0.10
+				communism_drift = -0.02
+			}
+		}
+
+		rus_eser_social_republic = {
+			picture = rus_eser_social_republic
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				war_support_factor = 0.05
+			}
+		}
+
+		rus_eser_federation = {
+			picture = rus_eser_federation
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				political_power_gain = 0.15
+			}
+		}
+
+		rus_agrarian_prosperity = {
+			picture = rus_agrarian_prosperity
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.04
+				stability_factor = 0.05
+				monthly_population = 0.05
+			}
+		}
+
+		rus_agrarian_breadbasket = {
+			picture = rus_agrarian_breadbasket
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				stability_factor = 0.05
+			}
+		}
+
+		rus_agrarian_green_russia = {
+			picture = rus_agrarian_green_russia
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				monthly_population = 0.10
+			}
+		}
+
+		rus_patriot_great_russia = {
+			picture = rus_patriot_great_russia
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.10
+				army_org_factor = 0.03
+				industrial_capacity_factory = 0.03
+			}
+		}
+
+		rus_patriot_national_power = {
+			picture = rus_patriot_national_power
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				army_attack_factor = 0.05
+			}
+		}
+
+		rus_patriot_russian_world = {
+			picture = rus_patriot_russian_world
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				political_power_gain = 0.15
+			}
+		}
+
+		### Конец ###
 	}
 }

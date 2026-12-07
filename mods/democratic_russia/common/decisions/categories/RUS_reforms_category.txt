@@ -1,0 +1,10 @@
+rus_reforms_category = {
+	icon = generic_political_actions
+	allowed = { original_tag = SOV }
+	visible = {
+		tag = SOV
+		NOT = { has_global_flag = rus_civil_war_happened }
+		NOT = { has_country_flag = rus_economic_check_done }
+	}
+	priority = 95
+}
