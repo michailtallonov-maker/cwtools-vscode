@@ -8,6 +8,7 @@ country_event = {
 	trigger = {
 		tag = SOV
 		rus_campaign_season = yes
+		has_country_flag = rus_campaign_started
 		rus_parliament_active = yes
 		NOT = { has_country_flag = rus_cev_1 }
 	}
@@ -43,6 +44,7 @@ country_event = {
 	trigger = {
 		tag = SOV
 		rus_campaign_season = yes
+		has_country_flag = rus_campaign_started
 		rus_parliament_active = yes
 		NOT = { has_country_flag = rus_cev_2 }
 	}
@@ -74,6 +76,7 @@ country_event = {
 	trigger = {
 		tag = SOV
 		rus_campaign_season = yes
+		has_country_flag = rus_campaign_started
 		rus_parliament_active = yes
 		NOT = { has_country_flag = rus_cev_3 }
 	}
@@ -94,6 +97,7 @@ country_event = {
 	trigger = {
 		tag = SOV
 		rus_campaign_season = yes
+		has_country_flag = rus_campaign_started
 		rus_parliament_active = yes
 		NOT = { has_country_flag = rus_cev_4 }
 	}
@@ -114,6 +118,7 @@ country_event = {
 	trigger = {
 		tag = SOV
 		rus_campaign_season = yes
+		has_country_flag = rus_campaign_started
 		rus_parliament_active = yes
 		NOT = { has_country_flag = rus_cev_5 }
 	}
@@ -140,6 +145,7 @@ country_event = {
 	trigger = {
 		tag = SOV
 		rus_campaign_season = yes
+		has_country_flag = rus_campaign_started
 		rus_parliament_active = yes
 		NOT = { has_country_flag = rus_cev_6 }
 	}
@@ -160,6 +166,7 @@ country_event = {
 	trigger = {
 		tag = SOV
 		rus_campaign_season = yes
+		has_country_flag = rus_campaign_started
 		rus_parliament_active = yes
 		NOT = { has_country_flag = rus_cev_7 }
 	}
@@ -186,6 +193,7 @@ country_event = {
 	trigger = {
 		tag = SOV
 		rus_campaign_season = yes
+		has_country_flag = rus_campaign_started
 		rus_parliament_active = yes
 		NOT = { has_country_flag = rus_cev_8 }
 	}
@@ -213,6 +221,7 @@ country_event = {
 	trigger = {
 		tag = SOV
 		rus_campaign_season = yes
+		has_country_flag = rus_campaign_started
 		rus_parliament_active = yes
 		NOT = { has_country_flag = rus_cev_9 }
 	}
@@ -237,6 +246,7 @@ country_event = {
 	trigger = {
 		tag = SOV
 		rus_campaign_season = yes
+		has_country_flag = rus_campaign_started
 		rus_parliament_active = yes
 		NOT = { has_country_flag = rus_cev_10 }
 		NOT = { has_country_flag = rus_reg_ukr_camp_1 }
@@ -270,6 +280,7 @@ country_event = {
 	trigger = {
 		tag = SOV
 		rus_campaign_season = yes
+		has_country_flag = rus_campaign_started
 		rus_parliament_active = yes
 		NOT = { has_country_flag = rus_cev_11 }
 		NOT = { has_country_flag = rus_reg_turk_camp_1 }
@@ -303,6 +314,7 @@ country_event = {
 	trigger = {
 		tag = SOV
 		rus_campaign_season = yes
+		has_country_flag = rus_campaign_started
 		rus_parliament_active = yes
 		NOT = { has_country_flag = rus_cev_12 }
 	}
@@ -328,6 +340,7 @@ country_event = {
 	trigger = {
 		tag = SOV
 		rus_campaign_season = yes
+		has_country_flag = rus_campaign_started
 		rus_parliament_active = yes
 		NOT = { has_country_flag = rus_cev_13 }
 	}

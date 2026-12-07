@@ -1127,7 +1127,7 @@ shared_focus = {
 	available = {
 		custom_trigger_tooltip = {
 			tooltip = RUS_vote_auto_tt
-			always = no
+			has_country_flag = rus_campaign_started
 		}
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1144,10 +1144,13 @@ shared_focus = {
 	cost = 1
 	prerequisite = { focus = RUS_vote_1937 }
 	mutually_exclusive = { focus = RUS_support_esers_1937 focus = RUS_support_agrarians_1937 focus = RUS_support_patriots_1937 }
-	available = { rus_campaign_season = yes }
+	available = { rus_campaign_season = yes has_country_flag = rus_campaign_started }
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-		rus_support_party_kadets = yes
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_kadets } }
+			rus_support_party_kadets = yes
+		}
 	}
 }
 
@@ -1159,10 +1162,13 @@ shared_focus = {
 	cost = 1
 	prerequisite = { focus = RUS_vote_1937 }
 	mutually_exclusive = { focus = RUS_support_kadets_1937 focus = RUS_support_agrarians_1937 focus = RUS_support_patriots_1937 }
-	available = { rus_campaign_season = yes }
+	available = { rus_campaign_season = yes has_country_flag = rus_campaign_started }
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-		rus_support_party_esers = yes
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_esers } }
+			rus_support_party_esers = yes
+		}
 	}
 }
 
@@ -1174,10 +1180,13 @@ shared_focus = {
 	cost = 1
 	prerequisite = { focus = RUS_vote_1937 }
 	mutually_exclusive = { focus = RUS_support_kadets_1937 focus = RUS_support_esers_1937 focus = RUS_support_patriots_1937 }
-	available = { rus_campaign_season = yes }
+	available = { rus_campaign_season = yes has_country_flag = rus_campaign_started }
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-		rus_support_party_agrarians = yes
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_agrarians } }
+			rus_support_party_agrarians = yes
+		}
 	}
 }
 
@@ -1189,10 +1198,13 @@ shared_focus = {
 	cost = 1
 	prerequisite = { focus = RUS_vote_1937 }
 	mutually_exclusive = { focus = RUS_support_kadets_1937 focus = RUS_support_esers_1937 focus = RUS_support_agrarians_1937 }
-	available = { rus_campaign_season = yes }
+	available = { rus_campaign_season = yes has_country_flag = rus_campaign_started }
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-		rus_support_party_patriots = yes
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_patriots } }
+			rus_support_party_patriots = yes
+		}
 	}
 }
 
@@ -1208,7 +1220,7 @@ shared_focus = {
 	available = {
 		custom_trigger_tooltip = {
 			tooltip = RUS_vote_auto_tt
-			always = no
+			has_country_flag = rus_campaign_started
 		}
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1225,10 +1237,13 @@ shared_focus = {
 	cost = 1
 	prerequisite = { focus = RUS_vote_1941 }
 	mutually_exclusive = { focus = RUS_support_esers_1941 focus = RUS_support_agrarians_1941 focus = RUS_support_patriots_1941 }
-	available = { rus_campaign_season = yes }
+	available = { rus_campaign_season = yes has_country_flag = rus_campaign_started }
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-		rus_support_party_kadets = yes
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_kadets } }
+			rus_support_party_kadets = yes
+		}
 	}
 }
 
@@ -1240,10 +1255,13 @@ shared_focus = {
 	cost = 1
 	prerequisite = { focus = RUS_vote_1941 }
 	mutually_exclusive = { focus = RUS_support_kadets_1941 focus = RUS_support_agrarians_1941 focus = RUS_support_patriots_1941 }
-	available = { rus_campaign_season = yes }
+	available = { rus_campaign_season = yes has_country_flag = rus_campaign_started }
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-		rus_support_party_esers = yes
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_esers } }
+			rus_support_party_esers = yes
+		}
 	}
 }
 
@@ -1255,10 +1273,13 @@ shared_focus = {
 	cost = 1
 	prerequisite = { focus = RUS_vote_1941 }
 	mutually_exclusive = { focus = RUS_support_kadets_1941 focus = RUS_support_esers_1941 focus = RUS_support_patriots_1941 }
-	available = { rus_campaign_season = yes }
+	available = { rus_campaign_season = yes has_country_flag = rus_campaign_started }
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-		rus_support_party_agrarians = yes
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_agrarians } }
+			rus_support_party_agrarians = yes
+		}
 	}
 }
 
@@ -1270,10 +1291,13 @@ shared_focus = {
 	cost = 1
 	prerequisite = { focus = RUS_vote_1941 }
 	mutually_exclusive = { focus = RUS_support_kadets_1941 focus = RUS_support_esers_1941 focus = RUS_support_agrarians_1941 }
-	available = { rus_campaign_season = yes }
+	available = { rus_campaign_season = yes has_country_flag = rus_campaign_started }
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-		rus_support_party_patriots = yes
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_patriots } }
+			rus_support_party_patriots = yes
+		}
 	}
 }
 
@@ -1289,7 +1313,7 @@ shared_focus = {
 	available = {
 		custom_trigger_tooltip = {
 			tooltip = RUS_vote_auto_tt
-			always = no
+			has_country_flag = rus_campaign_started
 		}
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1306,10 +1330,13 @@ shared_focus = {
 	cost = 1
 	prerequisite = { focus = RUS_vote_1945 }
 	mutually_exclusive = { focus = RUS_support_esers_1945 focus = RUS_support_agrarians_1945 focus = RUS_support_patriots_1945 }
-	available = { rus_campaign_season = yes }
+	available = { rus_campaign_season = yes has_country_flag = rus_campaign_started }
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-		rus_support_party_kadets = yes
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_kadets } }
+			rus_support_party_kadets = yes
+		}
 	}
 }
 
@@ -1321,10 +1348,13 @@ shared_focus = {
 	cost = 1
 	prerequisite = { focus = RUS_vote_1945 }
 	mutually_exclusive = { focus = RUS_support_kadets_1945 focus = RUS_support_agrarians_1945 focus = RUS_support_patriots_1945 }
-	available = { rus_campaign_season = yes }
+	available = { rus_campaign_season = yes has_country_flag = rus_campaign_started }
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-		rus_support_party_esers = yes
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_esers } }
+			rus_support_party_esers = yes
+		}
 	}
 }
 
@@ -1336,10 +1366,13 @@ shared_focus = {
 	cost = 1
 	prerequisite = { focus = RUS_vote_1945 }
 	mutually_exclusive = { focus = RUS_support_kadets_1945 focus = RUS_support_esers_1945 focus = RUS_support_patriots_1945 }
-	available = { rus_campaign_season = yes }
+	available = { rus_campaign_season = yes has_country_flag = rus_campaign_started }
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-		rus_support_party_agrarians = yes
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_agrarians } }
+			rus_support_party_agrarians = yes
+		}
 	}
 }
 
@@ -1351,9 +1384,12 @@ shared_focus = {
 	cost = 1
 	prerequisite = { focus = RUS_vote_1945 }
 	mutually_exclusive = { focus = RUS_support_kadets_1945 focus = RUS_support_esers_1945 focus = RUS_support_agrarians_1945 }
-	available = { rus_campaign_season = yes }
+	available = { rus_campaign_season = yes has_country_flag = rus_campaign_started }
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	completion_reward = {
-		rus_support_party_patriots = yes
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_patriots } }
+			rus_support_party_patriots = yes
+		}
 	}
 }

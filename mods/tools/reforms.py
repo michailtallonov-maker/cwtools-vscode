@@ -190,7 +190,7 @@ PICON = {"kadets":"GFX_goal_generic_scientific_exchange","esers":"GFX_goal_gener
 for term, vy in VOTE_Y.items():
     vid = f"RUS_vote_{term}"
     s_ = f"shared_focus = {{\n\tid = {vid}\n\ticon = GFX_goal_generic_propaganda\n\tx = 12\n\ty = {vy}\n\tcost = 1\n" + ALLOWB
-    s_ += "\tavailable = {\n\t\tcustom_trigger_tooltip = {\n\t\t\ttooltip = RUS_vote_auto_tt\n\t\t\talways = no\n\t\t}\n\t}\n"
+    s_ += "\tavailable = {\n\t\tcustom_trigger_tooltip = {\n\t\t\ttooltip = RUS_vote_auto_tt\n\t\t\thas_country_flag = rus_campaign_started\n\t\t}\n\t}\n"
     s_ += "\tsearch_filters = { FOCUS_FILTER_POLITICAL }\n\tcompletion_reward = {\n\t\tcustom_effect_tooltip = RUS_vote_focus_tt\n\t}\n}\n"
     shared.append(s_)
     L[vid] = f"Предвыборная гонка {term}" if term != 1945 else "Предвыборная гонка 1945 и далее"
@@ -201,13 +201,13 @@ for term, vy in VOTE_Y.items():
         fid = f"RUS_support_{party}_{term}"
         s_ = f"shared_focus = {{\n\tid = {fid}\n\ticon = {PICON[party]}\n\tx = {cx}\n\ty = {vy+1}\n\tcost = 1\n\tprerequisite = {{ focus = {vid} }}\n"
         s_ += "\tmutually_exclusive = { " + " ".join(f"focus = {o}" for o in others if o != fid) + " }\n"
-        s_ += "\tavailable = { rus_campaign_season = yes }\n\tsearch_filters = { FOCUS_FILTER_POLITICAL }\n"
-        s_ += f"\tcompletion_reward = {{\n\t\trus_support_party_{party} = yes\n\t}}\n}}\n"
+        s_ += "\tavailable = { rus_campaign_season = yes has_country_flag = rus_campaign_started }\n\tsearch_filters = { FOCUS_FILTER_POLITICAL }\n"
+        s_ += f"\tcompletion_reward = {{\n\t\tif = {{\n\t\t\tlimit = {{ NOT = {{ has_country_flag = rus_support_{party} }} }}\n\t\t\trus_support_party_{party} = yes\n\t\t}}\n\t}}\n}}\n"
         shared.append(s_)
         L[fid] = f"Поддержать {PNAME_[party]}"
         L[fid+"_desc"] = f"Правительство и его сторонники выступят на выборах за {PNAME_[party]}. Откроются агитационные кампании в регионах."
     roots.append(vid)
-L["RUS_vote_auto_tt"] = "Выполняется §Yавтоматически§! с началом предвыборной кампании"
+L["RUS_vote_auto_tt"] = "Выполняется §Yавтоматически§! событием «Начало предвыборной гонки» (1 декабря перед выборами или при назначении послевоенных выборов)"
 L["RUS_vote_focus_tt"] = "Начинается предвыборная гонка: выберите партию, которую будете поддерживать, и проводите §Yагитацию§! в регионах"
 open(f"{M}/common/national_focus/rus_party_focus.txt","w",encoding="utf-8").write(
  "# Ветки фокусов правящих партий. Доступны только партии-победителю выборов соответствующего года и без гражданской войны.\n\n" + "\n".join(shared))

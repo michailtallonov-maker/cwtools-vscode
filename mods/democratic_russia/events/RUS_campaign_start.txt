@@ -1,0 +1,121 @@
+add_namespace = rus_campaign_start
+
+# Начало предвыборной гонки: 1 декабря перед плановыми выборами или при назначении послевоенных выборов
+country_event = {
+	id = rus_campaign_start.1
+	title = rus_campaign_start.1.t
+	desc = rus_campaign_start.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = {
+		tag = SOV
+		rus_parliament_active = yes
+		rus_campaign_season = yes
+		NOT = { has_country_flag = rus_campaign_started }
+		NOT = { has_country_flag = rus_denikin_regime }
+		NOT = { has_country_flag = rus_second_civil_war }
+		OR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }
+	}
+	immediate = {
+		set_country_flag = rus_campaign_started
+		if = { limit = { date < 1940.11.1 NOT = { has_completed_focus = RUS_vote_1937 } } complete_national_focus = RUS_vote_1937 }
+		if = { limit = { date > 1940.11.1 date < 1944.11.1 NOT = { has_completed_focus = RUS_vote_1941 } } complete_national_focus = RUS_vote_1941 }
+		if = { limit = { date > 1944.11.1 NOT = { has_completed_focus = RUS_vote_1945 } } complete_national_focus = RUS_vote_1945 }
+	}
+	option = {
+		name = rus_campaign_start.1.a
+		ai_chance = {
+			base = 1
+			modifier = { factor = 10 has_country_flag = rus_ruling_kadets }
+		}
+		if = {
+			limit = { date < 1940.11.1 NOT = { OR = { has_completed_focus = RUS_support_kadets_1937 has_completed_focus = RUS_support_esers_1937 has_completed_focus = RUS_support_agrarians_1937 has_completed_focus = RUS_support_patriots_1937 } } }
+			complete_national_focus = RUS_support_kadets_1937
+		}
+		if = {
+			limit = { date > 1940.11.1 date < 1944.11.1 NOT = { OR = { has_completed_focus = RUS_support_kadets_1941 has_completed_focus = RUS_support_esers_1941 has_completed_focus = RUS_support_agrarians_1941 has_completed_focus = RUS_support_patriots_1941 } } }
+			complete_national_focus = RUS_support_kadets_1941
+		}
+		if = {
+			limit = { date > 1944.11.1 NOT = { OR = { has_completed_focus = RUS_support_kadets_1945 has_completed_focus = RUS_support_esers_1945 has_completed_focus = RUS_support_agrarians_1945 has_completed_focus = RUS_support_patriots_1945 } } }
+			complete_national_focus = RUS_support_kadets_1945
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_kadets } }
+			rus_support_party_kadets = yes
+		}
+		custom_effect_tooltip = rus_campaign_start_open_tt
+	}
+	option = {
+		name = rus_campaign_start.1.b
+		ai_chance = {
+			base = 1
+			modifier = { factor = 10 has_country_flag = rus_ruling_esers }
+		}
+		if = {
+			limit = { date < 1940.11.1 NOT = { OR = { has_completed_focus = RUS_support_kadets_1937 has_completed_focus = RUS_support_esers_1937 has_completed_focus = RUS_support_agrarians_1937 has_completed_focus = RUS_support_patriots_1937 } } }
+			complete_national_focus = RUS_support_esers_1937
+		}
+		if = {
+			limit = { date > 1940.11.1 date < 1944.11.1 NOT = { OR = { has_completed_focus = RUS_support_kadets_1941 has_completed_focus = RUS_support_esers_1941 has_completed_focus = RUS_support_agrarians_1941 has_completed_focus = RUS_support_patriots_1941 } } }
+			complete_national_focus = RUS_support_esers_1941
+		}
+		if = {
+			limit = { date > 1944.11.1 NOT = { OR = { has_completed_focus = RUS_support_kadets_1945 has_completed_focus = RUS_support_esers_1945 has_completed_focus = RUS_support_agrarians_1945 has_completed_focus = RUS_support_patriots_1945 } } }
+			complete_national_focus = RUS_support_esers_1945
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_esers } }
+			rus_support_party_esers = yes
+		}
+		custom_effect_tooltip = rus_campaign_start_open_tt
+	}
+	option = {
+		name = rus_campaign_start.1.c
+		ai_chance = {
+			base = 1
+			modifier = { factor = 10 has_country_flag = rus_ruling_agrarians }
+		}
+		if = {
+			limit = { date < 1940.11.1 NOT = { OR = { has_completed_focus = RUS_support_kadets_1937 has_completed_focus = RUS_support_esers_1937 has_completed_focus = RUS_support_agrarians_1937 has_completed_focus = RUS_support_patriots_1937 } } }
+			complete_national_focus = RUS_support_agrarians_1937
+		}
+		if = {
+			limit = { date > 1940.11.1 date < 1944.11.1 NOT = { OR = { has_completed_focus = RUS_support_kadets_1941 has_completed_focus = RUS_support_esers_1941 has_completed_focus = RUS_support_agrarians_1941 has_completed_focus = RUS_support_patriots_1941 } } }
+			complete_national_focus = RUS_support_agrarians_1941
+		}
+		if = {
+			limit = { date > 1944.11.1 NOT = { OR = { has_completed_focus = RUS_support_kadets_1945 has_completed_focus = RUS_support_esers_1945 has_completed_focus = RUS_support_agrarians_1945 has_completed_focus = RUS_support_patriots_1945 } } }
+			complete_national_focus = RUS_support_agrarians_1945
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_agrarians } }
+			rus_support_party_agrarians = yes
+		}
+		custom_effect_tooltip = rus_campaign_start_open_tt
+	}
+	option = {
+		name = rus_campaign_start.1.d
+		ai_chance = {
+			base = 1
+			modifier = { factor = 10 has_country_flag = rus_ruling_patriots }
+		}
+		if = {
+			limit = { date < 1940.11.1 NOT = { OR = { has_completed_focus = RUS_support_kadets_1937 has_completed_focus = RUS_support_esers_1937 has_completed_focus = RUS_support_agrarians_1937 has_completed_focus = RUS_support_patriots_1937 } } }
+			complete_national_focus = RUS_support_patriots_1937
+		}
+		if = {
+			limit = { date > 1940.11.1 date < 1944.11.1 NOT = { OR = { has_completed_focus = RUS_support_kadets_1941 has_completed_focus = RUS_support_esers_1941 has_completed_focus = RUS_support_agrarians_1941 has_completed_focus = RUS_support_patriots_1941 } } }
+			complete_national_focus = RUS_support_patriots_1941
+		}
+		if = {
+			limit = { date > 1944.11.1 NOT = { OR = { has_completed_focus = RUS_support_kadets_1945 has_completed_focus = RUS_support_esers_1945 has_completed_focus = RUS_support_agrarians_1945 has_completed_focus = RUS_support_patriots_1945 } } }
+			complete_national_focus = RUS_support_patriots_1945
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rus_support_patriots } }
+			rus_support_party_patriots = yes
+		}
+		custom_effect_tooltip = rus_campaign_start_open_tt
+	}
+}

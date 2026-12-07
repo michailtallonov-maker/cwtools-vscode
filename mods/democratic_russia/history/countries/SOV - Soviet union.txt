@@ -411,6 +411,7 @@ give_guarantee = FIN
 
 
 
+
 ### Лидеры ###
 recruit_character = RUS_alexander_kerensky
 recruit_character = RUS_pavel_milyukov

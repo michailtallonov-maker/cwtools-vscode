@@ -20,6 +20,10 @@ rus_has_majority = {
 	}
 }
 
+
+
+
+
 # Сезон предвыборной кампании (генерируется tools/campaigns.py)
 rus_campaign_season = {
 	custom_trigger_tooltip = {
@@ -29,14 +33,14 @@ rus_campaign_season = {
 			AND = {
 				NOT = { has_country_flag = rus_elections_postponed }
 				OR = {
-					AND = { date > 1936.12.1 date < 1937.6.2 }
-					AND = { date > 1940.12.1 date < 1941.6.2 }
-					AND = { date > 1944.12.1 date < 1945.6.2 }
-					AND = { date > 1948.12.1 date < 1949.6.2 }
-					AND = { date > 1952.12.1 date < 1953.6.2 }
-					AND = { date > 1956.12.1 date < 1957.6.2 }
-					AND = { date > 1960.12.1 date < 1961.6.2 }
-					AND = { date > 1964.12.1 date < 1965.6.2 }
+					AND = { date > 1936.11.30 date < 1937.6.2 }
+					AND = { date > 1940.11.30 date < 1941.6.2 }
+					AND = { date > 1944.11.30 date < 1945.6.2 }
+					AND = { date > 1948.11.30 date < 1949.6.2 }
+					AND = { date > 1952.11.30 date < 1953.6.2 }
+					AND = { date > 1956.11.30 date < 1957.6.2 }
+					AND = { date > 1960.11.30 date < 1961.6.2 }
+					AND = { date > 1964.11.30 date < 1965.6.2 }
 				}
 			}
 		}

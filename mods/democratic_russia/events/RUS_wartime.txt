@@ -28,6 +28,8 @@ country_event = {
 		clr_country_flag = rus_elections_postponed
 		set_country_flag = rus_postwar_election_scheduled
 		country_event = { id = rus_wartime.3 days = 182 }
+		rus_campaign_reset = yes
+		country_event = { id = rus_campaign_start.1 days = 1 }
 		country_event = rus_wartime.4
 	}
 }

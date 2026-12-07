@@ -139,6 +139,8 @@ country_event = {{
 		clr_country_flag = rus_elections_postponed
 		set_country_flag = rus_postwar_election_scheduled
 		country_event = {{ id = rus_wartime.3 days = 182 }}
+		rus_campaign_reset = yes
+		country_event = {{ id = rus_campaign_start.1 days = 1 }}
 		country_event = rus_wartime.4
 	}}
 }}
@@ -258,7 +260,7 @@ if "RUS_reforms option" not in rf:
 W("events/RUS_reforms.txt", rf)
 
 # ================= События предвыборной кампании =================
-COND = "tag = SOV\n\t\trus_campaign_season = yes\n\t\trus_parliament_active = yes"
+COND = "tag = SOV\n\t\trus_campaign_season = yes\n\t\thas_country_flag = rus_campaign_started\n\t\trus_parliament_active = yes"
 EV = []
 def ev(n, title, desc, opts, extra_trigger="", mtth=200):
     s = f"""country_event = {{
