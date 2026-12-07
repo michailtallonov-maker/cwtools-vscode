@@ -1,0 +1,151 @@
+﻿l_english:
+ # было: Ленинград
+ STATE_195:0 "Petrograd"
+ # было: Сталинград
+ STATE_217:0 "Tsaritsyn"
+ # было: Сталино
+ STATE_227:0 "Yuzovka"
+ # было: Ворошиловград
+ STATE_228:0 "Lugansk"
+ # было: Днепропетровск
+ STATE_226:0 "Yekaterinoslav"
+ # было: Запорожье
+ STATE_200:0 "Aleksandrovsk"
+ # было: Калинин
+ STATE_247:0 "Tver"
+ # было: Ульяновск
+ STATE_250:0 "Simbirsk"
+ # было: Куйбышев
+ STATE_251:0 "Samara"
+ # было: Горький
+ STATE_252:0 "Nizhny Novgorod"
+ # было: Киров
+ STATE_400:0 "Vyatka"
+ # было: Свердловск
+ STATE_653:0 "Yekaterinburg"
+ # было: Сталинабад
+ STATE_742:0 "Dushanbe"
+ # было: Энгельс/Маркс-Штадт
+ STATE_829:0 "Pokrovsk"
+ # было: Алма-Ата
+ STATE_586:0 "Verny"
+ # было: Ойратская область
+ STATE_654:0 "Gorny Altai"
+ # было: Сыктывкар
+ STATE_397:0 "Ust-Sysolsk"
+ # было: Ашхабад
+ STATE_584:0 "Askhabad"
+ # было: Биробиджан
+ STATE_657:0 "Tikhonkaya"
+ # было: Краснодар
+ STATE_234:0 "Yekaterinodar"
+ # было: Новосибирск
+ STATE_570:0 "Novonikolaevsk"
+ # было: Волгодонск
+ STATE_238:0 "Salsk"
+ # было: Ахтубинск
+ STATE_402:0 "Aktyubinsk"
+ # было: Кзыл-Орда
+ STATE_404:0 "Perovsk"
+ # было: Навои
+ STATE_585:0 "Kermine"
+ # было: Костанай
+ STATE_583:0 "Kustanai"
+ # было: Дашогуз
+ STATE_832:0 "Tashauz"
+ # было: Алтайский край
+ STATE_40:0 "Altai"
+ # было: Северная Осетия
+ STATE_828:0 "Terek Oblast"
+ # было: Ленинград
+ VICTORY_POINTS_3151:0 "Petrograd"
+ # было: Сталинград
+ VICTORY_POINTS_3529:0 "Tsaritsyn"
+ # было: Сталино
+ VICTORY_POINTS_6474:0 "Yuzovka"
+ # было: Ворошиловград
+ VICTORY_POINTS_9461:0 "Lugansk"
+ # было: Днепропетровск
+ VICTORY_POINTS_11437:0 "Yekaterinoslav"
+ # было: Запорожье
+ VICTORY_POINTS_11405:0 "Aleksandrovsk"
+ # было: Калинин
+ VICTORY_POINTS_6245:0 "Tver"
+ # было: Ульяновск
+ VICTORY_POINTS_392:0 "Simbirsk"
+ # было: Куйбышев
+ VICTORY_POINTS_11225:0 "Samara"
+ # было: Горький
+ VICTORY_POINTS_11375:0 "Nizhny Novgorod"
+ # было: Киров
+ VICTORY_POINTS_6124:0 "Vyatka"
+ # было: Свердловск
+ VICTORY_POINTS_1821:0 "Yekaterinburg"
+ # было: Сталинабад
+ VICTORY_POINTS_1384:0 "Dushanbe"
+ # было: Фрунзе
+ VICTORY_POINTS_12583:0 "Pishpek"
+ # было: Орджоникидзе
+ VICTORY_POINTS_9628:0 "Vladikavkaz"
+ # было: Энгельс
+ VICTORY_POINTS_11523:0 "Pokrovsk"
+ # было: Маркс-Штадт
+ VICTORY_POINTS_9432:0 "Katharinenstadt"
+ # было: Алма-Ата
+ VICTORY_POINTS_1591:0 "Verny"
+ # было: Ойрот-Тура
+ VICTORY_POINTS_4800:0 "Ulala"
+ # было: Улан-Удэ
+ VICTORY_POINTS_7835:0 "Verkhneudinsk"
+ # было: Сыктывкар
+ VICTORY_POINTS_108:0 "Ust-Sysolsk"
+ # было: Ашхабад
+ VICTORY_POINTS_12333:0 "Askhabad"
+ # было: Йошкар-Ола
+ VICTORY_POINTS_9402:0 "Tsarevokokshaysk"
+ # было: Краснодар
+ VICTORY_POINTS_3734:0 "Yekaterinodar"
+ # было: Махачкала
+ VICTORY_POINTS_6701:0 "Port-Petrovsk"
+ # было: Гянджа
+ VICTORY_POINTS_11674:0 "Elisavetpol"
+ # было: Гюмри
+ VICTORY_POINTS_12441:0 "Alexandropol"
+ # было: Тбилиси
+ VICTORY_POINTS_1599:0 "Tiflis"
+ # было: Батуми
+ VICTORY_POINTS_3653:0 "Batum"
+ # было: Сухуми
+ VICTORY_POINTS_11617:0 "Sukhum"
+ # было: Новосибирск
+ VICTORY_POINTS_7274:0 "Novonikolaevsk"
+ # было: Кемерово
+ VICTORY_POINTS_7757:0 "Shcheglovsk"
+ # было: Новокузнецк
+ VICTORY_POINTS_7822:0 "Kuznetsk"
+ # было: Иваново
+ VICTORY_POINTS_6269:0 "Ivanovo-Voznesensk"
+ # было: Актобе
+ VICTORY_POINTS_7341:0 "Aktyubinsk"
+ # было: Кзыл-Орда
+ VICTORY_POINTS_7597:0 "Perovsk"
+ # было: Навои
+ VICTORY_POINTS_1554:0 "Kermine"
+ # было: Мангыстау
+ VICTORY_POINTS_1517:0 "Fort-Alexandrovsky"
+ # было: Костанай
+ VICTORY_POINTS_10312:0 "Kustanai"
+ # было: Дашогуз
+ VICTORY_POINTS_1493:0 "Tashauz"
+ # было: опечатка ванили
+ VICTORY_POINTS_1573:0 "Bukhara"
+ # было: опечатка ванили
+ VICTORY_POINTS_12465:0 "Khiva"
+ # было: Салехард
+ VICTORY_POINTS_1684:0 "Obdorsk"
+ # было: Ханты-Мансийск
+ VICTORY_POINTS_1659:0 "Samarovo"
+ # было: Нарьян-Мар
+ VICTORY_POINTS_105:0 "Pustozersk"
+ # было: Анадырь
+ VICTORY_POINTS_13063:0 "Novo-Mariinsk"

@@ -4,9 +4,9 @@
 rus_game_setup = {
 	# Весь Сахалин под Японией
 	if = {
-		limit = { 577 = { is_owned_by = SOV } }
-		JAP = { transfer_state = 577 }
-		577 = {
+		limit = { 655 = { is_owned_by = SOV } }
+		JAP = { transfer_state = 655 }
+		655 = {
 			add_core_of = JAP
 			remove_core_of = SOV
 		}

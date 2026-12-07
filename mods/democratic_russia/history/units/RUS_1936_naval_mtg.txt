@@ -1,10 +1,10 @@
 units = {
 	fleet = {
 		name = "Baltiysky flot"
-		naval_base = 6174 # Petrograd
+		naval_base = 3151 # Petrograd
 		task_force = {
 			name = "Lineynaya brigada"
-			location = 6174 # Petrograd
+			location = 3151 # Petrograd
 			ship = { name = "Sevastopol" pride_of_the_fleet = yes definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = SOV version_name = "Gangut Class" } } }
 			ship = { name = "Gangut" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = SOV version_name = "Gangut Class" } } }
 			ship = { name = "Petropavlovsk" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = SOV version_name = "Gangut Class" } } }
@@ -15,7 +15,7 @@ units = {
 		}
 		task_force = {
 			name = "Minnaya diviziya"
-			location = 6174 # Petrograd
+			location = 3151 # Petrograd
 			ship = { name = "Petrograd" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "Petrograd Class" } } }
 			ship = { name = "Novgorod" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "Petrograd Class" } } }
 			ship = { name = "Pskov" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "Petrograd Class" } } }
@@ -30,7 +30,7 @@ units = {
 		}
 		task_force = {
 			name = "Brigada podvodnykh lodok"
-			location = 6174 # Petrograd
+			location = 3151 # Petrograd
 			ship = { name = "Bars" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
 			ship = { name = "Volk" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }
 			ship = { name = "Tigr" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Bars Class" } } }

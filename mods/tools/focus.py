@@ -178,7 +178,7 @@ def nbase(state, prov, lvl=2):
 			}}"""
 NX = 35
 a(F("RUS_naval_ministry", G+"generic_navy_doctrines_tactics", NX+2, 0, "navy_experience = 25\n\t\t\t"+dock(1), filt=NAV))
-a(F("RUS_baltic_fleet", G+"generic_navy_doctrines_tactics", NX, 1, "navy_experience = 15\n\t\t\t"+nbase(195,6174,1)+"\n\t\t\t"+dock(1), pre=["RUS_naval_ministry"], filt=NAV))
+a(F("RUS_baltic_fleet", G+"generic_navy_doctrines_tactics", NX, 1, "navy_experience = 15\n\t\t\t"+nbase(195,3151,1)+"\n\t\t\t"+dock(1), pre=["RUS_naval_ministry"], filt=NAV))
 a(F("RUS_black_sea_fleet", G+"generic_navy_doctrines_tactics", NX+2, 1, "navy_experience = 15\n\t\t\t"+nbase(137,3686,2)+"\n\t\t\t"+dock(1), pre=["RUS_naval_ministry"], filt=NAV))
 a(F("RUS_pacific_fleet", G+"generic_navy_doctrines_tactics", NX+4, 1, "navy_experience = 15\n\t\t\t"+nbase(408,957,2), pre=["RUS_naval_ministry"], filt=NAV))
 a(F("RUS_nikolaev_shipyards", G+"generic_production", NX+1, 2, dock(2)+"\n\t\t\t"+dock(1), pre=["RUS_baltic_fleet","RUS_black_sea_fleet"], filt=IND))

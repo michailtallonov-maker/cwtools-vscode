@@ -1022,7 +1022,7 @@ focus_tree = {
 			navy_experience = 15
 			if = {
 				limit = { 195 = { is_owned_and_controlled_by = ROOT } }
-				195 = { add_building_construction = { type = naval_base level = 1 province = 6174 instant_build = yes } }
+				195 = { add_building_construction = { type = naval_base level = 1 province = 3151 instant_build = yes } }
 			}
 			random_owned_controlled_state = {
 				limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } }
