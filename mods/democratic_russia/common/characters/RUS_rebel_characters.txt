@@ -3,10 +3,10 @@ characters = {
 		name = RUS_grigory_zinoviev
 		portraits = {
 			civilian = {
-				large = GFX_portrait_SOV_grigory_zinovyev
+				large = "gfx/leaders/RUS/RUS_grigory_zinoviev.dds"
 			}
 			army = {
-				large = GFX_portrait_SOV_grigory_zinovyev
+				large = "gfx/leaders/RUS/RUS_grigory_zinoviev.dds"
 			}
 		}
 		country_leader = {
@@ -20,12 +20,12 @@ characters = {
 		name = RUS_nikolai_bukharin
 		portraits = {
 			civilian = {
-				large = GFX_portrait_SOV_nikolay_bukharin
-				small = GFX_idea_SOV_nikolay_bukharin
+				large = "gfx/leaders/RUS/RUS_nikolai_bukharin.dds"
+				small = "gfx/leaders/RUS/small/RUS_nikolai_bukharin.dds"
 			}
 			army = {
-				large = GFX_portrait_SOV_nikolay_bukharin
-				small = GFX_idea_SOV_nikolay_bukharin
+				large = "gfx/leaders/RUS/RUS_nikolai_bukharin.dds"
+				small = "gfx/leaders/RUS/small/RUS_nikolai_bukharin.dds"
 			}
 		}
 		country_leader = {
@@ -47,10 +47,10 @@ characters = {
 		name = RUS_karl_radek
 		portraits = {
 			civilian = {
-				small = GFX_idea_SOV_karl_radek
+				small = "gfx/leaders/RUS/small/RUS_karl_radek.dds"
 			}
 			army = {
-				small = GFX_idea_SOV_karl_radek
+				small = "gfx/leaders/RUS/small/RUS_karl_radek.dds"
 			}
 		}
 		advisor = {
@@ -66,10 +66,10 @@ characters = {
 		name = RUS_yevgeny_preobrazhensky
 		portraits = {
 			civilian = {
-				small = GFX_idea_SOV_yevgeny_preobrazhensky
+				small = "gfx/leaders/RUS/small/RUS_yevgeny_preobrazhensky.dds"
 			}
 			army = {
-				small = GFX_idea_SOV_yevgeny_preobrazhensky
+				small = "gfx/leaders/RUS/small/RUS_yevgeny_preobrazhensky.dds"
 			}
 		}
 		advisor = {
@@ -85,12 +85,12 @@ characters = {
 		name = RUS_alexei_rykov
 		portraits = {
 			civilian = {
-				large = GFX_portrait_SOV_aleksey_rykov
-				small = GFX_idea_SOV_aleksey_rykov
+				large = "gfx/leaders/RUS/RUS_alexei_rykov.dds"
+				small = "gfx/leaders/RUS/small/RUS_alexei_rykov.dds"
 			}
 			army = {
-				large = GFX_portrait_SOV_aleksey_rykov
-				small = GFX_idea_SOV_aleksey_rykov
+				large = "gfx/leaders/RUS/RUS_alexei_rykov.dds"
+				small = "gfx/leaders/RUS/small/RUS_alexei_rykov.dds"
 			}
 		}
 		advisor = {
@@ -106,10 +106,10 @@ characters = {
 		name = RUS_mikhail_tomsky
 		portraits = {
 			civilian = {
-				small = GFX_idea_SOV_mikhail_tomsky
+				small = "gfx/leaders/RUS/small/RUS_mikhail_tomsky.dds"
 			}
 			army = {
-				small = GFX_idea_SOV_mikhail_tomsky
+				small = "gfx/leaders/RUS/small/RUS_mikhail_tomsky.dds"
 			}
 		}
 		advisor = {
@@ -125,12 +125,12 @@ characters = {
 		name = RUS_kliment_voroshilov
 		portraits = {
 			civilian = {
-				large = GFX_portrait_SOV_kliment_voroshilov
-				small = GFX_idea_kliment_voroshilov
+				large = "gfx/leaders/RUS/RUS_kliment_voroshilov.dds"
+				small = "gfx/leaders/RUS/small/RUS_kliment_voroshilov.dds"
 			}
 			army = {
-				large = GFX_portrait_SOV_kliment_voroshilov
-				small = GFX_idea_kliment_voroshilov
+				large = "gfx/leaders/RUS/RUS_kliment_voroshilov.dds"
+				small = "gfx/leaders/RUS/small/RUS_kliment_voroshilov.dds"
 			}
 		}
 		field_marshal = {
@@ -154,12 +154,12 @@ characters = {
 		name = RUS_vasily_blyukher
 		portraits = {
 			civilian = {
-				large = GFX_portrait_SOV_blyukher
-				small = GFX_portrait_SOV_blyukher_small
+				large = "gfx/leaders/RUS/RUS_vasily_blyukher.dds"
+				small = "gfx/leaders/RUS/small/RUS_vasily_blyukher.dds"
 			}
 			army = {
-				large = GFX_portrait_SOV_blyukher
-				small = GFX_portrait_SOV_blyukher_small
+				large = "gfx/leaders/RUS/RUS_vasily_blyukher.dds"
+				small = "gfx/leaders/RUS/small/RUS_vasily_blyukher.dds"
 			}
 		}
 		field_marshal = {
@@ -175,12 +175,12 @@ characters = {
 		name = RUS_vitaly_primakov
 		portraits = {
 			civilian = {
-				large = GFX_portrait_SOV_vasily_primakov
-				small = GFX_portrait_SOV_vasily_primakov_small
+				large = "gfx/leaders/RUS/RUS_vitaly_primakov.dds"
+				small = "gfx/leaders/RUS/small/RUS_vitaly_primakov.dds"
 			}
 			army = {
-				large = GFX_portrait_SOV_vasily_primakov
-				small = GFX_portrait_SOV_vasily_primakov_small
+				large = "gfx/leaders/RUS/RUS_vitaly_primakov.dds"
+				small = "gfx/leaders/RUS/small/RUS_vitaly_primakov.dds"
 			}
 		}
 		corps_commander = {
@@ -275,10 +275,10 @@ characters = {
 		name = RUS_alexander_kazembek
 		portraits = {
 			civilian = {
-				small = GFX_idea_SOV_aleksandr_kazembek
+				small = "gfx/leaders/RUS/small/RUS_alexander_kazembek.dds"
 			}
 			army = {
-				small = GFX_idea_SOV_aleksandr_kazembek
+				small = "gfx/leaders/RUS/small/RUS_alexander_kazembek.dds"
 			}
 		}
 		advisor = {
@@ -294,10 +294,10 @@ characters = {
 		name = RUS_anastasy_vonsyatsky
 		portraits = {
 			civilian = {
-				small = GFX_idea_SOV_anastasy_vonsyatsky
+				small = "gfx/leaders/RUS/small/RUS_anastasy_vonsyatsky.dds"
 			}
 			army = {
-				small = GFX_idea_SOV_anastasy_vonsyatsky
+				small = "gfx/leaders/RUS/small/RUS_anastasy_vonsyatsky.dds"
 			}
 		}
 		advisor = {
@@ -313,10 +313,10 @@ characters = {
 		name = RUS_nikolay_ustryalov
 		portraits = {
 			civilian = {
-				small = GFX_idea_SOV_nikolay_ustryalov
+				small = "gfx/leaders/RUS/small/RUS_nikolay_ustryalov.dds"
 			}
 			army = {
-				small = GFX_idea_SOV_nikolay_ustryalov
+				small = "gfx/leaders/RUS/small/RUS_nikolay_ustryalov.dds"
 			}
 		}
 		advisor = {
@@ -388,10 +388,10 @@ characters = {
 		name = RUS_andrey_vlasov
 		portraits = {
 			civilian = {
-				large = GFX_portrait_SOV_andrey_vlasov
+				large = "gfx/leaders/RUS/RUS_andrey_vlasov.dds"
 			}
 			army = {
-				large = GFX_portrait_SOV_andrey_vlasov
+				large = "gfx/leaders/RUS/RUS_andrey_vlasov.dds"
 			}
 		}
 		corps_commander = {
@@ -407,12 +407,12 @@ characters = {
 		name = RUS_bronislav_kaminski
 		portraits = {
 			civilian = {
-				large = GFX_portrait_SOV_bronislav_kaminski
-				small = GFX_portrait_SOV_bronislav_kaminski_small
+				large = "gfx/leaders/RUS/RUS_bronislav_kaminski.dds"
+				small = "gfx/leaders/RUS/small/RUS_bronislav_kaminski.dds"
 			}
 			army = {
-				large = GFX_portrait_SOV_bronislav_kaminski
-				small = GFX_portrait_SOV_bronislav_kaminski_small
+				large = "gfx/leaders/RUS/RUS_bronislav_kaminski.dds"
+				small = "gfx/leaders/RUS/small/RUS_bronislav_kaminski.dds"
 			}
 		}
 		corps_commander = {
@@ -429,11 +429,11 @@ characters = {
 		portraits = {
 			civilian = {
 				large = GFX_portrait_SOV_konstantin_voskoboinik
-				small = GFX_portrait_SOV_konstantin_voskoboinik_small
+				small = "gfx/leaders/RUS/small/RUS_konstantin_voskoboinik.dds"
 			}
 			army = {
 				large = GFX_portrait_SOV_konstantin_voskoboinik
-				small = GFX_portrait_SOV_konstantin_voskoboinik_small
+				small = "gfx/leaders/RUS/small/RUS_konstantin_voskoboinik.dds"
 			}
 		}
 		corps_commander = {

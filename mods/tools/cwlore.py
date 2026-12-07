@@ -537,7 +537,7 @@ w("common/characters/RUS_state_council.txt", """characters = {
 	}
 }
 """)
-L["RUS_state_council"] = "Государственный совет"
+L["RUS_state_council"] = "Госсовет"
 
 def esc(v): return v.replace("\n", "\\n").replace('"', "'")
 for lang in ("russian", "english"):
