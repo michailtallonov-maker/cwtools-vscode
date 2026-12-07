@@ -1,27 +1,40 @@
 # Вторая гражданская война (генерируется tools/civilwar.py)
-rus_start_communist_civil_war = {
+# «Последний конец»: первыми восстают красные (Советская Россия), через день — чёрные (Российское государство).
+# Два раскола разнесены по времени, чтобы второй гарантированно сработал.
+rus_start_three_way_civil_war = {
 	set_country_flag = rus_second_civil_war
-	set_country_flag = rus_cw_red_path
 	set_global_flag = rus_civil_war_happened
-	set_global_flag = rus_red_civil_war
 	add_ideas = rus_second_civil_war_idea
 	set_cosmetic_tag = RUS_DENIKIN	# «Российское Временное правительство» до фокуса «Восстановить выборы»
 	remove_ideas = rus_red_agitation
-	remove_ideas = rus_national_union_marches
 	set_popularities = {
-		democratic = 46
-		communism = 26
-		fascism = 18
-		neutrality = 10
+		democratic = 40
+		communism = 32
+		fascism = 24
+		neutrality = 4
 	}
-	# восстают обе стороны: тот, кого поддержали фокусами, — сильнее
-	start_civil_war = {
-		ideology = communism
-		size = 0.35
+	# Советская Россия: Урал и Поволжье
+	if = {
+		limit = { any_owned_state = { OR = { state = 653 state = 398 state = 399 state = 651 state = 652 state = 572 state = 249 state = 251 state = 250 state = 239 } is_fully_controlled_by = ROOT } }
+		start_civil_war = {
+			ideology = communism
+			size = 0.33
+			states = all
+			states_filter = {
+				OR = { state = 653 state = 398 state = 399 state = 651 state = 652 state = 572 state = 249 state = 251 state = 250 state = 239 }
+				is_fully_controlled_by = ROOT
+			}
+			keep_all_characters = yes
+			keep_unit_leaders_trigger = { always = yes }
+		}
 	}
-	start_civil_war = {
-		ideology = fascism
-		size = 0.18
+	else = {
+		start_civil_war = {
+			ideology = communism
+			size = 0.33
+			keep_all_characters = yes
+			keep_unit_leaders_trigger = { always = yes }
+		}
 	}
 	every_country = {
 		limit = {
@@ -47,92 +60,140 @@ rus_start_communist_civil_war = {
 		recruit_character = RUS_vitaly_primakov
 		recruit_character = RUS_iona_yakir
 		recruit_character = RUS_ieronim_uborevich
-		if = {
-			limit = { SOV = { has_country_flag = rus_cw_black_path } }
-			add_ideas = rus_red_split
+		SOV = {
+			if = {
+				limit = { has_character = RUS_leon_trotsky }
+				RUS_leon_trotsky = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_leon_trotsky } } }
+				PREV = { recruit_character = RUS_leon_trotsky }
+			}
 		}
-	}
-	every_country = {
-		limit = {
-			original_tag = SOV
-			NOT = { tag = SOV }
-			has_government = fascism
-			NOT = { has_country_flag = rus_black_rebels }
+		SOV = {
+			if = {
+				limit = { has_character = RUS_mikhail_tukhachevsky }
+				RUS_mikhail_tukhachevsky = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_mikhail_tukhachevsky } } }
+				PREV = { recruit_character = RUS_mikhail_tukhachevsky }
+			}
 		}
-		set_country_flag = rus_black_rebels
-		save_global_event_target_as = rus_black_state
-		set_cosmetic_tag = RUS_BLACK_STATE
-		load_focus_tree = { tree = rus_fascist_focus keep_completed = no }
-		add_ideas = rus_black_legion_idea
-		add_ideas = rus_second_civil_war_idea
-		recruit_character = RUS_alexander_kazembek
-		recruit_character = RUS_anastasy_vonsyatsky
-		recruit_character = RUS_nikolay_ustryalov
-		recruit_character = RUS_boris_shteifon
-		recruit_character = RUS_mikhail_skorodumov
-		recruit_character = RUS_andrey_vlasov
-		recruit_character = RUS_bronislav_kaminski
-		recruit_character = RUS_konstantin_voskoboinik
+		SOV = {
+			if = {
+				limit = { has_character = RUS_alexander_yegorov }
+				RUS_alexander_yegorov = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_alexander_yegorov } } }
+				PREV = { recruit_character = RUS_alexander_yegorov }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_semyon_budyonny }
+				RUS_semyon_budyonny = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_semyon_budyonny } } }
+				PREV = { recruit_character = RUS_semyon_budyonny }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_semyon_timoshenko }
+				RUS_semyon_timoshenko = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_semyon_timoshenko } } }
+				PREV = { recruit_character = RUS_semyon_timoshenko }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_avgust_kork }
+				RUS_avgust_kork = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_avgust_kork } } }
+				PREV = { recruit_character = RUS_avgust_kork }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_georgy_zhukov }
+				RUS_georgy_zhukov = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_georgy_zhukov } } }
+				PREV = { recruit_character = RUS_georgy_zhukov }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_pavel_rybalko }
+				RUS_pavel_rybalko = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_pavel_rybalko } } }
+				PREV = { recruit_character = RUS_pavel_rybalko }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_mikhail_kedrov }
+				RUS_mikhail_kedrov = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_mikhail_kedrov } } }
+				PREV = { recruit_character = RUS_mikhail_kedrov }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_filipp_oktyabrsky }
+				RUS_filipp_oktyabrsky = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_filipp_oktyabrsky } } }
+				PREV = { recruit_character = RUS_filipp_oktyabrsky }
+			}
+		}
+		promote_character = RUS_leon_trotsky
 	}
-	# красные и чёрные — тоже враги
-	event_target:rus_red_state = {
-		declare_war_on = { target = event_target:rus_black_state type = annex_everything }
-	}
-	country_event = { id = rus_civilwar.10 days = 3 }
-	country_event = { id = rus_civilwar.5 days = 1 }
+	country_event = { id = rus_civilwar.2 days = 1 }
 }
 
-rus_start_fascist_civil_war = {
-	set_country_flag = rus_second_civil_war
-	set_country_flag = rus_cw_black_path
-	set_global_flag = rus_civil_war_happened
-	set_global_flag = rus_black_civil_war
-	add_ideas = rus_second_civil_war_idea
-	set_cosmetic_tag = RUS_DENIKIN	# «Российское Временное правительство» до фокуса «Восстановить выборы»
-	remove_ideas = rus_red_agitation
+rus_start_black_uprising = {
 	remove_ideas = rus_national_union_marches
 	set_popularities = {
-		democratic = 46
-		fascism = 26
-		communism = 18
-		neutrality = 10
+		democratic = 58
+		fascism = 36
+		communism = 2
+		neutrality = 4
 	}
-	# восстают обе стороны: тот, кого поддержали фокусами, — сильнее
-	start_civil_war = {
-		ideology = fascism
-		size = 0.35
-	}
-	start_civil_war = {
-		ideology = communism
-		size = 0.18
-	}
-	every_country = {
-		limit = {
-			original_tag = SOV
-			NOT = { tag = SOV }
-			has_government = communism
-			NOT = { has_country_flag = rus_red_rebels }
+	# Российское государство: юг и Дальний Восток
+	if = {
+		limit = { any_owned_state = { OR = { state = 218 state = 234 state = 235 state = 238 state = 217 state = 408 state = 409 state = 563 state = 561 } is_fully_controlled_by = ROOT } }
+		start_civil_war = {
+			ideology = fascism
+			size = 0.3
+			states = all
+			states_filter = {
+				OR = { state = 218 state = 234 state = 235 state = 238 state = 217 state = 408 state = 409 state = 563 state = 561 }
+				is_fully_controlled_by = ROOT
+			}
+			keep_all_characters = yes
+			keep_unit_leaders_trigger = { always = yes }
 		}
-		set_country_flag = rus_red_rebels
-		save_global_event_target_as = rus_red_state
-		set_cosmetic_tag = RUS_RED_STATE
-		load_focus_tree = { tree = rus_communist_focus keep_completed = no }
-		add_ideas = rus_red_guard_idea
-		add_ideas = rus_second_civil_war_idea
-		recruit_character = RUS_grigory_zinoviev
-		recruit_character = RUS_nikolai_bukharin
-		recruit_character = RUS_karl_radek
-		recruit_character = RUS_yevgeny_preobrazhensky
-		recruit_character = RUS_alexei_rykov
-		recruit_character = RUS_mikhail_tomsky
-		recruit_character = RUS_kliment_voroshilov
-		recruit_character = RUS_vasily_blyukher
-		recruit_character = RUS_vitaly_primakov
-		recruit_character = RUS_iona_yakir
-		recruit_character = RUS_ieronim_uborevich
-		if = {
-			limit = { SOV = { has_country_flag = rus_cw_black_path } }
-			add_ideas = rus_red_split
+	}
+	else = {
+		start_civil_war = {
+			ideology = fascism
+			size = 0.3
+			keep_all_characters = yes
+			keep_unit_leaders_trigger = { always = yes }
 		}
 	}
 	every_country = {
@@ -156,10 +217,124 @@ rus_start_fascist_civil_war = {
 		recruit_character = RUS_andrey_vlasov
 		recruit_character = RUS_bronislav_kaminski
 		recruit_character = RUS_konstantin_voskoboinik
+		SOV = {
+			if = {
+				limit = { has_character = RUS_konstantin_rodzaevsky }
+				RUS_konstantin_rodzaevsky = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_konstantin_rodzaevsky } } }
+				PREV = { recruit_character = RUS_konstantin_rodzaevsky }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_pyotr_wrangel }
+				RUS_pyotr_wrangel = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_pyotr_wrangel } } }
+				PREV = { recruit_character = RUS_pyotr_wrangel }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_pyotr_krasnov }
+				RUS_pyotr_krasnov = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_pyotr_krasnov } } }
+				PREV = { recruit_character = RUS_pyotr_krasnov }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_alexander_kutepov }
+				RUS_alexander_kutepov = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_alexander_kutepov } } }
+				PREV = { recruit_character = RUS_alexander_kutepov }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_mikhail_diterikhs }
+				RUS_mikhail_diterikhs = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_mikhail_diterikhs } } }
+				PREV = { recruit_character = RUS_mikhail_diterikhs }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_vladimir_kappel }
+				RUS_vladimir_kappel = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_vladimir_kappel } } }
+				PREV = { recruit_character = RUS_vladimir_kappel }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_anton_turkul }
+				RUS_anton_turkul = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_anton_turkul } } }
+				PREV = { recruit_character = RUS_anton_turkul }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_andrey_shkuro }
+				RUS_andrey_shkuro = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_andrey_shkuro } } }
+				PREV = { recruit_character = RUS_andrey_shkuro }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_grigory_semyonov }
+				RUS_grigory_semyonov = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_grigory_semyonov } } }
+				PREV = { recruit_character = RUS_grigory_semyonov }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_alexander_rodzyanko }
+				RUS_alexander_rodzyanko = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_alexander_rodzyanko } } }
+				PREV = { recruit_character = RUS_alexander_rodzyanko }
+			}
+		}
+		promote_character = RUS_konstantin_rodzaevsky
+	}
+	set_popularities = {
+		democratic = 75
+		neutrality = 13
+		communism = 6
+		fascism = 6
 	}
 	# красные и чёрные — тоже враги
 	event_target:rus_red_state = {
-		declare_war_on = { target = event_target:rus_black_state type = annex_everything }
+		if = {
+			limit = {
+				exists = yes
+				event_target:rus_black_state = { exists = yes }
+				NOT = { has_war_with = event_target:rus_black_state }
+			}
+			declare_war_on = { target = event_target:rus_black_state type = annex_everything }
+		}
 	}
 	country_event = { id = rus_civilwar.10 days = 3 }
 	country_event = { id = rus_civilwar.5 days = 1 }
@@ -191,10 +366,107 @@ rus_setup_rebels = {
 		recruit_character = RUS_vitaly_primakov
 		recruit_character = RUS_iona_yakir
 		recruit_character = RUS_ieronim_uborevich
-		if = {
-			limit = { SOV = { has_country_flag = rus_cw_black_path } }
-			add_ideas = rus_red_split
+		SOV = {
+			if = {
+				limit = { has_character = RUS_leon_trotsky }
+				RUS_leon_trotsky = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_leon_trotsky } } }
+				PREV = { recruit_character = RUS_leon_trotsky }
+			}
 		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_mikhail_tukhachevsky }
+				RUS_mikhail_tukhachevsky = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_mikhail_tukhachevsky } } }
+				PREV = { recruit_character = RUS_mikhail_tukhachevsky }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_alexander_yegorov }
+				RUS_alexander_yegorov = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_alexander_yegorov } } }
+				PREV = { recruit_character = RUS_alexander_yegorov }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_semyon_budyonny }
+				RUS_semyon_budyonny = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_semyon_budyonny } } }
+				PREV = { recruit_character = RUS_semyon_budyonny }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_semyon_timoshenko }
+				RUS_semyon_timoshenko = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_semyon_timoshenko } } }
+				PREV = { recruit_character = RUS_semyon_timoshenko }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_avgust_kork }
+				RUS_avgust_kork = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_avgust_kork } } }
+				PREV = { recruit_character = RUS_avgust_kork }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_georgy_zhukov }
+				RUS_georgy_zhukov = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_georgy_zhukov } } }
+				PREV = { recruit_character = RUS_georgy_zhukov }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_pavel_rybalko }
+				RUS_pavel_rybalko = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_pavel_rybalko } } }
+				PREV = { recruit_character = RUS_pavel_rybalko }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_mikhail_kedrov }
+				RUS_mikhail_kedrov = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_mikhail_kedrov } } }
+				PREV = { recruit_character = RUS_mikhail_kedrov }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_filipp_oktyabrsky }
+				RUS_filipp_oktyabrsky = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_filipp_oktyabrsky } } }
+				PREV = { recruit_character = RUS_filipp_oktyabrsky }
+			}
+		}
+		promote_character = RUS_leon_trotsky
 	}
 	every_country = {
 		limit = {
@@ -217,6 +489,107 @@ rus_setup_rebels = {
 		recruit_character = RUS_andrey_vlasov
 		recruit_character = RUS_bronislav_kaminski
 		recruit_character = RUS_konstantin_voskoboinik
+		SOV = {
+			if = {
+				limit = { has_character = RUS_konstantin_rodzaevsky }
+				RUS_konstantin_rodzaevsky = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_konstantin_rodzaevsky } } }
+				PREV = { recruit_character = RUS_konstantin_rodzaevsky }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_pyotr_wrangel }
+				RUS_pyotr_wrangel = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_pyotr_wrangel } } }
+				PREV = { recruit_character = RUS_pyotr_wrangel }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_pyotr_krasnov }
+				RUS_pyotr_krasnov = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_pyotr_krasnov } } }
+				PREV = { recruit_character = RUS_pyotr_krasnov }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_alexander_kutepov }
+				RUS_alexander_kutepov = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_alexander_kutepov } } }
+				PREV = { recruit_character = RUS_alexander_kutepov }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_mikhail_diterikhs }
+				RUS_mikhail_diterikhs = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_mikhail_diterikhs } } }
+				PREV = { recruit_character = RUS_mikhail_diterikhs }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_vladimir_kappel }
+				RUS_vladimir_kappel = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_vladimir_kappel } } }
+				PREV = { recruit_character = RUS_vladimir_kappel }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_anton_turkul }
+				RUS_anton_turkul = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_anton_turkul } } }
+				PREV = { recruit_character = RUS_anton_turkul }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_andrey_shkuro }
+				RUS_andrey_shkuro = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_andrey_shkuro } } }
+				PREV = { recruit_character = RUS_andrey_shkuro }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_grigory_semyonov }
+				RUS_grigory_semyonov = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_grigory_semyonov } } }
+				PREV = { recruit_character = RUS_grigory_semyonov }
+			}
+		}
+		SOV = {
+			if = {
+				limit = { has_character = RUS_alexander_rodzyanko }
+				RUS_alexander_rodzyanko = { set_nationality = PREV.PREV }
+			}
+			else_if = {
+				limit = { PREV = { NOT = { has_character = RUS_alexander_rodzyanko } } }
+				PREV = { recruit_character = RUS_alexander_rodzyanko }
+			}
+		}
+		promote_character = RUS_konstantin_rodzaevsky
 	}
 }
 

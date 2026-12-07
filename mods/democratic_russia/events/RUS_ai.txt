@@ -20,20 +20,6 @@ country_event = {
 					65 = { }
 				}
 			}
-			if = {
-				limit = { has_game_rule = { rule = RUS_ai_civil_war_side option = COMMUNISTS } }
-				set_country_flag = rus_ai_red
-			}
-			else_if = {
-				limit = { has_game_rule = { rule = RUS_ai_civil_war_side option = NATIONAL_UNION } }
-				set_country_flag = rus_ai_black
-			}
-			else = {
-				random_list = {
-					50 = { set_country_flag = rus_ai_red }
-					50 = { set_country_flag = rus_ai_black }
-				}
-			}
 		}
 	}
 }

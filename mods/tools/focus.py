@@ -33,7 +33,7 @@ COST = {
  "RUS_reform_csto":7, "RUS_join_allies":5, "RUS_csto_expansion":7,
  # путь кризиса: ~50 дней, сам переворот — 35
  "RUS_red_threat":7, "RUS_national_union_rises":7, "RUS_workers_soviets":7, "RUS_march_on_petrograd":7,
- "RUS_second_october":5, "RUS_national_putsch":5,
+ "RUS_army_split":7, "RUS_the_last_end":5,
  "RUS_military_dictatorship":5, "RUS_order_and_unity":7, "RUS_reclaim_borderlands":7,
  # экономика
  "RUS_economic_program":5, "RUS_rebuild_railways":10, "RUS_civilian_industry":10, "RUS_foreign_concessions":7,
@@ -146,26 +146,26 @@ a(F("RUS_csto_expansion", G+"generic_more_territorial_claims", 5, 9, """every_co
 				country_event = rus_alliance.1
 			}""", pre=["RUS_reform_csto"], filt=ALLY))
 # кризис
-a(F("RUS_red_threat", G+"support_communism", 10, 2, "add_ideas = rus_red_agitation\n\t\t\tadd_popularity = { ideology = communism popularity = 0.10 }", pre=["RUS_shadows_of_october"], mx=["RUS_national_union_rises"], ai="factor = 1 modifier = { factor = 100 has_country_flag = rus_ai_red } modifier = { factor = 0 has_country_flag = rus_ai_black }"))
-a(F("RUS_national_union_rises", G+"support_fascism", 12, 2, "add_ideas = rus_national_union_marches\n\t\t\tadd_popularity = { ideology = fascism popularity = 0.10 }", pre=["RUS_shadows_of_october"], mx=["RUS_red_threat"], ai="factor = 1 modifier = { factor = 100 has_country_flag = rus_ai_black } modifier = { factor = 0 has_country_flag = rus_ai_red }"))
-a(F("RUS_workers_soviets", G+"support_communism", 10, 3, "add_popularity = { ideology = communism popularity = 0.10 }\n\t\t\tadd_stability = -0.05", pre=["RUS_red_threat"]))
-a(F("RUS_march_on_petrograd", G+"support_fascism", 12, 3, "add_popularity = { ideology = fascism popularity = 0.10 }\n\t\t\tadd_stability = -0.05", pre=["RUS_national_union_rises"]))
-a(F("RUS_second_october", G+"generic_occupy_states_ongoing_war", 10, 4, "country_event = rus_civilwar.1", pre=["RUS_workers_soviets"], cost=5, filt=WAR))
-a(F("RUS_national_putsch", G+"generic_occupy_states_ongoing_war", 12, 4, "country_event = rus_civilwar.2", pre=["RUS_march_on_petrograd"], cost=5, filt=WAR))
+a(F("RUS_red_threat", G+"support_communism", 11, 2, "add_ideas = rus_red_agitation\n\t\t\tadd_popularity = { ideology = communism popularity = 0.08 }\n\t\t\tadd_stability = -0.03", pre=["RUS_shadows_of_october"]))
+a(F("RUS_national_union_rises", G+"support_fascism", 11, 3, "add_ideas = rus_national_union_marches\n\t\t\tadd_popularity = { ideology = fascism popularity = 0.08 }\n\t\t\tadd_stability = -0.03", pre=["RUS_red_threat"]))
+a(F("RUS_workers_soviets", G+"support_communism", 11, 4, "add_popularity = { ideology = communism popularity = 0.08 }\n\t\t\tadd_stability = -0.05\n\t\t\tadd_political_power = -50", pre=["RUS_national_union_rises"]))
+a(F("RUS_march_on_petrograd", G+"support_fascism", 11, 5, "add_popularity = { ideology = fascism popularity = 0.08 }\n\t\t\tadd_stability = -0.05\n\t\t\tadd_war_support = 0.05", pre=["RUS_workers_soviets"]))
+a(F("RUS_army_split", G+"generic_army_doctrines", 11, 6, "add_stability = -0.05\n\t\t\tadd_war_support = 0.05\n\t\t\tcustom_effect_tooltip = RUS_army_split_tt", pre=["RUS_march_on_petrograd"], filt=ARMY))
+a(F("RUS_the_last_end", G+"generic_occupy_states_ongoing_war", 11, 7, "country_event = rus_civilwar.1", pre=["RUS_army_split"], filt=WAR))
 # защита Республики
-a(F("RUS_defend_the_republic", G+"generic_army_doctrines", 11, 5, "add_ideas = rus_defenders_of_the_republic\n\t\t\tadd_manpower = 100000"+DIRTY, pre=[("RUS_second_october","RUS_national_putsch")],
+a(F("RUS_defend_the_republic", G+"generic_army_doctrines", 11, 8, "add_ideas = rus_defenders_of_the_republic\n\t\t\tadd_manpower = 100000"+DIRTY, pre=["RUS_the_last_end"],
     avail="has_country_flag = rus_second_civil_war", cost=5, filt=WAR))
-a(F("RUS_call_denikin", G+"generic_army_doctrines", 10, 6, """if = {
+a(F("RUS_call_denikin", G+"generic_army_doctrines", 10, 9, """if = {
 				limit = { NOT = { has_character = RUS_anton_denikin } }
 				recruit_character = RUS_anton_denikin
 			}
 			army_experience = 25""", pre=["RUS_defend_the_republic"], cost=5, filt=ARMY))
-a(F("RUS_arm_the_volunteers", G+"generic_small_arms", 12, 6, "add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = ROOT }\n\t\t\tadd_manpower = 75000", pre=["RUS_defend_the_republic"], cost=5, filt=ARMY))
-a(F("RUS_total_mobilization", G+"generic_allies_build_infantry", 11, 7, "add_ideas = extensive_conscription\n\t\t\tadd_war_support = 0.10", pre=["RUS_call_denikin","RUS_arm_the_volunteers"], cost=5, filt=WAR))
-a(F("RUS_military_dictatorship", G+"generic_political_pressure", 11, 8, "add_political_power = 150\n\t\t\tadd_stability = 0.10", pre=["RUS_total_mobilization"],
+a(F("RUS_arm_the_volunteers", G+"generic_small_arms", 12, 9, "add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = ROOT }\n\t\t\tadd_manpower = 75000", pre=["RUS_defend_the_republic"], cost=5, filt=ARMY))
+a(F("RUS_total_mobilization", G+"generic_allies_build_infantry", 11, 10, "add_ideas = extensive_conscription\n\t\t\tadd_war_support = 0.10", pre=["RUS_call_denikin","RUS_arm_the_volunteers"], cost=5, filt=WAR))
+a(F("RUS_military_dictatorship", G+"generic_political_pressure", 11, 11, "add_political_power = 150\n\t\t\tadd_stability = 0.10", pre=["RUS_total_mobilization"],
     avail="has_country_flag = rus_denikin_regime"))
-a(F("RUS_order_and_unity", G+"generic_national_unity", 10, 9, "add_stability = 0.10\n\t\t\tadd_popularity = { ideology = neutrality popularity = 0.10 }", pre=["RUS_military_dictatorship"]))
-a(F("RUS_reclaim_borderlands", G+"generic_more_territorial_claims", 12, 9, """every_country = {
+a(F("RUS_order_and_unity", G+"generic_national_unity", 10, 12, "add_stability = 0.10\n\t\t\tadd_popularity = { ideology = neutrality popularity = 0.10 }", pre=["RUS_military_dictatorship"]))
+a(F("RUS_reclaim_borderlands", G+"generic_more_territorial_claims", 12, 12, """every_country = {
 				limit = {
 					OR = { tag = UKR tag = BLR tag = GEO tag = ARM tag = AZR tag = KAZ tag = UZB }
 					exists = yes
@@ -177,14 +177,14 @@ a(F("RUS_reclaim_borderlands", G+"generic_more_territorial_claims", 12, 9, """ev
 			}
 			add_war_support = 0.10""", pre=["RUS_military_dictatorship"], filt=WAR))
 # возврат к нормальной жизни после победы Республики
-a(F("RUS_return_to_normalcy", G+"generic_national_unity", 11, 10, """remove_ideas = rus_defenders_of_the_republic
+a(F("RUS_return_to_normalcy", G+"generic_national_unity", 11, 13, """remove_ideas = rus_defenders_of_the_republic
 			remove_ideas = rus_cw_war_economy
 			remove_ideas = rus_cw_victory_doctrine
 			add_stability = 0.10
 			add_political_power = 100
 			custom_effect_tooltip = RUS_return_to_normalcy_tt"""+DIRTY, pre=[("RUS_order_and_unity","RUS_reclaim_borderlands")],
     avail="has_war = no"))
-a(F("RUS_restore_elections", G+"support_democracy", 11, 11, """clr_country_flag = rus_denikin_regime
+a(F("RUS_restore_elections", G+"support_democracy", 11, 14, """clr_country_flag = rus_denikin_regime
 			remove_ideas = rus_denikin_regime
 			drop_cosmetic_tag = yes
 			set_country_flag = rus_elections_restored

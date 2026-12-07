@@ -1,6 +1,6 @@
 add_namespace = rus_civilwar
 
-# Второй Октябрь — восстание Коммунистов России
+# «Последний конец» — восстание красных: Советская Россия
 country_event = {
 	id = rus_civilwar.1
 	title = rus_civilwar.1.t
@@ -8,13 +8,17 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
 
+	immediate = {
+		rus_start_three_way_civil_war = yes
+	}
+
 	option = {
 		name = rus_civilwar.1.a
-		rus_start_communist_civil_war = yes
+		custom_effect_tooltip = rus_civilwar.1.tt
 	}
 }
 
-# Поход Национального Союза — фашистский путч
+# Через день — мятеж Национального Союза: Российское государство
 country_event = {
 	id = rus_civilwar.2
 	title = rus_civilwar.2.t
@@ -22,9 +26,12 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
 
+	immediate = {
+		rus_start_black_uprising = yes
+	}
+
 	option = {
 		name = rus_civilwar.2.a
-		rus_start_fascist_civil_war = yes
 	}
 }
 
@@ -48,13 +55,13 @@ country_event = {
 	}
 	option = {
 		name = rus_civilwar.5.b
-		trigger = { has_country_flag = rus_cw_red_path }
+		trigger = { event_target:rus_red_state = { exists = yes } }
 		ai_chance = { base = 0 }
 		event_target:rus_red_state = { change_tag_from = ROOT }
 	}
 	option = {
 		name = rus_civilwar.5.c
-		trigger = { has_country_flag = rus_cw_black_path }
+		trigger = { event_target:rus_black_state = { exists = yes } }
 		ai_chance = { base = 0 }
 		event_target:rus_black_state = { change_tag_from = ROOT }
 	}

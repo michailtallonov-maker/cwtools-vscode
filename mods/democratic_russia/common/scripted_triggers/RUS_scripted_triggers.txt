@@ -32,6 +32,8 @@ rus_has_majority = {
 
 
 
+
+
 # Сезон предвыборной кампании (генерируется tools/campaigns.py)
 rus_campaign_season = {
 	custom_trigger_tooltip = {

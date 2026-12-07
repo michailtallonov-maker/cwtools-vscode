@@ -24,30 +24,6 @@ RUS_ai_civil_war = {
 	}
 }
 
-RUS_ai_civil_war_side = {
-	name = "RUS_ai_civil_war_side_NAME"
-	desc = "RUS_ai_civil_war_side_DESC"
-	group = "RULE_GROUP_AI_BEHAVIOR"
-	default = {
-		name = RANDOM
-		text = "RUS_ai_civil_war_side_RANDOM"
-		desc = "RUS_ai_civil_war_side_RANDOM_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = COMMUNISTS
-		text = "RUS_ai_civil_war_side_COMMUNISTS"
-		desc = "RUS_ai_civil_war_side_COMMUNISTS_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = NATIONAL_UNION
-		text = "RUS_ai_civil_war_side_NATIONAL_UNION"
-		desc = "RUS_ai_civil_war_side_NATIONAL_UNION_DESC"
-		allow_achievements = yes
-	}
-}
-
 RUS_ai_alliance = {
 	name = "RUS_ai_alliance_NAME"
 	desc = "RUS_ai_alliance_DESC"

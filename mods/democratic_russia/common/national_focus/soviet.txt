@@ -324,70 +324,85 @@ focus_tree = {
 	focus = {
 		id = RUS_red_threat
 		icon = GFX_goal_support_communism
-		x = 10
+		x = 11
 		y = 2
 		cost = 7
 		prerequisite = { focus = RUS_shadows_of_october }
-		mutually_exclusive = { focus = RUS_national_union_rises }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 1 modifier = { factor = 100 has_country_flag = rus_ai_red } modifier = { factor = 0 has_country_flag = rus_ai_black } }
 		completion_reward = {
 			add_ideas = rus_red_agitation
-			add_popularity = { ideology = communism popularity = 0.10 }
+			add_popularity = { ideology = communism popularity = 0.08 }
+			add_stability = -0.03
 		}
 	}
 
 	focus = {
 		id = RUS_national_union_rises
 		icon = GFX_goal_support_fascism
-		x = 12
-		y = 2
+		x = 11
+		y = 3
 		cost = 7
-		prerequisite = { focus = RUS_shadows_of_october }
-		mutually_exclusive = { focus = RUS_red_threat }
+		prerequisite = { focus = RUS_red_threat }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 1 modifier = { factor = 100 has_country_flag = rus_ai_black } modifier = { factor = 0 has_country_flag = rus_ai_red } }
 		completion_reward = {
 			add_ideas = rus_national_union_marches
-			add_popularity = { ideology = fascism popularity = 0.10 }
+			add_popularity = { ideology = fascism popularity = 0.08 }
+			add_stability = -0.03
 		}
 	}
 
 	focus = {
 		id = RUS_workers_soviets
 		icon = GFX_goal_support_communism
-		x = 10
-		y = 3
+		x = 11
+		y = 4
 		cost = 7
-		prerequisite = { focus = RUS_red_threat }
+		prerequisite = { focus = RUS_national_union_rises }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_popularity = { ideology = communism popularity = 0.10 }
+			add_popularity = { ideology = communism popularity = 0.08 }
 			add_stability = -0.05
+			add_political_power = -50
 		}
 	}
 
 	focus = {
 		id = RUS_march_on_petrograd
 		icon = GFX_goal_support_fascism
-		x = 12
-		y = 3
+		x = 11
+		y = 5
 		cost = 7
-		prerequisite = { focus = RUS_national_union_rises }
+		prerequisite = { focus = RUS_workers_soviets }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_popularity = { ideology = fascism popularity = 0.10 }
+			add_popularity = { ideology = fascism popularity = 0.08 }
 			add_stability = -0.05
+			add_war_support = 0.05
 		}
 	}
 
 	focus = {
-		id = RUS_second_october
+		id = RUS_army_split
+		icon = GFX_goal_generic_army_doctrines
+		x = 11
+		y = 6
+		cost = 7
+		prerequisite = { focus = RUS_march_on_petrograd }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_stability = -0.05
+			add_war_support = 0.05
+			custom_effect_tooltip = RUS_army_split_tt
+		}
+	}
+
+	focus = {
+		id = RUS_the_last_end
 		icon = GFX_goal_generic_occupy_states_ongoing_war
-		x = 10
-		y = 4
+		x = 11
+		y = 7
 		cost = 5
-		prerequisite = { focus = RUS_workers_soviets }
+		prerequisite = { focus = RUS_army_split }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
 			country_event = rus_civilwar.1
@@ -395,25 +410,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = RUS_national_putsch
-		icon = GFX_goal_generic_occupy_states_ongoing_war
-		x = 12
-		y = 4
-		cost = 5
-		prerequisite = { focus = RUS_march_on_petrograd }
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		completion_reward = {
-			country_event = rus_civilwar.2
-		}
-	}
-
-	focus = {
 		id = RUS_defend_the_republic
 		icon = GFX_goal_generic_army_doctrines
 		x = 11
-		y = 5
+		y = 8
 		cost = 5
-		prerequisite = { focus = RUS_second_october focus = RUS_national_putsch }
+		prerequisite = { focus = RUS_the_last_end }
 		available = {
 			has_country_flag = rus_second_civil_war
 		}
@@ -429,7 +431,7 @@ focus_tree = {
 		id = RUS_call_denikin
 		icon = GFX_goal_generic_army_doctrines
 		x = 10
-		y = 6
+		y = 9
 		cost = 5
 		prerequisite = { focus = RUS_defend_the_republic }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -446,7 +448,7 @@ focus_tree = {
 		id = RUS_arm_the_volunteers
 		icon = GFX_goal_generic_small_arms
 		x = 12
-		y = 6
+		y = 9
 		cost = 5
 		prerequisite = { focus = RUS_defend_the_republic }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -460,7 +462,7 @@ focus_tree = {
 		id = RUS_total_mobilization
 		icon = GFX_goal_generic_allies_build_infantry
 		x = 11
-		y = 7
+		y = 10
 		cost = 5
 		prerequisite = { focus = RUS_call_denikin }
 		prerequisite = { focus = RUS_arm_the_volunteers }
@@ -475,7 +477,7 @@ focus_tree = {
 		id = RUS_military_dictatorship
 		icon = GFX_goal_generic_political_pressure
 		x = 11
-		y = 8
+		y = 11
 		cost = 5
 		prerequisite = { focus = RUS_total_mobilization }
 		available = {
@@ -492,7 +494,7 @@ focus_tree = {
 		id = RUS_order_and_unity
 		icon = GFX_goal_generic_national_unity
 		x = 10
-		y = 9
+		y = 12
 		cost = 7
 		prerequisite = { focus = RUS_military_dictatorship }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -506,7 +508,7 @@ focus_tree = {
 		id = RUS_reclaim_borderlands
 		icon = GFX_goal_generic_more_territorial_claims
 		x = 12
-		y = 9
+		y = 12
 		cost = 7
 		prerequisite = { focus = RUS_military_dictatorship }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
@@ -529,7 +531,7 @@ focus_tree = {
 		id = RUS_return_to_normalcy
 		icon = GFX_goal_generic_national_unity
 		x = 11
-		y = 10
+		y = 13
 		cost = 10
 		prerequisite = { focus = RUS_order_and_unity focus = RUS_reclaim_borderlands }
 		available = {
@@ -551,7 +553,7 @@ focus_tree = {
 		id = RUS_restore_elections
 		icon = GFX_goal_support_democracy
 		x = 11
-		y = 11
+		y = 14
 		cost = 10
 		prerequisite = { focus = RUS_return_to_normalcy }
 		search_filters = { FOCUS_FILTER_POLITICAL }

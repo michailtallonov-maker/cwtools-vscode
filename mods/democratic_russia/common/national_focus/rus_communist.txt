@@ -148,13 +148,10 @@ focus_tree = {
 		y = 1
 		cost = 7
 		prerequisite = { focus = RUS_RR_second_october }
-		available = {
-			has_idea = rus_red_split
-		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			remove_ideas = rus_red_split
 			add_stability = 0.05
+			add_political_power = 50
 		}
 	}
 	focus = {

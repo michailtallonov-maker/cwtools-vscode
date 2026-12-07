@@ -153,7 +153,7 @@ r(F("RUS_RR_march_on_moscow", "На Москву!", "Освободим стол
 # промышленность и единство
 r(F("RUS_RR_war_communism", "Военный коммунизм", "Всё для фронта, всё для победы.", "generic_construct_mil_factory", 13, 1, mil(2), ["RUS_RR_second_october"], filt=IND))
 r(F("RUS_RR_unite_left", "Объединение левых", "Троцкисты, зиновьевцы и бухаринцы забывают споры перед лицом общего врага.", "generic_national_unity", 16, 1,
-    "remove_ideas = rus_red_split\n\t\t\tadd_stability = 0.05", ["RUS_RR_second_october"], avail="has_idea = rus_red_split", cost=7))
+    "add_stability = 0.05\n\t\t\tadd_political_power = 50", ["RUS_RR_second_october"], cost=7))
 r(F("RUS_RR_nationalization", "Национализация заводов", "Фабрики — рабочим!", "generic_production", 12, 2, civ(1) + "\n\t\t\t" + mil(1), ["RUS_RR_war_communism"], filt=IND))
 r(F("RUS_RR_prodrazverstka", "Продразвёрстка", "Хлеб для армии и городов — любой ценой.", "generic_trade", 14, 2, "add_manpower = 30000\n\t\t\tadd_stability = -0.05\n\t\t\tadd_political_power = 75", ["RUS_RR_war_communism"]))
 r(F("RUS_RR_international_brigades", "Интернациональные бригады", "Пролетарии всех стран идут нам на помощь.", "generic_alliance", 16, 2, "add_manpower = 50000\n\t\t\tarmy_experience = 25", ["RUS_RR_unite_left"], filt=ARMY))
@@ -229,10 +229,32 @@ w("common/national_focus/rus_fascist.txt", tree("rus_fascist_focus", BLK))
 # =====================================================================
 # Эффекты
 # =====================================================================
+# Генералы расходятся по политическим взглядам: левые — к красным, центр — в Республике, правые — к чёрным
+LEFT_GEN = ["RUS_mikhail_tukhachevsky", "RUS_alexander_yegorov", "RUS_semyon_budyonny", "RUS_semyon_timoshenko", "RUS_avgust_kork",
+            "RUS_georgy_zhukov", "RUS_pavel_rybalko", "RUS_mikhail_kedrov", "RUS_filipp_oktyabrsky"]
+RIGHT_GEN = ["RUS_pyotr_wrangel", "RUS_pyotr_krasnov", "RUS_alexander_kutepov", "RUS_mikhail_diterikhs", "RUS_vladimir_kappel",
+             "RUS_anton_turkul", "RUS_andrey_shkuro", "RUS_grigory_semyonov", "RUS_alexander_rodzyanko"]
+# Урал и Поволжье — красные; Дон, Кубань, Ставрополье, Царицын и Дальний Восток — чёрные
+RED_STATES = [653, 398, 399, 651, 652, 572, 249, 251, 250, 239]
+BLK_STATES = [218, 234, 235, 238, 217, 408, 409, 563, 561]
+def move(ch):
+    # персонаж Республики переходит к повстанцам (скоуп: страна-повстанец)
+    return f"""		SOV = {{
+			if = {{
+				limit = {{ has_character = {ch} }}
+				{ch} = {{ set_nationality = PREV.PREV }}
+			}}
+			else_if = {{
+				limit = {{ PREV = {{ NOT = {{ has_character = {ch} }} }} }}
+				PREV = {{ recruit_character = {ch} }}
+			}}
+		}}
+"""
 def setup(kind):
     ide, flag, tree_, idea, tgt, cos, chs = {
         "red": ("communism", "rus_red_rebels", "rus_communist_focus", "rus_red_guard_idea", "rus_red_state", "RUS_RED_STATE", RED_CH),
         "black": ("fascism", "rus_black_rebels", "rus_fascist_focus", "rus_black_legion_idea", "rus_black_state", "RUS_BLACK_STATE", BLACK_CH)}[kind]
+    leader, gens = ("RUS_leon_trotsky", LEFT_GEN) if kind == "red" else ("RUS_konstantin_rodzaevsky", RIGHT_GEN)
     s = f"""	every_country = {{
 		limit = {{
 			original_tag = SOV
@@ -247,44 +269,82 @@ def setup(kind):
 		add_ideas = {idea}
 		add_ideas = rus_second_civil_war_idea
 """ + "".join(f"\t\trecruit_character = {c}\n" for c in chs)
-    if kind == "red":
-        s += "\t\tif = {\n\t\t\tlimit = { SOV = { has_country_flag = rus_cw_black_path } }\n\t\t\tadd_ideas = rus_red_split\n\t\t}\n"
+    s += move(leader) + "".join(move(g) for g in gens)
+    s += f"\t\tpromote_character = {leader}\n"
     return s + "\t}\n"
-def start(path):
-    big, small = ("communism", "fascism") if path == "red" else ("fascism", "communism")
-    return f"""rus_start_{'communist' if path == 'red' else 'fascist'}_civil_war = {{
+def split(ide, size, states, label):
+    filt = " ".join(f"state = {x}" for x in states)
+    return f"""	# {label}
+	if = {{
+		limit = {{ any_owned_state = {{ OR = {{ {filt} }} is_fully_controlled_by = ROOT }} }}
+		start_civil_war = {{
+			ideology = {ide}
+			size = {size}
+			states = all
+			states_filter = {{
+				OR = {{ {filt} }}
+				is_fully_controlled_by = ROOT
+			}}
+			keep_all_characters = yes
+			keep_unit_leaders_trigger = {{ always = yes }}
+		}}
+	}}
+	else = {{
+		start_civil_war = {{
+			ideology = {ide}
+			size = {size}
+			keep_all_characters = yes
+			keep_unit_leaders_trigger = {{ always = yes }}
+		}}
+	}}
+"""
+eff = "# Вторая гражданская война (генерируется tools/civilwar.py)\n"
+eff += f"""# «Последний конец»: первыми восстают красные (Советская Россия), через день — чёрные (Российское государство).
+# Два раскола разнесены по времени, чтобы второй гарантированно сработал.
+rus_start_three_way_civil_war = {{
 	set_country_flag = rus_second_civil_war
-	set_country_flag = rus_cw_{path}_path
 	set_global_flag = rus_civil_war_happened
-	set_global_flag = rus_{path}_civil_war
 	add_ideas = rus_second_civil_war_idea
 	set_cosmetic_tag = RUS_DENIKIN	# «Российское Временное правительство» до фокуса «Восстановить выборы»
 	remove_ideas = rus_red_agitation
+	set_popularities = {{
+		democratic = 40
+		communism = 32
+		fascism = 24
+		neutrality = 4
+	}}
+{split("communism", 0.33, RED_STATES, "Советская Россия: Урал и Поволжье")}{setup("red")}	country_event = {{ id = rus_civilwar.2 days = 1 }}
+}}
+
+rus_start_black_uprising = {{
 	remove_ideas = rus_national_union_marches
 	set_popularities = {{
-		democratic = 46
-		{big} = 26
-		{small} = 18
-		neutrality = 10
+		democratic = 58
+		fascism = 36
+		communism = 2
+		neutrality = 4
 	}}
-	# восстают обе стороны: тот, кого поддержали фокусами, — сильнее
-	start_civil_war = {{
-		ideology = {big}
-		size = 0.35
+{split("fascism", 0.3, BLK_STATES, "Российское государство: юг и Дальний Восток")}{setup("black")}	set_popularities = {{
+		democratic = 75
+		neutrality = 13
+		communism = 6
+		fascism = 6
 	}}
-	start_civil_war = {{
-		ideology = {small}
-		size = 0.18
-	}}
-{setup('red')}{setup('black')}	# красные и чёрные — тоже враги
+	# красные и чёрные — тоже враги
 	event_target:rus_red_state = {{
-		declare_war_on = {{ target = event_target:rus_black_state type = annex_everything }}
+		if = {{
+			limit = {{
+				exists = yes
+				event_target:rus_black_state = {{ exists = yes }}
+				NOT = {{ has_war_with = event_target:rus_black_state }}
+			}}
+			declare_war_on = {{ target = event_target:rus_black_state type = annex_everything }}
+		}}
 	}}
 	country_event = {{ id = rus_civilwar.10 days = 3 }}
 	country_event = {{ id = rus_civilwar.5 days = 1 }}
 }}
 """
-eff = "# Вторая гражданская война (генерируется tools/civilwar.py)\n" + start("red") + "\n" + start("black")
 eff += "\n# Страховка: повторная настройка повстанцев (если не сработала при расколе)\nrus_setup_rebels = {\n" + setup("red") + setup("black") + "}\n"
 eff += """
 # Послевоенный съезд красных
@@ -387,8 +447,44 @@ open(SE, "w", encoding="utf-8").write(se)
 # =====================================================================
 EP = f"{M}/events/RUS_civil_war.txt"
 e = open(EP, encoding="utf-8").read()
-a = e.index("# Республика в опасности"); z = e.index("# Скрытое: национальные восстания")
-e = e[:a] + """# Республика в опасности: восстали и красные, и чёрные. Остаться за Республику или возглавить повстанцев
+a = e.index("\n", e.index("add_namespace")) + 1; z = e.index("# Скрытое: национальные восстания")
+e = e[:a] + """
+# «Последний конец» — восстание красных: Советская Россия
+country_event = {
+	id = rus_civilwar.1
+	title = rus_civilwar.1.t
+	desc = rus_civilwar.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		rus_start_three_way_civil_war = yes
+	}
+
+	option = {
+		name = rus_civilwar.1.a
+		custom_effect_tooltip = rus_civilwar.1.tt
+	}
+}
+
+# Через день — мятеж Национального Союза: Российское государство
+country_event = {
+	id = rus_civilwar.2
+	title = rus_civilwar.2.t
+	desc = rus_civilwar.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		rus_start_black_uprising = yes
+	}
+
+	option = {
+		name = rus_civilwar.2.a
+	}
+}
+
+# Республика в опасности: восстали и красные, и чёрные. Остаться за Республику или возглавить повстанцев
 country_event = {
 	id = rus_civilwar.5
 	title = rus_civilwar.5.t
@@ -408,13 +504,13 @@ country_event = {
 	}
 	option = {
 		name = rus_civilwar.5.b
-		trigger = { has_country_flag = rus_cw_red_path }
+		trigger = { event_target:rus_red_state = { exists = yes } }
 		ai_chance = { base = 0 }
 		event_target:rus_red_state = { change_tag_from = ROOT }
 	}
 	option = {
 		name = rus_civilwar.5.c
-		trigger = { has_country_flag = rus_cw_black_path }
+		trigger = { event_target:rus_black_state = { exists = yes } }
 		ai_chance = { base = 0 }
 		event_target:rus_black_state = { change_tag_from = ROOT }
 	}
@@ -424,6 +520,7 @@ country_event = {
 open(EP, "w", encoding="utf-8").write(e)
 L["rus_civilwar.5.b"] = "Возглавить красных: играть за Советскую Россию"
 L["rus_civilwar.5.c"] = "Возглавить Национальный Союз: играть за Российское государство"
+L["rus_civilwar.1.tt"] = "Через день восстанет §OНациональный Союз§!, а через несколько дней — §Yнациональные окраины§!."
 OA = f"{M}/common/on_actions/RUS_on_actions.txt"
 o = open(OA, encoding="utf-8").read()
 old = "\t\t\t\t\ttag = SOV\n\t\t\t\t\thas_country_flag = rus_second_civil_war\n\t\t\t\t}\n\t\t\t\tcountry_event = { id = rus_civilwar.20 days = 1 }"

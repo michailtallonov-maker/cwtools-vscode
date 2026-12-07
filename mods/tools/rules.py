@@ -14,11 +14,6 @@ RULES = [
   [("NO_CIVIL_WAR","Гражданской войны не будет","ИИ всегда выбирает путь демократии."),
    ("CHANCE","Есть шанс","В начале игры ИИ с вероятностью 35% выбирает путь кризиса."),
    ("GUARANTEED","Гарантирована","ИИ обязательно идёт по пути кризиса и начинает гражданскую войну.")]),
- ("RUS_ai_civil_war_side", "RULE_GROUP_AI_BEHAVIOR", "Россия (ИИ): кто поднимет восстание",
-  "Если ИИ-Россия пойдёт к гражданской войне, кто её начнёт.",
-  [("RANDOM","Случайно","Коммунисты или Национальный Союз с равной вероятностью."),
-   ("COMMUNISTS","Коммунисты России","«Второй Октябрь»."),
-   ("NATIONAL_UNION","Национальный Союз","«Национальный путч».")]),
  ("RUS_ai_alliance", "RULE_GROUP_AI_BEHAVIOR", "Россия (ИИ): внешняя политика",
   "Что ИИ-Россия сделает со своим союзом.",
   [("RANDOM","Случайно","ИИ выбирает сам."),
@@ -85,20 +80,6 @@ country_event = {{
 				random_list = {{
 					35 = {{ set_country_flag = rus_ai_civil_war }}
 					65 = {{ }}
-				}}
-			}}
-			if = {{
-				limit = {{ {rule("RUS_ai_civil_war_side","COMMUNISTS")} }}
-				set_country_flag = rus_ai_red
-			}}
-			else_if = {{
-				limit = {{ {rule("RUS_ai_civil_war_side","NATIONAL_UNION")} }}
-				set_country_flag = rus_ai_black
-			}}
-			else = {{
-				random_list = {{
-					50 = {{ set_country_flag = rus_ai_red }}
-					50 = {{ set_country_flag = rus_ai_black }}
 				}}
 			}}
 		}}
