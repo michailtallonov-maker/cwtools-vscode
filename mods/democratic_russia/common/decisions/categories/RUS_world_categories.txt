@@ -1,5 +1,5 @@
 rus_protection_category = {
-	icon = generic_diplomacy
+	icon = generic_foreign_policy
 	allowed = { OR = { original_tag = SOV original_tag = RSG } }
 	visible = {
 		original_tag = SOV
@@ -11,7 +11,7 @@ rus_protection_category = {
 }
 
 rus_foreign_policy_category = {
-	icon = generic_diplomacy
+	icon = generic_foreign_policy
 	allowed = { OR = { original_tag = SOV original_tag = RSG } }
 	visible = {
 		original_tag = SOV

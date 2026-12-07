@@ -211,6 +211,8 @@ rus_kadets_take_power = {
 	set_politics = { ruling_party = democratic elections_allowed = yes }
 	set_party_name = { ideology = democratic long_name = RUS_party_kadets_long name = RUS_party_kadets }
 	rus_kadets_promote_leader = yes
+	# после военной диктатуры нейтралы снова — Аграрная партия, а не «Военные»
+	if = { limit = { has_country_flag = rus_elections_restored } set_party_name = { ideology = neutrality long_name = RUS_party_agrarians_long name = RUS_party_agrarians } }
 }
 rus_esers_take_power = {
 	rus_clear_ruling_flags = yes
@@ -219,6 +221,8 @@ rus_esers_take_power = {
 	set_politics = { ruling_party = democratic elections_allowed = yes }
 	set_party_name = { ideology = democratic long_name = RUS_party_esers_long name = RUS_party_esers }
 	rus_esers_promote_leader = yes
+	# после военной диктатуры нейтралы снова — Аграрная партия, а не «Военные»
+	if = { limit = { has_country_flag = rus_elections_restored } set_party_name = { ideology = neutrality long_name = RUS_party_agrarians_long name = RUS_party_agrarians } }
 }
 rus_agrarians_take_power = {
 	rus_clear_ruling_flags = yes
@@ -323,7 +327,6 @@ rus_form_government = {
 ############################################################
 # Вторая гражданская война
 ############################################################
-
 
 
 # Победа Республики: военная диктатура Деникина
@@ -481,150 +484,6 @@ rus_create_naval_variants = {
 		}
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 # Кампании (генерируется tools/campaigns.py)
@@ -1179,10 +1038,6 @@ rus_kadets_next_leader = {
 		limit = { check_variable = { rus_kadets_leader = 5 } }
 		if = { limit = { has_character = RUS_andrei_shingarev } retire_character = RUS_andrei_shingarev }
 	}
-	else_if = {
-		limit = { check_variable = { rus_kadets_leader = 6 } }
-		if = { limit = { has_character = RUS_georgy_vernadsky } retire_character = RUS_georgy_vernadsky }
-	}
 	if = {
 		limit = { check_variable = { rus_kadets_leader < 6 } }
 		add_to_variable = { rus_kadets_leader = 1 }
@@ -1241,10 +1096,6 @@ rus_esers_next_leader = {
 		limit = { check_variable = { rus_esers_leader = 4 } }
 		if = { limit = { has_character = RUS_vladimir_zenzinov } retire_character = RUS_vladimir_zenzinov }
 	}
-	else_if = {
-		limit = { check_variable = { rus_esers_leader = 5 } }
-		if = { limit = { has_character = RUS_mark_vishnyak } retire_character = RUS_mark_vishnyak }
-	}
 	if = {
 		limit = { check_variable = { rus_esers_leader < 5 } }
 		add_to_variable = { rus_esers_leader = 1 }
@@ -1295,10 +1146,6 @@ rus_agrarians_next_leader = {
 		limit = { check_variable = { rus_agrarians_leader = 3 } }
 		if = { limit = { has_character = RUS_alexander_chelintsev } retire_character = RUS_alexander_chelintsev }
 	}
-	else_if = {
-		limit = { check_variable = { rus_agrarians_leader = 4 } }
-		if = { limit = { has_character = RUS_nikolai_makarov } retire_character = RUS_nikolai_makarov }
-	}
 	if = {
 		limit = { check_variable = { rus_agrarians_leader < 4 } }
 		add_to_variable = { rus_agrarians_leader = 1 }
@@ -1348,10 +1195,6 @@ rus_patriots_next_leader = {
 	else_if = {
 		limit = { check_variable = { rus_patriots_leader = 3 } }
 		if = { limit = { has_character = RUS_anton_kartashev } retire_character = RUS_anton_kartashev }
-	}
-	else_if = {
-		limit = { check_variable = { rus_patriots_leader = 4 } }
-		if = { limit = { has_character = RUS_ivan_solonevich } retire_character = RUS_ivan_solonevich }
 	}
 	if = {
 		limit = { check_variable = { rus_patriots_leader < 4 } }

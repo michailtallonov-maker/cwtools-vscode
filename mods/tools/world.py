@@ -406,7 +406,7 @@ L["rus_torch_of_liberty_desc"] = "Великие западные демокра
 
 # ---------------- решения ----------------
 cats = f"""rus_protection_category = {{
-	icon = generic_diplomacy
+	icon = generic_foreign_policy
 	allowed = {{ original_tag = SOV }}
 	visible = {{
 		{RUS_OK}
@@ -415,7 +415,7 @@ cats = f"""rus_protection_category = {{
 }}
 
 rus_foreign_policy_category = {{
-	icon = generic_diplomacy
+	icon = generic_foreign_policy
 	allowed = {{ original_tag = SOV }}
 	visible = {{
 		{RUS_OK}
@@ -434,7 +434,7 @@ L["rus_foreign_policy_category_desc"] = "Россия поддерживает �
 PROT = ["POL","EST","LAT","LIT","ROM","YUG","CZE"]
 dec = ["rus_protection_category = {"]
 dec.append(f"""	rus_offer_protection = {{
-		icon = generic_defend_ally
+		icon = generic_army_support
 		cost = 50
 		targets = {{ {' '.join(PROT)} }}
 		target_trigger = {{
@@ -459,7 +459,7 @@ dec.append(f"""	rus_offer_protection = {{
 	}}
 
 	rus_polish_treaty = {{
-		icon = generic_diplomacy
+		icon = generic_political_discourse
 		cost = 75
 		visible = {{
 			POL = {{ has_country_flag = rus_under_rus_protection {DEMNEU} }}
@@ -473,7 +473,7 @@ dec.append(f"""	rus_offer_protection = {{
 	}}
 
 	rus_polish_exchange_execute = {{
-		icon = generic_territory
+		icon = generic_form_nation
 		cost = 0
 		fire_only_once = yes
 		visible = {{ has_global_flag = rus_polish_exchange_treaty }}
@@ -602,7 +602,7 @@ for rid,(rn,cont) in REGIONS.items():
     L[f"rus_fp_arms_{rid}_desc"] = "Винтовки и инструкторы для армии дружественного правительства."
 tt = FP_T.replace("__CONT__", "")
 dec.append(f"""	rus_fp_guarantee = {{
-		icon = generic_defend_ally
+		icon = generic_army_support
 		cost = 25
 		target_trigger = {{
 			{tt}
@@ -627,7 +627,7 @@ dec.append(f"""	rus_fp_guarantee = {{
 	}}
 
 	rus_fp_invite = {{
-		icon = generic_diplomacy
+		icon = generic_political_discourse
 		cost = 50
 		days_re_enable = 180
 		visible = {{ is_faction_leader = yes }}

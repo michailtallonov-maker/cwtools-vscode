@@ -108,7 +108,8 @@ for p,(ide,pool) in POOLS.items():
     s += "}\n"
     # уйти в отставку: следующий кандидат
     s += f"rus_{p}_next_leader = {{\n"
-    for i,(cid,_,_,_) in enumerate(pool):
+    # последний кандидат не уходит в отставку: иначе партии некого назначить
+    for i,(cid,_,_,_) in enumerate(pool[:-1]):
         kw = "if" if i==0 else "else_if"
         s += f"\t{kw} = {{\n\t\tlimit = {{ check_variable = {{ rus_{p}_leader = {i} }} }}\n\t\tif = {{ limit = {{ has_character = {cid} }} retire_character = {cid} }}\n\t}}\n"
     s += f"\tif = {{\n\t\tlimit = {{ check_variable = {{ rus_{p}_leader < {n-1} }} }}\n\t\tadd_to_variable = {{ rus_{p}_leader = 1 }}\n\t}}\n"

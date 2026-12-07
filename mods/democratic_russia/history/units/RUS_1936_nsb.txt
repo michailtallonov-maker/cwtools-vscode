@@ -408,10 +408,6 @@ units = {
 	}
 
 
-
-
-
-
 	#### Moskva Voennyii Okrug (Moscow Military District) -- Moscow ####
 	# 2ya Strelkoviy Korpus		
 	division= {		# "Moskva Proletarskaya Motostrelk. Div."		
@@ -676,7 +672,6 @@ units = {
 	# Subordinate to VO		
 
 
-
 	##### Yugo-Zapadnaya Teatr VD (South West TVD) -- Kyiv, Dnipropetrovsk #####				
 	#### Kiev Voennyii Okrug (Kiev Military District) -- Kiev ####
 	# 8ya Strelkoviy Korpus		
@@ -807,9 +802,6 @@ units = {
 		start_equipment_factor = 0.85
 
 	}
-
-
-
 
 
 	# Subordinate to VO
@@ -1023,7 +1015,6 @@ units = {
 	}
 
 	# Subordinate to VO
-
 
 
 	##### Blizhniy Vostok Teatr VD (Near East Theater) -- Astrakhan #####
@@ -1335,7 +1326,6 @@ units = {
 	# Subordinate to VO
 
 
-
 	##### Dal'nevostochniy Teatr VD (Far Eastern TVD) -- Chita #####
 	#### Dal'niy Vostok Voennyii Okrug (Far Eastern Military District) -- Khabarovsk ####
 	# 18ya Strelkoviy Korpus
@@ -1592,7 +1582,6 @@ units = {
 	}			
 
 }					
-
 
 
 		

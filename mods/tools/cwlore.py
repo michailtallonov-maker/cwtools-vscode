@@ -305,7 +305,8 @@ ev(82, "Подполье разгромлено",
 EFF = f"""# Лор второй гражданской войны (генерируется tools/cwlore.py)
 # Вызывается в конце раскола (скоуп — Временное правительство)
 rus_cw_lore_schedule = {{
-	set_global_flag = rus_cw_lore_ready
+	# события взятия городов включаются через 2 дня: передача юга RSG и раскол — не «взятие»
+	country_event = {{ id = {NS}.99 days = 2 }}
 	country_event = {{ id = {NS}.1 days = 20 }}
 	country_event = {{ id = {NS}.2 days = 60 }}
 	country_event = {{ id = {NS}.3 days = 120 }}
@@ -416,6 +417,16 @@ for did, n, d, icon, cost, reen, minus, eff, vis in DEC:
 """
 w("common/decisions/RUS_left_resistance_decisions.txt", dec + "}\n")
 
+EV.append(f"""# Скрытое: включить события взятия городов
+country_event = {{
+	id = {NS}.99
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {{
+		set_global_flag = rus_cw_lore_ready
+	}}
+}}
+""")
 w(f"events/RUS_cw_lore.txt", f"add_namespace = {NS}\n\n" + "\n".join(EV))
 
 # =====================================================================

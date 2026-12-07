@@ -82,3 +82,12 @@ EP = f"{M}/events/RUS_civil_war.txt"
 e = open(EP, encoding="utf-8-sig").read()
 e = e.replace("limit = { original_tag = SOV }\n\t\t\trus_national_uprisings = yes", "limit = { rus_is_russian_gov = yes }\n\t\t\trus_national_uprisings = yes")
 open(EP, "w", encoding="utf-8").write(e)
+
+# уборка: генераторы, вырезающие и вставляющие блоки, оставляют растущие пустые строки
+for root, _, files in os.walk(M):
+    for f in files:
+        if not f.endswith(".txt"): continue
+        p = os.path.join(root, f); raw = open(p, "rb").read()
+        bom = raw.startswith(b"\xef\xbb\xbf"); s = raw.decode("utf-8-sig")
+        s2 = re.sub(r"\n{4,}", "\n\n\n", s)
+        if s2 != s: open(p, "w", encoding="utf-8-sig" if bom else "utf-8").write(s2)

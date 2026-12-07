@@ -158,6 +158,7 @@ characters = {
 		portraits = {
 			army = {
 				large = "gfx/leaders/RUS/RUS_leonid_govorov.dds"
+				small = "gfx/leaders/RUS/small/RUS_leonid_govorov.dds"
 			}
 		}
 		corps_commander = {
@@ -174,6 +175,7 @@ characters = {
 		portraits = {
 			army = {
 				large = "gfx/leaders/RUS/RUS_kirill_meretskov.dds"
+				small = "gfx/leaders/RUS/small/RUS_kirill_meretskov.dds"
 			}
 		}
 		corps_commander = {
@@ -190,6 +192,7 @@ characters = {
 		portraits = {
 			army = {
 				large = "gfx/leaders/RUS/RUS_nikolay_vatutin.dds"
+				small = "gfx/leaders/RUS/small/RUS_nikolay_vatutin.dds"
 			}
 		}
 		corps_commander = {
@@ -206,6 +209,7 @@ characters = {
 		portraits = {
 			army = {
 				large = "gfx/leaders/RUS/RUS_rodion_malinovsky.dds"
+				small = "gfx/leaders/RUS/small/RUS_rodion_malinovsky.dds"
 			}
 		}
 		corps_commander = {
@@ -222,6 +226,7 @@ characters = {
 		portraits = {
 			army = {
 				large = "gfx/leaders/RUS/RUS_semyon_budyonny.dds"
+				small = "gfx/leaders/RUS/small/RUS_semyon_budyonny.dds"
 			}
 		}
 		corps_commander = {
@@ -247,6 +252,7 @@ characters = {
 		portraits = {
 			army = {
 				large = "gfx/leaders/RUS/RUS_ivan_chernyakhovsky.dds"
+				small = "gfx/leaders/RUS/small/RUS_ivan_chernyakhovsky.dds"
 			}
 		}
 		corps_commander = {
@@ -280,6 +286,7 @@ characters = {
 		portraits = {
 			army = {
 				large = "gfx/leaders/RUS/RUS_alexander_gorbatov.dds"
+				small = "gfx/leaders/RUS/small/RUS_alexander_gorbatov.dds"
 			}
 		}
 		corps_commander = {

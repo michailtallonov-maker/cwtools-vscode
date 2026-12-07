@@ -177,7 +177,7 @@ rus_start_black_uprising = {
 	remove_ideas = rus_national_union_marches
 	every_owned_state = {
 		limit = {
-			OR = { state = 218 state = 238 state = 234 state = 235 state = 227 state = 228 state = 221 state = 232 state = 821 state = 827 state = 828 state = 236 state = 237 state = 217 state = 239 state = 251 state = 250 state = 249 }
+			OR = { state = 218 state = 238 state = 234 state = 235 state = 227 state = 228 state = 245 state = 221 state = 232 state = 233 state = 821 state = 827 state = 828 state = 236 state = 237 state = 217 state = 239 state = 829 state = 251 state = 250 state = 249 }
 			is_controlled_by = ROOT
 		}
 		add_core_of = RSG

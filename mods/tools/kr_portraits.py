@@ -170,6 +170,8 @@ for f in glob.glob(f"{M}/common/characters/*.txt"):
         hasL, hasS = done[cid]
         if hasL: b = re.sub(r'large = ("[^"]*"|\S+)', f'large = "gfx/leaders/RUS/{cid}.dds"', b)
         if hasS: b = re.sub(r'small = ("[^"]*"|\S+)', f'small = "gfx/leaders/RUS/small/{cid}.dds"', b)
+        if hasS and "small = " not in b:   # значка не было (например, генерал-советник) — добавить
+            b = re.sub(r'(\n(\t+)large = [^\n]+)', lambda m: m.group(1) + f'\n{m.group(2)}small = "gfx/leaders/RUS/small/{cid}.dds"', b)
         n += 1
         return f"\t{cid} = {{\n{b}\n\t}}"
     s2 = re.sub(r'^\t(\w+) = \{\n(.*?)\n\t\}', blk, s, flags=re.S | re.M)

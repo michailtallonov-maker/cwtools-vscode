@@ -4,9 +4,11 @@ characters = {
 		portraits = {
 			civilian = {
 				large = "gfx/leaders/RUS/RUS_grigory_zinoviev.dds"
+				small = "gfx/leaders/RUS/small/RUS_grigory_zinoviev.dds"
 			}
 			army = {
 				large = "gfx/leaders/RUS/RUS_grigory_zinoviev.dds"
+				small = "gfx/leaders/RUS/small/RUS_grigory_zinoviev.dds"
 			}
 		}
 		country_leader = {
@@ -389,9 +391,11 @@ characters = {
 		portraits = {
 			civilian = {
 				large = "gfx/leaders/RUS/RUS_andrey_vlasov.dds"
+				small = "gfx/leaders/RUS/small/RUS_andrey_vlasov.dds"
 			}
 			army = {
 				large = "gfx/leaders/RUS/RUS_andrey_vlasov.dds"
+				small = "gfx/leaders/RUS/small/RUS_andrey_vlasov.dds"
 			}
 		}
 		corps_commander = {

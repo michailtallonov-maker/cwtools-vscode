@@ -759,3 +759,13 @@ country_event = {
 		add_stability = 0.10
 	}
 }
+
+# Скрытое: включить события взятия городов
+country_event = {
+	id = rus_cwlore.99
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		set_global_flag = rus_cw_lore_ready
+	}
+}

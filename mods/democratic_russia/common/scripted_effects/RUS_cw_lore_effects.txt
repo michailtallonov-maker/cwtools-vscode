@@ -1,7 +1,8 @@
 # Лор второй гражданской войны (генерируется tools/cwlore.py)
 # Вызывается в конце раскола (скоуп — Временное правительство)
 rus_cw_lore_schedule = {
-	set_global_flag = rus_cw_lore_ready
+	# события взятия городов включаются через 2 дня: передача юга RSG и раскол — не «взятие»
+	country_event = { id = rus_cwlore.99 days = 2 }
 	country_event = { id = rus_cwlore.1 days = 20 }
 	country_event = { id = rus_cwlore.2 days = 60 }
 	country_event = { id = rus_cwlore.3 days = 120 }
