@@ -1,5 +1,25 @@
 add_namespace = rus_elections
 
+# Кандидаты партий перед выборами
+country_event = {
+	id = rus_elections.0
+	title = rus_elections.0.t
+	desc = rus_elections.0.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			rus_leaders_pre_election = yes
+		}
+	}
+
+	option = {
+		name = rus_elections.0.a
+		country_event = rus_elections.1
+	}
+}
+
 # Скрытое: подсчёт голосов
 country_event = {
 	id = rus_elections.1
@@ -11,6 +31,7 @@ country_event = {
 		rus_recalc_duma = yes
 		rus_recalc_gossovet = yes
 		rus_form_government = yes
+		rus_leaders_post_election = yes
 		if = {
 			limit = { has_country_flag = rus_ruling_kadets }
 			country_event = rus_elections.2
@@ -98,6 +119,6 @@ country_event = {
 	option = {
 		name = rus_elections.10.a
 		add_stability = -0.05
-		country_event = rus_elections.1
+		country_event = rus_elections.0
 	}
 }

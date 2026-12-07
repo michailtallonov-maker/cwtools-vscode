@@ -222,4 +222,292 @@ characters = {
 			coordination_skill = 3
 		}
 	}
+
+	### Кандидаты партий (генерируется) ###
+	RUS_vladimir_nabokov = {
+		name = RUS_vladimir_nabokov
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_vladimir_nabokov.dds"
+				small = "gfx/leaders/RUS/small/RUS_vladimir_nabokov.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_jurist }
+		}
+	}
+	RUS_pyotr_struve = {
+		name = RUS_pyotr_struve
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_pyotr_struve.dds"
+				small = "gfx/leaders/RUS/small/RUS_pyotr_struve.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_scholar }
+		}
+	}
+	RUS_vasily_maklakov = {
+		name = RUS_vasily_maklakov
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_vasily_maklakov.dds"
+				small = "gfx/leaders/RUS/small/RUS_vasily_maklakov.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_jurist }
+		}
+	}
+	RUS_ariadna_tyrkova = {
+		name = RUS_ariadna_tyrkova
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_ariadna_tyrkova.dds"
+				small = "gfx/leaders/RUS/small/RUS_ariadna_tyrkova.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_publicist }
+		}
+	}
+	RUS_andrei_shingarev = {
+		name = RUS_andrei_shingarev
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_andrei_shingarev.dds"
+				small = "gfx/leaders/RUS/small/RUS_andrei_shingarev.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_economist }
+		}
+	}
+	RUS_georgy_vernadsky = {
+		name = RUS_georgy_vernadsky
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_georgy_vernadsky.dds"
+				small = "gfx/leaders/RUS/small/RUS_georgy_vernadsky.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_scholar }
+		}
+	}
+	RUS_viktor_chernov = {
+		name = RUS_viktor_chernov
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_viktor_chernov.dds"
+				small = "gfx/leaders/RUS/small/RUS_viktor_chernov.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_populist }
+		}
+	}
+	RUS_nikolai_avksentiev = {
+		name = RUS_nikolai_avksentiev
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_nikolai_avksentiev.dds"
+				small = "gfx/leaders/RUS/small/RUS_nikolai_avksentiev.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_orator }
+		}
+	}
+	RUS_pitirim_sorokin = {
+		name = RUS_pitirim_sorokin
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_pitirim_sorokin.dds"
+				small = "gfx/leaders/RUS/small/RUS_pitirim_sorokin.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_scholar }
+		}
+	}
+	RUS_vladimir_zenzinov = {
+		name = RUS_vladimir_zenzinov
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_vladimir_zenzinov.dds"
+				small = "gfx/leaders/RUS/small/RUS_vladimir_zenzinov.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_populist }
+		}
+	}
+	RUS_mark_vishnyak = {
+		name = RUS_mark_vishnyak
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_mark_vishnyak.dds"
+				small = "gfx/leaders/RUS/small/RUS_mark_vishnyak.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_jurist }
+		}
+	}
+	RUS_alexander_chayanov = {
+		name = RUS_alexander_chayanov
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_alexander_chayanov.dds"
+				small = "gfx/leaders/RUS/small/RUS_alexander_chayanov.dds"
+			}
+		}
+		country_leader = {
+			ideology = moderatism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_economist }
+		}
+	}
+	RUS_nikolai_kondratiev = {
+		name = RUS_nikolai_kondratiev
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_nikolai_kondratiev.dds"
+				small = "gfx/leaders/RUS/small/RUS_nikolai_kondratiev.dds"
+			}
+		}
+		country_leader = {
+			ideology = moderatism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_economist }
+		}
+	}
+	RUS_alexander_chelintsev = {
+		name = RUS_alexander_chelintsev
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_alexander_chelintsev.dds"
+				small = "gfx/leaders/RUS/small/RUS_alexander_chelintsev.dds"
+			}
+		}
+		country_leader = {
+			ideology = moderatism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_agrarian_reformer }
+		}
+	}
+	RUS_nikolai_makarov = {
+		name = RUS_nikolai_makarov
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_nikolai_makarov.dds"
+				small = "gfx/leaders/RUS/small/RUS_nikolai_makarov.dds"
+			}
+		}
+		country_leader = {
+			ideology = moderatism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_agrarian_reformer }
+		}
+	}
+	RUS_pyotr_wrangel = {
+		name = RUS_pyotr_wrangel
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_pyotr_wrangel.dds"
+				small = "gfx/leaders/RUS/small/RUS_pyotr_wrangel.dds"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_white_general }
+		}
+	}
+	RUS_ivan_ilyin = {
+		name = RUS_ivan_ilyin
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_ivan_ilyin.dds"
+				small = "gfx/leaders/RUS/small/RUS_ivan_ilyin.dds"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_philosopher }
+		}
+	}
+	RUS_anton_kartashev = {
+		name = RUS_anton_kartashev
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_anton_kartashev.dds"
+				small = "gfx/leaders/RUS/small/RUS_anton_kartashev.dds"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_philosopher }
+		}
+	}
+	RUS_ivan_solonevich = {
+		name = RUS_ivan_solonevich
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_ivan_solonevich.dds"
+				small = "gfx/leaders/RUS/small/RUS_ivan_solonevich.dds"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_populist }
+		}
+	}
+	### Конец кандидатов ###
 }

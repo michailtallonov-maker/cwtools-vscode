@@ -26,4 +26,39 @@ leader_traits = {
 		political_power_gain = 0.25
 		army_org_factor = 0.05
 	}
+	rus_jurist = {
+		random = no
+		stability_factor = 0.05
+		political_power_gain = 0.05
+	}
+	rus_scholar = {
+		random = no
+		research_speed_factor = 0.03
+		stability_factor = 0.02
+	}
+	rus_publicist = {
+		random = no
+		political_power_gain = 0.10
+		democratic_drift = 0.02
+	}
+	rus_economist = {
+		random = no
+		consumer_goods_factor = -0.03
+		production_speed_buildings_factor = 0.05
+	}
+	rus_populist = {
+		random = no
+		political_power_gain = 0.10
+		stability_factor = 0.03
+	}
+	rus_white_general = {
+		random = no
+		army_org_factor = 0.05
+		war_support_factor = 0.08
+	}
+	rus_philosopher = {
+		random = no
+		stability_factor = 0.05
+		neutrality_drift = 0.02
+	}
 }

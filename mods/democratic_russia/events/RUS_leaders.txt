@@ -1,0 +1,89 @@
+add_namespace = rus_leaders
+
+# Милюков не идёт на выборы 1937 года и уходит в отставку
+country_event = {
+	id = rus_leaders.1
+	title = rus_leaders.1.t
+	desc = rus_leaders.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	trigger = {
+		check_variable = { rus_kadets_leader = 0 }
+		NOT = { has_country_flag = rus_second_civil_war }
+	}
+
+	immediate = {
+		hidden_effect = {
+			rus_kadets_next_leader = yes
+		}
+	}
+
+	option = {
+		name = rus_leaders.1.a
+		add_political_power = 50
+	}
+}
+
+# Керенский уходит в отставку после поражения 1937 года
+country_event = {
+	id = rus_leaders.2
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = USA
+				USA = { has_government = democratic }
+			}
+			rus_esers_next_leader = yes
+			country_event = rus_leaders.3
+			USA = { country_event = { id = rus_leaders.4 days = 7 } }
+		}
+		else = {
+			rus_esers_next_leader = yes
+			country_event = rus_leaders.5
+		}
+	}
+}
+
+# ...и уезжает в США
+country_event = {
+	id = rus_leaders.3
+	title = rus_leaders.3.t
+	desc = rus_leaders.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_leaders.3.a
+	}
+}
+
+# Новость в США
+country_event = {
+	id = rus_leaders.4
+	title = rus_leaders.4.t
+	desc = rus_leaders.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_leaders.4.a
+		add_political_power = 15
+	}
+}
+
+# ...остаётся в России (в США нет демократии)
+country_event = {
+	id = rus_leaders.5
+	title = rus_leaders.2.t
+	desc = rus_leaders.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = rus_leaders.2.a
+	}
+}

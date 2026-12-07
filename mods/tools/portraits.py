@@ -69,6 +69,12 @@ def portrait(spec):
                 for i in range(4):
                     x = cx+sgn*W*(0.18+0.04*i)
                     d.rectangle([x-W*0.012,H*0.74,x+W*0.012,H*0.86], fill=(200,190,170))
+    elif body == "dress":
+        d.polygon([(cx-W*0.14,H*0.60),(cx,H*0.70),(cx+W*0.14,H*0.60),(cx+W*0.10,H*0.66),(cx,H*0.74),(cx-W*0.10,H*0.66)], fill=(235,232,225))
+        for i in range(7):
+            x = cx-W*0.12+i*W*0.04
+            d.ellipse([x-W*0.02,H*0.645,x+W*0.02,H*0.685], fill=(240,238,232))
+        d.ellipse([cx-W*0.025,H*0.70,cx+W*0.025,H*0.74], fill=(160,140,90))
     elif body == "blackshirt":
         d.polygon([(cx-W*0.12,H*0.60),(cx,H*0.72),(cx+W*0.12,H*0.60)], fill=(30,30,30))
         d.line([(cx,H*0.72),(cx,H)], fill=(10,10,10), width=4)
@@ -103,6 +109,12 @@ def portrait(spec):
     elif hs == "bushy":
         d.ellipse([cx-hw*1.25, hy-hh*1.30, cx+hw*1.25, hy-hh*0.05], fill=hc)
         d.ellipse([cx-hw*0.80, hy-hh*0.70, cx+hw*0.80, hy-hh*0.05], fill=skin)
+    elif hs == "bun":
+        d.ellipse([cx-hw*0.55, hy-hh*1.45, cx+hw*0.55, hy-hh*0.80], fill=hc)
+        d.chord([cx-hw*1.08, hy-hh*1.10, cx+hw*1.08, hy+hh*0.35], 180, 360, fill=hc)
+        for sgn in (-1,1):
+            d.ellipse([cx+sgn*hw*0.85-hw*0.25, hy-hh*0.6, cx+sgn*hw*0.85+hw*0.25, hy+hh*0.25], fill=hc)
+        d.ellipse([cx-hw*0.80, hy-hh*0.75, cx+hw*0.80, hy-hh*0.20], fill=skin)
     elif hs == "crew":
         d.chord([cx-hw*1.0, hy-hh*1.06, cx+hw*1.0, hy+hh*0.1], 180, 360, fill=hc)
         d.rectangle([cx-hw*0.82, hy-hh*0.62, cx+hw*0.82, hy-hh*0.47], fill=hc)
@@ -128,7 +140,7 @@ def portrait(spec):
     ey = hy - hh*0.10
     for sgn in (-1,1):
         ex = cx + sgn*hw*0.42
-        d.line([(ex-hw*0.22, ey-hh*0.16+sgn*0), (ex+hw*0.22, ey-hh*0.19)], fill=bcol, width=int(S*3))
+        d.line([(ex-hw*0.22, ey-hh*0.16+sgn*0), (ex+hw*0.22, ey-hh*0.19)], fill=bcol, width=int(S*(2 if spec.get("female") else 3)))
         d.ellipse([ex-hw*0.16, ey-hh*0.06, ex+hw*0.16, ey+hh*0.07], fill=(245,240,235))
         d.ellipse([ex-hw*0.07, ey-hh*0.05, ex+hw*0.07, ey+hh*0.06], fill=spec.get("eye",(70,90,110)))
         d.ellipse([ex-hw*0.03, ey-hh*0.02, ex+hw*0.03, ey+hh*0.03], fill=(10,10,10))
@@ -138,7 +150,7 @@ def portrait(spec):
     d.ellipse([cx-hw*0.14, hy+hh*0.22, cx+hw*0.14, hy+hh*0.34], fill=shade(skin,0.92))
     # рот
     my = hy + hh*0.52
-    d.line([(cx-hw*0.24, my), (cx+hw*0.24, my)], fill=(140,70,65), width=S*2)
+    d.line([(cx-hw*0.24, my), (cx+hw*0.24, my)], fill=(170,80,80) if spec.get("female") else (140,70,65), width=S*(3 if spec.get("female") else 2))
     # морщины
     if spec.get("old"):
         for sgn in (-1,1):
@@ -195,6 +207,15 @@ P = {
  "RUS_alexander_nemitts": dict(seed=12, bg=SEA, body="navy", body_col=(28,32,55), hair="receding", hair_col=(150,140,130), facial=["mustache","short_beard"], facial_col=(160,150,140), medals=True, old=True, tone=(170,180,200)),
  "RUS_alexander_kolchak": dict(seed=11, bg=SEA, body="navy", body_col=(25,30,50), hair="short", hair_col=(35,30,30), cap="peaked", cap_col=(20,22,35), band=(20,20,25), medals=True, tone=(170,180,200)),
 }
+if len(sys.argv) > 3:
+    import json
+    def tup(v):
+        if isinstance(v, list) and v and isinstance(v[0], (int, float)): return tuple(v)
+        if isinstance(v, list): return [tup(x) if isinstance(x, list) and x and isinstance(x[0], list) else (tuple(x) if isinstance(x, list) and x and isinstance(x[0], (int,float)) else x) for x in v]
+        return v
+    for k, sp in json.load(open(sys.argv[3])).items():
+        sp = {kk: (tuple(tuple(c) for c in vv) if kk == "bg" else tup(vv)) for kk, vv in sp.items()}
+        P[k] = sp
 lg = os.path.join(OUT, "gfx/leaders/RUS"); sm = os.path.join(lg, "small")
 os.makedirs(sm, exist_ok=True)
 prev = []
@@ -205,6 +226,7 @@ for k, spec in P.items():
     crop = im.crop((18, 20, 138, 144)).resize((65,67), Image.LANCZOS)
     crop.convert("RGBA").save(os.path.join(sm, f"{k}.dds"))
     prev.append(im)
-sheet = Image.new("RGB", (156*6, 210*2), (0,0,0))
-for i, im in enumerate(prev): sheet.paste(im, ((i%6)*156, (i//6)*210))
+rows = (len(prev)+7)//8
+sheet = Image.new("RGB", (156*8, 210*rows), (0,0,0))
+for i, im in enumerate(prev): sheet.paste(im, ((i%8)*156, (i//8)*210))
 sheet.save(sys.argv[2])

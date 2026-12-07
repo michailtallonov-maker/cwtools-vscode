@@ -1,0 +1,151 @@
+defined_text = {
+	name = RUS_Get_kadets_leader
+	text = {
+		trigger = { check_variable = { rus_kadets_leader = 0 } }
+		localization_key = RUS_pavel_milyukov
+	}
+	text = {
+		trigger = { check_variable = { rus_kadets_leader = 1 } }
+		localization_key = RUS_vladimir_nabokov
+	}
+	text = {
+		trigger = { check_variable = { rus_kadets_leader = 2 } }
+		localization_key = RUS_pyotr_struve
+	}
+	text = {
+		trigger = { check_variable = { rus_kadets_leader = 3 } }
+		localization_key = RUS_vasily_maklakov
+	}
+	text = {
+		trigger = { check_variable = { rus_kadets_leader = 4 } }
+		localization_key = RUS_ariadna_tyrkova
+	}
+	text = {
+		trigger = { check_variable = { rus_kadets_leader = 5 } }
+		localization_key = RUS_andrei_shingarev
+	}
+	text = {
+		trigger = { check_variable = { rus_kadets_leader = 6 } }
+		localization_key = RUS_georgy_vernadsky
+	}
+}
+
+defined_text = {
+	name = RUS_Get_kadets_term_note
+	text = {
+		trigger = { has_country_flag = rus_kadets_term_limited }
+		localization_key = RUS_term_limited_note
+	}
+	text = {
+		localization_key = RUS_empty
+	}
+}
+
+defined_text = {
+	name = RUS_Get_esers_leader
+	text = {
+		trigger = { check_variable = { rus_esers_leader = 0 } }
+		localization_key = RUS_alexander_kerensky
+	}
+	text = {
+		trigger = { check_variable = { rus_esers_leader = 1 } }
+		localization_key = RUS_viktor_chernov
+	}
+	text = {
+		trigger = { check_variable = { rus_esers_leader = 2 } }
+		localization_key = RUS_nikolai_avksentiev
+	}
+	text = {
+		trigger = { check_variable = { rus_esers_leader = 3 } }
+		localization_key = RUS_pitirim_sorokin
+	}
+	text = {
+		trigger = { check_variable = { rus_esers_leader = 4 } }
+		localization_key = RUS_vladimir_zenzinov
+	}
+	text = {
+		trigger = { check_variable = { rus_esers_leader = 5 } }
+		localization_key = RUS_mark_vishnyak
+	}
+}
+
+defined_text = {
+	name = RUS_Get_esers_term_note
+	text = {
+		trigger = { has_country_flag = rus_esers_term_limited }
+		localization_key = RUS_term_limited_note
+	}
+	text = {
+		localization_key = RUS_empty
+	}
+}
+
+defined_text = {
+	name = RUS_Get_agrarians_leader
+	text = {
+		trigger = { check_variable = { rus_agrarians_leader = 0 } }
+		localization_key = RUS_sergey_maslov
+	}
+	text = {
+		trigger = { check_variable = { rus_agrarians_leader = 1 } }
+		localization_key = RUS_alexander_chayanov
+	}
+	text = {
+		trigger = { check_variable = { rus_agrarians_leader = 2 } }
+		localization_key = RUS_nikolai_kondratiev
+	}
+	text = {
+		trigger = { check_variable = { rus_agrarians_leader = 3 } }
+		localization_key = RUS_alexander_chelintsev
+	}
+	text = {
+		trigger = { check_variable = { rus_agrarians_leader = 4 } }
+		localization_key = RUS_nikolai_makarov
+	}
+}
+
+defined_text = {
+	name = RUS_Get_agrarians_term_note
+	text = {
+		trigger = { has_country_flag = rus_agrarians_term_limited }
+		localization_key = RUS_term_limited_note
+	}
+	text = {
+		localization_key = RUS_empty
+	}
+}
+
+defined_text = {
+	name = RUS_Get_patriots_leader
+	text = {
+		trigger = { check_variable = { rus_patriots_leader = 0 } }
+		localization_key = RUS_vasily_shulgin
+	}
+	text = {
+		trigger = { check_variable = { rus_patriots_leader = 1 } }
+		localization_key = RUS_pyotr_wrangel
+	}
+	text = {
+		trigger = { check_variable = { rus_patriots_leader = 2 } }
+		localization_key = RUS_ivan_ilyin
+	}
+	text = {
+		trigger = { check_variable = { rus_patriots_leader = 3 } }
+		localization_key = RUS_anton_kartashev
+	}
+	text = {
+		trigger = { check_variable = { rus_patriots_leader = 4 } }
+		localization_key = RUS_ivan_solonevich
+	}
+}
+
+defined_text = {
+	name = RUS_Get_patriots_term_note
+	text = {
+		trigger = { has_country_flag = rus_patriots_term_limited }
+		localization_key = RUS_term_limited_note
+	}
+	text = {
+		localization_key = RUS_empty
+	}
+}
