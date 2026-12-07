@@ -67,5 +67,32 @@ ideas = {
 				neutrality_drift = 0.03
 			}
 		}
+		rus_sep_mobilization = {
+			picture = rus_red_guard_idea
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.25
+				training_time_army_factor = -0.15
+				consumer_goods_factor = 0.05
+			}
+		}
+		rus_sep_homeland_defense = {
+			picture = rus_defenders_of_the_republic
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.15
+				army_defence_factor = 0.1
+				war_support_factor = 0.1
+			}
+		}
+		rus_sep_war_economy = {
+			picture = rus_cw_war_economy
+			removal_cost = -1
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				industrial_capacity_factory = 0.1
+				consumer_goods_factor = -0.05
+			}
+		}
 	}
 }

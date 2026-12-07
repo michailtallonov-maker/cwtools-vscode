@@ -710,6 +710,7 @@ rus_sep_militia_template = {
 
 # Вызывается в скоупе вышедшей национальной страны
 rus_separatist_rise = {
+	load_focus_tree = { tree = rus_separatist_focus keep_completed = no }
 	rus_sep_militia_template = yes
 	add_manpower = 20000
 	every_owned_state = {

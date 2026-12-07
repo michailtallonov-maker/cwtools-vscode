@@ -1,0 +1,242 @@
+focus_tree = {
+	id = rus_separatist_focus
+
+	country = {
+		factor = 0
+	}
+
+	default = no
+	# окно непрерывных фокусов — ниже дерева, чтобы не закрывать фокусы
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = RUS_SEP_independence
+		icon = GFX_goal_generic_national_unity
+		x = 5
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			add_war_support = 0.10
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = RUS_SEP_national_guard
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 1
+		y = 1
+		cost = 5
+		prerequisite = { focus = RUS_SEP_independence }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_manpower = 40000
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2000 producer = ROOT }
+		}
+	}
+	focus = {
+		id = RUS_SEP_mobilization
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = { focus = RUS_SEP_national_guard }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = rus_sep_mobilization
+			add_manpower = 30000
+		}
+	}
+	focus = {
+		id = RUS_SEP_officer_corps
+		icon = GFX_goal_generic_army_doctrines
+		x = 2
+		y = 2
+		cost = 5
+		prerequisite = { focus = RUS_SEP_national_guard }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 30
+			add_tech_bonus = { name = RUS_SEP_officer_corps bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = RUS_SEP_militia
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 0
+		y = 3
+		cost = 5
+		prerequisite = { focus = RUS_SEP_mobilization }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			rus_sep_militia_template = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Natsionalnoe Opolchenie\" start_experience_factor = 0.05 start_equipment_factor = 0.8"
+					owner = PREV
+					count = 3
+				}
+			}
+		}
+	}
+	focus = {
+		id = RUS_SEP_artillery
+		icon = GFX_goal_generic_army_artillery
+		x = 2
+		y = 3
+		cost = 5
+		prerequisite = { focus = RUS_SEP_officer_corps }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 200 producer = ROOT }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = ROOT }
+		}
+	}
+	focus = {
+		id = RUS_SEP_homeland_defense
+		icon = GFX_goal_generic_defence
+		x = 1
+		y = 4
+		cost = 5
+		prerequisite = { focus = RUS_SEP_militia }
+		prerequisite = { focus = RUS_SEP_artillery }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = rus_sep_homeland_defense
+		}
+	}
+	focus = {
+		id = RUS_SEP_war_economy
+		icon = GFX_goal_generic_production
+		x = 5
+		y = 1
+		cost = 5
+		prerequisite = { focus = RUS_SEP_independence }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = rus_sep_war_economy
+		}
+	}
+	focus = {
+		id = RUS_SEP_requisitions
+		icon = GFX_goal_generic_trade
+		x = 4
+		y = 2
+		cost = 5
+		prerequisite = { focus = RUS_SEP_war_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 producer = ROOT }
+			add_political_power = 50
+			add_stability = -0.05
+		}
+	}
+	focus = {
+		id = RUS_SEP_arms_workshops
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 6
+		y = 2
+		cost = 5
+		prerequisite = { focus = RUS_SEP_war_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = RUS_SEP_railways
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 4
+		y = 3
+		cost = 5
+		prerequisite = { focus = RUS_SEP_requisitions }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = RUS_SEP_arsenal
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 6
+		y = 3
+		cost = 5
+		prerequisite = { focus = RUS_SEP_arms_workshops }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT }
+		}
+	}
+	focus = {
+		id = RUS_SEP_foreign_aid
+		icon = GFX_goal_generic_dangerous_deal
+		x = 9
+		y = 1
+		cost = 5
+		prerequisite = { focus = RUS_SEP_independence }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 producer = ROOT }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 producer = ROOT }
+		}
+	}
+	focus = {
+		id = RUS_SEP_recognition
+		icon = GFX_goal_generic_scientific_exchange
+		x = 9
+		y = 2
+		cost = 5
+		prerequisite = { focus = RUS_SEP_foreign_aid }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = RUS_SEP_volunteers
+		icon = GFX_goal_generic_alliance
+		x = 9
+		y = 3
+		cost = 5
+		prerequisite = { focus = RUS_SEP_recognition }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_manpower = 25000
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = RUS_SEP_freedom_defended
+		icon = GFX_goal_generic_national_unity
+		x = 5
+		y = 5
+		cost = 10
+		prerequisite = { focus = RUS_SEP_homeland_defense }
+		prerequisite = { focus = RUS_SEP_railways }
+		available = {
+			has_war = no
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			remove_ideas = rus_sep_mobilization
+			remove_ideas = rus_sep_war_economy
+			add_stability = 0.15
+			add_political_power = 100
+		}
+	}
+}

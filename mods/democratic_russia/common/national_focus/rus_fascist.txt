@@ -6,6 +6,8 @@ focus_tree = {
 	}
 
 	default = no
+	# окно непрерывных фокусов — ниже дерева, чтобы не закрывать фокусы
+	continuous_focus_position = { x = 50 y = 1800 }
 
 	focus = {
 		id = RUS_RS_national_revolution

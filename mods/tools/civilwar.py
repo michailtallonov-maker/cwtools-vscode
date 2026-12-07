@@ -63,6 +63,21 @@ for k, (n, pic, d, mods) in IDEAS.items():
     ib += f"\t\t{k} = {{\n\t\t\tpicture = {pic}\n\t\t\tallowed = {{ original_tag = SOV }}\n\t\t\tremoval_cost = -1\n\t\t\tmodifier = {{\n"
     ib += "".join(f"\t\t\t\t{m} = {v}\n" for m, v in mods) + "\t\t\t}\n\t\t}\n"
     L[k] = n; L[k + "_desc"] = d
+SEP_IDEAS = {
+ "rus_sep_mobilization": ("Всеобщая мобилизация", "rus_red_guard_idea",
+    "Молодое государство ставит под ружьё всех, кто может держать винтовку.",
+    [("conscription_factor", 0.25), ("training_time_army_factor", -0.15), ("consumer_goods_factor", 0.05)]),
+ "rus_sep_homeland_defense": ("Защита родной земли", "rus_defenders_of_the_republic",
+    "Мы сражаемся за свои дома — и не отступим.",
+    [("army_core_defence_factor", 0.15), ("army_defence_factor", 0.10), ("war_support_factor", 0.10)]),
+ "rus_sep_war_economy": ("Экономика независимости", "rus_cw_war_economy",
+    "Всё, что производит страна, идёт на фронт.",
+    [("production_speed_arms_factory_factor", 0.20), ("industrial_capacity_factory", 0.10), ("consumer_goods_factor", -0.05)]),
+}
+for k, (n, pic, d, mods) in SEP_IDEAS.items():
+    ib += f"\t\t{k} = {{\n\t\t\tpicture = {pic}\n\t\t\tremoval_cost = -1\n\t\t\tmodifier = {{\n"
+    ib += "".join(f"\t\t\t\t{m} = {v}\n" for m, v in mods) + "\t\t\t}\n\t\t}\n"
+    L[k] = n; L[k + "_desc"] = d
 ib += "\t}\n}\n"
 w("common/ideas/RUS_civil_war_ideas.txt", ib)
 
@@ -221,10 +236,60 @@ b(F("RUS_RS_coronation", "Коронация в Успенском соборе"
 b(F("RUS_RS_royal_cousins", "Царственные кузены", "Николай II — двоюродный брат британского короля Георга. Лондон готов говорить с Империей.", "generic_scientific_exchange", 14, 10,
     "if = {\n\t\t\t\tlimit = { country_exists = ENG }\n\t\t\t\tadd_opinion_modifier = { target = ENG modifier = rus_ideological_friend }\n\t\t\t\tENG = { add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend } }\n\t\t\t}\n\t\t\tadd_political_power = 50", ["RUS_RS_coronation"]))
 
-def tree(tid, focs):
-    return f"focus_tree = {{\n\tid = {tid}\n\n\tcountry = {{\n\t\tfactor = 0\n\t}}\n\n\tdefault = no\n\n" + "".join(focs) + "}\n"
-w("common/national_focus/rus_communist.txt", tree("rus_communist_focus", RED))
-w("common/national_focus/rus_fascist.txt", tree("rus_fascist_focus", BLK))
+SEPT = []
+t_ = SEPT.append
+t_(F("RUS_SEP_independence", "Провозглашение независимости", "Империя пала во второй раз. Наш народ наконец свободен — но свободу ещё придётся отстоять с оружием в руках.", "generic_national_unity", 5, 0,
+    "add_political_power = 100\n\t\t\tadd_war_support = 0.10\n\t\t\tadd_stability = 0.05"))
+# армия
+t_(F("RUS_SEP_national_guard", "Национальная гвардия", "Добровольцы со всей страны записываются в гвардию.", "generic_allies_build_infantry", 1, 1,
+    "add_manpower = 40000\n\t\t\t" + eq("infantry_equipment_1", 2000), ["RUS_SEP_independence"], filt=ARMY))
+t_(F("RUS_SEP_mobilization", "Всеобщая мобилизация", "Под ружьё — все, кто может держать винтовку.", "generic_axis_build_infantry", 0, 2,
+    "add_ideas = rus_sep_mobilization\n\t\t\tadd_manpower = 30000", ["RUS_SEP_national_guard"], filt=ARMY))
+t_(F("RUS_SEP_officer_corps", "Свой офицерский корпус", "Бывшие офицеры русской армии присягают новому государству.", "generic_army_doctrines", 2, 2,
+    "army_experience = 30\n\t\t\t" + tech("land_doctrine", "RUS_SEP_officer_corps", 0.5, 1), ["RUS_SEP_national_guard"], filt=ARMY))
+t_(F("RUS_SEP_militia", "Народное ополчение", "Каждое село выставляет свой отряд.", "generic_allies_build_infantry", 0, 3,
+    """rus_sep_militia_template = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \\"Natsionalnoe Opolchenie\\" start_experience_factor = 0.05 start_equipment_factor = 0.8"
+					owner = PREV
+					count = 3
+				}
+			}""", ["RUS_SEP_mobilization"], filt=ARMY))
+t_(F("RUS_SEP_artillery", "Трофейная артиллерия", "Склады бывшей русской армии теперь наши.", "generic_army_artillery", 2, 3,
+    eq("artillery_equipment_1", 200) + "\n\t\t\t" + eq("support_equipment_1", 150), ["RUS_SEP_officer_corps"], filt=ARMY))
+t_(F("RUS_SEP_homeland_defense", "Защита родной земли", "Ни шагу назад — за нами наши дома.", "generic_defence", 1, 4,
+    "add_ideas = rus_sep_homeland_defense", ["RUS_SEP_militia", "RUS_SEP_artillery"], filt=ARMY))
+# промышленность
+t_(F("RUS_SEP_war_economy", "Экономика независимости", "Всё, что производит страна, — для фронта.", "generic_production", 5, 1,
+    "add_ideas = rus_sep_war_economy", ["RUS_SEP_independence"], filt=IND))
+t_(F("RUS_SEP_requisitions", "Реквизиции", "Склады, вагоны и мастерские переходят в руки государства.", "generic_trade", 4, 2,
+    eq("infantry_equipment_1", 1500) + "\n\t\t\tadd_political_power = 50\n\t\t\tadd_stability = -0.05", ["RUS_SEP_war_economy"], filt=IND))
+t_(F("RUS_SEP_arms_workshops", "Оружейные мастерские", "Бывшие казённые заводы снова выпускают винтовки.", "generic_construct_mil_factory", 6, 2,
+    mil(1), ["RUS_SEP_war_economy"], filt=IND))
+t_(F("RUS_SEP_railways", "Железные дороги — фронту", "Эшелоны с войсками и снарядами идут без остановок.", "generic_construct_infrastructure", 4, 3,
+    "random_owned_controlled_state = {\n\t\t\t\tlimit = { is_core_of = ROOT }\n\t\t\t\tadd_building_construction = { type = infrastructure level = 1 instant_build = yes }\n\t\t\t}\n\t\t\tadd_political_power = 25",
+    ["RUS_SEP_requisitions"], filt=IND))
+t_(F("RUS_SEP_arsenal", "Арсенал нации", "Своё оружие — залог своей свободы.", "generic_construct_mil_factory", 6, 3,
+    mil(1) + "\n\t\t\t" + eq("infantry_equipment_1", 1000), ["RUS_SEP_arms_workshops"], filt=IND))
+# дипломатия
+t_(F("RUS_SEP_foreign_aid", "Помощь из-за рубежа", "Соседи, не желающие возрождения России, присылают оружие.", "generic_dangerous_deal", 9, 1,
+    eq("infantry_equipment_1", 1500) + "\n\t\t\t" + eq("support_equipment_1", 100), ["RUS_SEP_independence"]))
+t_(F("RUS_SEP_recognition", "Международное признание", "Иностранные консулы признают наше правительство.", "generic_scientific_exchange", 9, 2,
+    "add_political_power = 75\n\t\t\tadd_stability = 0.05", ["RUS_SEP_foreign_aid"]))
+t_(F("RUS_SEP_volunteers", "Иностранные добровольцы", "Эмигранты и добровольцы возвращаются защищать родину.", "generic_alliance", 9, 3,
+    "add_manpower = 25000\n\t\t\tarmy_experience = 15", ["RUS_SEP_recognition"], filt=ARMY))
+# итог
+t_(F("RUS_SEP_freedom_defended", "Свобода отстояна", "Война окончена — наша страна выстояла.", "generic_national_unity", 5, 5,
+    "remove_ideas = rus_sep_mobilization\n\t\t\tremove_ideas = rus_sep_war_economy\n\t\t\tadd_stability = 0.15\n\t\t\tadd_political_power = 100",
+    ["RUS_SEP_homeland_defense", "RUS_SEP_railways"], avail="has_war = no", cost=10))
+
+def tree(tid, focs, cy):
+    return (f"focus_tree = {{\n\tid = {tid}\n\n\tcountry = {{\n\t\tfactor = 0\n\t}}\n\n\tdefault = no\n"
+            f"\t# окно непрерывных фокусов — ниже дерева, чтобы не закрывать фокусы\n\tcontinuous_focus_position = {{ x = 50 y = {cy} }}\n\n" + "".join(focs) + "}\n")
+w("common/national_focus/rus_communist.txt", tree("rus_communist_focus", RED, 1800))
+w("common/national_focus/rus_fascist.txt", tree("rus_fascist_focus", BLK, 1800))
+w("common/national_focus/rus_separatist.txt", tree("rus_separatist_focus", SEPT, 1100))
 
 # =====================================================================
 # Эффекты
@@ -570,6 +635,7 @@ fx += "rus_sep_militia_template = {\n" + TPL.format(flag="sep_militia", name="Na
 fx += """
 # Вызывается в скоупе вышедшей национальной страны
 rus_separatist_rise = {
+	load_focus_tree = { tree = rus_separatist_focus keep_completed = no }
 	rus_sep_militia_template = yes
 	add_manpower = 20000
 	every_owned_state = {
