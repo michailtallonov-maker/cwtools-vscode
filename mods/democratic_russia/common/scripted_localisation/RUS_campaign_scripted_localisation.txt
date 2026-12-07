@@ -8,3 +8,25 @@ defined_text = {
 		localization_key = RUS_campaign_season_off
 	}
 }
+defined_text = {
+	name = RUS_SupportedParty
+	text = {
+		trigger = { has_country_flag = rus_support_kadets }
+		localization_key = RUS_supported_kadets
+	}
+	text = {
+		trigger = { has_country_flag = rus_support_esers }
+		localization_key = RUS_supported_esers
+	}
+	text = {
+		trigger = { has_country_flag = rus_support_agrarians }
+		localization_key = RUS_supported_agrarians
+	}
+	text = {
+		trigger = { has_country_flag = rus_support_patriots }
+		localization_key = RUS_supported_patriots
+	}
+	text = {
+		localization_key = RUS_supported_none
+	}
+}

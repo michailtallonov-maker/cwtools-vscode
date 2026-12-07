@@ -212,7 +212,9 @@ for k,(n,d) in FN.items():
 # Решения
 add("rus_parliament_category", "Российский парламент")
 add("rus_parliament_category_desc",
- "§YПредвыборная кампания§!: [RUS_CampaignSeason]. Проведено кампаний: Кадеты §H[?rus_camp_kadets|0]§!, правые эсеры §H[?rus_camp_esers|0]§!, аграрии §H[?rus_camp_agrarians|0]§!, ВПС §H[?rus_camp_patriots|0]§! (не больше 3 у каждой; действуют только до ближайших выборов)\\n\\n"
+ "§YПредвыборная кампания§!: [RUS_CampaignSeason]. Поддерживаем: §Y[RUS_SupportedParty]§!. Сила кампаний: Кадеты §H[?rus_camp_kadets|1]§!, правые эсеры §H[?rus_camp_esers|1]§!, аграрии §H[?rus_camp_agrarians|1]§!, ВПС §H[?rus_camp_patriots|1]§! (действуют только до ближайших выборов; агитация — в категории «Предвыборная агитация»)\\n\\n"
+ "§YДо первых выборов§! приглашать партии в коалицию и вносить законопроекты нельзя. Кадеты и правые эсеры не сидят в одном правительстве с §YВПС§!.\\n"
+ "§YАграрная партия§! — центристы, почти вне идеологий: защищают крестьян, сильны в деревне и слабы в городах.\\n\\n"
  "§YЛидеры партий§!: Кадеты — §H[RUS_Get_kadets_leader]§!, правые эсеры — §H[RUS_Get_esers_leader]§!, Аграрная партия — §H[RUS_Get_agrarians_leader]§!, ВПС — §H[RUS_Get_patriots_leader]§!\\n\\n"
  "§YГосударственная Дума§! (450 мест):\\n"
  " Кадеты: §H[?rus_duma_kadets|0]§!\\n Правые эсеры: §H[?rus_duma_esers|0]§!\\n Аграрная партия: §H[?rus_duma_agrarians|0]§!\\n ВПС: §H[?rus_duma_patriots|0]§!\\n Национальные фракции автономий: §R[?rus_duma_nationals|0]§!\\n\\n"

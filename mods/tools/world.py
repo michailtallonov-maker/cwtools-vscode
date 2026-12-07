@@ -138,18 +138,18 @@ DEV = {1: {"state_production_speed_buildings_factor": 0.04},
        3: {"state_production_speed_buildings_factor": 0.12, "local_building_slots": 1, "state_resources_factor": 0.05},
        4: {"state_production_speed_buildings_factor": 0.16, "local_building_slots": 2, "state_resources_factor": 0.05},
        5: {"state_production_speed_buildings_factor": 0.20, "local_building_slots": 2, "state_resources_factor": 0.10, "local_manpower": 0.05}}
-for k, mm in DEV.items():
-    dm += f"rus_autonomy_dev{k} = {{\n\ticon = GFX_idea_rus_federal_state\n\tenable = {{ always = yes }}\n" + "".join(f"\t{a} = {b}\n" for a, b in mm.items()) + "}\n\n"
+DEVN = {"state_production_speed_buildings_factor": "скорость строительства §G{v:+.0%}§!", "local_building_slots": "§G+{v}§! слот(а) застройки",
+        "state_resources_factor": "ресурсы §G{v:+.0%}§!", "local_manpower": "призывники §G{v:+.0%}§!"}
 info = "rus_autonomy_info_update = {\n"
 sl = []
 for r,(name, tags, sejm, ps, mods) in REG.items():
-    mod_txt = "\n".join(f"\t{k} = {v}" for k, v in mods.items())
-    dm += f"""rus_autonomy_{r} = {{
-	enable = {{ always = yes }}
-{mod_txt}
-}}
-
-rus_separatism_{r} = {{
+    for lvl in range(DEV_MAX + 1):
+        mm = dict(mods)
+        for a, b in DEV.get(lvl, {}).items():
+            mm[a] = round(mm.get(a, 0) + b, 3)
+        dm += f"rus_autonomy_{r}_{lvl} = {{\n\ticon = GFX_idea_rus_federal_state\n\tenable = {{ always = yes }}\n" + "".join(f"\t{a} = {b}\n" for a, b in mm.items() if b) + "}\n\n"
+    dm += f"""rus_separatism_{r} = {{
+	icon = GFX_idea_rus_restless_borderlands
 	enable = {{ always = yes }}
 	local_manpower = -0.15
 	state_resources_factor = -0.10
@@ -179,37 +179,27 @@ rus_separatism_{r} = {{
         info += f"\tset_variable = {{ global.rus_reg_{r}_p{num} = rus_w{num} }}\n\tmultiply_variable = {{ global.rus_reg_{r}_p{num} = 100 }}\n\tdivide_variable = {{ global.rus_reg_{r}_p{num} = rus_wsum }}\n\tround_variable = global.rus_reg_{r}_p{num}\n"
     info += f"\tset_variable = {{ global.rus_reg_{r}_winner = rus_reg_{r}_winner }}\n\tset_variable = {{ global.rus_reg_{r}_loyalty = rus_reg_{r}_loyalty }}\n"
     core = "OR = { " + " ".join(f"is_core_of = {t}" for t in tags) + " }"
-    info += f"""	# базовые эффекты автономии — всегда (повторное добавление только обновляет модификатор)
-	every_state = {{
-		limit = {{ {core} is_owned_by = SOV }}
-		add_dynamic_modifier = {{ modifier = rus_autonomy_{r} }}
-	}}
-	set_variable = {{ global.rus_reg_{r}_dev = rus_reg_{r}_dev }}
-"""
-    for k in range(1, DEV_MAX+1):
+    info += f"\tset_variable = {{ global.rus_reg_{r}_dev = rus_reg_{r}_dev }}\n"
+    for lvl in range(DEV_MAX + 1):
         info += f"""	every_state = {{
-		limit = {{ {core} has_dynamic_modifier = {{ modifier = rus_autonomy_dev{k} }} }}
+		limit = {{ has_dynamic_modifier = {{ modifier = rus_autonomy_{r}_{lvl} }} }}
 		if = {{
-			limit = {{ OR = {{ NOT = {{ is_owned_by = SOV }} SOV = {{ NOT = {{ check_variable = {{ rus_reg_{r}_dev = {k} }} }} }} }} }}
-			remove_dynamic_modifier = {{ modifier = rus_autonomy_dev{k} }}
+			limit = {{ OR = {{ NOT = {{ is_owned_by = SOV }} SOV = {{ NOT = {{ check_variable = {{ rus_reg_{r}_dev = {lvl} }} }} }} }} }}
+			remove_dynamic_modifier = {{ modifier = rus_autonomy_{r}_{lvl} }}
 		}}
 	}}
 	if = {{
-		limit = {{ check_variable = {{ rus_reg_{r}_dev = {k} }} }}
+		limit = {{ check_variable = {{ rus_reg_{r}_dev = {lvl} }} }}
 		every_state = {{
 			limit = {{ {core} is_owned_by = SOV }}
-			add_dynamic_modifier = {{ modifier = rus_autonomy_dev{k} }}
+			add_dynamic_modifier = {{ modifier = rus_autonomy_{r}_{lvl} }}
 		}}
 	}}
 """
-    info += f"""	every_state = {{
-		limit = {{ has_dynamic_modifier = {{ modifier = rus_autonomy_{r} }} NOT = {{ is_owned_by = SOV }} }}
-		remove_dynamic_modifier = {{ modifier = rus_autonomy_{r} }}
-	}}
-	if = {{
+    info += f"""	if = {{
 		limit = {{ check_variable = {{ global.rus_reg_{r}_p5 > 29 }} }}
 		every_state = {{
-			limit = {{ has_dynamic_modifier = {{ modifier = rus_autonomy_{r} }} NOT = {{ has_dynamic_modifier = {{ modifier = rus_separatism_{r} }} }} }}
+			limit = {{ {core} is_owned_by = SOV NOT = {{ has_dynamic_modifier = {{ modifier = rus_separatism_{r} }} }} }}
 			add_dynamic_modifier = {{ modifier = rus_separatism_{r} }}
 		}}
 	}}
@@ -217,7 +207,7 @@ rus_separatism_{r} = {{
 		limit = {{
 			has_dynamic_modifier = {{ modifier = rus_separatism_{r} }}
 			OR = {{
-				NOT = {{ has_dynamic_modifier = {{ modifier = rus_autonomy_{r} }} }}
+				NOT = {{ is_owned_by = SOV }}
 				check_variable = {{ global.rus_reg_{r}_p5 < 30 }}
 			}}
 		}}
@@ -242,17 +232,14 @@ rus_separatism_{r} = {{
         sl.append(f"\ttext = {{\n\t\ttrigger = {{ check_variable = {{ global.rus_reg_{r}_p5 > {lim} }} }}\n\t\tlocalization_key = RUS_sep_{key}\n\t}}")
     sl.append("\ttext = {\n\t\tlocalization_key = RUS_sep_low\n\t}\n}\n")
     bars = "\\n".join(f" [RUS_RegS_{r}_bar{num}] {pn}: [?global.rus_reg_{r}_p{num}|0]%" for num,(pn,base,lead) in ps.items())
-    L[f"rus_autonomy_{r}"] = name
-    L[f"rus_autonomy_{r}_desc"] = (f"§Y{name}§! — национальная автономия в составе РДФР.\\nПарламент: §H{sejm}§!\\nПравящая партия: [RUS_RegS_{r}_winner]\\n"
+    _d = (f"§Y{name}§! — национальная автономия в составе РДФР.\\nПарламент: §H{sejm}§!\\nПравящая партия: [RUS_RegS_{r}_winner]\\n"
         f"Глава автономии: §H[RUS_RegS_{r}_leader]§!\\n\\n§YПопулярность партий§!:\\n{bars}\\n\\nАктивность сепаратистов: [RUS_RegS_{r}_sep] (§R[?global.rus_reg_{r}_p5|0]%§!)\\nЛояльность к федерации: [?global.rus_reg_{r}_loyalty|0]/{_A.LOYALTY_MAX}\\nУровень развития: §G[?global.rus_reg_{r}_dev|0]§!/{DEV_MAX} (растёт от решений «Промышленные инвестиции» и «Дороги и связь»)\\n\\nМестные эффекты: {"; ".join(MODNAMES[k].format(v=v) for k, v in mods.items())}")
+    for lvl in range(DEV_MAX + 1):
+        L[f"rus_autonomy_{r}_{lvl}"] = name if lvl == 0 else f"{name} (развитие {lvl}/{DEV_MAX})"
+        L[f"rus_autonomy_{r}_{lvl}_desc"] = _d + ("" if lvl == 0 else "\\nРазвитие: " + ", ".join(DEVN[a].format(v=b) for a, b in DEV[lvl].items()))
     L[f"rus_separatism_{r}"] = f"Сепаратистское движение ({name})"
     L[f"rus_separatism_{r}_desc"] = f"Сепаратисты в автономии набрали силу ([?global.rus_reg_{r}_p5|0]%). Призывники уклоняются от службы, на рудниках и заводах саботаж."
 info += "}\n"
-DEVN = {"state_production_speed_buildings_factor": "скорость строительства §G{v:+.0%}§!", "local_building_slots": "§G+{v}§! слот(а) застройки",
-        "state_resources_factor": "ресурсы §G{v:+.0%}§!", "local_manpower": "призывники §G{v:+.0%}§!"}
-for k, mm in DEV.items():
-    L[f"rus_autonomy_dev{k}"] = f"Развитие автономии: уровень {k}"
-    L[f"rus_autonomy_dev{k}_desc"] = "Федеральные инвестиции в автономию: " + ", ".join(DEVN[a].format(v=b) for a, b in mm.items()) + "."
 for k in range(11):
     L[f"RUS_bar_g{k}"] = ("§G" + "|"*k + "§!" if k else "") + "§g" + "|"*(10-k) + "§!"
     L[f"RUS_bar_r{k}"] = ("§R" + "|"*k + "§!" if k else "") + "§g" + "|"*(10-k) + "§!"
@@ -298,6 +285,7 @@ rus_investment_start = {
 pulse = f"""# Ежемесячный пульс РДФР (событие rus_world.100)
 rus_world_pulse = {{
 	rus_autonomy_info_update = yes
+	rus_vote_focus_update = yes
 
 	if = {{
 		limit = {{ rus_parliament_active = yes }}

@@ -1,0 +1,694 @@
+{
+ "RUS_dmitry_karbyshev": {
+  "seed": 501,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "receding",
+  "hair_col": [
+   120,
+   115,
+   105
+  ],
+  "medals": true,
+  "facial": [
+   "small_mustache"
+  ],
+  "facial_col": [
+   120,
+   115,
+   105
+  ],
+  "glasses": "round"
+ },
+ "RUS_avgust_kork": {
+  "seed": 502,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "crew",
+  "hair_col": [
+   150,
+   120,
+   80
+  ],
+  "medals": true,
+  "facial": [
+   "small_mustache"
+  ],
+  "facial_col": [
+   150,
+   120,
+   80
+  ]
+ },
+ "RUS_nikolai_yudenich": {
+  "seed": 511,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "bald",
+  "hair_col": [
+   200,
+   200,
+   195
+  ],
+  "medals": true,
+  "facial": [
+   "big_mustache"
+  ],
+  "facial_col": [
+   200,
+   200,
+   195
+  ],
+  "old": true
+ },
+ "RUS_alexander_kutepov": {
+  "seed": 512,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "crew",
+  "hair_col": [
+   40,
+   32,
+   28
+  ],
+  "medals": true,
+  "facial": [
+   "short_beard",
+   "mustache"
+  ],
+  "facial_col": [
+   40,
+   32,
+   28
+  ],
+  "cap": "peaked"
+ },
+ "RUS_evgeny_miller": {
+  "seed": 513,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "receding",
+  "hair_col": [
+   170,
+   165,
+   160
+  ],
+  "medals": true,
+  "facial": [
+   "mustache"
+  ],
+  "facial_col": [
+   170,
+   165,
+   160
+  ],
+  "old": true
+ },
+ "RUS_mikhail_diterikhs": {
+  "seed": 514,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "short",
+  "hair_col": [
+   130,
+   120,
+   110
+  ],
+  "medals": true,
+  "facial": [
+   "full_beard"
+  ],
+  "facial_col": [
+   130,
+   120,
+   110
+  ],
+  "old": true
+ },
+ "RUS_yakov_slashchov": {
+  "seed": 515,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "swept",
+  "hair_col": [
+   45,
+   35,
+   28
+  ],
+  "medals": true,
+  "cap": "peaked"
+ },
+ "RUS_vladimir_kappel": {
+  "seed": 516,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "short",
+  "hair_col": [
+   80,
+   60,
+   40
+  ],
+  "medals": true,
+  "facial": [
+   "short_beard",
+   "mustache"
+  ],
+  "facial_col": [
+   80,
+   60,
+   40
+  ]
+ },
+ "RUS_anton_turkul": {
+  "seed": 517,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "crew",
+  "hair_col": [
+   35,
+   30,
+   28
+  ],
+  "medals": true,
+  "cap": "peaked"
+ },
+ "RUS_mikhail_kedrov": {
+  "seed": 521,
+  "bg": [
+   [
+    50,
+    70,
+    100
+   ],
+   [
+    15,
+    20,
+    35
+   ]
+  ],
+  "body": "navy",
+  "body_col": [
+   26,
+   30,
+   52
+  ],
+  "hair": "receding",
+  "hair_col": [
+   140,
+   130,
+   120
+  ],
+  "medals": true,
+  "facial": [
+   "mustache"
+  ],
+  "facial_col": [
+   140,
+   130,
+   120
+  ],
+  "old": true,
+  "tone": [
+   170,
+   180,
+   200
+  ]
+ },
+ "RUS_ivan_isakov": {
+  "seed": 522,
+  "bg": [
+   [
+    50,
+    70,
+    100
+   ],
+   [
+    15,
+    20,
+    35
+   ]
+  ],
+  "body": "navy",
+  "body_col": [
+   26,
+   30,
+   52
+  ],
+  "hair": "short",
+  "hair_col": [
+   40,
+   35,
+   32
+  ],
+  "medals": true,
+  "cap": "peaked",
+  "tone": [
+   170,
+   180,
+   200
+  ]
+ },
+ "RUS_alexander_svechin": {
+  "seed": 531,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "receding",
+  "hair_col": [
+   150,
+   145,
+   140
+  ],
+  "medals": true,
+  "facial": [
+   "mustache"
+  ],
+  "facial_col": [
+   150,
+   145,
+   140
+  ],
+  "old": true
+ },
+ "RUS_vladimir_triandafillov": {
+  "seed": 532,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "swept",
+  "hair_col": [
+   35,
+   30,
+   28
+  ],
+  "medals": true
+ },
+ "RUS_georgy_isserson": {
+  "seed": 533,
+  "bg": [
+   [
+    95,
+    100,
+    85
+   ],
+   [
+    30,
+    32,
+    25
+   ]
+  ],
+  "body": "uniform",
+  "body_col": [
+   95,
+   100,
+   78
+  ],
+  "hair": "short",
+  "hair_col": [
+   45,
+   38,
+   32
+  ],
+  "medals": true,
+  "glasses": "round"
+ },
+ "RUS_pavel_ryabushinsky": {
+  "seed": 541,
+  "bg": [
+   [
+    110,
+    105,
+    95
+   ],
+   [
+    35,
+    33,
+    30
+   ]
+  ],
+  "body": "suit",
+  "body_col": [
+   45,
+   45,
+   55
+  ],
+  "hair": "receding",
+  "hair_col": [
+   120,
+   110,
+   100
+  ],
+  "medals": false,
+  "facial": [
+   "short_beard",
+   "mustache"
+  ],
+  "facial_col": [
+   120,
+   110,
+   100
+  ],
+  "old": true,
+  "tie": [
+   90,
+   30,
+   35
+  ]
+ },
+ "RUS_alexei_putilov": {
+  "seed": 542,
+  "bg": [
+   [
+    110,
+    105,
+    95
+   ],
+   [
+    35,
+    33,
+    30
+   ]
+  ],
+  "body": "suit",
+  "body_col": [
+   45,
+   45,
+   55
+  ],
+  "hair": "bald",
+  "hair_col": [
+   170,
+   165,
+   160
+  ],
+  "medals": false,
+  "facial": [
+   "mustache"
+  ],
+  "facial_col": [
+   170,
+   165,
+   160
+  ],
+  "old": true,
+  "tie": [
+   90,
+   30,
+   35
+  ]
+ },
+ "RUS_sergey_prokopovich": {
+  "seed": 543,
+  "bg": [
+   [
+    110,
+    105,
+    95
+   ],
+   [
+    35,
+    33,
+    30
+   ]
+  ],
+  "body": "suit",
+  "body_col": [
+   45,
+   45,
+   55
+  ],
+  "hair": "short",
+  "hair_col": [
+   150,
+   150,
+   145
+  ],
+  "medals": false,
+  "facial": [
+   "full_beard"
+  ],
+  "facial_col": [
+   150,
+   150,
+   145
+  ],
+  "old": true,
+  "glasses": "pince",
+  "tie": [
+   90,
+   30,
+   35
+  ]
+ },
+ "RUS_vladimir_burtsev": {
+  "seed": 544,
+  "bg": [
+   [
+    110,
+    105,
+    95
+   ],
+   [
+    35,
+    33,
+    30
+   ]
+  ],
+  "body": "suit",
+  "body_col": [
+   45,
+   45,
+   55
+  ],
+  "hair": "bushy",
+  "hair_col": [
+   180,
+   175,
+   170
+  ],
+  "medals": false,
+  "facial": [
+   "short_beard",
+   "mustache"
+  ],
+  "facial_col": [
+   180,
+   175,
+   170
+  ],
+  "old": true,
+  "glasses": "pince",
+  "tie": [
+   90,
+   30,
+   35
+  ]
+ },
+ "RUS_mikhail_tereshchenko": {
+  "seed": 545,
+  "bg": [
+   [
+    110,
+    105,
+    95
+   ],
+   [
+    35,
+    33,
+    30
+   ]
+  ],
+  "body": "suit",
+  "body_col": [
+   45,
+   45,
+   55
+  ],
+  "hair": "swept",
+  "hair_col": [
+   50,
+   40,
+   32
+  ],
+  "medals": false,
+  "tie": [
+   90,
+   30,
+   35
+  ]
+ }
+}

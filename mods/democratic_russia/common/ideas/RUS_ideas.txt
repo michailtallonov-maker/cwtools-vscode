@@ -261,6 +261,47 @@ ideas = {
 
 
 
+
+
+
+		### Армия (генерируется) ###
+		rus_air_force_of_the_republic = {
+			picture = rus_air_force_of_the_republic
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				air_attack_factor = 0.10
+				air_defence_factor = 0.10
+				air_agility_factor = 0.05
+				air_accidents_factor = -0.20
+				air_training_xp_gain_factor = 0.15
+				experience_gain_air_factor = 0.15
+			}
+		}
+		rus_cw_war_economy = {
+			picture = rus_cw_war_economy
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_speed_arms_factory_factor = 0.20
+				consumer_goods_factor = -0.05
+				stability_factor = -0.05
+			}
+		}
+		rus_cw_victory_doctrine = {
+			picture = rus_cw_victory_doctrine
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				army_org_factor = 0.05
+				war_support_factor = 0.05
+				max_planning_factor = 0.10
+			}
+		}
+		### Конец армии ###
+
 		### Проблемы и партийные духи (генерируется) ###
 		rus_unfinished_land_reform = {
 			picture = rus_unfinished_land_reform
@@ -455,43 +496,5 @@ ideas = {
 		}
 
 		### Конец ###
-
-		### Армия (генерируется) ###
-		rus_air_force_of_the_republic = {
-			picture = rus_air_force_of_the_republic
-			allowed = { original_tag = SOV }
-			removal_cost = -1
-			modifier = {
-				air_attack_factor = 0.10
-				air_defence_factor = 0.10
-				air_agility_factor = 0.05
-				air_accidents_factor = -0.20
-				air_training_xp_gain_factor = 0.15
-				experience_gain_air_factor = 0.15
-			}
-		}
-		rus_cw_war_economy = {
-			picture = rus_cw_war_economy
-			allowed = { original_tag = SOV }
-			removal_cost = -1
-			modifier = {
-				industrial_capacity_factory = 0.10
-				production_speed_arms_factory_factor = 0.20
-				consumer_goods_factor = -0.05
-				stability_factor = -0.05
-			}
-		}
-		rus_cw_victory_doctrine = {
-			picture = rus_cw_victory_doctrine
-			allowed = { original_tag = SOV }
-			removal_cost = -1
-			modifier = {
-				army_attack_factor = 0.10
-				army_org_factor = 0.05
-				war_support_factor = 0.05
-				max_planning_factor = 0.10
-			}
-		}
-		### Конец армии ###
 	}
 }

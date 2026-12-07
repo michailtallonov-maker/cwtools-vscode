@@ -4,6 +4,17 @@ rus_parliament_category = {
 		icon = generic_political_discourse
 		cost = 25
 		visible = { NOT = { has_country_flag = rus_coal_kadets } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+			custom_trigger_tooltip = {
+				tooltip = RUS_coal_incompatible_kadets_tt
+				NOT = { has_country_flag = rus_coal_patriots }
+				NOT = { has_country_flag = rus_ruling_patriots }
+			}
+		}
 		complete_effect = {
 			set_country_flag = rus_coal_kadets
 			rus_calc_government = yes
@@ -21,6 +32,12 @@ rus_parliament_category = {
 			has_country_flag = rus_coal_kadets
 			NOT = { has_country_flag = rus_ruling_kadets }
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+		}
 		complete_effect = {
 			clr_country_flag = rus_coal_kadets
 			rus_calc_government = yes
@@ -33,6 +50,17 @@ rus_parliament_category = {
 		icon = generic_political_discourse
 		cost = 25
 		visible = { NOT = { has_country_flag = rus_coal_esers } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+			custom_trigger_tooltip = {
+				tooltip = RUS_coal_incompatible_esers_tt
+				NOT = { has_country_flag = rus_coal_patriots }
+				NOT = { has_country_flag = rus_ruling_patriots }
+			}
+		}
 		complete_effect = {
 			set_country_flag = rus_coal_esers
 			rus_calc_government = yes
@@ -50,6 +78,12 @@ rus_parliament_category = {
 			has_country_flag = rus_coal_esers
 			NOT = { has_country_flag = rus_ruling_esers }
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+		}
 		complete_effect = {
 			clr_country_flag = rus_coal_esers
 			rus_calc_government = yes
@@ -62,6 +96,12 @@ rus_parliament_category = {
 		icon = generic_political_discourse
 		cost = 25
 		visible = { NOT = { has_country_flag = rus_coal_agrarians } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+		}
 		complete_effect = {
 			set_country_flag = rus_coal_agrarians
 			rus_calc_government = yes
@@ -79,6 +119,12 @@ rus_parliament_category = {
 			has_country_flag = rus_coal_agrarians
 			NOT = { has_country_flag = rus_ruling_agrarians }
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+		}
 		complete_effect = {
 			clr_country_flag = rus_coal_agrarians
 			rus_calc_government = yes
@@ -91,6 +137,19 @@ rus_parliament_category = {
 		icon = generic_political_discourse
 		cost = 25
 		visible = { NOT = { has_country_flag = rus_coal_patriots } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+			custom_trigger_tooltip = {
+				tooltip = RUS_coal_incompatible_patriots_tt
+				NOT = { has_country_flag = rus_coal_kadets }
+				NOT = { has_country_flag = rus_ruling_kadets }
+				NOT = { has_country_flag = rus_coal_esers }
+				NOT = { has_country_flag = rus_ruling_esers }
+			}
+		}
 		complete_effect = {
 			set_country_flag = rus_coal_patriots
 			rus_calc_government = yes
@@ -107,6 +166,12 @@ rus_parliament_category = {
 		visible = {
 			has_country_flag = rus_coal_patriots
 			NOT = { has_country_flag = rus_ruling_patriots }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
 		}
 		complete_effect = {
 			clr_country_flag = rus_coal_patriots

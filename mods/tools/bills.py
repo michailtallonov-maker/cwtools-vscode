@@ -124,6 +124,10 @@ for p in ("events/RUS_land.txt", "localisation/russian/rus_land_l_russian.yml", 
 
 LEFT = ("esers", "agrarians"); RIGHT = ("kadets", "patriots")
 L = {}
+L["RUS_before_first_election_tt"] = "Прошли §Yпервые выборы§! в Учредительное собрание и Государственную Думу"
+L["RUS_coal_incompatible_kadets_tt"] = "В правительстве нет §YВсероссийского Патриотического Союза§! — кадеты с ним не сотрудничают"
+L["RUS_coal_incompatible_esers_tt"] = "В правительстве нет §YВсероссийского Патриотического Союза§! — эсеры с ним не сотрудничают"
+L["RUS_coal_incompatible_patriots_tt"] = "В правительстве нет §Yкадетов§! и §Yэсеров§! — патриоты с ними не сотрудничают"
 dec = ["rus_parliament_category = {"]
 eff = []
 ev = ["add_namespace = rus_bills\n"]
@@ -138,6 +142,12 @@ for i, (k, (name, desc, cost, vis, once, base, (le, ld), (re_, rd))) in enumerat
 			{vis}
 			NOT = {{ has_country_flag = rus_bill_{k}_pending }}{f'''
 			NOT = {{ has_country_flag = {flag_ok} }}''' if once else ''}
+		}}
+		available = {{
+			custom_trigger_tooltip = {{
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}}
 		}}
 		complete_effect = {{
 			rus_bill_{k}_propose = yes

@@ -64,7 +64,7 @@ if "rus_camp_dem" not in se:
     se = se.replace("multiply_variable = { rus_duma_kadets = rus_kadet_share }", "multiply_variable = { rus_duma_kadets = rus_ks }")
     se = se.replace("multiply_variable = { rus_duma_agrarians = rus_agrarian_share }", "multiply_variable = { rus_duma_agrarians = rus_as }")
 se = re.sub(r"\n# Кампании \(генерируется[^)]*\).*?# Конец кампаний\n", "\n", se, flags=re.S)
-reset = "rus_campaign_reset = {\n\trus_campaign_events_reset = yes\n" + "".join(f"\tset_variable = {{ rus_camp_{p} = 0 }}\n" for p in PARTIES) + "}\n"
+RESET_OLD = reset = "rus_campaign_reset = {\n\trus_campaign_events_reset = yes\n" + "".join(f"\tset_variable = {{ rus_camp_{p} = 0 }}\n" for p in PARTIES) + "}\n"
 se = se.rstrip("\n") + "\n\n# Кампании (генерируется tools/campaigns.py)\n" + reset + "# Конец кампаний\n"
 if "rus_campaign_reset = yes" not in se:
     se = se.replace("\trus_regions_init = yes\n", "\trus_regions_init = yes\n\trus_campaign_reset = yes\n", 1)
@@ -83,38 +83,113 @@ d = open(dp, encoding="utf-8").read()
 d = re.sub(r"\n\trus_campaign_\w+ = \{\n.*?\n\t\}\n", "\n", d, flags=re.S)
 open(dp, "w", encoding="utf-8").write(d)
 
-# --- новые решения ---
-dec = ["rus_parliament_category = {"]
+# --- агитация по регионам (отдельная категория решений) ---
+# вес кампании для партии в регионе: аграрии сильны в деревне и слабы в городах, кадеты — наоборот, ВПС — у казаков и на окраинах
+AREAS = {
+ "center":    ("Центральная Россия", "Москва, Тула, Владимир, Рязань",            dict(kadets=0.5, esers=0.4, agrarians=0.1, patriots=0.25)),
+ "northwest": ("Петроград и Северо-Запад", "Петроград, Новгород, Псков, Вологда",  dict(kadets=0.5, esers=0.4, agrarians=0.1, patriots=0.25)),
+ "volga":     ("Поволжье", "Казань, Самара, Саратов, Нижний Новгород",             dict(kadets=0.25, esers=0.5, agrarians=0.5, patriots=0.25)),
+ "chernozem": ("Черноземье", "Воронеж, Тамбов, Курск, Орёл",                       dict(kadets=0.1, esers=0.4, agrarians=0.5, patriots=0.25)),
+ "south":     ("Дон, Кубань и Ставрополье", "казачьи области и Северный Кавказ",   dict(kadets=0.25, esers=0.25, agrarians=0.4, patriots=0.5)),
+ "ural":      ("Урал", "Екатеринбург, Пермь, Уфа, Оренбург",                       dict(kadets=0.25, esers=0.5, agrarians=0.25, patriots=0.4)),
+ "siberia":   ("Сибирь", "Омск, Новосибирск, Томск, Иркутск",                      dict(kadets=0.25, esers=0.5, agrarians=0.5, patriots=0.25)),
+ "fareast":   ("Дальний Восток", "Владивосток, Хабаровск, Чита, Благовещенск",     dict(kadets=0.25, esers=0.25, agrarians=0.25, patriots=0.5)),
+ "steppe":    ("Средняя Азия: русские уезды", "Семиречье, Ташкент, Верный",        dict(kadets=0.1, esers=0.25, agrarians=0.4, patriots=0.4)),
+}
+cat = """rus_campaign_category = {
+	icon = generic_political_actions
+	allowed = { original_tag = SOV }
+	visible = {
+		rus_parliament_active = yes
+		rus_campaign_season = yes
+	}
+	priority = 99
+}
+"""
+open(f"{M}/common/decisions/categories/RUS_campaign_category.txt", "w", encoding="utf-8").write(cat)
+L["rus_campaign_category"] = "Предвыборная агитация"
+L["rus_campaign_category_desc"] = ("Идёт предвыборная гонка. Поддерживаемая правительством партия: §Y[RUS_SupportedParty]§!.\n"
+    "Агитационные поездки проводятся в каждом регионе по одному разу за кампанию; сила кампании зависит от того, насколько партия популярна в регионе. "
+    "Ниже — отдельные кампании в автономиях за местные партии.")
+SUPPORTED = " ".join(f"has_country_flag = rus_support_{p}" for p in PARTIES)
+dec = ["rus_campaign_category = {"]
+# запасной выбор партии, если фокус этого срока уже использован (например, послевоенные выборы)
 for p in PARTIES:
-    dec.append(f"""	rus_campaign_{p} = {{
-		icon = generic_political_rally
-		cost = 30
-		days_re_enable = 14
-		visible = {{ rus_campaign_season = yes }}
-		available = {{
+    dec.append(f"""	rus_choose_support_{p} = {{
+		icon = generic_political_discourse
+		cost = 25
+		visible = {{
 			rus_campaign_season = yes
-			custom_trigger_tooltip = {{
-				tooltip = rus_campaign_limit_tt
-				check_variable = {{ rus_camp_{p} < {MAXC} }}
-			}}
+			NOT = {{ OR = {{ {SUPPORTED} }} }}
+			rus_support_focus_used = yes
 		}}
 		complete_effect = {{
-			add_to_variable = {{ rus_camp_{p} = 1 }}
-			custom_effect_tooltip = rus_campaign_{p}_tt
+			rus_support_party_{p} = yes
 		}}
 		ai_will_do = {{
 			factor = 0
 			modifier = {{ add = 1 has_country_flag = rus_ruling_{p} }}
-			modifier = {{ add = 0.5 has_country_flag = rus_coal_{p} }}
 		}}
 	}}""")
-    L[f"rus_campaign_{p}"] = f"Предвыборная кампания: {PN[p]}"
-    L[f"rus_campaign_{p}_desc"] = f"Митинги, газеты и агитаторы {PGEN[p]} по всей стране."
-    L[f"rus_campaign_{p}_tt"] = (f"На §Yближайших§! общероссийских выборах: доля {PGEN[p]} внутри своего лагеря §G+4%§!, "
-                                 f"{'демократы' if IDEO[p]=='democratic' else 'нейтралы'} получают §G+2%§! голосов. Кампания: §Y[?rus_camp_{p}|0]§!/{MAXC}.")
+    L[f"rus_choose_support_{p}"] = f"Поддержать на выборах: {PN[p]}"
+    L[f"rus_choose_support_{p}_desc"] = "Фокус выбора партии в этом сроке уже использован, поэтому на внеочередных выборах правительство объявляет о поддержке решением."
+for a, (n, where, wt) in AREAS.items():
+    eff = "".join(f"\t\t\tif = {{\n\t\t\t\tlimit = {{ has_country_flag = rus_support_{p} }}\n\t\t\t\tadd_to_variable = {{ rus_camp_{p} = {wt[p]} }}\n\t\t\t\tcustom_effect_tooltip = rus_agit_{a}_{p}_tt\n\t\t\t}}\n" for p in PARTIES)
+    dec.append(f"""	rus_agit_{a} = {{
+		icon = generic_political_rally
+		cost = 20
+		visible = {{
+			rus_campaign_season = yes
+			NOT = {{ has_country_flag = rus_agit_{a} }}
+		}}
+		available = {{
+			rus_campaign_season = yes
+			custom_trigger_tooltip = {{
+				tooltip = rus_agit_need_support_tt
+				OR = {{ {SUPPORTED} }}
+			}}
+		}}
+		days_remove = 14
+		remove_effect = {{
+			set_country_flag = rus_agit_{a}
+{eff}		}}
+		ai_will_do = {{
+			factor = 1
+		}}
+	}}""")
+    L[f"rus_agit_{a}"] = f"Агитация: {n}"
+    L[f"rus_agit_{a}_desc"] = f"Агитационная поездка, митинги и газеты: {where}."
+    for p in PARTIES:
+        st = "сильно" if wt[p] >= 0.5 else "заметно" if wt[p] >= 0.4 else "умеренно" if wt[p] >= 0.25 else "слабо"
+        L[f"rus_agit_{a}_{p}_tt"] = f"Кампания {PGEN[p]} {st} усилится (§G+{wt[p]}§! к силе кампании; 1 = §G+2%§! голосов лагерю и §G+4%§! внутри лагеря)"
 dec.append("}\n")
 open(f"{M}/common/decisions/RUS_campaign_decisions.txt", "w", encoding="utf-8").write("\n".join(dec))
+L["rus_agit_need_support_tt"] = "Правительство выбрало партию для поддержки (фокус выборов или решение)"
 
+# --- эффекты поддержки, автозапуск фокуса выборов, сброс ---
+VOTE_TERMS = [(1937, "date < 1940.11.1"), (1941, "date > 1940.11.1 date < 1944.11.1"), (1945, "date > 1944.11.1")]
+sup = ""
+for p in PARTIES:
+    sup += f"rus_support_party_{p} = {{\n" + "".join(f"\tclr_country_flag = rus_support_{q}\n" for q in PARTIES if q != p)
+    sup += f"\tset_country_flag = rus_support_{p}\n\tadd_to_variable = {{ rus_camp_{p} = 1 }}\n\tcustom_effect_tooltip = rus_support_{p}_tt\n}}\n"
+    L[f"rus_support_{p}_tt"] = f"Правительство поддерживает §Y{PN[p]}§!: сила их кампании §G+1§!, открыта агитация в регионах"
+vote = "rus_vote_focus_update = {\n\tif = {\n\t\tlimit = {\n\t\t\trus_campaign_season = yes\n\t\t\trus_parliament_active = yes\n\t\t\tOR = { NOT = { has_completed_focus = RUS_shadows_of_october } has_country_flag = rus_elections_restored }\n\t\t}\n"
+for t, cond in VOTE_TERMS:
+    vote += f"\t\tif = {{ limit = {{ {cond} NOT = {{ has_completed_focus = RUS_vote_{t} }} }} complete_national_focus = RUS_vote_{t} }}\n"
+vote += "\t}\n}\n"
+se = open(SE, encoding="utf-8").read()
+se = re.sub(r"\n# Поддержка партии \(генерируется[^)]*\).*?# Конец поддержки\n", "\n", se, flags=re.S)
+se = se.replace(RESET_OLD, RESET_OLD.replace("rus_campaign_reset = {\n", "rus_campaign_reset = {\n" + "".join(f"\tclr_country_flag = rus_support_{p}\n" for p in PARTIES) + "".join(f"\tclr_country_flag = rus_agit_{a}\n" for a in AREAS)), 1)
+se = se.rstrip("\n") + "\n\n# Поддержка партии (генерируется tools/campaigns.py)\n" + sup + vote + "# Конец поддержки\n"
+open(SE, "w", encoding="utf-8").write(se)
+st = open(ST, encoding="utf-8").read()
+st = re.sub(r"\n# Фокус поддержки использован.*?\n# Конец фокуса поддержки\n", "\n", st, flags=re.S)
+used = "".join(f"\t\tAND = {{ {cond} OR = {{ " + " ".join(f"has_completed_focus = RUS_support_{p}_{t}" for p in PARTIES) + " } }\n" for t, cond in VOTE_TERMS)
+st = st.rstrip("\n") + "\n\n# Фокус поддержки использован в текущем сроке (генерируется tools/campaigns.py)\nrus_support_focus_used = {\n\tOR = {\n" + used + "\t}\n}\n# Конец фокуса поддержки\n"
+open(ST, "w", encoding="utf-8").write(st)
+sl2 = "defined_text = {\n\tname = RUS_SupportedParty\n" + "".join(f"\ttext = {{\n\t\ttrigger = {{ has_country_flag = rus_support_{p} }}\n\t\tlocalization_key = RUS_supported_{p}\n\t}}\n" for p in PARTIES) + "\ttext = {\n\t\tlocalization_key = RUS_supported_none\n\t}\n}\n"
+for p in PARTIES: L[f"RUS_supported_{p}"] = PN[p]
+L["RUS_supported_none"] = "не выбрана"
 L["rus_campaign_season_tt"] = "Идёт предвыборная кампания (с §Y1 декабря§! до выборов §Y1 июня§!)"
 L["rus_campaign_limit_tt"] = f"Не более §Y{MAXC}§! кампаний одной партии перед выборами"
 L["RUS_campaign_season_on"] = "§Gидёт§! — выборы 1 июня"
@@ -130,7 +205,7 @@ sl = """defined_text = {
 	}
 }
 """
-open(f"{M}/common/scripted_localisation/RUS_campaign_scripted_localisation.txt", "w", encoding="utf-8").write(sl)
+open(f"{M}/common/scripted_localisation/RUS_campaign_scripted_localisation.txt", "w", encoding="utf-8").write(sl + sl2)
 for lang in ("russian","english"):
     with open(f"{M}/localisation/{lang}/rus_campaign_l_{lang}.yml","w",encoding="utf-8-sig") as f:
         f.write(f"l_{lang}:\n")

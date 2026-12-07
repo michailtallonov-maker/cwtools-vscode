@@ -212,12 +212,13 @@ cat = """rus_autonomies_category = {
 """
 open(f"{M}/common/decisions/categories/RUS_autonomies_category.txt","w",encoding="utf-8").write(cat)
 dec = ["rus_autonomies_category = {"]
+cdec = ["rus_campaign_category = {"]
 for r,(n,d_,g,tags,w,lead,ps) in REG.items():
     anycamp = " ".join(f"has_country_flag = rus_reg_{r}_camp_{num}" for num in ps if num != 5)
     for num,(pname,wt) in ps.items():
         if num == 5: continue
         p = PARTIES[num]
-        dec.append(f"""	rus_reg_{r}_camp_{num}_decision = {{
+        cdec.append(f"""	rus_reg_{r}_camp_{num}_decision = {{
 		icon = generic_political_rally
 		cost = 40
 		visible = {{
@@ -300,6 +301,8 @@ for r,(n,d_,g,tags,w,lead,ps) in REG.items():
     L[f"rus_reg_{r}_concessions_decision_desc"] = "Языковые и бюджетные уступки ослабят сепаратистов на ближайших выборах."
 dec.append("}\n")
 open(f"{M}/common/decisions/RUS_autonomies_decisions.txt","w",encoding="utf-8").write("\n".join(dec))
+cdec.append("}\n")
+open(f"{M}/common/decisions/RUS_autonomy_campaign_decisions.txt","w",encoding="utf-8").write("\n".join(cdec))
 L["rus_reg_dev_tt"] = "§YУровень развития§! автономии §G+1§! (не выше 5): навсегда усиливает местные эффекты — скорость строительства, слоты застройки, ресурсы."
 L["rus_reg_campaign_tt"] = "На ближайших выборах в автономии шансы этой партии §Gудвоятся§!."
 L["rus_reg_concessions_tt"] = "На ближайших выборах в автономии шансы сепаратистов §Gснизятся на 60%§!."

@@ -1,0 +1,905 @@
+characters = {
+	RUS_boris_shaposhnikov = {
+		name = RUS_boris_shaposhnikov
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_boris_shaposhnikov
+				small = GFX_idea_boris_shaposhnikov
+			}
+		}
+		field_marshal = {
+			traits = { career_officer skilled_staffer }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = RUS_boris_shaposhnikov_army_chief
+			cost = 100
+			allowed = { original_tag = SOV }
+			traits = { army_chief_planning_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_alexander_yegorov = {
+		name = RUS_alexander_yegorov
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_aleksandr_yegorov
+				small = GFX_idea_aleksandr_yegorov
+			}
+		}
+		field_marshal = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	RUS_georgy_zhukov = {
+		name = RUS_georgy_zhukov
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_georgy_zhukov
+				small = GFX_idea_georgy_zhukov
+			}
+		}
+		corps_commander = {
+			traits = { harsh_leader cavalry_officer }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+	RUS_konstantin_rokossovsky = {
+		name = RUS_konstantin_rokossovsky
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_konstantin_rokossovsky
+				small = GFX_idea_konstantin_rokossovsky
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer inspirational_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = RUS_konstantin_rokossovsky_high_command
+			ledger = army
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { army_armored_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_alexander_vasilevsky = {
+		name = RUS_alexander_vasilevsky
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_aleksandr_vasilevsky
+				small = GFX_idea_SOV_aleksandr_vasilevsky
+			}
+		}
+		corps_commander = {
+			traits = { career_officer skilled_staffer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = RUS_alexander_vasilevsky_high_command
+			ledger = army
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { army_regrouping_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_ivan_konev = {
+		name = RUS_ivan_konev
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_ivan_konev
+				small = GFX_idea_SOV_ivan_konev
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			idea_token = RUS_ivan_konev_high_command
+			ledger = army
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { army_infantry_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_semyon_timoshenko = {
+		name = RUS_semyon_timoshenko
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_semyon_timoshenko
+				small = GFX_idea_semyon_timoshenko
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	RUS_leonid_govorov = {
+		name = RUS_leonid_govorov
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_leonid_govorov
+			}
+		}
+		corps_commander = {
+			traits = { trait_engineer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	RUS_kirill_meretskov = {
+		name = RUS_kirill_meretskov
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_kirill_meretskov
+			}
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	RUS_nikolay_vatutin = {
+		name = RUS_nikolay_vatutin
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_nikolay_vatutin
+			}
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 2
+		}
+	}
+	RUS_rodion_malinovsky = {
+		name = RUS_rodion_malinovsky
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_rodion_malinovsky
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	RUS_semyon_budyonny = {
+		name = RUS_semyon_budyonny
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_semyon_budyonny
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer cavalry_leader }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			idea_token = RUS_semyon_budyonny_high_command
+			ledger = army
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { army_cavalry_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_ivan_chernyakhovsky = {
+		name = RUS_ivan_chernyakhovsky
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_ivan_chernyakhovsky
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	RUS_pavel_rybalko = {
+		name = RUS_pavel_rybalko
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_pavel_rybalko
+				small = GFX_portrait_SOV_pavel_rybalko_small
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	RUS_alexander_gorbatov = {
+		name = RUS_alexander_gorbatov
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_aleksandr_gorbatov
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	RUS_dmitry_karbyshev = {
+		name = RUS_dmitry_karbyshev
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_dmitry_karbyshev.dds"
+				small = "gfx/leaders/RUS/small/RUS_dmitry_karbyshev.dds"
+			}
+		}
+		corps_commander = {
+			traits = { trait_engineer }
+			skill = 3
+			attack_skill = 1
+			defense_skill = 5
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = RUS_dmitry_karbyshev_high_command
+			ledger = army
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { army_entrenchment_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_avgust_kork = {
+		name = RUS_avgust_kork
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_avgust_kork.dds"
+				small = "gfx/leaders/RUS/small/RUS_avgust_kork.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	RUS_nikolai_yudenich = {
+		name = RUS_nikolai_yudenich
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_nikolai_yudenich.dds"
+				small = "gfx/leaders/RUS/small/RUS_nikolai_yudenich.dds"
+			}
+		}
+		field_marshal = {
+			traits = { old_guard defensive_doctrine }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	RUS_alexander_kutepov = {
+		name = RUS_alexander_kutepov
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_alexander_kutepov.dds"
+				small = "gfx/leaders/RUS/small/RUS_alexander_kutepov.dds"
+			}
+		}
+		corps_commander = {
+			traits = { harsh_leader infantry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = RUS_alexander_kutepov_army_chief
+			cost = 100
+			allowed = { original_tag = SOV }
+			traits = { army_chief_drill_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_evgeny_miller = {
+		name = RUS_evgeny_miller
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_evgeny_miller.dds"
+				small = "gfx/leaders/RUS/small/RUS_evgeny_miller.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = RUS_evgeny_miller_high_command
+			ledger = army
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { army_logistics_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_mikhail_diterikhs = {
+		name = RUS_mikhail_diterikhs
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_mikhail_diterikhs.dds"
+				small = "gfx/leaders/RUS/small/RUS_mikhail_diterikhs.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	RUS_yakov_slashchov = {
+		name = RUS_yakov_slashchov
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_yakov_slashchov.dds"
+				small = "gfx/leaders/RUS/small/RUS_yakov_slashchov.dds"
+			}
+		}
+		corps_commander = {
+			traits = { trait_reckless brilliant_strategist }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+	RUS_vladimir_kappel = {
+		name = RUS_vladimir_kappel
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_vladimir_kappel.dds"
+				small = "gfx/leaders/RUS/small/RUS_vladimir_kappel.dds"
+			}
+		}
+		corps_commander = {
+			traits = { inspirational_leader }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	RUS_anton_turkul = {
+		name = RUS_anton_turkul
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_anton_turkul.dds"
+				small = "gfx/leaders/RUS/small/RUS_anton_turkul.dds"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	RUS_andrey_shkuro = {
+		name = RUS_andrey_shkuro
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_andrey_shkuro
+				small = GFX_idea_SOV_andrey_shkuro
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer cavalry_leader }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	RUS_grigory_semyonov = {
+		name = RUS_grigory_semyonov
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_grigory_semyonov
+				small = GFX_idea_SOV_grigory_semyonov
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}
+	RUS_konstantin_nechayev = {
+		name = RUS_konstantin_nechayev
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_konstantin_nechayev
+				small = GFX_idea_SOV_konstantin_nechayev
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	RUS_alexander_rodzyanko = {
+		name = RUS_alexander_rodzyanko
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_aleksandr_rodzyanko
+				small = GFX_idea_SOV_aleksandr_rodzyanko
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	RUS_mikhail_kedrov = {
+		name = RUS_mikhail_kedrov
+		portraits = {
+			navy = {
+				large = "gfx/leaders/RUS/RUS_mikhail_kedrov.dds"
+				small = "gfx/leaders/RUS/small/RUS_mikhail_kedrov.dds"
+			}
+		}
+		navy_leader = {
+			traits = { old_guard_navy }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			maneuvering_skill = 3
+			coordination_skill = 3
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = RUS_mikhail_kedrov_navy_chief
+			cost = 100
+			allowed = { original_tag = SOV }
+			traits = { navy_chief_reform_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_ivan_isakov = {
+		name = RUS_ivan_isakov
+		portraits = {
+			navy = {
+				large = "gfx/leaders/RUS/RUS_ivan_isakov.dds"
+				small = "gfx/leaders/RUS/small/RUS_ivan_isakov.dds"
+			}
+		}
+		navy_leader = {
+			traits = { naval_lineage }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			maneuvering_skill = 4
+			coordination_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = RUS_ivan_isakov_high_command
+			ledger = navy
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { navy_amphibious_assault_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_filipp_oktyabrsky = {
+		name = RUS_filipp_oktyabrsky
+		portraits = {
+			navy = {
+				large = GFX_portrait_SOV_filipp_oktyabrsky
+			}
+		}
+		navy_leader = {
+			traits = { spotter }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			maneuvering_skill = 2
+			coordination_skill = 2
+		}
+	}
+	RUS_arseny_golovko = {
+		name = RUS_arseny_golovko
+		portraits = {
+			navy = {
+				large = GFX_portrait_SOV_arseny_golovko
+				small = GFX_idea_arseniy_golovko
+			}
+		}
+		navy_leader = {
+			traits = { blockade_runner }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = RUS_arseny_golovko_high_command
+			ledger = navy
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { navy_fleet_logistics_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_sergey_gorshkov = {
+		name = RUS_sergey_gorshkov
+		portraits = {
+			navy = {
+				large = GFX_portrait_SOV_sergey_gorshkov
+				small = GFX_idea_sergey_gorshkov
+			}
+		}
+		navy_leader = {
+			traits = { seawolf }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			maneuvering_skill = 2
+			coordination_skill = 2
+		}
+	}
+	RUS_vyacheslav_tkachyov = {
+		name = RUS_vyacheslav_tkachyov
+		portraits = {
+			civilian = {
+				small = GFX_idea_SOV_vyacheslav_tkachyov
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = RUS_vyacheslav_tkachyov_air_chief
+			cost = 100
+			allowed = { original_tag = SOV }
+			traits = { air_chief_reform_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_alexander_seversky = {
+		name = RUS_alexander_seversky
+		portraits = {
+			civilian = {
+				small = GFX_idea_SOV_aleksandr_prokofyev_seversky
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = RUS_alexander_seversky_theorist
+			ledger = air
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { air_warfare_theorist }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_alexander_novikov = {
+		name = RUS_alexander_novikov
+		portraits = {
+			civilian = {
+				small = GFX_idea_alexander_novikov
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = RUS_alexander_novikov_air_chief
+			cost = 100
+			allowed = { original_tag = SOV }
+			traits = { air_chief_ground_support_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_sergey_khudyakov = {
+		name = RUS_sergey_khudyakov
+		portraits = {
+			civilian = {
+				small = GFX_idea_sergei_khudyakov
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = RUS_sergey_khudyakov_air_chief
+			cost = 100
+			allowed = { original_tag = SOV }
+			traits = { air_chief_safety_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_sergey_rudenko = {
+		name = RUS_sergey_rudenko
+		portraits = {
+			civilian = {
+				small = GFX_idea_sergei_rudenko
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = RUS_sergey_rudenko_high_command
+			ledger = air
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { air_close_air_support_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_alexander_golovanov = {
+		name = RUS_alexander_golovanov
+		portraits = {
+			civilian = {
+				small = GFX_idea_alexander_golovanov
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = RUS_alexander_golovanov_high_command
+			ledger = air
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { air_strategic_bombing_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_nikolay_kuznetsov = {
+		name = RUS_nikolay_kuznetsov
+		portraits = {
+			civilian = {
+				small = GFX_idea_nikolay_kuznetsov
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = RUS_nikolay_kuznetsov_navy_chief
+			cost = 100
+			allowed = { original_tag = SOV }
+			traits = { navy_chief_maneuver_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_alexander_svechin = {
+		name = RUS_alexander_svechin
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_alexander_svechin.dds"
+				small = "gfx/leaders/RUS/small/RUS_alexander_svechin.dds"
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = RUS_alexander_svechin_theorist
+			ledger = army
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { military_theorist }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_vladimir_triandafillov = {
+		name = RUS_vladimir_triandafillov
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_vladimir_triandafillov.dds"
+				small = "gfx/leaders/RUS/small/RUS_vladimir_triandafillov.dds"
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = RUS_vladimir_triandafillov_theorist
+			ledger = army
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { mobile_warfare_expert }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_georgy_isserson = {
+		name = RUS_georgy_isserson
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_georgy_isserson.dds"
+				small = "gfx/leaders/RUS/small/RUS_georgy_isserson.dds"
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = RUS_georgy_isserson_theorist
+			ledger = army
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { grand_battle_plan_expert }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_pavel_ryabushinsky = {
+		name = RUS_pavel_ryabushinsky
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_pavel_ryabushinsky.dds"
+				small = "gfx/leaders/RUS/small/RUS_pavel_ryabushinsky.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = RUS_pavel_ryabushinsky_political_advisor
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { captain_of_industry }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_alexei_putilov = {
+		name = RUS_alexei_putilov
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_alexei_putilov.dds"
+				small = "gfx/leaders/RUS/small/RUS_alexei_putilov.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = RUS_alexei_putilov_political_advisor
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { war_industrialist }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_sergey_prokopovich = {
+		name = RUS_sergey_prokopovich
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_sergey_prokopovich.dds"
+				small = "gfx/leaders/RUS/small/RUS_sergey_prokopovich.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = RUS_sergey_prokopovich_political_advisor
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { armaments_organizer }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_vladimir_burtsev = {
+		name = RUS_vladimir_burtsev
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_vladimir_burtsev.dds"
+				small = "gfx/leaders/RUS/small/RUS_vladimir_burtsev.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = RUS_vladimir_burtsev_political_advisor
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { head_of_intelligence }
+			ai_will_do = { base = 1 }
+		}
+	}
+	RUS_mikhail_tereshchenko = {
+		name = RUS_mikhail_tereshchenko
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_mikhail_tereshchenko.dds"
+				small = "gfx/leaders/RUS/small/RUS_mikhail_tereshchenko.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = RUS_mikhail_tereshchenko_political_advisor
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { quartermaster_general }
+			ai_will_do = { base = 1 }
+		}
+	}
+}

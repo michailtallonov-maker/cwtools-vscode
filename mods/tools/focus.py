@@ -327,7 +327,7 @@ hdr = """focus_tree = {
 	}
 
 	default = no
-	continuous_focus_position = { x = 50 y = 3800 }
+	continuous_focus_position = { x = 50 y = 4800 }
 
 """
 import json as _j, os as _o

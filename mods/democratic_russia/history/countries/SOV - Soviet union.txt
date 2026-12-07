@@ -410,6 +410,7 @@ give_guarantee = FIN
 
 
 
+
 ### Лидеры ###
 recruit_character = RUS_alexander_kerensky
 recruit_character = RUS_pavel_milyukov
@@ -443,4 +444,57 @@ recruit_character = RUS_pyotr_krasnov
 recruit_character = RUS_nikolai_golovin
 recruit_character = RUS_alexander_kolchak
 recruit_character = RUS_alexander_nemitts
+
+# --- Военные кадры (military.py) ---
+recruit_character = RUS_boris_shaposhnikov
+recruit_character = RUS_alexander_yegorov
+recruit_character = RUS_georgy_zhukov
+recruit_character = RUS_konstantin_rokossovsky
+recruit_character = RUS_alexander_vasilevsky
+recruit_character = RUS_ivan_konev
+recruit_character = RUS_semyon_timoshenko
+recruit_character = RUS_leonid_govorov
+recruit_character = RUS_kirill_meretskov
+recruit_character = RUS_nikolay_vatutin
+recruit_character = RUS_rodion_malinovsky
+recruit_character = RUS_semyon_budyonny
+recruit_character = RUS_ivan_chernyakhovsky
+recruit_character = RUS_pavel_rybalko
+recruit_character = RUS_alexander_gorbatov
+recruit_character = RUS_dmitry_karbyshev
+recruit_character = RUS_avgust_kork
+recruit_character = RUS_nikolai_yudenich
+recruit_character = RUS_alexander_kutepov
+recruit_character = RUS_evgeny_miller
+recruit_character = RUS_mikhail_diterikhs
+recruit_character = RUS_yakov_slashchov
+recruit_character = RUS_vladimir_kappel
+recruit_character = RUS_anton_turkul
+recruit_character = RUS_andrey_shkuro
+recruit_character = RUS_grigory_semyonov
+recruit_character = RUS_konstantin_nechayev
+recruit_character = RUS_alexander_rodzyanko
+recruit_character = RUS_mikhail_kedrov
+recruit_character = RUS_ivan_isakov
+recruit_character = RUS_filipp_oktyabrsky
+recruit_character = RUS_arseny_golovko
+recruit_character = RUS_sergey_gorshkov
+recruit_character = RUS_vyacheslav_tkachyov
+recruit_character = RUS_alexander_seversky
+recruit_character = RUS_alexander_novikov
+recruit_character = RUS_sergey_khudyakov
+recruit_character = RUS_sergey_rudenko
+recruit_character = RUS_alexander_golovanov
+recruit_character = RUS_nikolay_kuznetsov
+recruit_character = RUS_alexander_svechin
+recruit_character = RUS_vladimir_triandafillov
+recruit_character = RUS_georgy_isserson
+recruit_character = RUS_pavel_ryabushinsky
+recruit_character = RUS_alexei_putilov
+recruit_character = RUS_sergey_prokopovich
+recruit_character = RUS_vladimir_burtsev
+recruit_character = RUS_mikhail_tereshchenko
+recruit_character = RUS_anton_denikin
+activate_advisor = RUS_anton_denikin_army_chief
+# --- конец военных кадров ---
 rus_army_setup = yes

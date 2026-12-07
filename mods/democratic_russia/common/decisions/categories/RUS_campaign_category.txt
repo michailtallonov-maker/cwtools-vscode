@@ -1,0 +1,9 @@
+rus_campaign_category = {
+	icon = generic_political_actions
+	allowed = { original_tag = SOV }
+	visible = {
+		rus_parliament_active = yes
+		rus_campaign_season = yes
+	}
+	priority = 99
+}

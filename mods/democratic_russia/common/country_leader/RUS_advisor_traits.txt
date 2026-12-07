@@ -1,0 +1,12 @@
+leader_traits = {
+	rus_denikin_commander = {
+		sprite = 7
+		random = no
+		army_attack_factor = 0.05
+		army_defence_factor = 0.05
+		army_org_factor = 0.05
+		experience_gain_army = 0.30
+		command_cap_increase = 20
+		ai_will_do = { factor = 1 }
+	}
+}

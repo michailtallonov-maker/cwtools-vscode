@@ -92,7 +92,7 @@ country_event = {
 		tag = SOV
 		has_country_flag = rus_second_civil_war
 		has_war = yes
-		has_character = RUS_anton_denikin
+		has_completed_focus = RUS_call_denikin
 	}
 	mean_time_to_happen = { days = 25 }
 	option = {

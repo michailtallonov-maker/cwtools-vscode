@@ -107,12 +107,12 @@ characters = {
 		name = RUS_anton_denikin
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/RUS/RUS_anton_denikin.dds"
-				small = "gfx/leaders/RUS/small/RUS_anton_denikin.dds"
+				large = GFX_portrait_SOV_anton_denikin
+				small = GFX_idea_SOV_anton_denikin
 			}
 			army = {
-				large = "gfx/leaders/RUS/RUS_anton_denikin.dds"
-				small = "gfx/leaders/RUS/small/RUS_anton_denikin.dds"
+				large = GFX_portrait_SOV_anton_denikin
+				small = GFX_idea_SOV_anton_denikin
 			}
 		}
 		country_leader = {
@@ -129,6 +129,16 @@ characters = {
 			planning_skill = 4
 			logistics_skill = 3
 		}
+		# --- роли (military.py) ---
+		advisor = {
+			slot = army_chief
+			idea_token = RUS_anton_denikin_army_chief
+			cost = 0
+			allowed = { original_tag = SOV }
+			traits = { rus_denikin_commander }
+			ai_will_do = { base = 1 }
+		}
+		# --- конец ролей ---
 	}
 
 	### Генералы ###
@@ -137,11 +147,11 @@ characters = {
 		name = RUS_mikhail_tukhachevsky
 		portraits = {
 			army = {
-				large = "gfx/leaders/RUS/RUS_mikhail_tukhachevsky.dds"
-				small = "gfx/leaders/RUS/small/RUS_mikhail_tukhachevsky.dds"
+				large = GFX_portrait_SOV_mikhail_tukhachevsky
+				small = GFX_idea_mikhail_tukhachevsky
 			}
 		}
-		field_marshal = {
+		corps_commander = {
 			traits = { offensive_doctrine }
 			skill = 4
 			attack_skill = 4
@@ -149,14 +159,24 @@ characters = {
 			planning_skill = 4
 			logistics_skill = 3
 		}
+		# --- роли (military.py) ---
+		advisor = {
+			slot = army_chief
+			idea_token = RUS_mikhail_tukhachevsky_army_chief
+			cost = 100
+			allowed = { original_tag = SOV }
+			traits = { army_chief_offensive_2 }
+			ai_will_do = { base = 1 }
+		}
+		# --- конец ролей ---
 	}
 
 	RUS_pyotr_krasnov = {
 		name = RUS_pyotr_krasnov
 		portraits = {
 			army = {
-				large = "gfx/leaders/RUS/RUS_pyotr_krasnov.dds"
-				small = "gfx/leaders/RUS/small/RUS_pyotr_krasnov.dds"
+				large = GFX_portrait_SOV_pyotr_krasnov
+				small = GFX_idea_SOV_pyotr_krasnov
 			}
 		}
 		corps_commander = {
@@ -185,6 +205,16 @@ characters = {
 			planning_skill = 4
 			logistics_skill = 2
 		}
+		# --- роли (military.py) ---
+		advisor = {
+			slot = army_chief
+			idea_token = RUS_nikolai_golovin_army_chief
+			cost = 100
+			allowed = { original_tag = SOV }
+			traits = { army_chief_reform_2 }
+			ai_will_do = { base = 1 }
+		}
+		# --- конец ролей ---
 	}
 
 	RUS_alexander_kolchak = {
@@ -203,6 +233,16 @@ characters = {
 			maneuvering_skill = 3
 			coordination_skill = 4
 		}
+		# --- роли (military.py) ---
+		advisor = {
+			slot = navy_chief
+			idea_token = RUS_alexander_kolchak_navy_chief
+			cost = 100
+			allowed = { original_tag = SOV }
+			traits = { navy_chief_decisive_battle_2 }
+			ai_will_do = { base = 1 }
+		}
+		# --- конец ролей ---
 	}
 
 	RUS_alexander_nemitts = {
@@ -221,6 +261,17 @@ characters = {
 			maneuvering_skill = 3
 			coordination_skill = 3
 		}
+		# --- роли (military.py) ---
+		advisor = {
+			slot = theorist
+			idea_token = RUS_alexander_nemitts_theorist
+			ledger = navy
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { naval_theorist }
+			ai_will_do = { base = 1 }
+		}
+		# --- конец ролей ---
 	}
 
 	### Кандидаты партий (генерируется) ###
@@ -238,6 +289,16 @@ characters = {
 			id = -1
 			traits = { rus_jurist }
 		}
+		# --- роли (military.py) ---
+		advisor = {
+			slot = political_advisor
+			idea_token = RUS_vladimir_nabokov_political_advisor
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { silent_workhorse }
+			ai_will_do = { base = 1 }
+		}
+		# --- конец ролей ---
 	}
 	RUS_pyotr_struve = {
 		name = RUS_pyotr_struve
@@ -253,6 +314,16 @@ characters = {
 			id = -1
 			traits = { rus_scholar }
 		}
+		# --- роли (military.py) ---
+		advisor = {
+			slot = political_advisor
+			idea_token = RUS_pyotr_struve_political_advisor
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { democratic_reformer }
+			ai_will_do = { base = 1 }
+		}
+		# --- конец ролей ---
 	}
 	RUS_vasily_maklakov = {
 		name = RUS_vasily_maklakov
@@ -358,6 +429,16 @@ characters = {
 			id = -1
 			traits = { rus_scholar }
 		}
+		# --- роли (military.py) ---
+		advisor = {
+			slot = political_advisor
+			idea_token = RUS_pitirim_sorokin_political_advisor
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { popular_figurehead }
+			ai_will_do = { base = 1 }
+		}
+		# --- конец ролей ---
 	}
 	RUS_vladimir_zenzinov = {
 		name = RUS_vladimir_zenzinov
@@ -403,6 +484,16 @@ characters = {
 			id = -1
 			traits = { rus_economist }
 		}
+		# --- роли (military.py) ---
+		advisor = {
+			slot = political_advisor
+			idea_token = RUS_alexander_chayanov_political_advisor
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { compassionate_gentleman }
+			ai_will_do = { base = 1 }
+		}
+		# --- конец ролей ---
 	}
 	RUS_nikolai_kondratiev = {
 		name = RUS_nikolai_kondratiev
@@ -418,6 +509,16 @@ characters = {
 			id = -1
 			traits = { rus_economist }
 		}
+		# --- роли (military.py) ---
+		advisor = {
+			slot = political_advisor
+			idea_token = RUS_nikolai_kondratiev_political_advisor
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { economic_reformer }
+			ai_will_do = { base = 1 }
+		}
+		# --- конец ролей ---
 	}
 	RUS_alexander_chelintsev = {
 		name = RUS_alexander_chelintsev
@@ -463,6 +564,16 @@ characters = {
 			id = -1
 			traits = { rus_white_general }
 		}
+		# --- роли (military.py) ---
+		field_marshal = {
+			traits = { cavalry_officer inspirational_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		# --- конец ролей ---
 	}
 	RUS_ivan_ilyin = {
 		name = RUS_ivan_ilyin
@@ -508,6 +619,16 @@ characters = {
 			id = -1
 			traits = { rus_populist }
 		}
+		# --- роли (military.py) ---
+		advisor = {
+			slot = political_advisor
+			idea_token = RUS_ivan_solonevich_political_advisor
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { liberal_journalist }
+			ai_will_do = { base = 1 }
+		}
+		# --- конец ролей ---
 	}
 	### Конец кандидатов ###
 }

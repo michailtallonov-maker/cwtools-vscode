@@ -43,3 +43,13 @@ rus_campaign_season = {
 	}
 }
 # Конец сезона
+
+# Фокус поддержки использован в текущем сроке (генерируется tools/campaigns.py)
+rus_support_focus_used = {
+	OR = {
+		AND = { date < 1940.11.1 OR = { has_completed_focus = RUS_support_kadets_1937 has_completed_focus = RUS_support_esers_1937 has_completed_focus = RUS_support_agrarians_1937 has_completed_focus = RUS_support_patriots_1937 } }
+		AND = { date > 1940.11.1 date < 1944.11.1 OR = { has_completed_focus = RUS_support_kadets_1941 has_completed_focus = RUS_support_esers_1941 has_completed_focus = RUS_support_agrarians_1941 has_completed_focus = RUS_support_patriots_1941 } }
+		AND = { date > 1944.11.1 OR = { has_completed_focus = RUS_support_kadets_1945 has_completed_focus = RUS_support_esers_1945 has_completed_focus = RUS_support_agrarians_1945 has_completed_focus = RUS_support_patriots_1945 } }
+	}
+}
+# Конец фокуса поддержки

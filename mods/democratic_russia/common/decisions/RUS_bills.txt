@@ -9,6 +9,12 @@ rus_parliament_category = {
 			NOT = { has_country_flag = rus_bill_land_reform_pending }
 			NOT = { has_country_flag = rus_bill_land_reform_passed }
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+		}
 		complete_effect = {
 			rus_bill_land_reform_propose = yes
 		}
@@ -23,6 +29,12 @@ rus_parliament_category = {
 			NOT = { has_country_flag = rus_bill_industrial_code_pending }
 			NOT = { has_country_flag = rus_bill_industrial_code_passed }
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+		}
 		complete_effect = {
 			rus_bill_industrial_code_propose = yes
 		}
@@ -36,6 +48,12 @@ rus_parliament_category = {
 			rus_parliament_active = yes
 			NOT = { has_country_flag = rus_bill_defense_budget_pending }
 			NOT = { has_country_flag = rus_bill_defense_budget_passed }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
 		}
 		complete_effect = {
 			rus_bill_defense_budget_propose = yes
@@ -52,6 +70,12 @@ rus_parliament_category = {
 			NOT = { has_country_flag = rus_bill_gossovet_reform_pending }
 			NOT = { has_country_flag = rus_bill_gossovet_reform_passed }
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+		}
 		complete_effect = {
 			rus_bill_gossovet_reform_propose = yes
 		}
@@ -65,6 +89,12 @@ rus_parliament_category = {
 			rus_parliament_active = yes
 			NOT = { has_country_flag = rus_bill_federal_law_pending }
 			NOT = { has_country_flag = rus_bill_federal_law_passed }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
 		}
 		complete_effect = {
 			rus_bill_federal_law_propose = yes
@@ -81,6 +111,12 @@ rus_parliament_category = {
 			NOT = { has_idea = service_by_requirement }
 			NOT = { has_country_flag = rus_bill_conscription_pending }
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+		}
 		complete_effect = {
 			rus_bill_conscription_propose = yes
 		}
@@ -95,6 +131,12 @@ rus_parliament_category = {
 			has_country_flag = rus_ruling_kadets
 			NOT = { has_country_flag = rus_bill_kadet_judiciary_pending }
 			NOT = { has_country_flag = rus_bill_kadet_judiciary_passed }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
 		}
 		complete_effect = {
 			rus_bill_kadet_judiciary_propose = yes
@@ -111,6 +153,12 @@ rus_parliament_category = {
 			NOT = { has_country_flag = rus_bill_kadet_enterprise_pending }
 			NOT = { has_country_flag = rus_bill_kadet_enterprise_passed }
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+		}
 		complete_effect = {
 			rus_bill_kadet_enterprise_propose = yes
 		}
@@ -125,6 +173,12 @@ rus_parliament_category = {
 			has_country_flag = rus_ruling_esers
 			NOT = { has_country_flag = rus_bill_eser_labor_pending }
 			NOT = { has_country_flag = rus_bill_eser_labor_passed }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
 		}
 		complete_effect = {
 			rus_bill_eser_labor_propose = yes
@@ -141,6 +195,12 @@ rus_parliament_category = {
 			NOT = { has_country_flag = rus_bill_eser_cooperatives_pending }
 			NOT = { has_country_flag = rus_bill_eser_cooperatives_passed }
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+		}
 		complete_effect = {
 			rus_bill_eser_cooperatives_propose = yes
 		}
@@ -155,6 +215,12 @@ rus_parliament_category = {
 			has_country_flag = rus_ruling_agrarians
 			NOT = { has_country_flag = rus_bill_agr_credit_pending }
 			NOT = { has_country_flag = rus_bill_agr_credit_passed }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
 		}
 		complete_effect = {
 			rus_bill_agr_credit_propose = yes
@@ -171,6 +237,12 @@ rus_parliament_category = {
 			NOT = { has_country_flag = rus_bill_agr_granaries_pending }
 			NOT = { has_country_flag = rus_bill_agr_granaries_passed }
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+		}
 		complete_effect = {
 			rus_bill_agr_granaries_propose = yes
 		}
@@ -186,6 +258,12 @@ rus_parliament_category = {
 			NOT = { has_country_flag = rus_bill_pat_security_pending }
 			NOT = { has_country_flag = rus_bill_pat_security_passed }
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
+		}
 		complete_effect = {
 			rus_bill_pat_security_propose = yes
 		}
@@ -200,6 +278,12 @@ rus_parliament_category = {
 			has_country_flag = rus_ruling_patriots
 			NOT = { has_country_flag = rus_bill_pat_industry_pending }
 			NOT = { has_country_flag = rus_bill_pat_industry_passed }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RUS_before_first_election_tt
+				has_country_flag = rus_first_election_done
+			}
 		}
 		complete_effect = {
 			rus_bill_pat_industry_propose = yes
