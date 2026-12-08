@@ -375,6 +375,20 @@ g += "}\n"
 os.makedirs(f"{M}/interface", exist_ok=True)
 open(f"{M}/interface/RUS_kr_goals.gfx", "w", encoding="utf-8").write(g)
 
+# Блеск доступного фокуса: без спрайта <имя>_shine доступный фокус показывается как «?»
+def anim(tex, rot):
+    return (f'\t\tanimation = {{\n\t\t\tanimationmaskfile = "{tex}"\n\t\t\tanimationtexturefile = "gfx/interface/goals/shine_overlay.dds"\n'
+            f'\t\t\tanimationrotation = {rot}\n\t\t\tanimationlooping = no\n\t\t\tanimationtime = 0.75\n\t\t\tanimationdelay = 0\n'
+            f'\t\t\tanimationblendmode = "add"\n\t\t\tanimationtype = "scrolling"\n\t\t\tanimationrotationoffset = {{ x = 0.0 y = 0.0 }}\n'
+            f'\t\t\tanimationtexturescale = {{ x = 1.0 y = 1.0 }}\n\t\t}}\n')
+g = "spriteTypes = {\n"
+for key in sorted(used):
+    tex = f"gfx/interface/goals/rus_kr/{key}.dds"
+    g += (f'\tSpriteType = {{\n\t\tname = "GFX_goal_rus_kr_{key}_shine"\n\t\ttexturefile = "{tex}"\n\t\teffectFile = "gfx/FX/buttonstate.lua"\n'
+          + anim(tex, "-90.0") + anim(tex, "90.0") + "\t\tlegacy_lazy_load = no\n\t}\n")
+g += "}\n"
+open(f"{M}/interface/RUS_kr_goals_shine.gfx", "w", encoding="utf-8").write(g)
+
 n = 0
 for f in glob.glob(f"{M}/common/national_focus/*.txt"):
     s = open(f, encoding="utf-8-sig").read()
