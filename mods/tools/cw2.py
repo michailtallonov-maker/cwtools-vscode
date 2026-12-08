@@ -133,6 +133,65 @@ rus_cw2_legion_template = {{
 # =====================================================================
 # Главный эффект раскола (скоуп — Республика SOV)
 # =====================================================================
+
+# Региональные коалиции восставших окраин: в каждую — только свои (правила вступления в common/factions/rules)
+COALITIONS = [  # флаг, лидеры по старшинству, члены, шаблон, событие
+    ("rus_caucasus_formed", ["GEO", "ARM", "AZR"], ["GEO", "ARM", "AZR"], "faction_template_rus_caucasus", 32),
+    ("rus_east_formed", ["UKR", "BLR"], ["UKR", "BLR"], "faction_template_rus_ukr_blr", 35),
+    ("rus_turkestan_formed", ["BUK", "KAZ", "UZB"], ["BUK", "KAZ", "UZB"], "faction_template_rus_central_asia", 36),
+]
+def ally_add(target):
+    """добавить в альянс лидера (скоуп лидера), временно разрешив вступление"""
+    return (f"{target} = {{ set_rule = {{ can_join_factions = yes }} }}\n\t\t\t\t\tadd_to_faction = {target}\n"
+            f"\t\t\t\t\t{target} = {{ set_rule = {{ can_join_factions = no }} }}")
+SEP_ALLY = ""
+for flag, leaders, members, tpl, evn in COALITIONS:
+    for i, ld in enumerate(leaders):
+        before = " ".join(f"NOT = {{ AND = {{ country_exists = {x} {x} = {{ has_country_flag = rus_sep_risen }} }} }}" for x in leaders[:i])
+        SEP_ALLY += f"""	if = {{
+		limit = {{
+			NOT = {{ has_global_flag = {flag} }}
+			country_exists = {ld}
+			{ld} = {{ has_country_flag = rus_sep_risen }}
+			{before}
+		}}
+		set_global_flag = {flag}
+		{ld} = {{
+			set_rule = {{ can_create_factions = yes }}
+			if = {{
+				limit = {{ is_in_faction = yes }}
+				leave_faction = yes
+			}}
+			create_faction_from_template = {tpl}
+			every_country = {{
+				limit = {{
+					OR = {{ {" ".join(f"tag = {m}" for m in members if m != ld)} }}
+					exists = yes
+					has_country_flag = rus_sep_risen
+				}}
+				if = {{
+					limit = {{ is_in_faction = yes }}
+					leave_faction = yes
+				}}
+				PREV = {{
+					{ally_add("PREV")}
+				}}
+			}}
+			country_event = {{ id = rus_cw2.{evn} days = 1 }}
+		}}
+	}}
+"""
+SEP_ALLY += """	# общий для всех сторон таймер Кавказа: через 150 дней — мир со всеми фракциями гражданской войны
+	if = {
+		limit = {
+			has_global_flag = rus_caucasus_formed
+			NOT = { has_global_flag = rus_caucasus_war }
+		}
+		set_global_flag = rus_caucasus_war
+	}
+	rus_cw2_lock_factions = yes
+"""
+
 E = "# Переработка второй гражданской войны (генерируется tools/cw2.py)\n" + TPL_COSSACK
 E += "\n# Вызывается в rus_start_three_way_civil_war после отделения красных и Российского государства\nrus_cw2_start = {\n"
 E += "\t# 1. Урал и Сибирь — Советской России\n\tif = {\n\t\tlimit = { event_target:rus_red_state = { exists = yes } }\n\t\tevent_target:rus_red_state = {\n"
@@ -538,56 +597,29 @@ E += f"""rus_cw2_buk_emirate = {{
 
 # Союзы восставших (скоуп — Республика, в конце национальных восстаний)
 rus_cw2_sep_alliances = {{
-	if = {{
+""" + SEP_ALLY + f"""}}
+
+# До конца гражданской войны восставшие окраины и Монголия не вступают ни в какие другие альянсы
+rus_cw2_lock_factions = {{
+	every_country = {{
 		limit = {{
-			country_exists = GEO
-			GEO = {{ has_country_flag = rus_sep_risen NOT = {{ has_country_flag = rus_caucasus_formed }} }}
-		}}
-		GEO = {{
-			set_country_flag = rus_caucasus_formed
-			if = {{
-				limit = {{ is_in_faction = no }}
-				create_faction_from_template = faction_template_rus_caucasus
+			exists = yes
+			OR = {{
+				has_country_flag = rus_sep_risen
+				tag = MON
 			}}
-			if = {{
-				limit = {{ is_faction_leader = yes }}
-				every_country = {{
-					limit = {{
-						OR = {{ tag = ARM tag = AZR }}
-						exists = yes
-						has_country_flag = rus_sep_risen
-						is_in_faction = no
-					}}
-					GEO = {{ add_to_faction = PREV }}
-				}}
-			}}
-			country_event = {{ id = {NS}.32 days = 1 }}
+			NOT = {{ has_global_flag = rus_cw_over }}
 		}}
-		# общий для всех сторон таймер: через 150 дней — мир Кавказа со всеми фракциями гражданской войны
-		if = {{
-			limit = {{ NOT = {{ has_global_flag = rus_caucasus_war }} }}
-			set_global_flag = rus_caucasus_war
-		}}
+		set_country_flag = rus_cw_faction_locked
+		set_rule = {{ can_join_factions = no can_create_factions = no }}
 	}}
-	if = {{
-		limit = {{
-			country_exists = UKR
-			country_exists = BLR
-			UKR = {{ has_country_flag = rus_sep_risen NOT = {{ has_country_flag = rus_ukr_blr_formed }} }}
-			BLR = {{ has_country_flag = rus_sep_risen is_in_faction = no }}
-		}}
-		UKR = {{
-			set_country_flag = rus_ukr_blr_formed
-			if = {{
-				limit = {{ is_in_faction = no }}
-				create_faction_from_template = faction_template_rus_ukr_blr
-			}}
-			if = {{
-				limit = {{ is_faction_leader = yes }}
-				add_to_faction = BLR
-			}}
-			country_event = {{ id = {NS}.35 days = 1 }}
-		}}
+}}
+# Конец войны (скоуп любой): запрет снят
+rus_cw2_unlock_factions = {{
+	every_country = {{
+		limit = {{ has_country_flag = rus_cw_faction_locked }}
+		clr_country_flag = rus_cw_faction_locked
+		set_rule = {{ can_join_factions = yes can_create_factions = yes }}
 	}}
 }}
 
@@ -743,9 +775,14 @@ ev(32, "Кавказская коалиция",
    "Грузия, Армения и Азербайджан, недавно воевавшие друг с другом, объединились перед лицом русской угрозы. Главой коалиции стала Грузия: в Тифлисе собрались правительства Жордании, Качазнуни и Расулзаде.\n\n"
    "Если русским армиям не удастся победить Кавказ за §Y150 дней§! (таймер — в решениях «Кавказский фронт»), кавказские республики заключат мир на условиях статус-кво со всеми сторонами гражданской войны.",
    "generic_read_write", [("Кавказ свободен!", "add_war_support = 0.05", None)])
-ev(35, "Союз Киева и Минска",
-   "Гетман Скоропадский и белорусская Рада подписали договор о совместной обороне. Если русские армии двинутся на Киев или Минск, союзник придёт на помощь.",
+ev(35, "Восточная коалиция",
+   "[ROOT.GetNameDefCap] создаёт Восточную коалицию — оборонительный союз против любой русской армии. Если восстала и Беларусь, белорусская Рада тоже входит в коалицию.\n\n"
+   "До конца гражданской войны в России восставшие окраины не вступают ни в какие другие альянсы.",
    "generic_read_write", [("Вместе мы выстоим", "add_war_support = 0.05", None)])
+ev(36, "Туркестанская коалиция",
+   "Эмир Бухары, Алаш-Орда и туркестанские автономисты договорились воевать вместе: если русские армии двинутся на Ташкент, Бухару или Семипалатинск, союзники придут на помощь.\n\n"
+   "До конца гражданской войны в России восставшие окраины не вступают ни в какие другие альянсы.",
+   "generic_read_write", [("Туркестан — туркестанцам", "add_war_support = 0.05", None)])
 ev(40, "Русские националисты просят помощи",
    "Национальный Союз Родзаевского поднял восстание против Республики и большевиков. Из Ростова приходят просьбы о винтовках, пушках и добровольцах: «Мы сражаемся с тем же врагом, что и вы».",
    "spain_civil_war_volunteers_02",
@@ -988,6 +1025,7 @@ faction_template_rus_caucasus = {
 		faction_goal_defeat_of_fascism
 	}
 	default_rules = {
+		joining_rule_rus_caucasus_only
 		joining_rule_non_fascist
 		joining_rule_non_communist
 		change_leader_rule_never
@@ -1008,6 +1046,7 @@ faction_template_rus_ukr_blr = {
 		faction_goal_a_large_faction
 	}
 	default_rules = {
+		joining_rule_rus_east_only
 		change_leader_rule_never
 		faction_peace_rule_liberation_focus
 		government_in_exile_allowed
@@ -1016,7 +1055,43 @@ faction_template_rus_ukr_blr = {
 }
 """)
 L["RUS_faction_caucasus"] = "Кавказская коалиция"
-L["RUS_faction_ukr_blr"] = "Оборонительный союз Украины и Беларуси"
+L["RUS_faction_ukr_blr"] = "Восточная коалиция"
+L["RUS_faction_central_asia"] = "Туркестанская коалиция"
+w("common/factions/templates/RUS_cw2_factions_ca.txt", """# Туркестанская коалиция (генерируется tools/cw2.py)
+faction_template_rus_central_asia = {
+	name = RUS_faction_central_asia
+	manifest = faction_manifest_protector_of_peace
+	icon = GFX_faction_logo_generic
+	goals = {
+		faction_goal_guardians_of_peace
+		faction_goal_a_large_faction
+	}
+	default_rules = {
+		joining_rule_rus_turkestan_only
+		change_leader_rule_never
+		faction_peace_rule_liberation_focus
+		government_in_exile_allowed
+		war_declaration_rule_faction_leader_only
+	}
+}
+""")
+RULES = {"joining_rule_rus_caucasus_only": (["GEO", "ARM", "AZR"], "Только Кавказ", "Вступить могут только Грузия, Армения и Азербайджан."),
+         "joining_rule_rus_east_only": (["UKR", "BLR"], "Только Украина и Беларусь", "Вступить могут только Украина и Беларусь."),
+         "joining_rule_rus_turkestan_only": (["BUK", "KAZ", "UZB"], "Только Туркестан", "Вступить могут только Бухара, Алаш-Орда и Туркестан.")}
+rr = "# Правила вступления в коалиции окраин (генерируется tools/cw2.py)\n"
+for k, (tags, n, d) in RULES.items():
+    rr += (f"{k} = {{\n\ttype = joining_rules\n\tvisible = {{ always = yes }}\n\tavailable = {{ always = yes }}\n"
+           f"\ttrigger = {{\n\t\tOR = {{ " + " ".join(f"original_tag = {t}" for t in tags) + " }\n\t}\n}\n\n")
+    L[k] = n; L[k + "_desc"] = d
+w("common/factions/rules/RUS_cw2_joining_rules.txt", rr)
+# новые правила должны входить в группу правил, иначе их не видно в интерфейсе фракции: копия ванильного файла групп с добавкой
+V = sys.argv[2] if len(sys.argv) > 2 else None
+if V and os.path.exists(f"{V}/common/factions/rules/groups/rule_groups.txt"):
+    g = open(f"{V}/common/factions/rules/groups/rule_groups.txt", encoding="utf-8-sig").read()
+    a = "rule_group_geographical = {\n"
+    i = g.index("rules = {\n", g.index(a)) + len("rules = {\n")
+    g = g[:i] + "".join(f"\t\t{k}\n" for k in RULES) + g[i:]
+    w("common/factions/rules/groups/rule_groups.txt", g)
 
 # =====================================================================
 # Персонажи (портреты подставляет tools/kr_portraits.py)

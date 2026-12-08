@@ -767,6 +767,7 @@ country_event = {
 			if = {
 				limit = { NOT = { any_other_country = { rus_is_russian_gov = yes } } }
 				set_global_flag = rus_cw_over
+				rus_cw2_unlock_factions = yes
 				if = {
 					limit = { tag = SOV }
 					country_event = { id = rus_civilwar.20 days = 1 }

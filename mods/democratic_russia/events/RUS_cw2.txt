@@ -128,6 +128,18 @@ country_event = {
 }
 
 country_event = {
+	id = rus_cw2.36
+	title = rus_cw2.36.t
+	desc = rus_cw2.36.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.36.a
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
 	id = rus_cw2.40
 	title = rus_cw2.40.t
 	desc = rus_cw2.40.d

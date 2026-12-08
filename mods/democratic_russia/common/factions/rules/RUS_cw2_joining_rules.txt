@@ -1,0 +1,28 @@
+# Правила вступления в коалиции окраин (генерируется tools/cw2.py)
+joining_rule_rus_caucasus_only = {
+	type = joining_rules
+	visible = { always = yes }
+	available = { always = yes }
+	trigger = {
+		OR = { original_tag = GEO original_tag = ARM original_tag = AZR }
+	}
+}
+
+joining_rule_rus_east_only = {
+	type = joining_rules
+	visible = { always = yes }
+	available = { always = yes }
+	trigger = {
+		OR = { original_tag = UKR original_tag = BLR }
+	}
+}
+
+joining_rule_rus_turkestan_only = {
+	type = joining_rules
+	visible = { always = yes }
+	available = { always = yes }
+	trigger = {
+		OR = { original_tag = BUK original_tag = KAZ original_tag = UZB }
+	}
+}
+

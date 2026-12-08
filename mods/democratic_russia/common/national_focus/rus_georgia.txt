@@ -250,14 +250,24 @@ focus_tree = {
 			add_war_support = 0.05
 			if = {
 				limit = { is_in_faction = no }
+				set_rule = { can_create_factions = yes }
 				create_faction_from_template = faction_template_rus_caucasus
 			}
 			if = {
 				limit = { is_faction_leader = yes }
 				every_country = {
 					limit = { OR = { tag = ARM tag = AZR } exists = yes is_in_faction = no NOT = { has_war_with = ROOT } }
+					set_rule = { can_join_factions = yes }
 					ROOT = { add_to_faction = PREV }
+					if = {
+						limit = { has_country_flag = rus_cw_faction_locked }
+						set_rule = { can_join_factions = no }
+					}
 				}
+			}
+			if = {
+				limit = { has_country_flag = rus_cw_faction_locked }
+				set_rule = { can_create_factions = no }
 			}
 		}
 	}

@@ -774,54 +774,308 @@ rus_cw2_buk_emirate = {
 rus_cw2_sep_alliances = {
 	if = {
 		limit = {
+			NOT = { has_global_flag = rus_caucasus_formed }
 			country_exists = GEO
-			GEO = { has_country_flag = rus_sep_risen NOT = { has_country_flag = rus_caucasus_formed } }
+			GEO = { has_country_flag = rus_sep_risen }
+			
 		}
+		set_global_flag = rus_caucasus_formed
 		GEO = {
-			set_country_flag = rus_caucasus_formed
+			set_rule = { can_create_factions = yes }
 			if = {
-				limit = { is_in_faction = no }
-				create_faction_from_template = faction_template_rus_caucasus
+				limit = { is_in_faction = yes }
+				leave_faction = yes
 			}
-			if = {
-				limit = { is_faction_leader = yes }
-				every_country = {
-					limit = {
-						OR = { tag = ARM tag = AZR }
-						exists = yes
-						has_country_flag = rus_sep_risen
-						is_in_faction = no
-					}
-					GEO = { add_to_faction = PREV }
+			create_faction_from_template = faction_template_rus_caucasus
+			every_country = {
+				limit = {
+					OR = { tag = ARM tag = AZR }
+					exists = yes
+					has_country_flag = rus_sep_risen
+				}
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				PREV = {
+					PREV = { set_rule = { can_join_factions = yes } }
+					add_to_faction = PREV
+					PREV = { set_rule = { can_join_factions = no } }
 				}
 			}
 			country_event = { id = rus_cw2.32 days = 1 }
 		}
-		# общий для всех сторон таймер: через 150 дней — мир Кавказа со всеми фракциями гражданской войны
-		if = {
-			limit = { NOT = { has_global_flag = rus_caucasus_war } }
-			set_global_flag = rus_caucasus_war
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = rus_caucasus_formed }
+			country_exists = ARM
+			ARM = { has_country_flag = rus_sep_risen }
+			NOT = { AND = { country_exists = GEO GEO = { has_country_flag = rus_sep_risen } } }
+		}
+		set_global_flag = rus_caucasus_formed
+		ARM = {
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction_from_template = faction_template_rus_caucasus
+			every_country = {
+				limit = {
+					OR = { tag = GEO tag = AZR }
+					exists = yes
+					has_country_flag = rus_sep_risen
+				}
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				PREV = {
+					PREV = { set_rule = { can_join_factions = yes } }
+					add_to_faction = PREV
+					PREV = { set_rule = { can_join_factions = no } }
+				}
+			}
+			country_event = { id = rus_cw2.32 days = 1 }
 		}
 	}
 	if = {
 		limit = {
-			country_exists = UKR
-			country_exists = BLR
-			UKR = { has_country_flag = rus_sep_risen NOT = { has_country_flag = rus_ukr_blr_formed } }
-			BLR = { has_country_flag = rus_sep_risen is_in_faction = no }
+			NOT = { has_global_flag = rus_caucasus_formed }
+			country_exists = AZR
+			AZR = { has_country_flag = rus_sep_risen }
+			NOT = { AND = { country_exists = GEO GEO = { has_country_flag = rus_sep_risen } } } NOT = { AND = { country_exists = ARM ARM = { has_country_flag = rus_sep_risen } } }
 		}
-		UKR = {
-			set_country_flag = rus_ukr_blr_formed
+		set_global_flag = rus_caucasus_formed
+		AZR = {
+			set_rule = { can_create_factions = yes }
 			if = {
-				limit = { is_in_faction = no }
-				create_faction_from_template = faction_template_rus_ukr_blr
+				limit = { is_in_faction = yes }
+				leave_faction = yes
 			}
+			create_faction_from_template = faction_template_rus_caucasus
+			every_country = {
+				limit = {
+					OR = { tag = GEO tag = ARM }
+					exists = yes
+					has_country_flag = rus_sep_risen
+				}
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				PREV = {
+					PREV = { set_rule = { can_join_factions = yes } }
+					add_to_faction = PREV
+					PREV = { set_rule = { can_join_factions = no } }
+				}
+			}
+			country_event = { id = rus_cw2.32 days = 1 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = rus_east_formed }
+			country_exists = UKR
+			UKR = { has_country_flag = rus_sep_risen }
+			
+		}
+		set_global_flag = rus_east_formed
+		UKR = {
+			set_rule = { can_create_factions = yes }
 			if = {
-				limit = { is_faction_leader = yes }
-				add_to_faction = BLR
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction_from_template = faction_template_rus_ukr_blr
+			every_country = {
+				limit = {
+					OR = { tag = BLR }
+					exists = yes
+					has_country_flag = rus_sep_risen
+				}
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				PREV = {
+					PREV = { set_rule = { can_join_factions = yes } }
+					add_to_faction = PREV
+					PREV = { set_rule = { can_join_factions = no } }
+				}
 			}
 			country_event = { id = rus_cw2.35 days = 1 }
 		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = rus_east_formed }
+			country_exists = BLR
+			BLR = { has_country_flag = rus_sep_risen }
+			NOT = { AND = { country_exists = UKR UKR = { has_country_flag = rus_sep_risen } } }
+		}
+		set_global_flag = rus_east_formed
+		BLR = {
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction_from_template = faction_template_rus_ukr_blr
+			every_country = {
+				limit = {
+					OR = { tag = UKR }
+					exists = yes
+					has_country_flag = rus_sep_risen
+				}
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				PREV = {
+					PREV = { set_rule = { can_join_factions = yes } }
+					add_to_faction = PREV
+					PREV = { set_rule = { can_join_factions = no } }
+				}
+			}
+			country_event = { id = rus_cw2.35 days = 1 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = rus_turkestan_formed }
+			country_exists = BUK
+			BUK = { has_country_flag = rus_sep_risen }
+			
+		}
+		set_global_flag = rus_turkestan_formed
+		BUK = {
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction_from_template = faction_template_rus_central_asia
+			every_country = {
+				limit = {
+					OR = { tag = KAZ tag = UZB }
+					exists = yes
+					has_country_flag = rus_sep_risen
+				}
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				PREV = {
+					PREV = { set_rule = { can_join_factions = yes } }
+					add_to_faction = PREV
+					PREV = { set_rule = { can_join_factions = no } }
+				}
+			}
+			country_event = { id = rus_cw2.36 days = 1 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = rus_turkestan_formed }
+			country_exists = KAZ
+			KAZ = { has_country_flag = rus_sep_risen }
+			NOT = { AND = { country_exists = BUK BUK = { has_country_flag = rus_sep_risen } } }
+		}
+		set_global_flag = rus_turkestan_formed
+		KAZ = {
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction_from_template = faction_template_rus_central_asia
+			every_country = {
+				limit = {
+					OR = { tag = BUK tag = UZB }
+					exists = yes
+					has_country_flag = rus_sep_risen
+				}
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				PREV = {
+					PREV = { set_rule = { can_join_factions = yes } }
+					add_to_faction = PREV
+					PREV = { set_rule = { can_join_factions = no } }
+				}
+			}
+			country_event = { id = rus_cw2.36 days = 1 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = rus_turkestan_formed }
+			country_exists = UZB
+			UZB = { has_country_flag = rus_sep_risen }
+			NOT = { AND = { country_exists = BUK BUK = { has_country_flag = rus_sep_risen } } } NOT = { AND = { country_exists = KAZ KAZ = { has_country_flag = rus_sep_risen } } }
+		}
+		set_global_flag = rus_turkestan_formed
+		UZB = {
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction_from_template = faction_template_rus_central_asia
+			every_country = {
+				limit = {
+					OR = { tag = BUK tag = KAZ }
+					exists = yes
+					has_country_flag = rus_sep_risen
+				}
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				PREV = {
+					PREV = { set_rule = { can_join_factions = yes } }
+					add_to_faction = PREV
+					PREV = { set_rule = { can_join_factions = no } }
+				}
+			}
+			country_event = { id = rus_cw2.36 days = 1 }
+		}
+	}
+	# общий для всех сторон таймер Кавказа: через 150 дней — мир со всеми фракциями гражданской войны
+	if = {
+		limit = {
+			has_global_flag = rus_caucasus_formed
+			NOT = { has_global_flag = rus_caucasus_war }
+		}
+		set_global_flag = rus_caucasus_war
+	}
+	rus_cw2_lock_factions = yes
+}
+
+# До конца гражданской войны восставшие окраины и Монголия не вступают ни в какие другие альянсы
+rus_cw2_lock_factions = {
+	every_country = {
+		limit = {
+			exists = yes
+			OR = {
+				has_country_flag = rus_sep_risen
+				tag = MON
+			}
+			NOT = { has_global_flag = rus_cw_over }
+		}
+		set_country_flag = rus_cw_faction_locked
+		set_rule = { can_join_factions = no can_create_factions = no }
+	}
+}
+# Конец войны (скоуп любой): запрет снят
+rus_cw2_unlock_factions = {
+	every_country = {
+		limit = { has_country_flag = rus_cw_faction_locked }
+		clr_country_flag = rus_cw_faction_locked
+		set_rule = { can_join_factions = yes can_create_factions = yes }
 	}
 }
 

@@ -94,14 +94,24 @@ F("GEO_coalition_leader", "Во главе коалиции", "Тифлис — 
   "generic_alliance", 16, 1, """add_war_support = 0.05
 			if = {
 				limit = { is_in_faction = no }
+				set_rule = { can_create_factions = yes }
 				create_faction_from_template = faction_template_rus_caucasus
 			}
 			if = {
 				limit = { is_faction_leader = yes }
 				every_country = {
 					limit = { OR = { tag = ARM tag = AZR } exists = yes is_in_faction = no NOT = { has_war_with = ROOT } }
+					set_rule = { can_join_factions = yes }
 					ROOT = { add_to_faction = PREV }
+					if = {
+						limit = { has_country_flag = rus_cw_faction_locked }
+						set_rule = { can_join_factions = no }
+					}
 				}
+			}
+			if = {
+				limit = { has_country_flag = rus_cw_faction_locked }
+				set_rule = { can_create_factions = no }
 			}""", ["GEO_independence"])
 F("GEO_entente_help", "Помощь Антанты", "Лондон и Париж не хотят, чтобы бакинская нефть досталась русским: пароходы с оружием идут в Батум.",
   "generic_dangerous_deal", 15, 2, eq("infantry_equipment_1", 2500) + "\n\t\t\t" + eq("support_equipment_1", 100) + """

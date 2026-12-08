@@ -24,6 +24,7 @@ faction_template_rus_caucasus = {
 		faction_goal_defeat_of_fascism
 	}
 	default_rules = {
+		joining_rule_rus_caucasus_only
 		joining_rule_non_fascist
 		joining_rule_non_communist
 		change_leader_rule_never
@@ -44,6 +45,7 @@ faction_template_rus_ukr_blr = {
 		faction_goal_a_large_faction
 	}
 	default_rules = {
+		joining_rule_rus_east_only
 		change_leader_rule_never
 		faction_peace_rule_liberation_focus
 		government_in_exile_allowed
