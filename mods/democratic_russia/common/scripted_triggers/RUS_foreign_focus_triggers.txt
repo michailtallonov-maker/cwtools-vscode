@@ -1,0 +1,90 @@
+# Генерируется tools/foreign_focus.py — иностранные фокусы, связанные с Россией
+# В России нет гражданской войны (или победитель уже определён)
+rus_ff_cw_ok = {
+	NOT = {
+		AND = {
+			has_global_flag = rus_civil_war_happened
+			NOT = { has_global_flag = rus_cw_over }
+		}
+	}
+}
+rus_ff_russia_same = {
+	any_country = {
+		rus_is_russian_gov = yes
+		NOT = { has_war_with = ROOT }
+		OR = {
+			AND = { has_government = democratic ROOT = { has_government = democratic } }
+			AND = { has_government = communism ROOT = { has_government = communism } }
+			AND = { has_government = fascism ROOT = { has_government = fascism } }
+			AND = { has_government = neutrality ROOT = { has_government = neutrality } }
+		}
+	}
+}
+rus_ff_russia_friend = {
+	any_country = {
+		rus_is_russian_gov = yes
+		NOT = { has_war_with = ROOT }
+		OR = {
+			AND = { has_government = democratic ROOT = { has_government = democratic } }
+			AND = { has_government = communism ROOT = { has_government = communism } }
+			AND = { has_government = fascism ROOT = { has_government = fascism } }
+			AND = { has_government = neutrality ROOT = { has_government = neutrality } }
+			AND = {
+				OR = { has_government = democratic has_government = neutrality }
+				ROOT = { OR = { has_government = democratic has_government = neutrality } }
+			}
+		}
+	}
+}
+rus_ff_russia_same_sov = {
+	SOV = {
+		exists = yes
+		NOT = { has_war_with = ROOT }
+		OR = {
+			AND = { has_government = democratic ROOT = { has_government = democratic } }
+			AND = { has_government = communism ROOT = { has_government = communism } }
+			AND = { has_government = fascism ROOT = { has_government = fascism } }
+			AND = { has_government = neutrality ROOT = { has_government = neutrality } }
+		}
+	}
+}
+rus_ff_russia_friend_sov = {
+	SOV = {
+		exists = yes
+		NOT = { has_war_with = ROOT }
+		OR = {
+			AND = { has_government = democratic ROOT = { has_government = democratic } }
+			AND = { has_government = communism ROOT = { has_government = communism } }
+			AND = { has_government = fascism ROOT = { has_government = fascism } }
+			AND = { has_government = neutrality ROOT = { has_government = neutrality } }
+			AND = {
+				OR = { has_government = democratic has_government = neutrality }
+				ROOT = { OR = { has_government = democratic has_government = neutrality } }
+			}
+		}
+	}
+}
+rus_ff_russia_is_democratic = {
+	any_country = {
+		rus_is_russian_gov = yes
+		has_government = democratic
+	}
+}
+rus_ff_russia_is_neutrality = {
+	any_country = {
+		rus_is_russian_gov = yes
+		has_government = neutrality
+	}
+}
+rus_ff_russia_is_fascism = {
+	any_country = {
+		rus_is_russian_gov = yes
+		has_government = fascism
+	}
+}
+rus_ff_russia_is_communism = {
+	any_country = {
+		rus_is_russian_gov = yes
+		has_government = communism
+	}
+}

@@ -760,10 +760,18 @@ GREEN, GREEN_UI = "46 100 58", "62 132 76"
 if VAN and os.path.exists(f"{VAN}/common/countries/colors.txt"):
     c = open(f"{VAN}/common/countries/colors.txt", encoding="utf-8-sig").read()
     c = re.sub(r"(\nSOV = \{\s*color = rgb \{)[^}]*(\}\s*color_ui = rgb \{)[^}]*(\})", rf"\1 {GREEN} \2 {GREEN_UI} \3", c, count=1)
+    # Алаш-Орда (KAZ) — тёмно-синяя
+    c = c.rstrip() + "\n\n# --- РДФР: Республика Алаш-Орда ---\nKAZ = {\n\tcolor = rgb { 22 42 112 }\n\tcolor_ui = rgb { 44 78 180 }\n}\n"
     w("common/countries/colors.txt", c)
     s = open(f"{VAN}/common/countries/Soviet Union.txt", encoding="utf-8-sig").read()
     w("common/countries/Soviet Union.txt", re.sub(r"color = \{[^}]*\}", f"color = {{ {GREEN} }}", s, count=1))
 
+# Казахстан называется «Республика Алаш-Орда» при любой идеологии
+KAZ_L = {}
+for ide in ("", "_communism", "_fascism", "_neutrality", "_democratic"):
+    KAZ_L["KAZ" + ide] = "Республика Алаш-Орда"; KAZ_L["KAZ" + ide + "_DEF"] = "Республика Алаш-Орда"; KAZ_L["KAZ" + ide + "_ADJ"] = "алашский"
+for lang in ("russian","english"):
+    w(f"localisation/{lang}/replace/rus_kaz_l_{lang}.yml", f"l_{lang}:\n" + "".join(f' {k}:0 "{v}"\n' for k,v in KAZ_L.items()), bom=True)
 for lang in ("russian","english"):
     w(f"localisation/{lang}/rus_world_l_{lang}.yml", f"l_{lang}:\n" + "".join(f' {k}:0 "{v}"\n' for k,v in L.items()), bom=True)
 print("ok", len(L), "loc keys")
