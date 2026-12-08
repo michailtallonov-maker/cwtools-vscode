@@ -960,6 +960,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/rus_kr/rus_self_determination.dds"
 	}
 	spriteType = {
+		name = "GFX_goal_rus_kr_rus_siberia_coa"
+		texturefile = "gfx/interface/goals/rus_kr/rus_siberia_coa.dds"
+	}
+	spriteType = {
 		name = "GFX_goal_rus_kr_rus_siberia_industry"
 		texturefile = "gfx/interface/goals/rus_kr/rus_siberia_industry.dds"
 	}
@@ -1046,6 +1050,10 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_tsar_nick"
 		texturefile = "gfx/interface/goals/rus_kr/rus_tsar_nick.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_rus_union_of_peasants_and_workers"
+		texturefile = "gfx/interface/goals/rus_kr/rus_union_of_peasants_and_workers.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_united_russia"

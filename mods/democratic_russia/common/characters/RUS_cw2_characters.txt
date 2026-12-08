@@ -125,4 +125,29 @@ characters = {
 			id = -1
 		}
 	}
+	RUS_lavr_kornilov = {
+		name = RUS_lavr_kornilov
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_lavr_kornilov.dds"
+				small = "gfx/leaders/RUS/small/RUS_lavr_kornilov.dds"
+			}
+		}
+		field_marshal = {
+			traits = { old_guard harsh_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = RUS_lavr_kornilov_army_chief
+			cost = 100
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
+			traits = { army_chief_offensive_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
 }

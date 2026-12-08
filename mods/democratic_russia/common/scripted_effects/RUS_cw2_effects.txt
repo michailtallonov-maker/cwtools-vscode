@@ -33,6 +33,24 @@ rus_cw2_rifle_template = {
 		}
 	}
 }
+rus_cw2_mountain_template = {
+	if = {
+		limit = { NOT = { has_country_flag = rus_tpl_mountain } }
+		set_country_flag = rus_tpl_mountain
+		division_template = {
+			name = "Gornaya strelkovaya diviziya"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+			}
+			support = { artillery = { x = 0 y = 0 } }
+		}
+	}
+}
 rus_cw2_legion_template = {
 	if = {
 		limit = { NOT = { has_country_flag = rus_tpl_legion } }
@@ -162,6 +180,13 @@ rus_cw2_start = {
 	}
 	# 3. Флот — тому, кто держит порт его базы
 	rus_cw2_navy_split = yes
+	# Корнилов — главнокомандующий, диархия Деникина — Корнилова
+	rus_cw2_kornilov = yes
+	# весь мир узнаёт о второй гражданской войне в России
+	every_country = {
+		limit = { exists = yes }
+		country_event = { id = rus_cw2.90 days = 1 }
+	}
 	# 4. Казачьи дивизии всем сторонам
 	rus_cw2_cossack_template = yes
 		if = {
@@ -567,6 +592,7 @@ rus_cw2_vla_setup = {
 # Конец войны (скоуп — победитель): Приморье, красный Дальний Восток
 rus_cw2_after_victory = {
 	save_global_event_target_as = rus_cw_winner
+	remove_ideas = rus_denikin_kornilov_diarchy
 	if = {
 		limit = {
 			country_exists = VLA
@@ -620,6 +646,7 @@ rus_cw2_jap_return = {
 }
 # Республика восстановила выборы: демократический Дальний Восток может мирно воссоединиться
 rus_cw2_restore_elections = {
+	remove_ideas = rus_denikin_kornilov_diarchy
 	if = {
 		limit = {
 			tag = SOV
@@ -653,6 +680,12 @@ rus_cw2_ukr_hetmanate = {
 }
 rus_cw2_geo_republic = {
 	load_focus_tree = { tree = rus_georgia_focus keep_completed = no }
+	# горные стрелковые дивизии сверх ополчения
+	rus_cw2_mountain_template = yes
+	add_manpower = 15000
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = SOV }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 producer = SOV }
+	capital_scope = { create_unit = { division = "division_template = \"Gornaya strelkovaya diviziya\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = PREV count = 4 } }
 	set_politics = { ruling_party = democratic elections_allowed = yes }
 	set_popularities = {
 		democratic = 65
@@ -667,6 +700,12 @@ rus_cw2_geo_republic = {
 	promote_character = GEO_RUS_noe_zhordania
 }
 rus_cw2_arm_republic = {
+	# горные стрелковые дивизии сверх ополчения
+	rus_cw2_mountain_template = yes
+	add_manpower = 15000
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = SOV }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 producer = SOV }
+	capital_scope = { create_unit = { division = "division_template = \"Gornaya strelkovaya diviziya\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = PREV count = 3 } }
 	set_politics = { ruling_party = democratic elections_allowed = yes }
 	set_popularities = {
 		democratic = 60
@@ -681,6 +720,12 @@ rus_cw2_arm_republic = {
 	promote_character = ARM_RUS_hovhannes_kajaznuni
 }
 rus_cw2_azr_republic = {
+	# горные стрелковые дивизии сверх ополчения
+	rus_cw2_mountain_template = yes
+	add_manpower = 15000
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = SOV }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 producer = SOV }
+	capital_scope = { create_unit = { division = "division_template = \"Gornaya strelkovaya diviziya\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = PREV count = 3 } }
 	set_politics = { ruling_party = democratic elections_allowed = yes }
 	set_popularities = {
 		democratic = 60
@@ -736,7 +781,11 @@ rus_cw2_sep_alliances = {
 				}
 			}
 			country_event = { id = rus_cw2.32 days = 1 }
-			country_event = { id = rus_cw2.30 days = 150 }
+		}
+		# общий для всех сторон таймер: через 150 дней — мир Кавказа со всеми фракциями гражданской войны
+		if = {
+			limit = { NOT = { has_global_flag = rus_caucasus_war } }
+			set_global_flag = rus_caucasus_war
 		}
 	}
 	if = {
@@ -774,6 +823,76 @@ rus_cw2_clear_senate = {
 	remove_ideas = rus_senate_octobrists
 	remove_ideas = rus_senate_national_union
 	remove_ideas = rus_senate_progressists
+}
+
+# Корнилов — Верховный главнокомандующий, диархия с Деникиным (скоуп — Республика, в начале войны)
+rus_cw2_kornilov = {
+	if = {
+		limit = { NOT = { has_character = RUS_lavr_kornilov } }
+		recruit_character = RUS_lavr_kornilov
+	}
+	if = {
+		limit = { has_character = RUS_alexander_kutepov }
+		deactivate_advisor = RUS_alexander_kutepov_army_chief
+	}
+	if = {
+		limit = { has_character = RUS_anton_denikin }
+		deactivate_advisor = RUS_anton_denikin_army_chief
+	}
+	if = {
+		limit = { has_character = RUS_boris_shaposhnikov }
+		deactivate_advisor = RUS_boris_shaposhnikov_army_chief
+	}
+	if = {
+		limit = { has_character = RUS_kliment_voroshilov }
+		deactivate_advisor = RUS_kliment_voroshilov_army_chief
+	}
+	if = {
+		limit = { has_character = RUS_mikhail_skorodumov }
+		deactivate_advisor = RUS_mikhail_skorodumov_army_chief
+	}
+	if = {
+		limit = { has_character = RUS_mikhail_tukhachevsky }
+		deactivate_advisor = RUS_mikhail_tukhachevsky_army_chief
+	}
+	if = {
+		limit = { has_character = RUS_nikolai_golovin }
+		deactivate_advisor = RUS_nikolai_golovin_army_chief
+	}
+	activate_advisor = RUS_lavr_kornilov_army_chief
+	add_ideas = rus_denikin_kornilov_diarchy
+}
+
+# Конец таймера Кавказского фронта: мир на статус-кво со всеми сторонами гражданской войны
+rus_cw2_caucasus_peace = {
+	if = {
+		limit = { NOT = { has_global_flag = rus_caucasus_peace } }
+		set_global_flag = rus_caucasus_peace
+		every_country = {
+			limit = {
+				OR = { rus_is_russian_gov = yes tag = FER tag = VLA }
+				exists = yes
+				any_country = {
+					OR = { tag = GEO tag = ARM tag = AZR }
+					exists = yes
+					has_war_with = PREV
+				}
+			}
+			every_country = {
+				limit = {
+					OR = { tag = GEO tag = ARM tag = AZR }
+					exists = yes
+					has_war_with = PREV
+				}
+				white_peace = PREV
+			}
+			country_event = { id = rus_cw2.31 days = 1 }
+		}
+		every_country = {
+			limit = { OR = { tag = GEO tag = ARM tag = AZR } exists = yes }
+			country_event = { id = rus_cw2.31 days = 1 }
+		}
+	}
 }
 
 # Советская Россия переименовывает города в своих штатах

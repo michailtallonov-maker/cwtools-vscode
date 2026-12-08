@@ -32,3 +32,24 @@ rus_soviet_category = {
 	}
 	priority = 99
 }
+rus_caucasus_front_category = {
+	icon = generic_political_actions
+	allowed = { OR = { original_tag = SOV original_tag = RSG original_tag = FER original_tag = GEO original_tag = ARM original_tag = AZR } }
+	visible = {
+		has_global_flag = rus_caucasus_war
+		NOT = { has_global_flag = rus_caucasus_peace }
+	}
+	priority = 99
+}
+rus_caucasus_return_category = {
+	icon = generic_political_actions
+	allowed = { OR = { original_tag = SOV original_tag = RSG } }
+	visible = {
+		tag = SOV
+		any_country = {
+			OR = { tag = GEO tag = ARM tag = AZR }
+			exists = yes
+		}
+	}
+	priority = 99
+}

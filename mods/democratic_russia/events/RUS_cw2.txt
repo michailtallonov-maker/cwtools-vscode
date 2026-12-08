@@ -91,37 +91,6 @@ country_event = {
 }
 
 country_event = {
-	id = rus_cw2.30
-	hidden = yes
-	is_triggered_only = yes
-	immediate = {
-		if = {
-			limit = {
-				country_exists = RSG
-				any_country = {
-					OR = { tag = GEO tag = ARM tag = AZR }
-					exists = yes
-					has_war_with = RSG
-				}
-			}
-			every_country = {
-				limit = {
-					OR = { tag = GEO tag = ARM tag = AZR }
-					exists = yes
-					has_war_with = RSG
-				}
-				white_peace = RSG
-				country_event = { id = rus_cw2.31 days = 1 }
-			}
-			RSG = { country_event = { id = rus_cw2.31 days = 1 } }
-		}
-	}
-	option = {
-		name = rus_cw2.30.a
-	}
-}
-
-country_event = {
 	id = rus_cw2.31
 	title = rus_cw2.31.t
 	desc = rus_cw2.31.d
@@ -281,6 +250,63 @@ country_event = {
 		name = rus_cw2.61.a
 		annex_country = { target = FER transfer_troops = yes }
 		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cw2.80
+	title = rus_cw2.80.t
+	desc = rus_cw2.80.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.80.a
+		ai_chance = { base = 35
+			modifier = { factor = 2 SOV = { has_country_flag = rus_federal_law } }
+			modifier = { factor = 0 has_government = communism }
+			modifier = { factor = 0 has_country_flag = rus_geo_federation } }
+		SOV = { annex_country = { target = ROOT transfer_troops = yes } country_event = { id = rus_cw2.81 days = 1 } }
+	}
+	option = {
+		name = rus_cw2.80.b
+		ai_chance = { base = 65 }
+		SOV = { country_event = { id = rus_cw2.82 days = 1 } }
+	}
+}
+
+country_event = {
+	id = rus_cw2.81
+	title = rus_cw2.81.t
+	desc = rus_cw2.81.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.81.a
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = rus_cw2.82
+	title = rus_cw2.82.t
+	desc = rus_cw2.82.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.82.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = rus_cw2.90
+	title = rus_cw2.90.t
+	desc = rus_cw2.90.d
+	picture = GFX_report_event_rus_second_civil_war
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.90.a
 	}
 }
 

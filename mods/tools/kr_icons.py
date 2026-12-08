@@ -279,6 +279,10 @@ I.update({
  "RUS_RS_pw_ilya_muromets": "KR:generic_air_bomber_new", "RUS_RS_pw_aero_clubs": "KR:generic_air_command",
 })
 
+# --- усиление красных ---
+I.update({"RUS_RR_red_mobilization": "KR:RUS_army_socialist", "RUS_RR_ural_front": "KR:RUS_urals_industry",
+ "RUS_RR_siberian_partisans": "KR:RUS_siberia_coa", "RUS_RR_military_specialists": "KR:RUS_training",
+ "RUS_RR_labour_armies": "KR:RUS_union_of_peasants_and_workers", "RUS_RR_revolutionary_elan": "KR:RUS_heroism"})
 # --- Грузия ---
 I.update({
  "GEO_independence": "KR:Georgia_Flag_icon", "GEO_peoples_guard": "KX:GEO_power_to_the_guard",

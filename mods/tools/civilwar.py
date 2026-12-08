@@ -43,6 +43,9 @@ IDEAS = {
     "Троцкисты, зиновьевцы, бухаринцы, левые эсеры и анархисты воюют под одним красным знаменем, но не доверяют друг другу. Отряды не подчиняются центру, комиссары спорят с командирами, каждая губерния воюет сама по себе. Фокус «Объединение левых» смягчит раскол, победа в войне — покончит с ним.",
     [("army_org_factor", -0.15), ("army_attack_factor", -0.10), ("army_defence_factor", -0.10), ("command_power_gain_mult", -0.25), ("max_planning_factor", -0.15),
      ("political_power_gain", -0.20), ("stability_factor", -0.10), ("conscription_factor", -0.10)]),
+ "rus_rr_revolutionary_elan": ("Революционный порыв", "rus_red_guard_idea",
+    "Красноармейцы идут в атаку с «Интернационалом» на устах. Дух исчезнет после победы.",
+    [("army_attack_factor", 0.10), ("army_org_factor", 0.05), ("war_support_factor", 0.05), ("conscription_factor", 0.10)]),
  "rus_red_split_truce": ("Разделённые левые: перемирие фракций", "rus_army_disarray",
     "Фракции договорились не воевать друг с другом, пока идёт война, но единого командования всё ещё нет.",
     [("army_org_factor", -0.07), ("army_attack_factor", -0.05), ("command_power_gain_mult", -0.10), ("max_planning_factor", -0.05), ("political_power_gain", -0.10)]),
@@ -181,9 +184,22 @@ r(F("RUS_RR_nationalization", "Национализация заводов", "Ф
 r(F("RUS_RR_prodrazverstka", "Продразвёрстка", "Хлеб для армии и городов — любой ценой.", "generic_trade", 14, 2, "add_manpower = 30000\n\t\t\tadd_stability = -0.05\n\t\t\tadd_political_power = 75", ["RUS_RR_war_communism"]))
 r(F("RUS_RR_international_brigades", "Интернациональные бригады", "Пролетарии всех стран идут нам на помощь.", "generic_alliance", 16, 2, "add_manpower = 50000\n\t\t\tarmy_experience = 25", ["RUS_RR_unite_left"], filt=ARMY))
 r(F("RUS_RR_red_arsenals", "Красные арсеналы", "Тула и Сормово работают круглые сутки.", "generic_construct_mil_factory", 13, 3, mil(2) + "\n\t\t\t" + eq("infantry_equipment_1", 3000), ["RUS_RR_nationalization", "RUS_RR_prodrazverstka"], filt=IND))
+# усиление красных: у них меньше всех дивизий и заводов (см. README, «Шансы сторон»)
+r(F("RUS_RR_red_mobilization", "Красная мобилизация", "Партийные комитеты Урала и Сибири ставят под ружьё рабочих и шахтёров: в каждом крупном городе формируется стрелковая дивизия.", "generic_allies_build_infantry", 19, 1,
+    "if = {\n\t\t\t\tlimit = { NOT = { has_country_flag = rus_tpl_red_rifles } }\n\t\t\t\tset_country_flag = rus_tpl_red_rifles\n\t\t\t\tdivision_template = {\n\t\t\t\t\tname = \"Krasnaya strelkovaya diviziya\"\n\t\t\t\t\tregiments = {\n\t\t\t\t\t\tinfantry = { x = 0 y = 0 }\n\t\t\t\t\t\tinfantry = { x = 0 y = 1 }\n\t\t\t\t\t\tinfantry = { x = 0 y = 2 }\n\t\t\t\t\t\tinfantry = { x = 1 y = 0 }\n\t\t\t\t\t\tinfantry = { x = 1 y = 1 }\n\t\t\t\t\t\tinfantry = { x = 1 y = 2 }\n\t\t\t\t\t}\n\t\t\t\t\tsupport = { artillery = { x = 0 y = 0 } }\n\t\t\t\t}\n\t\t\t}\n\t\t\tevery_owned_state = {\n\t\t\t\tlimit = { is_controlled_by = ROOT state_population > 900000 }\n\t\t\t\tcreate_unit = { division = \"division_template = \\\"Krasnaya strelkovaya diviziya\\\" start_experience_factor = 0.1 start_equipment_factor = 1.0\" owner = PREV count = 1 }\n\t\t\t}\n\t\t\tadd_manpower = 100000", ["RUS_RR_second_october"], filt=ARMY, cost=5))
+r(F("RUS_RR_ural_front", "Уральские заводы — фронту", "Златоуст, Ижевск и Пермь работают в три смены: винтовки, пулемёты и бронепоезда.", "generic_construct_mil_factory", 18, 2,
+    mil(3) + "\n\t\t\t" + eq("infantry_equipment_1", 6000) + "\n\t\t\t" + eq("artillery_equipment_1", 300), ["RUS_RR_red_mobilization"], filt=IND, cost=5))
+r(F("RUS_RR_siberian_partisans", "Сибирские партизаны", "В тайге и на Алтае партизанские отряды бьют белых с тыла.", "generic_special_forces", 20, 2,
+    "rus_militia_template = yes\n\t\t\tcapital_scope = { create_unit = { division = \"division_template = \\\"Opolchenie\\\" start_experience_factor = 0.1 start_equipment_factor = 0.8\" owner = PREV count = 6 } }\n\t\t\tadd_manpower = 40000", ["RUS_RR_red_mobilization"], filt=ARMY, cost=5))
+r(F("RUS_RR_military_specialists", "Военспецы", "Бывшие царские офицеры под присмотром комиссаров: дисциплина и штабная работа вместо митингов.", "generic_army_doctrines", 18, 3,
+    "army_experience = 50\n\t\t\t" + tech("land_doctrine", "RUS_RR_military_specialists", 0.5, 1) + "\n\t\t\tif = {\n\t\t\t\tlimit = { has_idea = rus_red_split }\n\t\t\t\tswap_ideas = { remove_idea = rus_red_split add_idea = rus_red_split_truce }\n\t\t\t}", ["RUS_RR_ural_front"], filt=ARMY, cost=5))
+r(F("RUS_RR_labour_armies", "Трудовые армии", "Демобилизованные полки строят дороги и восстанавливают заводы.", "generic_construct_civ_factory", 20, 3,
+    civ(2) + "\n\t\t\tadd_stability = 0.03", ["RUS_RR_siberian_partisans"], filt=IND, cost=5))
+r(F("RUS_RR_revolutionary_elan", "Революционный порыв", "«Нет таких крепостей, которые не могли бы взять большевики!»", "generic_army_tanks", 19, 4,
+    "add_ideas = rus_rr_revolutionary_elan\n\t\t\tadd_war_support = 0.10", ["RUS_RR_military_specialists", "RUS_RR_labour_armies"], filt=ARMY, cost=5))
 # после войны
 r(F("RUS_RR_soviet_russia", "Советская Россия", "Победа! Вся Россия — Советская Республика.", "support_communism", 10, 6,
-    "add_stability = 0.15\n\t\t\tadd_political_power = 150\n\t\t\tremove_ideas = rus_red_guard_idea\n\t\t\tremove_ideas = rus_red_split\n\t\t\tremove_ideas = rus_red_split_truce\n\t\t\tremove_ideas = rus_second_civil_war_idea", avail=ONLY))
+    "add_stability = 0.15\n\t\t\tadd_political_power = 150\n\t\t\tremove_ideas = rus_red_guard_idea\n\t\t\tremove_ideas = rus_red_split\n\t\t\tremove_ideas = rus_red_split_truce\n\t\t\tremove_ideas = rus_rr_revolutionary_elan\n\t\t\tremove_ideas = rus_second_civil_war_idea", avail=ONLY))
 r(F("RUS_RR_party_congress", "Съезд партии", "Делегаты съезжаются в Москву. Кто поведёт революцию дальше: Троцкий, Зиновьев или Бухарин?", "generic_political_pressure", 10, 7,
     "add_political_power = 100", ["RUS_RR_soviet_russia"]))
 CL = ["RUS_RR_permanent_revolution", "RUS_RR_party_center", "RUS_RR_party_right"]
@@ -270,7 +286,7 @@ RR_PW = [
  ("eco", [("restoration", "Восстановление народного хозяйства", "Разрушенные войной заводы и мосты восстанавливают субботники и трудармии.", "generic_construct_civ_factory",
            civ(2) + "\n\t\t\tadd_stability = 0.05", IND),
           ("goelro", "План ГОЭЛРО", "Электрификация всей страны: районные электростанции и новые линии от Волги до Урала.", "generic_construct_infrastructure",
-           "every_owned_state = {\n\t\t\t\tlimit = { is_core_of = ROOT state_population_k > 1500 }\n\t\t\t\tadd_building_construction = { type = infrastructure level = 1 instant_build = yes }\n\t\t\t}\n\t\t\t" + tech("industry", "RUS_RR_pw_goelro"), IND),
+           "every_owned_state = {\n\t\t\t\tlimit = { is_core_of = ROOT state_population > 1500000 }\n\t\t\t\tadd_building_construction = { type = infrastructure level = 1 instant_build = yes }\n\t\t\t}\n\t\t\t" + tech("industry", "RUS_RR_pw_goelro"), IND),
           ("ural", "Урало-Кузнецкий комбинат", "Магнитка, Кузбасс и Свердловск — новая кузница социализма в глубине страны.", "generic_construct_mil_factory", mil(3), IND),
           ("siberia", "Освоение Сибири", "Комсомольцы едут строить заводы и города от Тюмени до Красноярска.", "generic_production", civ(2) + "\n\t\t\tadd_manpower = 30000", IND)]),
  ("army", [("rkka", "Реорганизация РККА", "Отряды гражданской войны сводятся в регулярную армию с единым уставом.", "generic_army_doctrines",
@@ -294,7 +310,7 @@ RS_PW = [
  ("eco", [("reconstruction", "Восстановление державы", "Казённые подряды и частный капитал поднимают разрушенное хозяйство.", "generic_construct_civ_factory",
            civ(2) + "\n\t\t\tadd_stability = 0.05", IND),
           ("railways", "Великий Сибирский путь", "Второй путь Транссиба и новые рокады связывают страну.", "generic_construct_infrastructure",
-           "every_owned_state = {\n\t\t\t\tlimit = { is_core_of = ROOT state_population_k > 1500 }\n\t\t\t\tadd_building_construction = { type = infrastructure level = 1 instant_build = yes }\n\t\t\t}\n\t\t\t" + tech("industry", "RUS_RS_pw_railways"), IND),
+           "every_owned_state = {\n\t\t\t\tlimit = { is_core_of = ROOT state_population > 1500000 }\n\t\t\t\tadd_building_construction = { type = infrastructure level = 1 instant_build = yes }\n\t\t\t}\n\t\t\t" + tech("industry", "RUS_RS_pw_railways"), IND),
           ("donbass", "Донбасс и Урал", "Уголь Донбасса и руда Урала — основа национальной промышленности.", "generic_construct_mil_factory", mil(3), IND),
           ("corporations", "Корпоративное хозяйство", "Промышленники и рабочие — в единых корпорациях под надзором государства.", "generic_production", civ(2) + "\n\t\t\tadd_political_power = 50", IND)]),
  ("army", [("national_army", "Русская армия", "Добровольческие части, казаки и легионы сводятся в единую армию.", "generic_army_doctrines",

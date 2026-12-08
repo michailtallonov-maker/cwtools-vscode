@@ -227,6 +227,118 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = RUS_RR_red_mobilization
+		icon = GFX_goal_rus_kr_rus_army_socialist
+		x = 19
+		y = 1
+		cost = 5
+		prerequisite = { focus = RUS_RR_second_october }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = rus_tpl_red_rifles } }
+				set_country_flag = rus_tpl_red_rifles
+				division_template = {
+					name = "Krasnaya strelkovaya diviziya"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+					}
+					support = { artillery = { x = 0 y = 0 } }
+				}
+			}
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT state_population > 900000 }
+				create_unit = { division = "division_template = \"Krasnaya strelkovaya diviziya\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = PREV count = 1 }
+			}
+			add_manpower = 100000
+		}
+	}
+	focus = {
+		id = RUS_RR_ural_front
+		icon = GFX_goal_rus_kr_rus_urals_industry
+		x = 18
+		y = 2
+		cost = 5
+		prerequisite = { focus = RUS_RR_red_mobilization }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 2 include_locked = yes } }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 6000 producer = ROOT }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = ROOT }
+		}
+	}
+	focus = {
+		id = RUS_RR_siberian_partisans
+		icon = GFX_goal_rus_kr_rus_siberia_coa
+		x = 20
+		y = 2
+		cost = 5
+		prerequisite = { focus = RUS_RR_red_mobilization }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			rus_militia_template = yes
+			capital_scope = { create_unit = { division = "division_template = \"Opolchenie\" start_experience_factor = 0.1 start_equipment_factor = 0.8" owner = PREV count = 6 } }
+			add_manpower = 40000
+		}
+	}
+	focus = {
+		id = RUS_RR_military_specialists
+		icon = GFX_goal_rus_kr_rus_training
+		x = 18
+		y = 3
+		cost = 5
+		prerequisite = { focus = RUS_RR_ural_front }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 50
+			add_tech_bonus = { name = RUS_RR_military_specialists bonus = 0.5 uses = 1 category = land_doctrine }
+			if = {
+				limit = { has_idea = rus_red_split }
+				swap_ideas = { remove_idea = rus_red_split add_idea = rus_red_split_truce }
+			}
+		}
+	}
+	focus = {
+		id = RUS_RR_labour_armies
+		icon = GFX_goal_rus_kr_rus_union_of_peasants_and_workers
+		x = 20
+		y = 3
+		cost = 5
+		prerequisite = { focus = RUS_RR_siberian_partisans }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_stability = 0.03
+		}
+	}
+	focus = {
+		id = RUS_RR_revolutionary_elan
+		icon = GFX_goal_rus_kr_rus_heroism
+		x = 19
+		y = 4
+		cost = 5
+		prerequisite = { focus = RUS_RR_military_specialists }
+		prerequisite = { focus = RUS_RR_labour_armies }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = rus_rr_revolutionary_elan
+			add_war_support = 0.10
+		}
+	}
+	focus = {
 		id = RUS_RR_soviet_russia
 		icon = GFX_goal_rus_kr_rus_workers_peasants_state
 		x = 10
@@ -247,6 +359,7 @@ focus_tree = {
 			remove_ideas = rus_red_guard_idea
 			remove_ideas = rus_red_split
 			remove_ideas = rus_red_split_truce
+			remove_ideas = rus_rr_revolutionary_elan
 			remove_ideas = rus_second_civil_war_idea
 		}
 	}
@@ -465,7 +578,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			every_owned_state = {
-				limit = { is_core_of = ROOT state_population_k > 1500 }
+				limit = { is_core_of = ROOT state_population > 1500000 }
 				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
 			add_tech_bonus = { name = RUS_RR_pw_goelro bonus = 0.5 uses = 1 category = industry }

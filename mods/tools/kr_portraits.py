@@ -122,6 +122,7 @@ P = {
  "GEO_RUS_joseph_dzhugashvili": (f"{KX}/leaders/GEO/Portrait_GEO_Ioseb_Jughashvili_KX.png", None),
  "GEO_RUS_giorgi_mazniashvili": (f"{KX}/leaders/GEO/Portrait_GEO_Giorgi_Mazniashvili.png", None),
  "GEO_RUS_kakutsa_cholokashvili": (f"{KX}/leaders/GEO/Portrait_GEO_Kakutsa_Cholokashvili.png", None),
+ "RUS_lavr_kornilov": (f"{KR}/leaders/RUS/RUS_lavr_kornilov.png", f"{KR}/interface/advisors/RUS/RUS_lavr_kornilov.png"),
  # присланные изображения
  "RUS_sergey_taboritsky": (f"{HERE}/portraits_src/taboritsky.jpg", None),
  "RUS_state_council": (f"{HERE}/portraits_src/winter_palace.jpg", None),

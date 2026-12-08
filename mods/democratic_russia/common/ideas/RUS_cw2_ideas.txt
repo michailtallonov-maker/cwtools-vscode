@@ -1,5 +1,18 @@
 ideas = {
 	country = {
+		rus_denikin_kornilov_diarchy = {
+			picture = rus_denikin_regime
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				command_power_gain_mult = 0.15
+				max_planning_factor = 0.05
+				conscription_factor = 0.05
+				political_power_gain = -0.1
+				stability_factor = -0.03
+			}
+		}
 		rus_fer_provisional_duma_idea = {
 			picture = rus_federal_state
 			allowed = { original_tag = FER }

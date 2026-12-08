@@ -89,6 +89,24 @@ rus_cw2_rifle_template = {{
 		}}
 	}}
 }}
+rus_cw2_mountain_template = {{
+	if = {{
+		limit = {{ NOT = {{ has_country_flag = rus_tpl_mountain }} }}
+		set_country_flag = rus_tpl_mountain
+		division_template = {{
+			name = "Gornaya strelkovaya diviziya"
+			regiments = {{
+				infantry = {{ x = 0 y = 0 }}
+				infantry = {{ x = 0 y = 1 }}
+				infantry = {{ x = 0 y = 2 }}
+				infantry = {{ x = 1 y = 0 }}
+				infantry = {{ x = 1 y = 1 }}
+				infantry = {{ x = 1 y = 2 }}
+			}}
+			support = {{ artillery = {{ x = 0 y = 0 }} }}
+		}}
+	}}
+}}
 rus_cw2_legion_template = {{
 	if = {{
 		limit = {{ NOT = {{ has_country_flag = rus_tpl_legion }} }}
@@ -148,6 +166,13 @@ E += f"""	# 2. Дальний Восток — Дальневосточное п
 	}}
 	# 3. Флот — тому, кто держит порт его базы
 	rus_cw2_navy_split = yes
+	# Корнилов — главнокомандующий, диархия Деникина — Корнилова
+	rus_cw2_kornilov = yes
+	# весь мир узнаёт о второй гражданской войне в России
+	every_country = {{
+		limit = {{ exists = yes }}
+		country_event = {{ id = {NS}.90 days = 1 }}
+	}}
 	# 4. Казачьи дивизии всем сторонам
 	rus_cw2_cossack_template = yes
 {units_in([(219, 3)], COSSACK, 0.2)}	if = {{
@@ -375,6 +400,7 @@ rus_cw2_vla_setup = {{
 # Конец войны (скоуп — победитель): Приморье, красный Дальний Восток
 rus_cw2_after_victory = {{
 	save_global_event_target_as = rus_cw_winner
+	remove_ideas = rus_denikin_kornilov_diarchy
 	if = {{
 		limit = {{
 			country_exists = VLA
@@ -428,6 +454,7 @@ rus_cw2_jap_return = {{
 }}
 # Республика восстановила выборы: демократический Дальний Восток может мирно воссоединиться
 rus_cw2_restore_elections = {{
+	remove_ideas = rus_denikin_kornilov_diarchy
 	if = {{
 		limit = {{
 			tag = SOV
@@ -460,8 +487,14 @@ rus_cw2_ukr_hetmanate = {{
 	promote_character = UKR_RUS_pavlo_skoropadsky
 }}
 """
-for tag, ch, pop in (("geo", "GEO_RUS_noe_zhordania", 65), ("arm", "ARM_RUS_hovhannes_kajaznuni", 60), ("azr", "AZR_RUS_mahammad_amin_rasulzade", 60)):
+for tag, ch, pop, nd in (("geo", "GEO_RUS_noe_zhordania", 65, 4), ("arm", "ARM_RUS_hovhannes_kajaznuni", 60, 3), ("azr", "AZR_RUS_mahammad_amin_rasulzade", 60, 3)):
     E += f"""rus_cw2_{tag}_republic = {{
+	# горные стрелковые дивизии сверх ополчения
+	rus_cw2_mountain_template = yes
+	add_manpower = 15000
+	add_equipment_to_stockpile = {{ type = infantry_equipment_1 amount = 3000 producer = SOV }}
+	add_equipment_to_stockpile = {{ type = artillery_equipment_1 amount = 100 producer = SOV }}
+	capital_scope = {{ {unit("Gornaya strelkovaya diviziya", nd, 0.15)} }}
 	set_politics = {{ ruling_party = democratic elections_allowed = yes }}
 	set_popularities = {{
 		democratic = {pop}
@@ -518,7 +551,11 @@ rus_cw2_sep_alliances = {{
 				}}
 			}}
 			country_event = {{ id = {NS}.32 days = 1 }}
-			country_event = {{ id = {NS}.30 days = 150 }}
+		}}
+		# общий для всех сторон таймер: через 150 дней — мир Кавказа со всеми фракциями гражданской войны
+		if = {{
+			limit = {{ NOT = {{ has_global_flag = rus_caucasus_war }} }}
+			set_global_flag = rus_caucasus_war
 		}}
 	}}
 	if = {{
@@ -557,6 +594,52 @@ rus_cw2_clear_senate = {{
 	remove_ideas = rus_senate_national_union
 	remove_ideas = rus_senate_progressists
 }}
+"""
+
+import glob
+ARMY_CHIEFS_ = sorted(set(re.findall(r"idea_token = (\w+_army_chief)", "".join(open(f, encoding="utf-8-sig").read() for f in glob.glob(f"{M}/common/characters/*.txt") if not f.endswith("RUS_cw2_characters.txt")))))
+E += """
+# Корнилов — Верховный главнокомандующий, диархия с Деникиным (скоуп — Республика, в начале войны)
+rus_cw2_kornilov = {
+	if = {
+		limit = { NOT = { has_character = RUS_lavr_kornilov } }
+		recruit_character = RUS_lavr_kornilov
+	}
+""" + "".join(f"\tif = {{\n\t\tlimit = {{ has_character = {t[:-11]} }}\n\t\tdeactivate_advisor = {t}\n\t}}\n" for t in ARMY_CHIEFS_) + """	activate_advisor = RUS_lavr_kornilov_army_chief
+	add_ideas = rus_denikin_kornilov_diarchy
+}
+
+# Конец таймера Кавказского фронта: мир на статус-кво со всеми сторонами гражданской войны
+rus_cw2_caucasus_peace = {
+	if = {
+		limit = { NOT = { has_global_flag = rus_caucasus_peace } }
+		set_global_flag = rus_caucasus_peace
+		every_country = {
+			limit = {
+				OR = { rus_is_russian_gov = yes tag = FER tag = VLA }
+				exists = yes
+				any_country = {
+					OR = { tag = GEO tag = ARM tag = AZR }
+					exists = yes
+					has_war_with = PREV
+				}
+			}
+			every_country = {
+				limit = {
+					OR = { tag = GEO tag = ARM tag = AZR }
+					exists = yes
+					has_war_with = PREV
+				}
+				white_peace = PREV
+			}
+			country_event = { id = rus_cw2.31 days = 1 }
+		}
+		every_country = {
+			limit = { OR = { tag = GEO tag = ARM tag = AZR } exists = yes }
+			country_event = { id = rus_cw2.31 days = 1 }
+		}
+	}
+}
 """
 
 # --- переименование городов Советской Россией ---
@@ -641,32 +724,12 @@ ev(20, "Красные во Владивостоке",
 ev(21, "Дальний Восток — советский",
    "Японские войска заняли тихоокеанское побережье, где теперь правит военная администрация. Дальревком распустил своё правительство: Иркутск, Чита и Якутия вошли в состав Советской России.",
    "generic_read_write", [("Мы ещё вернёмся во Владивосток", "add_war_support = 0.05", None)])
-ev(30, None, None, None, [("ОК", None, None)], hidden=True, immediate="""if = {
-			limit = {
-				country_exists = RSG
-				any_country = {
-					OR = { tag = GEO tag = ARM tag = AZR }
-					exists = yes
-					has_war_with = RSG
-				}
-			}
-			every_country = {
-				limit = {
-					OR = { tag = GEO tag = ARM tag = AZR }
-					exists = yes
-					has_war_with = RSG
-				}
-				white_peace = RSG
-				country_event = { id = rus_cw2.31 days = 1 }
-			}
-			RSG = { country_event = { id = rus_cw2.31 days = 1 } }
-		}""")
-ev(31, "Мир с Кавказской коалицией",
-   "Сто пятьдесят дней Российское государство пыталось сломить Кавказскую коалицию, но горные перевалы так и не были взяты. В Тифлисе подписан мир на условиях §Yстатус-кво§!: каждый остаётся при своём.",
+ev(31, "Мир на Кавказе",
+   "Сто пятьдесят дней русские армии пытались сломить Кавказ, но горные перевалы так и не были взяты. В Тифлисе подписан мир на условиях §Yстатус-кво§!: Грузия, Армения и Азербайджан больше не воюют ни с одной из сторон гражданской войны в России.",
    "generic_read_write", [("Мир подписан", "add_stability = 0.03", None)])
 ev(32, "Кавказская коалиция",
    "Грузия, Армения и Азербайджан, недавно воевавшие друг с другом, объединились перед лицом русской угрозы. Главой коалиции стала Грузия: в Тифлисе собрались правительства Жордании, Качазнуни и Расулзаде.\n\n"
-   "Если Российскому государству не удастся победить коалицию за §Y150 дней§!, придётся заключить мир на условиях статус-кво.",
+   "Если русским армиям не удастся победить Кавказ за §Y150 дней§! (таймер — в решениях «Кавказский фронт»), кавказские республики заключат мир на условиях статус-кво со всеми сторонами гражданской войны.",
    "generic_read_write", [("Кавказ свободен!", "add_war_support = 0.05", None)])
 ev(35, "Союз Киева и Минска",
    "Гетман Скоропадский и белорусская Рада подписали договор о совместной обороне. Если русские армии двинутся на Киев или Минск, союзник придёт на помощь.",
@@ -715,6 +778,23 @@ ev(60, "Объединение с Республикой",
 ev(61, "Дальний Восток воссоединяется",
    "Дальревком, союзник Советской России в войне, объявил о вхождении Дальнего Востока в состав Советской республики. От Балтики до Тихого океана — снова одна страна.",
    "generic_read_write", [("Привет Владивостоку!", "annex_country = { target = FER transfer_troops = yes }\nadd_stability = 0.05", None)])
+ev(80, "Москва предлагает союз",
+   "Хунта Деникина пала, в Москве снова Дума и свободные выборы. Республика предлагает нам вернуться в Российскую Федерацию на правах широкой автономии: своя конституция, свой язык, своё правительство — и общая армия против любого врага.\n\n"
+   "Пока правили генералы, никто на Кавказе не верил Москве. Поверим ли теперь?",
+   "generic_read_write",
+   [("Вернуться в Федерацию", "SOV = { annex_country = { target = ROOT transfer_troops = yes } country_event = { id = rus_cw2.81 days = 1 } }",
+     "base = 35\n\t\t\tmodifier = { factor = 2 SOV = { has_country_flag = rus_federal_law } }\n\t\t\tmodifier = { factor = 0 has_government = communism }\n\t\t\tmodifier = { factor = 0 has_country_flag = rus_geo_federation }"),
+    ("Остаться независимыми", "SOV = { country_event = { id = rus_cw2.82 days = 1 } }", 65)])
+ev(81, "Кавказ возвращается",
+   "[FROM.GetNameDefCap] возвращается в Российскую Федерацию на правах автономии. В Тифлисе, Ереване и Баку снова поднят триколор — рядом с национальным флагом.",
+   "generic_read_write", [("Добро пожаловать домой", "add_stability = 0.05\nadd_political_power = 50", None)])
+ev(82, "Кавказ отказался",
+   "[FROM.GetNameDefCap] отказывается возвращаться в Россию: слишком свежа память о войне и о генеральской хунте.",
+   "generic_read_write", [("Это их право", "add_political_power = 25", None)])
+ev(90, "Вторая гражданская война в России",
+   "Из Москвы приходят тревожные телеграммы. Российская Демократическая Федеративная Республика раскололась: генерал Деникин разогнал Государственный совет и правит вместе с генералом Корниловым, на Урале и в Сибири Троцкий провозгласил Советскую Россию, на юге чернорубашечники Родзаевского создали Российское государство, а во Владивостоке собралось Дальневосточное правительство Свободной России.\n\n"
+   "Украина, Кавказ и Туркестан готовятся объявить независимость. Двадцать лет спустя Россия снова в огне.",
+   "rus_second_civil_war", [("Россия снова в огне", None, None)])
 ev(62, "Россия снова едина",
    "Депутаты от Сибири и Дальнего Востока приехали в Москву. Дальневосточное правительство Свободной России сложило полномочия: Россия снова едина от Балтики до Тихого океана.",
    "generic_read_write", [("Да здравствует Республика!", "add_stability = 0.05\nadd_political_power = 50", None)])
@@ -781,6 +861,49 @@ dec("rus_soviet_category", "rus_red_rename_cities", "Переименовать 
 dec("rus_soviet_category", "rus_red_capital_moscow", "Перенести столицу в Москву", "Москва — сердце России. Советское правительство переезжает в Кремль.",
     "generic_construction", 50, "set_capital = { state = 219 }\n\t\t\tadd_stability = 0.05\n\t\t\tadd_political_power = 50",
     avail="owns_state = 219\n\t\t\tcontrols_state = 219", vis="NOT = { capital_scope = { state = 219 } }", ai="factor = 10")
+CATS["rus_caucasus_front_category"] = ("OR = { original_tag = SOV original_tag = RSG original_tag = FER original_tag = GEO original_tag = ARM original_tag = AZR }",
+    "has_global_flag = rus_caucasus_war\n\t\tNOT = { has_global_flag = rus_caucasus_peace }", "Кавказский фронт",
+    "Грузия, Армения и Азербайджан воюют за независимость. Когда истечёт срок, кавказские республики заключат мир на условиях статус-кво со всеми сторонами гражданской войны в России.")
+L["rus_caucasus_deadline"] = "Мир на Кавказе"
+L["rus_caucasus_deadline_desc"] = "Если до конца срока Кавказ не будет побеждён, Грузия, Армения и Азербайджан заключат белый мир со всеми сторонами гражданской войны."
+L["rus_caucasus_deadline_tt"] = "Мир наступит, когда истечёт срок"
+D.append(("rus_caucasus_front_category", """	rus_caucasus_deadline = {
+		icon = generic_prepare_civil_war
+		allowed = { OR = { original_tag = SOV original_tag = RSG original_tag = FER original_tag = GEO original_tag = ARM original_tag = AZR } }
+		activation = {
+			has_global_flag = rus_caucasus_war
+			NOT = { has_global_flag = rus_caucasus_peace }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = rus_caucasus_deadline_tt
+				always = no
+			}
+		}
+		cancel_trigger = { has_global_flag = rus_caucasus_peace }
+		is_good = no
+		fire_only_once = yes
+		days_mission_timeout = 150
+		timeout_effect = {
+			rus_cw2_caucasus_peace = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+"""))
+CATS["rus_caucasus_return_category"] = ("original_tag = SOV",
+    "tag = SOV\n\t\tany_country = {\n\t\t\tOR = { tag = GEO tag = ARM tag = AZR }\n\t\t\texists = yes\n\t\t}", "Возвращение Кавказа",
+    "Кавказские республики могут вернуться в Федерацию добровольно — но не пока Россией правит военная хунта.")
+L["rus_no_junta_tt"] = "В Москве нет военной хунты: Деникин отдал власть, выборы восстановлены"
+for t, n in (("GEO", "Грузию"), ("ARM", "Армению"), ("AZR", "Азербайджан")):
+    dec("rus_caucasus_return_category", f"rus_invite_{t.lower()}", f"Пригласить {n} в Федерацию", "Широкая автономия, своя конституция и общая армия.",
+        "generic_political_discourse", 75, f"{t} = {{ country_event = {{ id = {NS}.80 days = 1 }} }}",
+        avail=f"custom_trigger_tooltip = {{\n\t\t\t\ttooltip = rus_no_junta_tt\n\t\t\t\tNOT = {{ has_country_flag = rus_denikin_regime }}\n\t\t\t\tNOT = {{ has_idea = rus_denikin_kornilov_diarchy }}\n\t\t\t}}\n\t\t\tNOT = {{ has_war_with = {t} }}\n\t\t\t{t} = {{ NOT = {{ has_government = communism }} }}",
+        vis=f"country_exists = {t}", reen=180, ai="factor = 2")
+cat = ""
+for k, (al, vis, n, d) in CATS.items():
+    cat += f"{k} = {{\n\ticon = generic_political_actions\n\tallowed = {{ {al} }}\n\tvisible = {{\n\t\t{vis}\n\t}}\n\tpriority = 99\n}}\n"
+    L[k] = n; L[k + "_desc"] = d
+w("common/decisions/categories/RUS_cw2_categories.txt", cat)
 dout = ""
 for c in CATS:
     dout += f"{c} = {{\n" + "".join(s for c_, s in D if c_ == c) + "}\n"
@@ -790,6 +913,9 @@ w("common/decisions/RUS_cw2_decisions.txt", dout)
 # Идеи
 # =====================================================================
 IDEAS = {
+ "rus_denikin_kornilov_diarchy": ("SOV", "rus_denikin_regime", "Диархия Деникина — Корнилова",
+     "Страной правят двое: Деникин — Верховный правитель, Корнилов — Верховный главнокомандующий. Армия получила твёрдую руку, но генералы спорят обо всём, кроме ненависти к красным и чёрным.",
+     [("army_org_factor", 0.05), ("command_power_gain_mult", 0.15), ("max_planning_factor", 0.05), ("conscription_factor", 0.05), ("political_power_gain", -0.10), ("stability_factor", -0.03)]),
  "rus_fer_provisional_duma_idea": ("FER", "rus_federal_state", "Временная дума", "Депутаты Думы от Сибири и Дальнего Востока правят до выборов.",
      [("stability_factor", 0.05), ("war_support_factor", 0.05)]),
  "rus_rs_okhrana_idea": ("SOV", "rus_denikin_regime", "Охранное отделение", "Жандармы и охранка снова следят за каждым.",
@@ -897,6 +1023,33 @@ for cid, n, ide in CH:
            f"\t\t\t\tsmall = \"gfx/leaders/RUS/small/{cid}.dds\"\n\t\t\t}}\n\t\t}}\n"
            f"\t\tcountry_leader = {{\n\t\t\tideology = {ide}\n\t\t\texpire = \"1965.1.1.1\"\n\t\t\tid = -1\n\t\t}}\n\t}}\n")
     L[cid] = n
+cs += """	RUS_lavr_kornilov = {
+		name = RUS_lavr_kornilov
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_lavr_kornilov.dds"
+				small = "gfx/leaders/RUS/small/RUS_lavr_kornilov.dds"
+			}
+		}
+		field_marshal = {
+			traits = { old_guard harsh_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = RUS_lavr_kornilov_army_chief
+			cost = 100
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
+			traits = { army_chief_offensive_2 }
+			ai_will_do = { base = 1 }
+		}
+	}
+"""
+L["RUS_lavr_kornilov"] = "Лавр Корнилов"
 w("common/characters/RUS_cw2_characters.txt", cs + "}\n")
 
 L.update({
@@ -971,6 +1124,17 @@ end = s.index("\n\t\t}\n", j)
 if "rus_cw2_restore_elections" not in s[j:end]:
     s = s[:j] + "\t\t\trus_cw2_restore_elections = yes\n" + s[j:]
     open(f"{M}/{SF}", "w", encoding="utf-8").write(s)
+
+src = "/home/user/michailtallonov-maker/kaiserreich-hoi4/gfx/event_pictures/Europe/Russia/GFX_report_event_RUS_army_1.png"
+os.makedirs(f"{M}/gfx/event_pictures", exist_ok=True)
+Image.open(src).convert("RGBA").resize((210, 176), Image.LANCZOS).save(f"{M}/gfx/event_pictures/rus_second_civil_war.dds")
+w("interface/RUS_cw2_event_pictures.gfx", """spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_rus_second_civil_war"
+		texturefile = "gfx/event_pictures/rus_second_civil_war.dds"
+	}
+}
+""")
 
 def esc(v): return v.replace("\n", "\\n").replace('"', "'")
 for lang in ("russian", "english"):

@@ -15,6 +15,17 @@ ideas = {
 				conscription_factor = -0.1
 			}
 		}
+		rus_rr_revolutionary_elan = {
+			picture = rus_red_guard_idea
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.1
+				army_org_factor = 0.05
+				war_support_factor = 0.05
+				conscription_factor = 0.1
+			}
+		}
 		rus_red_split_truce = {
 			picture = rus_army_disarray
 			allowed = { OR = { original_tag = SOV original_tag = RSG } }
