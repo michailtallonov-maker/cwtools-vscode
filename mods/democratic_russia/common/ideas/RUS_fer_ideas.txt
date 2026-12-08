@@ -1,0 +1,97 @@
+ideas = {
+	country = {
+		rus_fer_temporary_independence = {
+			picture = rus_federal_state
+			allowed = { original_tag = FER }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.1
+				war_support_factor = -0.05
+			}
+		}
+		fer_army_idea = {
+			picture = rus_army_of_the_republic
+			allowed = { original_tag = FER }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				conscription_factor = 0.05
+			}
+		}
+		fer_baikal_line_idea = {
+			picture = rus_general_staff_idea
+			allowed = { original_tag = FER }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.1
+				dig_in_speed_factor = 0.25
+			}
+		}
+		fer_gold_idea = {
+			picture = rus_foreign_concessions
+			allowed = { original_tag = FER }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.1
+				consumer_goods_factor = -0.03
+			}
+		}
+		fer_pacific_trade_idea = {
+			picture = rus_foreign_concessions
+			allowed = { original_tag = FER }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_speed_buildings_factor = 0.1
+			}
+		}
+		fer_zemstvo_idea = {
+			picture = rus_federal_state
+			allowed = { original_tag = FER }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.1
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		fer_red_partisans_idea = {
+			picture = rus_red_guard_idea
+			allowed = { original_tag = FER }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				conscription_factor = 0.1
+			}
+		}
+		fer_japanese_concessions_idea = {
+			picture = rus_foreign_concessions
+			allowed = { original_tag = FER }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.1
+				stability_factor = -0.03
+			}
+		}
+		fer_armed_neutrality_idea = {
+			picture = rus_defenders_of_the_republic
+			allowed = { original_tag = FER }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+		fer_regionalism_idea = {
+			picture = rus_federal_state
+			allowed = { original_tag = FER }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.1
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+	}
+}

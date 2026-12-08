@@ -1,0 +1,607 @@
+focus_tree = {
+	id = rus_fer_focus
+
+	country = {
+		factor = 0
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = FER_free_russia
+		icon = GFX_goal_rus_kr_trm_freedom_blazes_in_the_east
+		x = 9
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = FER_amur_riflemen
+		icon = GFX_goal_rus_kr_fer_army
+		x = 1
+		y = 1
+		cost = 7
+		prerequisite = { focus = FER_free_russia }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_manpower = 20000
+			rus_cw2_rifle_template = yes
+			if = {
+				limit = { owns_state = 409 }
+				409 = { create_unit = { division = "division_template = \"Sibirskaya strelkovaya diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ROOT count = 2 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"Sibirskaya strelkovaya diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ROOT count = 2 } }
+			}
+		}
+	}
+	focus = {
+		id = FER_transbaikal_cossacks
+		icon = GFX_goal_rus_kr_focus_transbaikal_host
+		x = 0
+		y = 2
+		cost = 7
+		prerequisite = { focus = FER_amur_riflemen }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			rus_cw2_cossack_template = yes
+			capital_scope = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = ROOT count = 2 } }
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = FER_vladivostok_fortress
+		icon = GFX_goal_rus_kr_rus_repair_vladivostok
+		x = 2
+		y = 2
+		cost = 7
+		prerequisite = { focus = FER_amur_riflemen }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 408 }
+				408 = { add_building_construction = { type = coastal_bunker level = 2 province = { all_provinces = yes limit_to_coastal = yes } instant_build = yes }
+				add_building_construction = { type = bunker level = 2 province = { all_provinces = yes } instant_build = yes } }
+			}
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = FER_army_of_free_russia
+		icon = GFX_goal_rus_kr_trm_restructure_army
+		x = 1
+		y = 3
+		cost = 7
+		prerequisite = { focus = FER_transbaikal_cossacks }
+		prerequisite = { focus = FER_vladivostok_fortress }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = fer_army_idea
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = FER_pacific_fleet
+		icon = GFX_goal_rus_kr_trm_pacific_fleet
+		x = 3
+		y = 3
+		cost = 7
+		prerequisite = { focus = FER_vladivostok_fortress }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			navy_experience = 25
+			if = {
+				limit = { owns_state = 408 }
+				408 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			}
+			add_tech_bonus = { name = FER_pacific_fleet bonus = 0.5 uses = 1 category = naval_equipment }
+		}
+	}
+	focus = {
+		id = FER_baikal_line
+		icon = GFX_goal_rus_kr_nested_fortifications
+		x = 0
+		y = 4
+		cost = 7
+		prerequisite = { focus = FER_army_of_free_russia }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			every_owned_state = {
+				limit = { any_neighbor_state = { NOT = { is_owned_by = ROOT } } }
+				add_building_construction = { type = bunker level = 1 province = { all_provinces = yes limit_to_border = yes } instant_build = yes }
+			}
+			add_ideas = fer_baikal_line_idea
+		}
+	}
+	focus = {
+		id = FER_officer_school
+		icon = GFX_goal_rus_kr_trm_legacy_first_middle_siberian_corps
+		x = 2
+		y = 4
+		cost = 7
+		prerequisite = { focus = FER_army_of_free_russia }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 30
+			add_tech_bonus = { name = FER_officer_school bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = FER_siberian_army
+		icon = GFX_goal_rus_kr_bry_lessons_of_siberian_army
+		x = 1
+		y = 5
+		cost = 7
+		prerequisite = { focus = FER_baikal_line }
+		prerequisite = { focus = FER_officer_school }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_manpower = 30000
+			rus_militia_template = yes
+			capital_scope = { create_unit = { division = "division_template = \"Opolchenie\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = ROOT count = 4 } }
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = ROOT }
+		}
+	}
+	focus = {
+		id = FER_trans_siberian
+		icon = GFX_goal_rus_kr_trm_control_railways
+		x = 6
+		y = 1
+		cost = 7
+		prerequisite = { focus = FER_free_russia }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			every_owned_state = {
+				limit = { OR = { state = 408 state = 409 state = 563 state = 566 } }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = FER_amur_gold
+		icon = GFX_goal_rus_kr_gold_reserve
+		x = 5
+		y = 2
+		cost = 7
+		prerequisite = { focus = FER_trans_siberian }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = fer_gold_idea
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = FER_vladivostok_port
+		icon = GFX_goal_rus_kr_trm_north_pacific_trade_route
+		x = 7
+		y = 2
+		cost = 7
+		prerequisite = { focus = FER_trans_siberian }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 408 }
+				408 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = FER_kolyma
+		icon = GFX_goal_rus_kr_rus_siberia_mining
+		x = 5
+		y = 3
+		cost = 7
+		prerequisite = { focus = FER_amur_gold }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 874 }
+				874 = { add_resource = { type = steel amount = 8 } }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = FER_khabarovsk_works
+		icon = GFX_goal_rus_kr_trm_vladivostok_arsenal
+		x = 7
+		y = 3
+		cost = 7
+		prerequisite = { focus = FER_vladivostok_port }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2000 producer = ROOT }
+		}
+	}
+	focus = {
+		id = FER_sakhalin_oil
+		icon = GFX_goal_rus_kr_rus_siberia_industry
+		x = 8
+		y = 4
+		cost = 7
+		prerequisite = { focus = FER_vladivostok_port }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 655 }
+				655 = { add_resource = { type = oil amount = 6 } }
+			}
+			else = {
+				add_political_power = 50
+			}
+		}
+	}
+	focus = {
+		id = FER_far_eastern_industry
+		icon = GFX_goal_rus_kr_trm_siberian_industry
+		x = 6
+		y = 4
+		cost = 7
+		prerequisite = { focus = FER_kolyma }
+		prerequisite = { focus = FER_khabarovsk_works }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = FER_pacific_trade
+		icon = GFX_goal_rus_kr_nee_vanderbilt_ports_fish_factories
+		x = 6
+		y = 5
+		cost = 7
+		prerequisite = { focus = FER_far_eastern_industry }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = fer_pacific_trade_idea
+		}
+	}
+	focus = {
+		id = FER_provisional_duma
+		icon = GFX_goal_rus_kr_trm_siberian_council
+		x = 11
+		y = 1
+		cost = 7
+		prerequisite = { focus = FER_free_russia }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+		}
+	}
+	focus = {
+		id = FER_prepare_elections
+		icon = GFX_goal_rus_kr_trm_question_peoples_assembly
+		x = 11
+		y = 2
+		cost = 7
+		prerequisite = { focus = FER_provisional_duma }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = rus_fer_elections_ready
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = FER_boldyrev_government
+		icon = GFX_goal_rus_kr_trm_victory_of_democracy
+		x = 10
+		y = 3
+		cost = 7
+		prerequisite = { focus = FER_prepare_elections }
+		mutually_exclusive = { focus = FER_dalrevkom }
+		available = {
+			has_country_flag = rus_fer_democracy
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			add_popularity = { ideology = democratic popularity = 0.10 }
+		}
+	}
+	focus = {
+		id = FER_dalrevkom
+		icon = GFX_goal_rus_kr_trm_peoples_revolutionary_fleet
+		x = 12
+		y = 3
+		cost = 7
+		prerequisite = { focus = FER_prepare_elections }
+		mutually_exclusive = { focus = FER_boldyrev_government }
+		available = {
+			has_country_flag = rus_fer_red
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			add_popularity = { ideology = communism popularity = 0.10 }
+		}
+	}
+	focus = {
+		id = FER_zemstvo
+		icon = GFX_goal_rus_kr_trm_far_eastern_zemstva
+		x = 10
+		y = 4
+		cost = 7
+		prerequisite = { focus = FER_boldyrev_government }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = fer_zemstvo_idea
+		}
+	}
+	focus = {
+		id = FER_rule_of_law
+		icon = GFX_goal_rus_kr_trm_honest_government
+		x = 10
+		y = 5
+		cost = 7
+		prerequisite = { focus = FER_zemstvo }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 50
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+	focus = {
+		id = FER_hope_of_russia
+		icon = GFX_goal_rus_kr_trm_freedom_blazes_east
+		x = 10
+		y = 6
+		cost = 7
+		prerequisite = { focus = FER_rule_of_law }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_war_support = 0.10
+			add_manpower = 20000
+			army_experience = 20
+		}
+	}
+	focus = {
+		id = FER_red_partisans
+		icon = GFX_goal_rus_kr_swe_soc_partisan_hero
+		x = 12
+		y = 4
+		cost = 7
+		prerequisite = { focus = FER_dalrevkom }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = fer_red_partisans_idea
+			add_manpower = 25000
+			rus_militia_template = yes
+			capital_scope = { create_unit = { division = "division_template = \"Opolchenie\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = ROOT count = 4 } }
+		}
+	}
+	focus = {
+		id = FER_nationalize_ports
+		icon = GFX_goal_rus_kr_trm_nationalize_large_capital
+		x = 12
+		y = 5
+		cost = 7
+		prerequisite = { focus = FER_red_partisans }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = FER_peoples_army
+		icon = GFX_goal_rus_kr_trm_peoples_army
+		x = 12
+		y = 6
+		cost = 7
+		prerequisite = { focus = FER_nationalize_ports }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 40
+			add_tech_bonus = { name = FER_peoples_army bonus = 0.5 uses = 1 category = land_doctrine }
+			add_war_support = 0.10
+		}
+	}
+	focus = {
+		id = FER_pacific_window
+		icon = GFX_goal_rus_kr_trm_the_vladivostok_conference
+		x = 16
+		y = 1
+		cost = 7
+		prerequisite = { focus = FER_free_russia }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = FER_american_loans
+		icon = GFX_goal_rus_kr_american_service
+		x = 15
+		y = 2
+		cost = 7
+		prerequisite = { focus = FER_pacific_window }
+		mutually_exclusive = { focus = FER_japanese_concessions }
+		available = {
+			NOT = { has_country_flag = rus_fer_red }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = ROOT }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = ROOT }
+			set_country_flag = rus_fer_us_friend
+			if = {
+				limit = { country_exists = USA }
+				USA = { add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend } }
+				add_opinion_modifier = { target = USA modifier = rus_ideological_friend }
+			}
+		}
+	}
+	focus = {
+		id = FER_japanese_concessions
+		icon = GFX_goal_rus_kr_japanese_investment
+		x = 17
+		y = 2
+		cost = 7
+		prerequisite = { focus = FER_pacific_window }
+		mutually_exclusive = { focus = FER_american_loans }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = fer_japanese_concessions_idea
+			set_country_flag = rus_fer_japan_friend
+			if = {
+				limit = { country_exists = JAP }
+				diplomatic_relation = { country = JAP relation = non_aggression_pact active = yes }
+				JAP = { add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend } }
+			}
+		}
+	}
+	focus = {
+		id = FER_armed_neutrality
+		icon = GFX_goal_rus_kr_trm_neither_left_nor_right
+		x = 16
+		y = 3
+		cost = 7
+		prerequisite = { focus = FER_american_loans focus = FER_japanese_concessions }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = fer_armed_neutrality_idea
+		}
+	}
+	focus = {
+		id = FER_russian_question
+		icon = GFX_goal_rus_kr_trm_protect_russian_interests
+		x = 16
+		y = 4
+		cost = 7
+		prerequisite = { focus = FER_armed_neutrality }
+		available = {
+			NOT = { has_country_flag = rus_fer_red }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = FER_with_republic
+		icon = GFX_goal_rus_kr_trm_join_big_brother
+		x = 15
+		y = 5
+		cost = 7
+		prerequisite = { focus = FER_russian_question }
+		mutually_exclusive = { focus = FER_siberian_republic }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = rus_no_junta_tt
+				country_exists = SOV
+				SOV = { NOT = { has_country_flag = rus_denikin_regime } NOT = { has_idea = rus_denikin_kornilov_diarchy } }
+			}
+			NOT = { has_war_with = SOV }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			remove_ideas = fer_armed_neutrality_idea
+			remove_ideas = rus_fer_temporary_independence
+			if = {
+				limit = { SOV = { is_faction_leader = yes } is_in_faction = no }
+				SOV = { add_to_faction = ROOT }
+			}
+			else = {
+				give_military_access = SOV
+				SOV = { give_military_access = ROOT }
+			}
+			if = {
+				limit = { event_target:rus_red_state = { exists = yes } NOT = { has_war_with = event_target:rus_red_state } SOV = { has_war_with = event_target:rus_red_state } }
+				declare_war_on = { target = event_target:rus_red_state type = annex_everything }
+			}
+			if = {
+				limit = { country_exists = RSG NOT = { has_war_with = RSG } SOV = { has_war_with = RSG } }
+				declare_war_on = { target = RSG type = annex_everything }
+			}
+		}
+	}
+	focus = {
+		id = FER_return_to_russia
+		icon = GFX_goal_rus_kr_trm_unity_russian_people
+		x = 15
+		y = 6
+		cost = 7
+		prerequisite = { focus = FER_with_republic }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = rus_no_junta_tt
+				country_exists = SOV
+				SOV = { NOT = { has_country_flag = rus_denikin_regime } NOT = { has_idea = rus_denikin_kornilov_diarchy } }
+			}
+			NOT = { has_war_with = SOV }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = rus_cw2.60 days = 1 }
+		}
+	}
+	focus = {
+		id = FER_siberian_republic
+		icon = GFX_goal_rus_kr_trm_for_siberian_freedom
+		x = 17
+		y = 5
+		cost = 7
+		prerequisite = { focus = FER_russian_question }
+		mutually_exclusive = { focus = FER_with_republic }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = fer_regionalism_idea
+			add_stability = 0.05
+			every_state = {
+				limit = { OR = { state = 574 state = 575 state = 571 state = 570 state = 578 state = 403 } NOT = { is_owned_by = ROOT } }
+				add_claim_by = ROOT
+			}
+		}
+	}
+	focus = {
+		id = FER_liberate_siberia
+		icon = GFX_goal_rus_kr_bry_liberate_far_east
+		x = 17
+		y = 6
+		cost = 7
+		prerequisite = { focus = FER_siberian_republic }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_war_support = 0.10
+			army_experience = 20
+			if = {
+				limit = { event_target:rus_red_state = { exists = yes } NOT = { has_war_with = event_target:rus_red_state } }
+				declare_war_on = { target = event_target:rus_red_state type = annex_everything }
+			}
+		}
+	}
+}

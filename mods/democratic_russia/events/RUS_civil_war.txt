@@ -9,7 +9,7 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		rus_start_three_way_civil_war = yes
+		hidden_effect = { rus_start_three_way_civil_war = yes }
 	}
 
 	option = {

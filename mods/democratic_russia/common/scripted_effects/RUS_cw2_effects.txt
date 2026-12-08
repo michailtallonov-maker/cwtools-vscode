@@ -178,6 +178,33 @@ rus_cw2_start = {
 		limit = { country_exists = FER }
 		FER = { rus_cw2_fer_setup = yes }
 	}
+	# Монголия присоединяет Туву, обе выходят из Союза свободных народов
+	if = {
+		limit = { country_exists = MON country_exists = TAN }
+		if = {
+			limit = { TAN = { is_subject_of = SOV } }
+			end_puppet = TAN
+		}
+		if = {
+			limit = { MON = { is_subject_of = SOV } }
+			end_puppet = MON
+		}
+		TAN = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			every_owned_state = { add_core_of = MON }
+		}
+		MON = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			annex_country = { target = TAN transfer_troops = yes }
+			country_event = { id = rus_cw2.91 days = 2 }
+		}
+	}
 	# 3. Флот — тому, кто держит порт его базы
 	rus_cw2_navy_split = yes
 	# Корнилов — главнокомандующий, диархия Деникина — Корнилова
@@ -356,6 +383,8 @@ rus_cw2_rsg_setup = {
 
 # Дальневосточное правительство Свободной России
 rus_cw2_fer_setup = {
+	load_focus_tree = { tree = rus_fer_focus keep_completed = no }
+	add_ideas = rus_fer_temporary_independence
 	set_country_flag = rus_fer_free
 	save_global_event_target_as = rus_fer
 	set_cosmetic_tag = RUS_FREE_RUSSIA
@@ -453,23 +482,7 @@ rus_cw2_fer_setup = {
 		else = {
 			capital_scope = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = PREV count = 1 } }
 		}
-	# на стороне Республики против красных и Российского государства
-	if = {
-		limit = { event_target:rus_red_state = { exists = yes } }
-		declare_war_on = { target = event_target:rus_red_state type = annex_everything }
-	}
-	if = {
-		limit = { country_exists = RSG }
-		declare_war_on = { target = RSG type = annex_everything }
-	}
-	if = {
-		limit = { SOV = { is_faction_leader = yes } }
-		SOV = { add_to_faction = FER }
-	}
-	else = {
-		give_military_access = SOV
-		SOV = { give_military_access = FER }
-	}
+	# временная независимость: хунту не признаёт, ни с кем не воюет, пока сам не выберет сторону (дерево rus_fer_focus)
 	country_event = { id = rus_cw2.1 days = 1 }
 	# через три месяца — выборы во Временную думу (решением)
 	country_event = { id = rus_cw2.10 days = 90 }
@@ -477,6 +490,8 @@ rus_cw2_fer_setup = {
 
 # Красный переворот на Дальнем Востоке: союз с Советской Россией
 rus_cw2_fer_coup = {
+	remove_ideas = rus_fer_temporary_independence
+	remove_ideas = fer_armed_neutrality_idea
 	set_country_flag = rus_fer_red
 	drop_cosmetic_tag = yes
 	set_politics = { ruling_party = communism elections_allowed = no }
