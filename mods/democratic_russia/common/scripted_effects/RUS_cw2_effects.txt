@@ -73,6 +73,91 @@ rus_cw2_legion_template = {
 	}
 }
 
+# Авиация сторон гражданской войны (генерируется tools/cw2.py)
+rus_cw2_air_variants = {
+	if = {
+		limit = { NOT = { has_country_flag = rus_air_variants } has_dlc = "By Blood Alone" }
+		set_country_flag = rus_air_variants
+		create_equipment_variant = {
+			name = "I-16 tip 10"
+			type = small_plane_airframe_1
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+			}
+		}
+		create_equipment_variant = {
+			name = "R-5SSS"
+			type = small_plane_cas_airframe_1
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = empty
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+			}
+		}
+		create_equipment_variant = {
+			name = "SB-2M"
+			type = medium_plane_airframe_1
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = bomb_locks
+				engine_type_slot = engine_2_2x
+				special_type_slot_1 = lmg_defense_turret_2x
+			}
+		}
+	}
+}
+rus_cw2_air_red = {
+	rus_cw2_air_variants = yes
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 100 producer = ROOT variant_name = "I-16 tip 10" }
+		add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 60 producer = ROOT variant_name = "R-5SSS" }
+		add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 40 producer = ROOT variant_name = "SB-2M" }
+	}
+	else = {
+		add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 100 producer = ROOT }
+		add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 60 producer = ROOT }
+		add_equipment_to_stockpile = { type = tac_bomber_equipment_1 amount = 40 producer = ROOT }
+	}
+	air_experience = 25
+	capital_scope = { add_building_construction = { type = air_base level = 3 instant_build = yes } }
+}
+rus_cw2_air_rsg = {
+	rus_cw2_air_variants = yes
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 120 producer = ROOT variant_name = "I-16 tip 10" }
+		add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 80 producer = ROOT variant_name = "R-5SSS" }
+		add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 50 producer = ROOT variant_name = "SB-2M" }
+	}
+	else = {
+		add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 120 producer = ROOT }
+		add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 80 producer = ROOT }
+		add_equipment_to_stockpile = { type = tac_bomber_equipment_1 amount = 50 producer = ROOT }
+	}
+	air_experience = 25
+	capital_scope = { add_building_construction = { type = air_base level = 3 instant_build = yes } }
+}
+rus_cw2_air_fer = {
+	rus_cw2_air_variants = yes
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 50 producer = ROOT variant_name = "I-16 tip 10" }
+		add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 30 producer = ROOT variant_name = "R-5SSS" }
+		add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 20 producer = ROOT variant_name = "SB-2M" }
+	}
+	else = {
+		add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 50 producer = ROOT }
+		add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 30 producer = ROOT }
+		add_equipment_to_stockpile = { type = tac_bomber_equipment_1 amount = 20 producer = ROOT }
+	}
+	air_experience = 25
+	capital_scope = { add_building_construction = { type = air_base level = 3 instant_build = yes } }
+}
+
 # Вызывается в rus_start_three_way_civil_war после отделения красных и Российского государства
 rus_cw2_start = {
 	# 1. Урал и Сибирь — Советской России
@@ -228,6 +313,7 @@ rus_cw2_start = {
 		event_target:rus_red_state = {
 			rus_cw2_cossack_template = yes
 			capital_scope = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = PREV count = 3 } }
+			rus_cw2_air_red = yes
 		}
 	}
 	if = {
@@ -357,6 +443,7 @@ rus_cw2_navy_split = {
 # Российское государство: 12 казачьих дивизий Дона и Кубани; опыт для своих шаблонов
 rus_cw2_rsg_setup = {
 	rus_cw2_cossack_template = yes
+	rus_cw2_air_rsg = yes
 	army_experience = 30
 		if = {
 			limit = { owns_state = 234 }
@@ -411,6 +498,7 @@ rus_cw2_fer_setup = {
 		set_capital = { state = 408 }
 	}
 	add_ideas = rus_fer_provisional_duma_idea
+	rus_cw2_air_fer = yes
 	add_manpower = 60000
 	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12000 producer = SOV }
 	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 400 producer = SOV }

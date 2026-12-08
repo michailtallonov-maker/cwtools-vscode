@@ -192,7 +192,69 @@ SEP_ALLY += """	# общий для всех сторон таймер Кавк�
 	rus_cw2_lock_factions = yes
 """
 
-E = "# Переработка второй гражданской войны (генерируется tools/cw2.py)\n" + TPL_COSSACK
+
+# =====================================================================
+# Авиация сторон гражданской войны: истребители, штурмовики, тактические бомбардировщики
+# =====================================================================
+AIR = {"red": (100, 60, 40), "rsg": (120, 80, 50), "fer": (50, 30, 20)}   # истребители, штурмовики, бомбардировщики
+AIR_TXT = """
+# Авиация сторон гражданской войны (генерируется tools/cw2.py)
+rus_cw2_air_variants = {
+	if = {
+		limit = { NOT = { has_country_flag = rus_air_variants } has_dlc = "By Blood Alone" }
+		set_country_flag = rus_air_variants
+		create_equipment_variant = {
+			name = "I-16 tip 10"
+			type = small_plane_airframe_1
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+			}
+		}
+		create_equipment_variant = {
+			name = "R-5SSS"
+			type = small_plane_cas_airframe_1
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = empty
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+			}
+		}
+		create_equipment_variant = {
+			name = "SB-2M"
+			type = medium_plane_airframe_1
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = bomb_locks
+				engine_type_slot = engine_2_2x
+				special_type_slot_1 = lmg_defense_turret_2x
+			}
+		}
+	}
+}
+"""
+for side, (f, c, t) in AIR.items():
+    AIR_TXT += f"""rus_cw2_air_{side} = {{
+	rus_cw2_air_variants = yes
+	if = {{
+		limit = {{ has_dlc = "By Blood Alone" }}
+		add_equipment_to_stockpile = {{ type = small_plane_airframe_1 amount = {f} producer = ROOT variant_name = "I-16 tip 10" }}
+		add_equipment_to_stockpile = {{ type = small_plane_cas_airframe_1 amount = {c} producer = ROOT variant_name = "R-5SSS" }}
+		add_equipment_to_stockpile = {{ type = medium_plane_airframe_1 amount = {t} producer = ROOT variant_name = "SB-2M" }}
+	}}
+	else = {{
+		add_equipment_to_stockpile = {{ type = fighter_equipment_1 amount = {f} producer = ROOT }}
+		add_equipment_to_stockpile = {{ type = CAS_equipment_1 amount = {c} producer = ROOT }}
+		add_equipment_to_stockpile = {{ type = tac_bomber_equipment_1 amount = {t} producer = ROOT }}
+	}}
+	air_experience = 25
+	capital_scope = {{ add_building_construction = {{ type = air_base level = 3 instant_build = yes }} }}
+}}
+"""
+
+E = "# Переработка второй гражданской войны (генерируется tools/cw2.py)\n" + TPL_COSSACK + AIR_TXT
 E += "\n# Вызывается в rus_start_three_way_civil_war после отделения красных и Российского государства\nrus_cw2_start = {\n"
 E += "\t# 1. Урал и Сибирь — Советской России\n\tif = {\n\t\tlimit = { event_target:rus_red_state = { exists = yes } }\n\t\tevent_target:rus_red_state = {\n"
 for st in RED_ADD:
@@ -266,6 +328,7 @@ E += f"""	# 2. Дальний Восток — Дальневосточное п
 		event_target:rus_red_state = {{
 			rus_cw2_cossack_template = yes
 			capital_scope = {{ {unit(COSSACK, 3, 0.2)} }}
+			rus_cw2_air_red = yes
 		}}
 	}}
 	if = {{
@@ -308,6 +371,7 @@ E += f"""
 # Российское государство: 12 казачьих дивизий Дона и Кубани; опыт для своих шаблонов
 rus_cw2_rsg_setup = {{
 	rus_cw2_cossack_template = yes
+	rus_cw2_air_rsg = yes
 	army_experience = 30
 {units_in([(234, 4), (238, 4), (218, 4)], COSSACK, 0.25)}}}
 
@@ -339,6 +403,7 @@ rus_cw2_fer_setup = {{
 		set_capital = {{ state = 408 }}
 	}}
 	add_ideas = rus_fer_provisional_duma_idea
+	rus_cw2_air_fer = yes
 	add_manpower = 60000
 	add_equipment_to_stockpile = {{ type = infantry_equipment_1 amount = 12000 producer = SOV }}
 	add_equipment_to_stockpile = {{ type = artillery_equipment_1 amount = 400 producer = SOV }}
