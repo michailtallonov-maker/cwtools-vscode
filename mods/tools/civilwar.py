@@ -560,6 +560,14 @@ rus_start_black_uprising = {{
 		limit = {{ country_exists = RSG }}
 		RSG = {{
 {setup_rsg()}		}}
+		# Кавказ — под властью Российского государства: восстание Грузии, Армении и Азербайджана будет против него
+		every_owned_state = {{
+			limit = {{
+				OR = {{ is_core_of = GEO is_core_of = ARM is_core_of = AZR }}
+				is_controlled_by = ROOT
+			}}
+			transfer_state_to = RSG
+		}}
 		RSG = {{
 			declare_war_on = {{ target = SOV type = annex_everything }}
 			if = {{

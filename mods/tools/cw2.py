@@ -599,6 +599,34 @@ E += f"""rus_cw2_buk_emirate = {{
 rus_cw2_sep_alliances = {{
 """ + SEP_ALLY + f"""}}
 
+# Восстание Кавказа в землях Российского государства (скоуп RSG)
+rus_caucasus_uprisings = {{
+	if = {{
+		limit = {{ any_owned_state = {{ is_core_of = GEO }} NOT = {{ country_exists = GEO }} }}
+		release = GEO
+		GEO = {{
+			rus_separatist_rise = yes
+			rus_cw2_geo_republic = yes
+		}}
+	}}
+	if = {{
+		limit = {{ any_owned_state = {{ is_core_of = ARM }} NOT = {{ country_exists = ARM }} }}
+		release = ARM
+		ARM = {{
+			rus_separatist_rise = yes
+			rus_cw2_arm_republic = yes
+		}}
+	}}
+	if = {{
+		limit = {{ any_owned_state = {{ is_core_of = AZR }} NOT = {{ country_exists = AZR }} }}
+		release = AZR
+		AZR = {{
+			rus_separatist_rise = yes
+			rus_cw2_azr_republic = yes
+		}}
+	}}
+}}
+
 # До конца гражданской войны восставшие окраины и Монголия не вступают ни в какие другие альянсы
 rus_cw2_lock_factions = {{
 	every_country = {{
@@ -1201,6 +1229,13 @@ EP = "events/RUS_civil_war.txt"
 e = rd(EP)
 # национальные восстания — только в землях Республики: восток Украины и Кавказ Российского государства не отпадают
 e = e.replace("limit = { rus_is_russian_gov = yes }\n\t\t\trus_national_uprisings = yes", "limit = { tag = SOV }\n\t\t\trus_national_uprisings = yes")
+# Кавказ восстаёт против Российского государства (раньше остальных окраин, чтобы успела сложиться коалиция);
+# событие о восстании получает и Российское государство — с выбором «играть за Грузию»
+a = "\t\tevery_country = {\n\t\t\tlimit = { tag = SOV }\n\t\t\trus_national_uprisings = yes"
+if "rus_caucasus_uprisings" not in e:
+    e = e.replace(a, "\t\tif = {\n\t\t\tlimit = { country_exists = RSG }\n\t\t\tRSG = { rus_caucasus_uprisings = yes }\n\t\t}\n" + a)
+    a = "\t\tcountry_event = { id = rus_civilwar.11 days = 1 }\n"
+    e = e.replace(a, a + "\t\tif = {\n\t\t\tlimit = { country_exists = RSG }\n\t\t\tRSG = { country_event = { id = rus_civilwar.11 days = 1 } }\n\t\t}\n", 1)
 for a in ("rus_denikin_takes_power = yes\n", "set_country_flag = rus_red_victory\n", "set_country_flag = rus_black_victory\n"):
     i = e.index(a) + len(a)
     if not e[i:].lstrip("\t").startswith("rus_cw2_after_victory"):

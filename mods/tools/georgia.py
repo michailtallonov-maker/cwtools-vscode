@@ -378,7 +378,7 @@ if "rus_civilwar.11.b" not in e[i:j]:
     e = e[:j] + """
 	option = {
 		name = rus_civilwar.11.b
-		trigger = { country_exists = GEO GEO = { has_country_flag = rus_sep_risen } }
+		trigger = { original_tag = RSG country_exists = GEO GEO = { has_country_flag = rus_sep_risen } }
 		ai_chance = { base = 0 }
 		GEO = { change_tag_from = ROOT }
 	}""" + e[j:]

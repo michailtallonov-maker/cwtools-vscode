@@ -1055,6 +1055,34 @@ rus_cw2_sep_alliances = {
 	rus_cw2_lock_factions = yes
 }
 
+# Восстание Кавказа в землях Российского государства (скоуп RSG)
+rus_caucasus_uprisings = {
+	if = {
+		limit = { any_owned_state = { is_core_of = GEO } NOT = { country_exists = GEO } }
+		release = GEO
+		GEO = {
+			rus_separatist_rise = yes
+			rus_cw2_geo_republic = yes
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = ARM } NOT = { country_exists = ARM } }
+		release = ARM
+		ARM = {
+			rus_separatist_rise = yes
+			rus_cw2_arm_republic = yes
+		}
+	}
+	if = {
+		limit = { any_owned_state = { is_core_of = AZR } NOT = { country_exists = AZR } }
+		release = AZR
+		AZR = {
+			rus_separatist_rise = yes
+			rus_cw2_azr_republic = yes
+		}
+	}
+}
+
 # До конца гражданской войны восставшие окраины и Монголия не вступают ни в какие другие альянсы
 rus_cw2_lock_factions = {
 	every_country = {

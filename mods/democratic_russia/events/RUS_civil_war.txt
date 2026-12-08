@@ -138,11 +138,19 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
+		if = {
+			limit = { country_exists = RSG }
+			RSG = { rus_caucasus_uprisings = yes }
+		}
 		every_country = {
 			limit = { tag = SOV }
 			rus_national_uprisings = yes
 		}
 		country_event = { id = rus_civilwar.11 days = 1 }
+		if = {
+			limit = { country_exists = RSG }
+			RSG = { country_event = { id = rus_civilwar.11 days = 1 } }
+		}
 	}
 }
 
