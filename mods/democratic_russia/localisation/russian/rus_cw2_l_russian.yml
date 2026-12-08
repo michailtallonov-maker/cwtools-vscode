@@ -165,6 +165,8 @@
  rus_jap_resource_concession_desc:0 "Японские компании добывают сибирские ресурсы."
  rus_jap_factory_concession:0 "Японские заказы"
  rus_jap_factory_concession_desc:0 "Наши фабрики работают на японские заказы."
+ rus_republic_army_disarray:0 "Разброд в армии"
+ rus_republic_army_disarray_desc:0 "Половина офицеров перебежала к красным или чёрным, полки не верят приказам из Петрограда. Нужен год, чтобы армия Республики снова стала армией."
  rus_jap_concession_gain:0 "Русские концессии"
  rus_jap_concession_gain_desc:0 "Японские компании работают в Сибири."
  RUS_faction_caucasus:0 "Кавказская коалиция"

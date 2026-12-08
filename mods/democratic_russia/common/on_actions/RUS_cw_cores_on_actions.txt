@@ -1,0 +1,28 @@
+# Генерируется tools/cwcores.py
+on_actions = {
+	on_startup = {
+		effect = {
+			every_state = {
+				limit = { is_owned_by = SOV }
+				set_state_flag = rus_sov_start_state
+			}
+		}
+	}
+	# ROOT — победитель, FROM — побеждённый: сторону гражданской войны аннексируют целиком
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = rus_civil_war_happened
+					rus_cw_side_country = yes
+					FROM = {
+						exists = yes
+						rus_cw_annexable = yes
+						NOT = { tag = ROOT }
+					}
+				}
+				annex_country = { target = FROM transfer_troops = no }
+			}
+		}
+	}
+}

@@ -539,6 +539,8 @@ rus_start_three_way_civil_war = {{
 	rus_start_black_uprising = yes
 	# Сибирь — красным, Дальний Восток — Свободной России, флот — тем, кто держит порт (tools/cw2.py)
 	rus_cw2_start = yes
+	# национальные земли — всем трём сторонам, на землях автономий — претензии (tools/cwcores.py)
+	rus_cw_cores_and_claims = yes
 	country_event = {{ id = rus_civilwar.2 days = 1 }}
 }}
 
@@ -965,7 +967,7 @@ INWAR = """OR = {
 			has_war = yes"""
 cat = f"""rus_civil_war_category = {{
 	icon = generic_political_actions
-	allowed = {{ original_tag = SOV }}
+	allowed = {{ OR = {{ original_tag = SOV original_tag = RSG }} }}
 	visible = {{
 		{INWAR}
 	}}
@@ -1034,6 +1036,40 @@ dec = f"""rus_civil_war_category = {{
 		}}
 		ai_will_do = {{ factor = 3 }}
 	}}
+	rus_cw_disband_militia = {{
+		icon = generic_army_support
+		cost = 10
+		visible = {{
+			OR = {{
+				has_template = "Opolchenie"
+				has_template = "Natsionalnoe Opolchenie"
+			}}
+		}}
+		available = {{
+			OR = {{
+				has_template = "Opolchenie"
+				has_template = "Natsionalnoe Opolchenie"
+			}}
+		}}
+		complete_effect = {{
+			custom_effect_tooltip = rus_cw_disband_militia_tt
+			hidden_effect = {{
+				if = {{
+					limit = {{ has_template = "Opolchenie" }}
+					delete_units = {{ division_template = "Opolchenie" disband = yes }}
+				}}
+				if = {{
+					limit = {{ has_template = "Natsionalnoe Opolchenie" }}
+					delete_units = {{ division_template = "Natsionalnoe Opolchenie" disband = yes }}
+				}}
+			}}
+			add_stability = 0.02
+		}}
+		ai_will_do = {{
+			factor = 1
+			modifier = {{ factor = 0 has_war = yes }}
+		}}
+	}}
 }}
 """
 w("common/decisions/RUS_civil_war_decisions.txt", dec)
@@ -1047,6 +1083,9 @@ L.update({
  "rus_cw_raise_militia": "Призыв ополчения: [FROM.GetName]",
  "rus_cw_raise_militia_desc": "Местные дружины из пяти батальонов. Чем больше жителей в регионе, тем больше дивизий.",
  "rus_cw_raise_militia_tt": "В регионе появляются дивизии §Yополчения§! (5 пехотных батальонов): 1 дивизия на 700 тыс. жителей, от 1 до 6. Следующий призыв ополчения — в любом регионе — только через год.",
+ "rus_cw_disband_militia": "Распустить ополчение",
+ "rus_cw_disband_militia_desc": "Ополченцы возвращаются по домам: в поля и на заводы. Оружие сдают на склады.",
+ "rus_cw_disband_militia_tt": "Все дивизии §Yополчения§! распускаются: люди возвращаются в резерв живой силы, снаряжение — на склады.",
  "rus_cw_raise_militia_once_tt": "С прошлого призыва ополчения прошёл год (призыв — не чаще раза в год)",
 })
 

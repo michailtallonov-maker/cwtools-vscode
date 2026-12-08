@@ -1,0 +1,20 @@
+# Генерируется tools/cwcores.py
+# Штат — земля национальной автономии
+rus_autonomy_state = {
+	OR = { is_core_of = UKR is_core_of = BLR is_core_of = GEO is_core_of = ARM is_core_of = AZR is_core_of = KAZ is_core_of = UZB is_core_of = BUK }
+}
+# Сторона гражданской войны, которая может аннексировать побеждённых
+rus_cw_side_country = {
+	OR = {
+		rus_is_russian_gov = yes
+		original_tag = FER
+	}
+}
+# Побеждённый, которого аннексируют целиком: русские стороны и восставшие окраины
+rus_cw_annexable = {
+	OR = {
+		rus_is_russian_gov = yes
+		original_tag = FER
+		OR = { original_tag = UKR original_tag = BLR original_tag = GEO original_tag = ARM original_tag = AZR original_tag = KAZ original_tag = UZB original_tag = BUK }
+	}
+}

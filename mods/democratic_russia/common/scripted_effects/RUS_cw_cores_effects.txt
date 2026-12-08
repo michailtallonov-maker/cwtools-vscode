@@ -1,0 +1,34 @@
+# Генерируется tools/cwcores.py
+# В начале войны трёх сторон: национальные земли и претензии для Республики, красных и Российского государства
+rus_cw_cores_and_claims = {
+	every_state = {
+		limit = { has_state_flag = rus_sov_start_state }
+		if = {
+			limit = { rus_autonomy_state = yes }
+			add_claim_by = SOV
+		}
+		else = {
+			add_core_of = SOV
+		}
+		if = {
+			limit = { event_target:rus_red_state = { exists = yes } }
+			if = {
+				limit = { rus_autonomy_state = yes }
+				add_claim_by = event_target:rus_red_state
+			}
+			else = {
+				add_core_of = event_target:rus_red_state
+			}
+		}
+		if = {
+			limit = { country_exists = RSG }
+			if = {
+				limit = { rus_autonomy_state = yes }
+				add_claim_by = RSG
+			}
+			else = {
+				add_core_of = RSG
+			}
+		}
+	}
+}

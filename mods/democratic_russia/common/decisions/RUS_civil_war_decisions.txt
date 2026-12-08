@@ -69,4 +69,38 @@ rus_civil_war_category = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+	rus_cw_disband_militia = {
+		icon = generic_army_support
+		cost = 10
+		visible = {
+			OR = {
+				has_template = "Opolchenie"
+				has_template = "Natsionalnoe Opolchenie"
+			}
+		}
+		available = {
+			OR = {
+				has_template = "Opolchenie"
+				has_template = "Natsionalnoe Opolchenie"
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = rus_cw_disband_militia_tt
+			hidden_effect = {
+				if = {
+					limit = { has_template = "Opolchenie" }
+					delete_units = { division_template = "Opolchenie" disband = yes }
+				}
+				if = {
+					limit = { has_template = "Natsionalnoe Opolchenie" }
+					delete_units = { division_template = "Natsionalnoe Opolchenie" disband = yes }
+				}
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_war = yes }
+		}
+	}
 }

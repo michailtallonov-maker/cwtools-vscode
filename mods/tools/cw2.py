@@ -329,6 +329,9 @@ E += f"""	# 2. Дальний Восток — Дальневосточное п
 			rus_cw2_cossack_template = yes
 			capital_scope = {{ {unit(COSSACK, 3, 0.2)} }}
 			rus_cw2_air_red = yes
+			# красногвардейские стрелковые дивизии Урала и Сибири
+			rus_cw2_rifle_template = yes
+{units_in([(653, 4), (398, 3), (399, 3), (651, 2)], "Sibirskaya strelkovaya diviziya", 0.1)}
 		}}
 	}}
 	if = {{
@@ -336,15 +339,19 @@ E += f"""	# 2. Дальний Восток — Дальневосточное п
 		RSG = {{ rus_cw2_rsg_setup = yes }}
 	}}
 	# Авиация Республики делится: ~20% — красным, ~25% — Российскому государству, ~8% — Дальнему Востоку,
-	# у Республики остаётся ~47% (доли считаются от остатка после каждой передачи)
+	# у Республики остаётся ~47% (доли считаются от остатка после каждой передачи).
+	# Армия: после раскола (красным ушла четверть) ещё 30% дивизий переходит к красным и 25% — к Российскому государству:
+	# у Республики остаётся ~40% довоенной армии (из ~110 дивизий — около 40-45)
 	if = {{
 		limit = {{ event_target:rus_red_state = {{ exists = yes }} }}
-		transfer_units_fraction = {{ target = event_target:rus_red_state size = 0 stockpile_ratio = 0 army_ratio = 0 navy_ratio = 0 air_ratio = 0.2 }}
+		transfer_units_fraction = {{ target = event_target:rus_red_state size = 0 stockpile_ratio = 0 army_ratio = 0.3 navy_ratio = 0 air_ratio = 0.2 }}
 	}}
 	if = {{
 		limit = {{ country_exists = RSG }}
-		transfer_units_fraction = {{ target = RSG size = 0 stockpile_ratio = 0 army_ratio = 0 navy_ratio = 0 air_ratio = 0.31 }}
+		transfer_units_fraction = {{ target = RSG size = 0 stockpile_ratio = 0 army_ratio = 0.25 navy_ratio = 0 air_ratio = 0.31 }}
 	}}
+	# разброд в армии Республики: офицеры перебегают, полки не верят приказам
+	add_timed_idea = {{ idea = rus_republic_army_disarray days = 365 }}
 	if = {{
 		limit = {{ country_exists = FER }}
 		transfer_units_fraction = {{ target = FER size = 0 stockpile_ratio = 0 army_ratio = 0 navy_ratio = 0 air_ratio = 0.15 }}
@@ -1093,6 +1100,9 @@ IDEAS = {
      [("local_resources_factor", -0.15)]),
  "rus_jap_factory_concession": ("SOV", "rus_foreign_concessions", "Японские заказы", "Наши фабрики работают на японские заказы.",
      [("industrial_capacity_factory", -0.10)]),
+ "rus_republic_army_disarray": ("SOV", "rus_denikin_regime", "Разброд в армии",
+     "Половина офицеров перебежала к красным или чёрным, полки не верят приказам из Петрограда. Нужен год, чтобы армия Республики снова стала армией.",
+     [("army_attack_factor", -0.15), ("army_defence_factor", -0.10), ("army_morale_factor", -0.10), ("army_org_factor", -0.10)]),
  "rus_jap_concession_gain": ("JAP", "rus_foreign_concessions", "Русские концессии", "Японские компании работают в Сибири.",
      [("local_resources_factor", 0.05), ("industrial_capacity_factory", 0.03)]),
 }

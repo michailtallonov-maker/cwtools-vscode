@@ -173,6 +173,8 @@ rus_start_three_way_civil_war = {
 	rus_start_black_uprising = yes
 	# Сибирь — красным, Дальний Восток — Свободной России, флот — тем, кто держит порт (tools/cw2.py)
 	rus_cw2_start = yes
+	# национальные земли — всем трём сторонам, на землях автономий — претензии (tools/cwcores.py)
+	rus_cw_cores_and_claims = yes
 	country_event = { id = rus_civilwar.2 days = 1 }
 }
 

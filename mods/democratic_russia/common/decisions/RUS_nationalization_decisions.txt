@@ -1,0 +1,42 @@
+# Генерируется tools/cwcores.py
+rus_nationalization_category = {
+	rus_cw_nationalize_state = {
+		icon = generic_nationalism
+		cost = 50
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				has_state_flag = rus_sov_start_state
+				is_owned_by = ROOT
+				is_fully_controlled_by = ROOT
+				NOT = { is_core_of = ROOT }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = rus_cw_nationalize_one_tt
+				NOT = { has_country_flag = rus_nationalizing }
+			}
+		}
+		days_remove = 50
+		complete_effect = {
+			set_country_flag = rus_nationalizing
+			custom_effect_tooltip = rus_cw_nationalize_tt
+		}
+		modifier = {
+			consumer_goods_factor = 0.10
+			stability_factor = -0.10
+		}
+		remove_effect = {
+			clr_country_flag = rus_nationalizing
+			FROM = {
+				add_core_of = ROOT
+				remove_claim_by = ROOT
+			}
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 0 has_stability < 0.35 }
+		}
+	}
+}

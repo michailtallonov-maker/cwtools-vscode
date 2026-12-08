@@ -1,0 +1,10 @@
+# Генерируется tools/cwcores.py
+rus_nationalization_category = {
+	icon = generic_nationalism
+	allowed = { OR = { original_tag = SOV original_tag = RSG } }
+	visible = {
+		has_global_flag = rus_civil_war_happened
+		rus_is_russian_gov = yes
+	}
+	priority = 90
+}

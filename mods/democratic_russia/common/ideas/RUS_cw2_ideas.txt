@@ -94,6 +94,17 @@ ideas = {
 				industrial_capacity_factory = -0.1
 			}
 		}
+		rus_republic_army_disarray = {
+			picture = rus_denikin_regime
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.15
+				army_defence_factor = -0.1
+				army_morale_factor = -0.1
+				army_org_factor = -0.1
+			}
+		}
 		rus_jap_concession_gain = {
 			picture = rus_foreign_concessions
 			allowed = { original_tag = JAP }
