@@ -2,7 +2,7 @@ rus_civil_war_category = {
 	rus_cw_general_mobilization = {
 		icon = generic_prepare_civil_war
 		cost = 50
-		days_re_enable = 180
+		days_re_enable = 365
 		available = { has_war = yes }
 		days_remove = 120
 		complete_effect = {

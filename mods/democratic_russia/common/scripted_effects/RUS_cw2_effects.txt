@@ -113,14 +113,14 @@ rus_cw2_air_red = {
 	rus_cw2_air_variants = yes
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
-		add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 100 producer = ROOT variant_name = "I-16 tip 10" }
-		add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 60 producer = ROOT variant_name = "R-5SSS" }
-		add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 40 producer = ROOT variant_name = "SB-2M" }
+		add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 60 producer = ROOT variant_name = "I-16 tip 10" }
+		add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 40 producer = ROOT variant_name = "R-5SSS" }
+		add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 25 producer = ROOT variant_name = "SB-2M" }
 	}
 	else = {
-		add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 100 producer = ROOT }
-		add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 60 producer = ROOT }
-		add_equipment_to_stockpile = { type = tac_bomber_equipment_1 amount = 40 producer = ROOT }
+		add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 60 producer = ROOT }
+		add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 40 producer = ROOT }
+		add_equipment_to_stockpile = { type = tac_bomber_equipment_1 amount = 25 producer = ROOT }
 	}
 	air_experience = 25
 	capital_scope = { add_building_construction = { type = air_base level = 3 instant_build = yes } }
@@ -129,14 +129,14 @@ rus_cw2_air_rsg = {
 	rus_cw2_air_variants = yes
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
-		add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 120 producer = ROOT variant_name = "I-16 tip 10" }
-		add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 80 producer = ROOT variant_name = "R-5SSS" }
-		add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 50 producer = ROOT variant_name = "SB-2M" }
+		add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 70 producer = ROOT variant_name = "I-16 tip 10" }
+		add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 50 producer = ROOT variant_name = "R-5SSS" }
+		add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 30 producer = ROOT variant_name = "SB-2M" }
 	}
 	else = {
-		add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 120 producer = ROOT }
-		add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 80 producer = ROOT }
-		add_equipment_to_stockpile = { type = tac_bomber_equipment_1 amount = 50 producer = ROOT }
+		add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 70 producer = ROOT }
+		add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 50 producer = ROOT }
+		add_equipment_to_stockpile = { type = tac_bomber_equipment_1 amount = 30 producer = ROOT }
 	}
 	air_experience = 25
 	capital_scope = { add_building_construction = { type = air_base level = 3 instant_build = yes } }
@@ -145,14 +145,14 @@ rus_cw2_air_fer = {
 	rus_cw2_air_variants = yes
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
-		add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 50 producer = ROOT variant_name = "I-16 tip 10" }
-		add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 30 producer = ROOT variant_name = "R-5SSS" }
-		add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 20 producer = ROOT variant_name = "SB-2M" }
+		add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 30 producer = ROOT variant_name = "I-16 tip 10" }
+		add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 20 producer = ROOT variant_name = "R-5SSS" }
+		add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 10 producer = ROOT variant_name = "SB-2M" }
 	}
 	else = {
-		add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 50 producer = ROOT }
-		add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 30 producer = ROOT }
-		add_equipment_to_stockpile = { type = tac_bomber_equipment_1 amount = 20 producer = ROOT }
+		add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 30 producer = ROOT }
+		add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 20 producer = ROOT }
+		add_equipment_to_stockpile = { type = tac_bomber_equipment_1 amount = 10 producer = ROOT }
 	}
 	air_experience = 25
 	capital_scope = { add_building_construction = { type = air_base level = 3 instant_build = yes } }
@@ -319,6 +319,20 @@ rus_cw2_start = {
 	if = {
 		limit = { country_exists = RSG }
 		RSG = { rus_cw2_rsg_setup = yes }
+	}
+	# Авиация Республики делится: ~20% — красным, ~25% — Российскому государству, ~8% — Дальнему Востоку,
+	# у Республики остаётся ~47% (доли считаются от остатка после каждой передачи)
+	if = {
+		limit = { event_target:rus_red_state = { exists = yes } }
+		transfer_units_fraction = { target = event_target:rus_red_state size = 0 stockpile_ratio = 0 army_ratio = 0 navy_ratio = 0 air_ratio = 0.2 }
+	}
+	if = {
+		limit = { country_exists = RSG }
+		transfer_units_fraction = { target = RSG size = 0 stockpile_ratio = 0 army_ratio = 0 navy_ratio = 0 air_ratio = 0.31 }
+	}
+	if = {
+		limit = { country_exists = FER }
+		transfer_units_fraction = { target = FER size = 0 stockpile_ratio = 0 army_ratio = 0 navy_ratio = 0 air_ratio = 0.15 }
 	}
 	# 5. Фашистские Германия, Италия и Япония помогают Российскому государству
 	if = {

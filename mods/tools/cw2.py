@@ -196,7 +196,7 @@ SEP_ALLY += """	# общий для всех сторон таймер Кавк�
 # =====================================================================
 # Авиация сторон гражданской войны: истребители, штурмовики, тактические бомбардировщики
 # =====================================================================
-AIR = {"red": (100, 60, 40), "rsg": (120, 80, 50), "fer": (50, 30, 20)}   # истребители, штурмовики, бомбардировщики
+AIR = {"red": (60, 40, 25), "rsg": (70, 50, 30), "fer": (30, 20, 10)}   # истребители, штурмовики, бомбардировщики
 AIR_TXT = """
 # Авиация сторон гражданской войны (генерируется tools/cw2.py)
 rus_cw2_air_variants = {
@@ -334,6 +334,20 @@ E += f"""	# 2. Дальний Восток — Дальневосточное п
 	if = {{
 		limit = {{ country_exists = RSG }}
 		RSG = {{ rus_cw2_rsg_setup = yes }}
+	}}
+	# Авиация Республики делится: ~20% — красным, ~25% — Российскому государству, ~8% — Дальнему Востоку,
+	# у Республики остаётся ~47% (доли считаются от остатка после каждой передачи)
+	if = {{
+		limit = {{ event_target:rus_red_state = {{ exists = yes }} }}
+		transfer_units_fraction = {{ target = event_target:rus_red_state size = 0 stockpile_ratio = 0 army_ratio = 0 navy_ratio = 0 air_ratio = 0.2 }}
+	}}
+	if = {{
+		limit = {{ country_exists = RSG }}
+		transfer_units_fraction = {{ target = RSG size = 0 stockpile_ratio = 0 army_ratio = 0 navy_ratio = 0 air_ratio = 0.31 }}
+	}}
+	if = {{
+		limit = {{ country_exists = FER }}
+		transfer_units_fraction = {{ target = FER size = 0 stockpile_ratio = 0 army_ratio = 0 navy_ratio = 0 air_ratio = 0.15 }}
 	}}
 	# 5. Фашистские Германия, Италия и Япония помогают Российскому государству
 	if = {{

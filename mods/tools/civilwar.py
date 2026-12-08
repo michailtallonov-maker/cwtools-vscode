@@ -977,7 +977,7 @@ dec = f"""rus_civil_war_category = {{
 	rus_cw_general_mobilization = {{
 		icon = generic_prepare_civil_war
 		cost = 50
-		days_re_enable = 180
+		days_re_enable = 365
 		available = {{ has_war = yes }}
 		days_remove = 120
 		complete_effect = {{
@@ -1041,7 +1041,7 @@ L.update({
  "rus_civil_war_category": "Гражданская война",
  "rus_civil_war_category_desc": "Чрезвычайные меры: мобилизация людей и заводов, призыв ополчения в регионах.",
  "rus_cw_general_mobilization": "Всеобщая мобилизация",
- "rus_cw_general_mobilization_desc": "Под ружьё — все, кто может держать винтовку. Призыв +25%, обучение быстрее на 20% на 120 дней.",
+ "rus_cw_general_mobilization_desc": "Под ружьё — все, кто может держать винтовку. Призыв +25%, обучение быстрее на 20% на 120 дней. Объявить можно не чаще раза в год.",
  "rus_cw_economic_mobilization": "Мобилизация экономики",
  "rus_cw_economic_mobilization_desc": "Заводы переходят на военные заказы: +10% к выпуску, +25% к постройке военных заводов на 180 дней.",
  "rus_cw_raise_militia": "Призыв ополчения: [FROM.GetName]",
