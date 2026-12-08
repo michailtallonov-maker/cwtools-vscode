@@ -1,0 +1,846 @@
+# Переработка второй гражданской войны (генерируется tools/cw2.py)
+rus_cw2_cossack_template = {
+	if = {
+		limit = { NOT = { has_country_flag = rus_tpl_cossacks } }
+		set_country_flag = rus_tpl_cossacks
+		division_template = {
+			name = "Kazachya diviziya"
+			regiments = {
+				cavalry = { x = 0 y = 0 }
+				cavalry = { x = 0 y = 1 }
+				cavalry = { x = 1 y = 0 }
+				cavalry = { x = 1 y = 1 }
+			}
+			support = { artillery = { x = 0 y = 0 } }
+		}
+	}
+}
+rus_cw2_rifle_template = {
+	if = {
+		limit = { NOT = { has_country_flag = rus_tpl_sib_rifles } }
+		set_country_flag = rus_tpl_sib_rifles
+		division_template = {
+			name = "Sibirskaya strelkovaya diviziya"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+			}
+			support = { artillery = { x = 0 y = 0 } }
+		}
+	}
+}
+rus_cw2_legion_template = {
+	if = {
+		limit = { NOT = { has_country_flag = rus_tpl_legion } }
+		set_country_flag = rus_tpl_legion
+		division_template = {
+			name = "Inostranny legion"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+			}
+		}
+	}
+}
+
+# Вызывается в rus_start_three_way_civil_war после отделения красных и Российского государства
+rus_cw2_start = {
+	# 1. Урал и Сибирь — Советской России
+	if = {
+		limit = { event_target:rus_red_state = { exists = yes } }
+		event_target:rus_red_state = {
+			if = {
+				limit = { SOV = { owns_state = 403 } 403 = { is_controlled_by = SOV } }
+				transfer_state = 403
+			}
+			if = {
+				limit = { SOV = { owns_state = 571 } 571 = { is_controlled_by = SOV } }
+				transfer_state = 571
+			}
+			if = {
+				limit = { SOV = { owns_state = 570 } 570 = { is_controlled_by = SOV } }
+				transfer_state = 570
+			}
+			if = {
+				limit = { SOV = { owns_state = 578 } 578 = { is_controlled_by = SOV } }
+				transfer_state = 578
+			}
+			if = {
+				limit = { SOV = { owns_state = 40 } 40 = { is_controlled_by = SOV } }
+				transfer_state = 40
+			}
+			if = {
+				limit = { SOV = { owns_state = 654 } 654 = { is_controlled_by = SOV } }
+				transfer_state = 654
+			}
+			if = {
+				limit = { SOV = { owns_state = 569 } 569 = { is_controlled_by = SOV } }
+				transfer_state = 569
+			}
+			if = {
+				limit = { SOV = { owns_state = 568 } 568 = { is_controlled_by = SOV } }
+				transfer_state = 568
+			}
+			if = {
+				limit = { SOV = { owns_state = 573 } 573 = { is_controlled_by = SOV } }
+				transfer_state = 573
+			}
+			if = {
+				limit = { SOV = { owns_state = 582 } 582 = { is_controlled_by = SOV } }
+				transfer_state = 582
+			}
+			if = {
+				limit = { SOV = { owns_state = 580 } 580 = { is_controlled_by = SOV } }
+				transfer_state = 580
+			}
+			if = {
+				limit = { SOV = { owns_state = 577 } 577 = { is_controlled_by = SOV } }
+				transfer_state = 577
+			}
+			if = {
+				limit = { SOV = { owns_state = 579 } 579 = { is_controlled_by = SOV } }
+				transfer_state = 579
+			}
+			if = {
+				limit = { SOV = { owns_state = 824 } 824 = { is_controlled_by = SOV } }
+				transfer_state = 824
+			}
+			if = {
+				limit = { SOV = { owns_state = 581 } 581 = { is_controlled_by = SOV } }
+				transfer_state = 581
+			}
+			if = {
+				limit = { SOV = { owns_state = 576 } 576 = { is_controlled_by = SOV } }
+				transfer_state = 576
+			}
+			if = {
+				limit = { SOV = { owns_state = 516 } 516 = { is_controlled_by = SOV } }
+				transfer_state = 516
+			}
+			if = {
+				limit = { SOV = { owns_state = 878 } 878 = { is_controlled_by = SOV } }
+				transfer_state = 878
+			}
+		}
+	}
+	# 2. Дальний Восток — Дальневосточное правительство Свободной России
+	every_owned_state = {
+		limit = {
+			OR = { state = 566 state = 567 state = 575 state = 565 state = 564 state = 563 state = 561 state = 657 state = 409 state = 408 state = 560 state = 562 state = 655 state = 637 state = 874 state = 644 state = 822 state = 875 state = 574 state = 876 state = 877 }
+			is_controlled_by = ROOT
+		}
+		add_core_of = FER
+	}
+	if = {
+		limit = { NOT = { country_exists = FER } }
+		release = FER
+	}
+	else = {
+		every_owned_state = {
+			limit = {
+				OR = { state = 566 state = 567 state = 575 state = 565 state = 564 state = 563 state = 561 state = 657 state = 409 state = 408 state = 560 state = 562 state = 655 state = 637 state = 874 state = 644 state = 822 state = 875 state = 574 state = 876 state = 877 }
+				is_controlled_by = ROOT
+			}
+			transfer_state_to = FER
+		}
+	}
+	if = {
+		limit = { country_exists = FER }
+		FER = { rus_cw2_fer_setup = yes }
+	}
+	# 3. Флот — тому, кто держит порт его базы
+	rus_cw2_navy_split = yes
+	# 4. Казачьи дивизии всем сторонам
+	rus_cw2_cossack_template = yes
+		if = {
+			limit = { owns_state = 219 }
+			219 = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = PREV count = 3 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = PREV count = 3 } }
+		}
+	if = {
+		limit = { event_target:rus_red_state = { exists = yes } }
+		event_target:rus_red_state = {
+			rus_cw2_cossack_template = yes
+			capital_scope = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = PREV count = 3 } }
+		}
+	}
+	if = {
+		limit = { country_exists = RSG }
+		RSG = { rus_cw2_rsg_setup = yes }
+	}
+	# 5. Фашистские Германия, Италия и Япония помогают Российскому государству
+	if = {
+		limit = { country_exists = RSG }
+		every_country = {
+			limit = {
+				OR = { tag = GER tag = ITA tag = JAP }
+				exists = yes
+				has_government = fascism
+			}
+			country_event = { id = rus_cw2.40 days = 7 }
+		}
+	}
+}
+
+# Флот: корабли базы уходят к тому, кто контролирует штат порта
+rus_cw2_navy_split = {
+	# Baltiysky flot
+	195 = {
+		if = {
+			limit = { NOT = { is_controlled_by = SOV } }
+			controller = { save_event_target_as = rus_port_holder_0 }
+		}
+	}
+	if = {
+		limit = { has_event_target = rus_port_holder_0 }
+		SOV = {
+			transfer_ship = { prefer_name = "Sevastopol" type = battleship target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Gangut" type = battleship target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Petropavlovsk" type = battleship target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Poltava" type = battleship target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Admiral Nakhimov" type = heavy_cruiser target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Svetlana" type = light_cruiser target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Admiral Butakov" type = light_cruiser target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Petrograd" type = destroyer target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Novgorod" type = destroyer target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Pskov" type = destroyer target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Novik" type = destroyer target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Pobeditel" type = destroyer target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Zabiyaka" type = destroyer target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Azard" type = destroyer target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Desna" type = destroyer target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Samson" type = destroyer target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Avtroil" type = destroyer target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Kapitan Belli" type = destroyer target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Bars" type = submarine target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Volk" type = submarine target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Tigr" type = submarine target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Rys" type = submarine target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Yaguar" type = submarine target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Pantera" type = submarine target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Fevral" type = submarine target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Uchreditel" type = submarine target = event_target:rus_port_holder_0 }
+			transfer_ship = { prefer_name = "Grazhdanin" type = submarine target = event_target:rus_port_holder_0 }
+		}
+	}
+	# Chernomorsky flot
+	137 = {
+		if = {
+			limit = { NOT = { is_controlled_by = SOV } }
+			controller = { save_event_target_as = rus_port_holder_1 }
+		}
+	}
+	if = {
+		limit = { has_event_target = rus_port_holder_1 }
+		SOV = {
+			transfer_ship = { prefer_name = "Volya" type = battleship target = event_target:rus_port_holder_1 }
+			transfer_ship = { prefer_name = "Svobodnaya Rossiya" type = battleship target = event_target:rus_port_holder_1 }
+			transfer_ship = { prefer_name = "Admiral Lazarev" type = light_cruiser target = event_target:rus_port_holder_1 }
+			transfer_ship = { prefer_name = "Admiral Istomin" type = light_cruiser target = event_target:rus_port_holder_1 }
+			transfer_ship = { prefer_name = "Fidonisi" type = destroyer target = event_target:rus_port_holder_1 }
+			transfer_ship = { prefer_name = "Kerch" type = destroyer target = event_target:rus_port_holder_1 }
+			transfer_ship = { prefer_name = "Gadzhibey" type = destroyer target = event_target:rus_port_holder_1 }
+			transfer_ship = { prefer_name = "Kaliakriya" type = destroyer target = event_target:rus_port_holder_1 }
+			transfer_ship = { prefer_name = "Korfu" type = destroyer target = event_target:rus_port_holder_1 }
+			transfer_ship = { prefer_name = "Levkos" type = destroyer target = event_target:rus_port_holder_1 }
+			transfer_ship = { prefer_name = "Nerpa" type = submarine target = event_target:rus_port_holder_1 }
+			transfer_ship = { prefer_name = "Tyulen" type = submarine target = event_target:rus_port_holder_1 }
+			transfer_ship = { prefer_name = "Morzh" type = submarine target = event_target:rus_port_holder_1 }
+			transfer_ship = { prefer_name = "Kit" type = submarine target = event_target:rus_port_holder_1 }
+		}
+	}
+	# Tikhookeansky flot
+	408 = {
+		if = {
+			limit = { NOT = { is_controlled_by = SOV } }
+			controller = { save_event_target_as = rus_port_holder_2 }
+		}
+	}
+	if = {
+		limit = { has_event_target = rus_port_holder_2 }
+		SOV = {
+			transfer_ship = { prefer_name = "Vsadnik" type = destroyer target = event_target:rus_port_holder_2 }
+			transfer_ship = { prefer_name = "Gaydamak" type = destroyer target = event_target:rus_port_holder_2 }
+			transfer_ship = { prefer_name = "Amurets" type = destroyer target = event_target:rus_port_holder_2 }
+			transfer_ship = { prefer_name = "Ussuriets" type = destroyer target = event_target:rus_port_holder_2 }
+			transfer_ship = { prefer_name = "Kasatka" type = submarine target = event_target:rus_port_holder_2 }
+			transfer_ship = { prefer_name = "Skat" type = submarine target = event_target:rus_port_holder_2 }
+			transfer_ship = { prefer_name = "Nalim" type = submarine target = event_target:rus_port_holder_2 }
+			transfer_ship = { prefer_name = "Shchuka" type = submarine target = event_target:rus_port_holder_2 }
+		}
+	}
+	# Severnaya flotiliya
+	213 = {
+		if = {
+			limit = { NOT = { is_controlled_by = SOV } }
+			controller = { save_event_target_as = rus_port_holder_3 }
+		}
+	}
+	if = {
+		limit = { has_event_target = rus_port_holder_3 }
+		SOV = {
+			transfer_ship = { prefer_name = "Kapitan Yurasovsky" type = destroyer target = event_target:rus_port_holder_3 }
+			transfer_ship = { prefer_name = "Leytenant Sergeev" type = destroyer target = event_target:rus_port_holder_3 }
+			transfer_ship = { prefer_name = "Inzhener-mekhanik Zverev" type = destroyer target = event_target:rus_port_holder_3 }
+			transfer_ship = { prefer_name = "Sv. Georgy" type = submarine target = event_target:rus_port_holder_3 }
+			transfer_ship = { prefer_name = "Delfin" type = submarine target = event_target:rus_port_holder_3 }
+		}
+	}
+}
+
+# Российское государство: 12 казачьих дивизий Дона и Кубани; опыт для своих шаблонов
+rus_cw2_rsg_setup = {
+	rus_cw2_cossack_template = yes
+	army_experience = 30
+		if = {
+			limit = { owns_state = 234 }
+			234 = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = PREV count = 4 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = PREV count = 4 } }
+		}
+		if = {
+			limit = { owns_state = 238 }
+			238 = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = PREV count = 4 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = PREV count = 4 } }
+		}
+		if = {
+			limit = { owns_state = 218 }
+			218 = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = PREV count = 4 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = PREV count = 4 } }
+		}
+}
+
+# Дальневосточное правительство Свободной России
+rus_cw2_fer_setup = {
+	set_country_flag = rus_fer_free
+	save_global_event_target_as = rus_fer
+	set_cosmetic_tag = RUS_FREE_RUSSIA
+	inherit_technology = SOV
+	set_politics = { ruling_party = democratic elections_allowed = no }
+	set_popularities = {
+		democratic = 60
+		neutrality = 20
+		communism = 15
+		fascism = 5
+	}
+	set_party_name = { ideology = democratic long_name = FER_duma_party_long name = FER_duma_party }
+	if = {
+		limit = { NOT = { has_character = RUS_fer_provisional_duma } }
+		recruit_character = RUS_fer_provisional_duma
+	}
+	promote_character = RUS_fer_provisional_duma
+	if = {
+		limit = { NOT = { has_character = RUS_vasily_boldyrev } }
+		recruit_character = RUS_vasily_boldyrev
+	}
+	if = {
+		limit = { owns_state = 408 }
+		set_capital = { state = 408 }
+	}
+	add_ideas = rus_fer_provisional_duma_idea
+	add_manpower = 60000
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12000 producer = SOV }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 400 producer = SOV }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = SOV }
+	# 6 стрелковых, 10 ополченских и 2 казачьи дивизии
+	rus_cw2_rifle_template = yes
+	rus_militia_template = yes
+	rus_cw2_cossack_template = yes
+		if = {
+			limit = { owns_state = 408 }
+			408 = { create_unit = { division = "division_template = \"Sibirskaya strelkovaya diviziya\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = PREV count = 2 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Sibirskaya strelkovaya diviziya\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = PREV count = 2 } }
+		}
+		if = {
+			limit = { owns_state = 409 }
+			409 = { create_unit = { division = "division_template = \"Sibirskaya strelkovaya diviziya\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = PREV count = 2 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Sibirskaya strelkovaya diviziya\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = PREV count = 2 } }
+		}
+		if = {
+			limit = { owns_state = 563 }
+			563 = { create_unit = { division = "division_template = \"Sibirskaya strelkovaya diviziya\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = PREV count = 2 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Sibirskaya strelkovaya diviziya\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = PREV count = 2 } }
+		}
+		if = {
+			limit = { owns_state = 566 }
+			566 = { create_unit = { division = "division_template = \"Opolchenie\" start_experience_factor = 0.05 start_equipment_factor = 0.8" owner = PREV count = 3 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Opolchenie\" start_experience_factor = 0.05 start_equipment_factor = 0.8" owner = PREV count = 3 } }
+		}
+		if = {
+			limit = { owns_state = 563 }
+			563 = { create_unit = { division = "division_template = \"Opolchenie\" start_experience_factor = 0.05 start_equipment_factor = 0.8" owner = PREV count = 3 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Opolchenie\" start_experience_factor = 0.05 start_equipment_factor = 0.8" owner = PREV count = 3 } }
+		}
+		if = {
+			limit = { owns_state = 409 }
+			409 = { create_unit = { division = "division_template = \"Opolchenie\" start_experience_factor = 0.05 start_equipment_factor = 0.8" owner = PREV count = 2 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Opolchenie\" start_experience_factor = 0.05 start_equipment_factor = 0.8" owner = PREV count = 2 } }
+		}
+		if = {
+			limit = { owns_state = 561 }
+			561 = { create_unit = { division = "division_template = \"Opolchenie\" start_experience_factor = 0.05 start_equipment_factor = 0.8" owner = PREV count = 2 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Opolchenie\" start_experience_factor = 0.05 start_equipment_factor = 0.8" owner = PREV count = 2 } }
+		}
+		if = {
+			limit = { owns_state = 563 }
+			563 = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+		}
+		if = {
+			limit = { owns_state = 409 }
+			409 = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Kazachya diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+		}
+	# на стороне Республики против красных и Российского государства
+	if = {
+		limit = { event_target:rus_red_state = { exists = yes } }
+		declare_war_on = { target = event_target:rus_red_state type = annex_everything }
+	}
+	if = {
+		limit = { country_exists = RSG }
+		declare_war_on = { target = RSG type = annex_everything }
+	}
+	if = {
+		limit = { SOV = { is_faction_leader = yes } }
+		SOV = { add_to_faction = FER }
+	}
+	else = {
+		give_military_access = SOV
+		SOV = { give_military_access = FER }
+	}
+	country_event = { id = rus_cw2.1 days = 1 }
+	# через три месяца — выборы во Временную думу (решением)
+	country_event = { id = rus_cw2.10 days = 90 }
+}
+
+# Красный переворот на Дальнем Востоке: союз с Советской Россией
+rus_cw2_fer_coup = {
+	set_country_flag = rus_fer_red
+	drop_cosmetic_tag = yes
+	set_politics = { ruling_party = communism elections_allowed = no }
+	set_popularities = {
+		communism = 55
+		democratic = 30
+		neutrality = 10
+		fascism = 5
+	}
+	if = {
+		limit = { NOT = { has_character = RUS_fer_dalrevkom } }
+		recruit_character = RUS_fer_dalrevkom
+	}
+	promote_character = RUS_fer_dalrevkom
+	remove_ideas = rus_fer_provisional_duma_idea
+	if = {
+		limit = { is_in_faction = yes }
+		leave_faction = yes
+	}
+	if = {
+		limit = { event_target:rus_red_state = { exists = yes } }
+		if = {
+			limit = { has_war_with = event_target:rus_red_state }
+			white_peace = event_target:rus_red_state
+		}
+		event_target:rus_red_state = {
+			if = {
+				limit = { is_in_faction = no }
+				create_faction_from_template = faction_template_rus_comintern
+			}
+			if = {
+				limit = { is_faction_leader = yes }
+				add_to_faction = FER
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_war_with = SOV } }
+		declare_war_on = { target = SOV type = annex_everything }
+	}
+	if = {
+		limit = { country_exists = RSG NOT = { has_war_with = RSG } }
+		declare_war_on = { target = RSG type = annex_everything }
+	}
+	# Япония может ввести войска в Приморье
+	if = {
+		limit = {
+			country_exists = JAP
+			JAP = { OR = { has_government = fascism has_government = neutrality } }
+		}
+		JAP = { country_event = { id = rus_cw2.20 days = 10 } }
+	}
+}
+
+# Япония (скоуп JAP): военная администрация на побережье, остальное — Советской России
+rus_cw2_japan_junta = {
+	FER = {
+		every_owned_state = {
+			limit = { OR = { state = 408 state = 409 state = 560 state = 562 state = 655 state = 637 state = 874 state = 875 } }
+			add_core_of = VLA
+		}
+		if = {
+			limit = { NOT = { country_exists = VLA } }
+			release = VLA
+		}
+		else = {
+			every_owned_state = {
+				limit = { OR = { state = 408 state = 409 state = 560 state = 562 state = 655 state = 637 state = 874 state = 875 } }
+				transfer_state_to = VLA
+			}
+		}
+	}
+	if = {
+		limit = { country_exists = VLA }
+		VLA = { rus_cw2_vla_setup = yes }
+		puppet = VLA
+		# Тихоокеанский флот — тому, кто теперь держит Владивосток
+		FER = { transfer_navy = { target = VLA } }
+	}
+	if = {
+		limit = { event_target:rus_red_state = { exists = yes } country_exists = FER }
+		event_target:rus_red_state = {
+			annex_country = { target = FER transfer_troops = yes }
+			country_event = { id = rus_cw2.21 days = 1 }
+		}
+	}
+}
+rus_cw2_vla_setup = {
+	set_country_flag = rus_primorye_junta
+	set_cosmetic_tag = RUS_PRIMORYE_JUNTA
+	inherit_technology = JAP
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	set_popularities = {
+		neutrality = 70
+		fascism = 20
+		democratic = 5
+		communism = 5
+	}
+	if = {
+		limit = { NOT = { has_character = VLA_RUS_umezu_yoshijiro } }
+		recruit_character = VLA_RUS_umezu_yoshijiro
+	}
+	promote_character = VLA_RUS_umezu_yoshijiro
+	if = {
+		limit = { owns_state = 408 }
+		set_capital = { state = 408 }
+	}
+	add_manpower = 10000
+	rus_militia_template = yes
+	capital_scope = { create_unit = { division = "division_template = \"Opolchenie\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = PREV count = 3 } }
+}
+
+# Конец войны (скоуп — победитель): Приморье, красный Дальний Восток
+rus_cw2_after_victory = {
+	save_global_event_target_as = rus_cw_winner
+	if = {
+		limit = {
+			country_exists = VLA
+			country_exists = JAP
+			VLA = { is_subject_of = JAP }
+		}
+		if = {
+			limit = { original_tag = RSG }
+			set_variable = { rus_jap_chance = 90 }
+			rus_cw2_jap_roll = yes
+		}
+		else_if = {
+			limit = { tag = SOV }
+			set_variable = { rus_jap_chance = 50 }
+			set_country_flag = rus_jap_talks_open
+			country_event = { id = rus_cw2.55 days = 3 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = rus_red_rebels
+			country_exists = FER
+			FER = { has_country_flag = rus_fer_red }
+		}
+		country_event = { id = rus_cw2.61 days = 2 }
+	}
+}
+# Бросок: вернёт ли Япония Приморье (скоуп — русский победитель)
+rus_cw2_jap_roll = {
+	set_temp_variable = { rus_jap_roll = 0 }
+	set_temp_variable_to_random = { var = rus_jap_roll min = 0 max = 100 integer = yes }
+	if = {
+		limit = { check_variable = { rus_jap_roll < rus_jap_chance } }
+		JAP = { set_country_flag = rus_jap_will_return }
+	}
+	else = {
+		JAP = { clr_country_flag = rus_jap_will_return }
+	}
+	JAP = { country_event = { id = rus_cw2.50 days = 3 } }
+}
+# Япония возвращает побережье (скоуп JAP, FROM — русский победитель); Северный Сахалин остаётся Японии
+rus_cw2_jap_return = {
+	if = {
+		limit = { VLA = { owns_state = 655 } }
+		transfer_state = 655
+	}
+	FROM = {
+		annex_country = { target = VLA transfer_troops = yes }
+		country_event = { id = rus_cw2.51 days = 1 }
+	}
+}
+# Республика восстановила выборы: демократический Дальний Восток может мирно воссоединиться
+rus_cw2_restore_elections = {
+	if = {
+		limit = {
+			tag = SOV
+			country_exists = FER
+			FER = {
+				has_country_flag = rus_fer_free
+				NOT = { has_country_flag = rus_fer_red }
+				NOT = { has_war_with = SOV }
+			}
+		}
+		FER = { country_event = { id = rus_cw2.60 days = 5 } }
+	}
+}
+
+# Сепаратисты: гетман, демократии Закавказья, эмир
+rus_cw2_ukr_hetmanate = {
+	set_cosmetic_tag = RUS_UKR_HETMANATE
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	set_popularities = {
+		neutrality = 55
+		democratic = 25
+		communism = 10
+		fascism = 10
+	}
+	set_party_name = { ideology = neutrality long_name = UKR_hetman_party_long name = UKR_hetman_party }
+	if = {
+		limit = { NOT = { has_character = UKR_RUS_pavlo_skoropadsky } }
+		recruit_character = UKR_RUS_pavlo_skoropadsky
+	}
+	promote_character = UKR_RUS_pavlo_skoropadsky
+}
+rus_cw2_geo_republic = {
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	set_popularities = {
+		democratic = 65
+		neutrality = 20
+		communism = 10
+		fascism = 5
+	}
+	if = {
+		limit = { NOT = { has_character = GEO_RUS_noe_zhordania } }
+		recruit_character = GEO_RUS_noe_zhordania
+	}
+	promote_character = GEO_RUS_noe_zhordania
+}
+rus_cw2_arm_republic = {
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	set_popularities = {
+		democratic = 60
+		neutrality = 25
+		communism = 10
+		fascism = 5
+	}
+	if = {
+		limit = { NOT = { has_character = ARM_RUS_hovhannes_kajaznuni } }
+		recruit_character = ARM_RUS_hovhannes_kajaznuni
+	}
+	promote_character = ARM_RUS_hovhannes_kajaznuni
+}
+rus_cw2_azr_republic = {
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	set_popularities = {
+		democratic = 60
+		neutrality = 25
+		communism = 10
+		fascism = 5
+	}
+	if = {
+		limit = { NOT = { has_character = AZR_RUS_mahammad_amin_rasulzade } }
+		recruit_character = AZR_RUS_mahammad_amin_rasulzade
+	}
+	promote_character = AZR_RUS_mahammad_amin_rasulzade
+}
+rus_cw2_buk_emirate = {
+	set_cosmetic_tag = RUS_BUKHARA_EMIRATE
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	set_popularities = {
+		neutrality = 70
+		fascism = 10
+		democratic = 10
+		communism = 10
+	}
+	if = {
+		limit = { NOT = { has_character = BUK_RUS_alim_khan } }
+		recruit_character = BUK_RUS_alim_khan
+	}
+	promote_character = BUK_RUS_alim_khan
+}
+
+# Союзы восставших (скоуп — Республика, в конце национальных восстаний)
+rus_cw2_sep_alliances = {
+	if = {
+		limit = {
+			country_exists = GEO
+			GEO = { has_country_flag = rus_sep_risen NOT = { has_country_flag = rus_caucasus_formed } }
+		}
+		GEO = {
+			set_country_flag = rus_caucasus_formed
+			if = {
+				limit = { is_in_faction = no }
+				create_faction_from_template = faction_template_rus_caucasus
+			}
+			if = {
+				limit = { is_faction_leader = yes }
+				every_country = {
+					limit = {
+						OR = { tag = ARM tag = AZR }
+						exists = yes
+						has_country_flag = rus_sep_risen
+						is_in_faction = no
+					}
+					GEO = { add_to_faction = PREV }
+				}
+			}
+			country_event = { id = rus_cw2.32 days = 1 }
+			country_event = { id = rus_cw2.30 days = 150 }
+		}
+	}
+	if = {
+		limit = {
+			country_exists = UKR
+			country_exists = BLR
+			UKR = { has_country_flag = rus_sep_risen NOT = { has_country_flag = rus_ukr_blr_formed } }
+			BLR = { has_country_flag = rus_sep_risen is_in_faction = no }
+		}
+		UKR = {
+			set_country_flag = rus_ukr_blr_formed
+			if = {
+				limit = { is_in_faction = no }
+				create_faction_from_template = faction_template_rus_ukr_blr
+			}
+			if = {
+				limit = { is_faction_leader = yes }
+				add_to_faction = BLR
+			}
+			country_event = { id = rus_cw2.35 days = 1 }
+		}
+	}
+}
+
+# «Фасадная демократия»: Сенат вместо Думы и Государственного совета
+rus_cw2_facade_democracy = {
+	set_country_flag = rus_facade_democracy
+	remove_ideas = rus_rs_autocracy
+	add_ideas = rus_rs_facade_democracy_idea
+	add_stability = 0.05
+	add_popularity = { ideology = democratic popularity = 0.05 }
+}
+rus_cw2_clear_senate = {
+	remove_ideas = rus_senate_monarchists
+	remove_ideas = rus_senate_octobrists
+	remove_ideas = rus_senate_national_union
+	remove_ideas = rus_senate_progressists
+}
+
+# Советская Россия переименовывает города в своих штатах
+rus_cw2_rename_cities = {
+	if = {
+		limit = { owns_state = 217 NOT = { has_global_flag = rus_renamed_3529 } }
+		set_global_flag = rus_renamed_3529
+		set_province_name = { id = 3529 name = RUS_SOVNAME_3529 }
+		217 = { set_state_name = RUS_SOVSTATE_217 }
+	}
+	if = {
+		limit = { owns_state = 653 NOT = { has_global_flag = rus_renamed_1821 } }
+		set_global_flag = rus_renamed_1821
+		set_province_name = { id = 1821 name = RUS_SOVNAME_1821 }
+		653 = { set_state_name = RUS_SOVSTATE_653 }
+	}
+	if = {
+		limit = { owns_state = 250 NOT = { has_global_flag = rus_renamed_392 } }
+		set_global_flag = rus_renamed_392
+		set_province_name = { id = 392 name = RUS_SOVNAME_392 }
+		250 = { set_state_name = RUS_SOVSTATE_250 }
+	}
+	if = {
+		limit = { owns_state = 252 NOT = { has_global_flag = rus_renamed_11375 } }
+		set_global_flag = rus_renamed_11375
+		set_province_name = { id = 11375 name = RUS_SOVNAME_11375 }
+		252 = { set_state_name = RUS_SOVSTATE_252 }
+	}
+	if = {
+		limit = { owns_state = 251 NOT = { has_global_flag = rus_renamed_11225 } }
+		set_global_flag = rus_renamed_11225
+		set_province_name = { id = 11225 name = RUS_SOVNAME_11225 }
+		251 = { set_state_name = RUS_SOVSTATE_251 }
+	}
+	if = {
+		limit = { owns_state = 400 NOT = { has_global_flag = rus_renamed_6124 } }
+		set_global_flag = rus_renamed_6124
+		set_province_name = { id = 6124 name = RUS_SOVNAME_6124 }
+		400 = { set_state_name = RUS_SOVSTATE_400 }
+	}
+	if = {
+		limit = { owns_state = 234 NOT = { has_global_flag = rus_renamed_3734 } }
+		set_global_flag = rus_renamed_3734
+		set_province_name = { id = 3734 name = RUS_SOVNAME_3734 }
+		234 = { set_state_name = RUS_SOVSTATE_234 }
+	}
+	if = {
+		limit = { owns_state = 195 NOT = { has_global_flag = rus_renamed_3151 } }
+		set_global_flag = rus_renamed_3151
+		set_province_name = { id = 3151 name = RUS_SOVNAME_3151 }
+		195 = { set_state_name = RUS_SOVSTATE_195 }
+	}
+	if = {
+		limit = { owns_state = 247 NOT = { has_global_flag = rus_renamed_6245 } }
+		set_global_flag = rus_renamed_6245
+		set_province_name = { id = 6245 name = RUS_SOVNAME_6245 }
+		247 = { set_state_name = RUS_SOVSTATE_247 }
+	}
+	if = {
+		limit = { owns_state = 227 NOT = { has_global_flag = rus_renamed_6474 } }
+		set_global_flag = rus_renamed_6474
+		set_province_name = { id = 6474 name = RUS_SOVNAME_6474 }
+		227 = { set_state_name = RUS_SOVSTATE_227 }
+	}
+	if = {
+		limit = { owns_state = 570 NOT = { has_global_flag = rus_renamed_7274 } }
+		set_global_flag = rus_renamed_7274
+		set_province_name = { id = 7274 name = RUS_SOVNAME_7274 }
+		570 = { set_state_name = RUS_SOVSTATE_570 }
+	}
+}

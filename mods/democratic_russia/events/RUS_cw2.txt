@@ -1,0 +1,334 @@
+add_namespace = rus_cw2
+
+country_event = {
+	id = rus_cw2.1
+	title = rus_cw2.1.t
+	desc = rus_cw2.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.1.a
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cw2.10
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		set_country_flag = rus_fer_elections_ready
+	}
+	option = {
+		name = rus_cw2.10.a
+	}
+}
+
+country_event = {
+	id = rus_cw2.11
+	title = rus_cw2.11.t
+	desc = rus_cw2.11.d
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.11.a
+		ai_chance = { base = 70 }
+		set_country_flag = rus_fer_democracy
+		set_party_name = { ideology = democratic long_name = FER_east_kadets_long name = FER_east_kadets }
+		set_politics = { ruling_party = democratic elections_allowed = yes }
+		promote_character = RUS_vasily_boldyrev
+		remove_ideas = rus_fer_provisional_duma_idea
+		add_stability = 0.10
+		add_political_power = 50
+	}
+	option = {
+		name = rus_cw2.11.b
+		ai_chance = { base = 30 }
+		country_event = { id = rus_cw2.12 }
+	}
+}
+
+country_event = {
+	id = rus_cw2.12
+	title = rus_cw2.12.t
+	desc = rus_cw2.12.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.12.a
+		rus_cw2_fer_coup = yes
+	}
+}
+
+country_event = {
+	id = rus_cw2.20
+	title = rus_cw2.20.t
+	desc = rus_cw2.20.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.20.a
+		ai_chance = { base = 80 }
+		rus_cw2_japan_junta = yes
+	}
+	option = {
+		name = rus_cw2.20.b
+		ai_chance = { base = 20 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = rus_cw2.21
+	title = rus_cw2.21.t
+	desc = rus_cw2.21.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.21.a
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cw2.30
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				country_exists = RSG
+				any_country = {
+					OR = { tag = GEO tag = ARM tag = AZR }
+					exists = yes
+					has_war_with = RSG
+				}
+			}
+			every_country = {
+				limit = {
+					OR = { tag = GEO tag = ARM tag = AZR }
+					exists = yes
+					has_war_with = RSG
+				}
+				white_peace = RSG
+				country_event = { id = rus_cw2.31 days = 1 }
+			}
+			RSG = { country_event = { id = rus_cw2.31 days = 1 } }
+		}
+	}
+	option = {
+		name = rus_cw2.30.a
+	}
+}
+
+country_event = {
+	id = rus_cw2.31
+	title = rus_cw2.31.t
+	desc = rus_cw2.31.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.31.a
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = rus_cw2.32
+	title = rus_cw2.32.t
+	desc = rus_cw2.32.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.32.a
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cw2.35
+	title = rus_cw2.35.t
+	desc = rus_cw2.35.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.35.a
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cw2.40
+	title = rus_cw2.40.t
+	desc = rus_cw2.40.d
+	picture = GFX_report_event_spain_civil_war_volunteers_02
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.40.a
+		ai_chance = { base = 90 }
+		send_equipment = { equipment = infantry_equipment amount = 3000 target = RSG }
+		send_equipment = { equipment = artillery_equipment amount = 150 target = RSG }
+		RSG = { add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend } }
+		RSG = { country_event = { id = rus_cw2.41 days = 5 } }
+	}
+	option = {
+		name = rus_cw2.40.b
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = rus_cw2.41
+	title = rus_cw2.41.t
+	desc = rus_cw2.41.d
+	picture = GFX_report_event_spain_civil_war_volunteers_02
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.41.a
+		rus_cw2_legion_template = yes
+		if = {
+			limit = { owns_state = 218 }
+			218 = { create_unit = { division = "division_template = \"Inostranny legion\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = PREV count = 2 } }
+		}
+		else = {
+			capital_scope = { create_unit = { division = "division_template = \"Inostranny legion\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = PREV count = 2 } }
+		}
+		add_opinion_modifier = { target = FROM modifier = rus_ideological_friend }
+	}
+}
+
+country_event = {
+	id = rus_cw2.50
+	title = rus_cw2.50.t
+	desc = rus_cw2.50.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.50.a
+		ai_chance = { base = 0
+			modifier = { add = 100 has_country_flag = rus_jap_will_return } }
+		rus_cw2_jap_return = yes
+	}
+	option = {
+		name = rus_cw2.50.b
+		ai_chance = { base = 0
+			modifier = { add = 100 NOT = { has_country_flag = rus_jap_will_return } } }
+		FROM = { country_event = { id = rus_cw2.52 days = 1 } }
+	}
+}
+
+country_event = {
+	id = rus_cw2.51
+	title = rus_cw2.51.t
+	desc = rus_cw2.51.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.51.a
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cw2.52
+	title = rus_cw2.52.t
+	desc = rus_cw2.52.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.52.a
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cw2.55
+	title = rus_cw2.55.t
+	desc = rus_cw2.55.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.55.a
+	}
+}
+
+country_event = {
+	id = rus_cw2.60
+	title = rus_cw2.60.t
+	desc = rus_cw2.60.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.60.a
+		ai_chance = { base = 100 }
+		SOV = { annex_country = { target = ROOT transfer_troops = yes } country_event = { id = rus_cw2.62 days = 1 } }
+	}
+	option = {
+		name = rus_cw2.60.b
+		ai_chance = { base = 0 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = rus_cw2.61
+	title = rus_cw2.61.t
+	desc = rus_cw2.61.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.61.a
+		annex_country = { target = FER transfer_troops = yes }
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cw2.62
+	title = rus_cw2.62.t
+	desc = rus_cw2.62.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.62.a
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = rus_cw2.70
+	title = rus_cw2.70.t
+	desc = rus_cw2.70.d
+	picture = GFX_report_event_royal_parade
+	is_triggered_only = yes
+	option = {
+		name = rus_cw2.70.a
+		ai_chance = { base = 40 }
+		rus_cw2_clear_senate = yes
+		add_ideas = rus_senate_monarchists
+		set_country_flag = { flag = rus_senate_elected days = 700 }
+	}
+	option = {
+		name = rus_cw2.70.b
+		ai_chance = { base = 25 }
+		rus_cw2_clear_senate = yes
+		add_ideas = rus_senate_octobrists
+		set_country_flag = { flag = rus_senate_elected days = 700 }
+	}
+	option = {
+		name = rus_cw2.70.c
+		ai_chance = { base = 25 }
+		rus_cw2_clear_senate = yes
+		add_ideas = rus_senate_national_union
+		set_country_flag = { flag = rus_senate_elected days = 700 }
+	}
+	option = {
+		name = rus_cw2.70.d
+		ai_chance = { base = 10 }
+		rus_cw2_clear_senate = yes
+		add_ideas = rus_senate_progressists
+		set_country_flag = { flag = rus_senate_elected days = 700 }
+	}
+}

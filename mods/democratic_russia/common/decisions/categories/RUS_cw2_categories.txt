@@ -1,0 +1,34 @@
+rus_fer_category = {
+	icon = generic_political_actions
+	allowed = { original_tag = FER }
+	visible = {
+		has_country_flag = rus_fer_free
+		NOT = { has_country_flag = rus_fer_elections_done }
+	}
+	priority = 99
+}
+rus_jap_talks_category = {
+	icon = generic_political_actions
+	allowed = { OR = { original_tag = SOV original_tag = RSG } }
+	visible = {
+		has_country_flag = rus_jap_talks_open
+		country_exists = VLA
+	}
+	priority = 99
+}
+rus_senate_category = {
+	icon = generic_political_actions
+	allowed = { OR = { original_tag = SOV original_tag = RSG } }
+	visible = {
+		has_country_flag = rus_facade_democracy
+	}
+	priority = 99
+}
+rus_soviet_category = {
+	icon = generic_political_actions
+	allowed = { OR = { original_tag = SOV original_tag = RSG } }
+	visible = {
+		has_country_flag = rus_red_rebels
+	}
+	priority = 99
+}

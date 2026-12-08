@@ -16,6 +16,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/rus_kr/cotton.dds"
 	}
 	spriteType = {
+		name = "GFX_goal_rus_kr_factory_complex"
+		texturefile = "gfx/interface/goals/rus_kr/factory_complex.dds"
+	}
+	spriteType = {
 		name = "GFX_goal_rus_kr_generic_agriculture"
 		texturefile = "gfx/interface/goals/rus_kr/generic_agriculture.dds"
 	}
@@ -24,12 +28,20 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/rus_kr/generic_agriculture2.dds"
 	}
 	spriteType = {
+		name = "GFX_goal_rus_kr_generic_air_bomber_new"
+		texturefile = "gfx/interface/goals/rus_kr/generic_air_bomber_new.dds"
+	}
+	spriteType = {
 		name = "GFX_goal_rus_kr_generic_air_cas_russian"
 		texturefile = "gfx/interface/goals/rus_kr/generic_air_cas_russian.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_generic_air_command"
 		texturefile = "gfx/interface/goals/rus_kr/generic_air_command.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_generic_air_fighter2_new"
+		texturefile = "gfx/interface/goals/rus_kr/generic_air_fighter2_new.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_generic_air_fighter_new"
@@ -68,12 +80,24 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/rus_kr/generic_army_mass_assault.dds"
 	}
 	spriteType = {
+		name = "GFX_goal_rus_kr_generic_army_mobile_warfare"
+		texturefile = "gfx/interface/goals/rus_kr/generic_army_mobile_warfare.dds"
+	}
+	spriteType = {
 		name = "GFX_goal_rus_kr_generic_army_soldier"
 		texturefile = "gfx/interface/goals/rus_kr/generic_army_soldier.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_generic_army_superior_firepower"
 		texturefile = "gfx/interface/goals/rus_kr/generic_army_superior_firepower.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_generic_army_tanks2"
+		texturefile = "gfx/interface/goals/rus_kr/generic_army_tanks2.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_generic_army_training"
+		texturefile = "gfx/interface/goals/rus_kr/generic_army_training.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_generic_artillery_factories"
@@ -134,6 +158,10 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_goal_rus_kr_generic_elections"
 		texturefile = "gfx/interface/goals/rus_kr/generic_elections.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_generic_electricity"
+		texturefile = "gfx/interface/goals/rus_kr/generic_electricity.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_generic_financial_markets"
@@ -308,6 +336,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/rus_kr/oil_derrick.dds"
 	}
 	spriteType = {
+		name = "GFX_goal_rus_kr_ott_railroad"
+		texturefile = "gfx/interface/goals/rus_kr/ott_railroad.dds"
+	}
+	spriteType = {
 		name = "GFX_goal_rus_kr_rus_a_great_leap_forward"
 		texturefile = "gfx/interface/goals/rus_kr/rus_a_great_leap_forward.dds"
 	}
@@ -326,6 +358,10 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_airforce"
 		texturefile = "gfx/interface/goals/rus_kr/rus_airforce.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_rus_airforce_socialist"
+		texturefile = "gfx/interface/goals/rus_kr/rus_airforce_socialist.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_all_for_needs_front"
@@ -350,6 +386,10 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_army_socialist"
 		texturefile = "gfx/interface/goals/rus_kr/rus_army_socialist.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_rus_ataman"
+		texturefile = "gfx/interface/goals/rus_kr/rus_ataman.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_begin_industrialization"
@@ -454,6 +494,10 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_emergence_of_farmers"
 		texturefile = "gfx/interface/goals/rus_kr/rus_emergence_of_farmers.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_rus_empower_aristocratic_senate"
+		texturefile = "gfx/interface/goals/rus_kr/rus_empower_aristocratic_senate.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_empower_urban_soviets"
@@ -576,6 +620,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/rus_kr/rus_modernise_petrograd_dockyards.dds"
 	}
 	spriteType = {
+		name = "GFX_goal_rus_kr_rus_monarchy"
+		texturefile = "gfx/interface/goals/rus_kr/rus_monarchy.dds"
+	}
+	spriteType = {
 		name = "GFX_goal_rus_kr_rus_nabokov_authority"
 		texturefile = "gfx/interface/goals/rus_kr/rus_nabokov_authority.dds"
 	}
@@ -602,6 +650,10 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_new_liberal_era"
 		texturefile = "gfx/interface/goals/rus_kr/rus_new_liberal_era.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_rus_okhrana"
+		texturefile = "gfx/interface/goals/rus_kr/rus_okhrana.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_one_and_indivisible"
@@ -680,6 +732,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/rus_kr/rus_red_marshal.dds"
 	}
 	spriteType = {
+		name = "GFX_goal_rus_kr_rus_reform_senate"
+		texturefile = "gfx/interface/goals/rus_kr/rus_reform_senate.dds"
+	}
+	spriteType = {
 		name = "GFX_goal_rus_kr_rus_reform_the_judicial_system"
 		texturefile = "gfx/interface/goals/rus_kr/rus_reform_the_judicial_system.dds"
 	}
@@ -746,6 +802,10 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_self_determination"
 		texturefile = "gfx/interface/goals/rus_kr/rus_self_determination.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_rus_siberia_industry"
+		texturefile = "gfx/interface/goals/rus_kr/rus_siberia_industry.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_siberia_mining"

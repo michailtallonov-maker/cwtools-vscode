@@ -1928,3 +1928,22 @@ RUS_EMPIRE = {
 	color = rgb { 96 64 30 }
 	color_ui = rgb { 156 104 60 }
 }
+
+# --- РДФР: переработка гражданской войны ---
+RUS_FREE_RUSSIA = {
+	color = rgb { 46 120 92 }
+	color_ui = rgb { 96 170 142 }
+}
+RUS_PRIMORYE_JUNTA = {
+	color = rgb { 196 150 150 }
+	color_ui = rgb { 246 200 200 }
+}
+RUS_UKR_HETMANATE = {
+	color = rgb { 70 110 190 }
+	color_ui = rgb { 120 160 240 }
+}
+RUS_BUKHARA_EMIRATE = {
+	color = rgb { 40 120 70 }
+	color_ui = rgb { 90 170 120 }
+}
+# --- конец ---

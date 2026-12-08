@@ -1,0 +1,158 @@
+rus_fer_category = {
+	rus_fer_hold_elections = {
+		icon = generic_political_rally
+		cost = 0
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = rus_fer_elections_ready_tt
+				has_country_flag = rus_fer_elections_ready
+			}
+		}
+		complete_effect = {
+			set_country_flag = rus_fer_elections_done
+			country_event = { id = rus_cw2.11 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+}
+rus_jap_talks_category = {
+	rus_jap_concede_resources = {
+		icon = generic_industry
+		cost = 0
+		visible = {
+			NOT = { has_country_flag = rus_jap_concede_resources }
+		}
+		available = {
+			always = yes
+		}
+		complete_effect = {
+			set_country_flag = rus_jap_concede_resources
+			add_to_variable = { rus_jap_chance = 15 }
+			custom_effect_tooltip = rus_jap_concede_resources_tt
+			add_timed_idea = { idea = rus_jap_resource_concession days = 365 }
+			JAP = { add_timed_idea = { idea = rus_jap_concession_gain days = 365 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+	rus_jap_concede_factories = {
+		icon = generic_construction
+		cost = 0
+		visible = {
+			NOT = { has_country_flag = rus_jap_concede_factories }
+		}
+		available = {
+			always = yes
+		}
+		complete_effect = {
+			set_country_flag = rus_jap_concede_factories
+			add_to_variable = { rus_jap_chance = 15 }
+			custom_effect_tooltip = rus_jap_concede_factories_tt
+			add_timed_idea = { idea = rus_jap_factory_concession days = 365 }
+			JAP = { add_timed_idea = { idea = rus_jap_concession_gain days = 365 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+	rus_jap_concede_politics = {
+		icon = generic_political_discourse
+		cost = 150
+		visible = {
+			NOT = { has_country_flag = rus_jap_concede_politics }
+		}
+		available = {
+			always = yes
+		}
+		complete_effect = {
+			set_country_flag = rus_jap_concede_politics
+			add_to_variable = { rus_jap_chance = 20 }
+			custom_effect_tooltip = rus_jap_concede_politics_tt
+			JAP = { add_political_power = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+	rus_jap_conclude = {
+		icon = generic_political_discourse
+		cost = 0
+		available = {
+			always = yes
+		}
+		complete_effect = {
+			clr_country_flag = rus_jap_talks_open
+			custom_effect_tooltip = rus_jap_conclude_tt
+			rus_cw2_jap_roll = yes
+		}
+		ai_will_do = { factor = 1
+		modifier = { factor = 10 check_variable = { rus_jap_chance > 79 } } }
+	}
+}
+rus_senate_category = {
+	rus_senate_elections = {
+		icon = generic_political_rally
+		cost = 50
+		available = {
+			NOT = { has_country_flag = rus_senate_elected }
+		}
+		complete_effect = {
+			country_event = { id = rus_cw2.70 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+}
+rus_soviet_category = {
+	rus_red_rename_cities = {
+		icon = generic_political_discourse
+		cost = 25
+		days_re_enable = 60
+		visible = {
+			OR = {
+				AND = { owns_state = 217 NOT = { has_global_flag = rus_renamed_3529 } }
+				AND = { owns_state = 653 NOT = { has_global_flag = rus_renamed_1821 } }
+				AND = { owns_state = 250 NOT = { has_global_flag = rus_renamed_392 } }
+				AND = { owns_state = 252 NOT = { has_global_flag = rus_renamed_11375 } }
+				AND = { owns_state = 251 NOT = { has_global_flag = rus_renamed_11225 } }
+				AND = { owns_state = 400 NOT = { has_global_flag = rus_renamed_6124 } }
+				AND = { owns_state = 234 NOT = { has_global_flag = rus_renamed_3734 } }
+				AND = { owns_state = 195 NOT = { has_global_flag = rus_renamed_3151 } }
+				AND = { owns_state = 247 NOT = { has_global_flag = rus_renamed_6245 } }
+				AND = { owns_state = 227 NOT = { has_global_flag = rus_renamed_6474 } }
+				AND = { owns_state = 570 NOT = { has_global_flag = rus_renamed_7274 } }
+			}
+		}
+		available = {
+			OR = {
+				AND = { owns_state = 217 NOT = { has_global_flag = rus_renamed_3529 } }
+				AND = { owns_state = 653 NOT = { has_global_flag = rus_renamed_1821 } }
+				AND = { owns_state = 250 NOT = { has_global_flag = rus_renamed_392 } }
+				AND = { owns_state = 252 NOT = { has_global_flag = rus_renamed_11375 } }
+				AND = { owns_state = 251 NOT = { has_global_flag = rus_renamed_11225 } }
+				AND = { owns_state = 400 NOT = { has_global_flag = rus_renamed_6124 } }
+				AND = { owns_state = 234 NOT = { has_global_flag = rus_renamed_3734 } }
+				AND = { owns_state = 195 NOT = { has_global_flag = rus_renamed_3151 } }
+				AND = { owns_state = 247 NOT = { has_global_flag = rus_renamed_6245 } }
+				AND = { owns_state = 227 NOT = { has_global_flag = rus_renamed_6474 } }
+				AND = { owns_state = 570 NOT = { has_global_flag = rus_renamed_7274 } }
+			}
+		}
+		complete_effect = {
+			rus_cw2_rename_cities = yes
+			add_political_power = 10
+		}
+		ai_will_do = { factor = 5 }
+	}
+	rus_red_capital_moscow = {
+		icon = generic_construction
+		cost = 50
+		visible = {
+			NOT = { capital_scope = { state = 219 } }
+		}
+		available = {
+			owns_state = 219
+			controls_state = 219
+		}
+		complete_effect = {
+			set_capital = { state = 219 }
+			add_stability = 0.05
+			add_political_power = 50
+		}
+		ai_will_do = { factor = 10 }
+	}
+}

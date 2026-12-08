@@ -261,6 +261,24 @@ for y in (1937, 1941, 1945):
     I[f"RUS_support_agrarians_{y}"] = "KX:RUS_Emergence_Of_Farmers"
     I[f"RUS_support_patriots_{y}"] = "KX:RUS_True_Patriot"
 
+# --- вторая гражданская война: путь монархии и послевоенное строительство ---
+I.update({
+ "RUS_RS_autocracy_forever": "KR:RUS_monarchy", "RUS_RS_okhrana": "KR:RUS_okhrana",
+ "RUS_RS_facade_democracy": "KX:RUS_Empower_Aristocratic_Senate", "RUS_RS_governing_senate": "KX:RUS_Reform_Senate",
+ "RUS_RR_pw_restoration": "KR:RUS_european_russia_industry", "RUS_RR_pw_goelro": "KX:generic_electricity",
+ "RUS_RR_pw_ural": "KR:RUS_urals_industry", "RUS_RR_pw_siberia": "KR:RUS_siberia_industry",
+ "RUS_RR_pw_rkka": "KR:generic_army_training", "RUS_RR_pw_cadres": "KR:generic_army_high_command",
+ "RUS_RR_pw_mechanization": "KR:generic_army_tanks2", "RUS_RR_pw_deep_battle": "KR:generic_army_mobile_warfare",
+ "RUS_RR_pw_air_fleet": "KR:RUS_airforce_socialist", "RUS_RR_pw_tsagi": "KR:generic_air_fighter_new",
+ "RUS_RR_pw_bombers": "KR:generic_air_strategic_bomber_new", "RUS_RR_pw_osoaviakhim": "KR:generic_airports",
+ "RUS_RS_pw_reconstruction": "KR:generic_heavy_industry", "RUS_RS_pw_railways": "KR:OTT_Railroad",
+ "RUS_RS_pw_donbass": "KR:RUS_european_russia_industry", "RUS_RS_pw_corporations": "KR:factory_complex",
+ "RUS_RS_pw_national_army": "KR:RUS_army", "RUS_RS_pw_cossack_reform": "KR:RUS_ataman",
+ "RUS_RS_pw_armor": "KR:generic_heavy_armour_russian", "RUS_RS_pw_staff_academy": "KR:RUS_training",
+ "RUS_RS_pw_air_force": "KR:RUS_airforce", "RUS_RS_pw_sikorsky": "KR:generic_air_fighter2_new",
+ "RUS_RS_pw_ilya_muromets": "KR:generic_air_bomber_new", "RUS_RS_pw_aero_clubs": "KR:generic_air_command",
+})
+
 def find(ref):
     src, stem = ref.split(":", 1)
     for ext in (".png", ".dds", ".tga"):

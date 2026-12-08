@@ -192,7 +192,7 @@ r(F(CL[2], "Правые социалисты", "Бухарин и Рыков: �
 r(F("RUS_RR_world_revolution", "Мировая революция", "Агенты Коминтерна разъезжаются по Европе и Азии.", "generic_propaganda", 5, 9,
     "every_neighbor_country = {\n\t\t\t\tlimit = { NOT = { has_government = communism } }\n\t\t\t\tadd_popularity = { ideology = communism popularity = 0.10 }\n\t\t\t}\n\t\t\tadd_political_power = 50", [CL[0]]))
 r(F("RUS_RR_comintern", "Красный Интернационал", "Союз всех рабочих государств мира.", "generic_alliance", 7, 9,
-    "create_faction = RUS_faction_comintern\n\t\t\tevery_country = {\n\t\t\t\tlimit = { has_government = communism is_in_faction = no NOT = { tag = ROOT } }\n\t\t\t\tROOT = { add_to_faction = PREV }\n\t\t\t}", [CL[0]]))
+    "create_faction_from_template = faction_template_rus_comintern\n\t\t\tevery_country = {\n\t\t\t\tlimit = { has_government = communism is_in_faction = no NOT = { tag = ROOT } }\n\t\t\t\tROOT = { add_to_faction = PREV }\n\t\t\t}", [CL[0]]))
 r(F("RUS_RR_export_revolution", "Экспорт революции", "Штыками принесём свободу угнетённым соседям.", "generic_occupy_states_ongoing_war", 6, 10,
     "every_neighbor_country = {\n\t\t\t\tlimit = { NOT = { has_government = communism } NOT = { is_in_faction_with = ROOT } }\n\t\t\t\tROOT = { create_wargoal = { type = puppet_wargoal_focus target = PREV } }\n\t\t\t}", ["RUS_RR_world_revolution", "RUS_RR_comintern"], filt=WAR))
 r(F("RUS_RR_five_year_plan", "Первая пятилетка", "Плановое хозяйство под руководством центра.", "generic_production", 10, 9, civ(2) + "\n\t\t\t" + mil(2), [CL[1]], filt=IND))
@@ -229,7 +229,7 @@ b(F(PATH[0], "Национальное государство", "Наследн�
 b(F(PATH[1], "Земский собор", "Как в 1613 году, в Москве созван Земский собор. В этом мире Романовы пережили революцию — и собор призывает Николая II вернуться на престол.", "generic_political_pressure", 13, 7,
     "rus_black_monarchy_path = yes", ["RUS_RS_one_russia"], [PATH[0]], avail=VOZHD_DEAD, ai="factor = 1"))
 b(F("RUS_RS_reclaim_borderlands", "Собрать земли", "Украина, Кавказ и Туркестан — неотделимые части России.", "generic_occupy_states_ongoing_war", 10, 8,
-    "every_country = {\n\t\t\t\tlimit = { OR = { tag = UKR tag = BLR tag = GEO tag = ARM tag = AZR tag = KAZ tag = UZB } exists = yes NOT = { is_in_faction_with = ROOT } }\n\t\t\t\tROOT = { create_wargoal = { type = annex_everything target = PREV } }\n\t\t\t}", ["RUS_RS_one_russia"], filt=WAR))
+    "every_country = {\n\t\t\t\tlimit = { OR = { tag = UKR tag = BLR tag = GEO tag = ARM tag = AZR tag = KAZ tag = UZB tag = BUK } exists = yes NOT = { is_in_faction_with = ROOT } }\n\t\t\t\tROOT = { create_wargoal = { type = annex_everything target = PREV } }\n\t\t\t}", ["RUS_RS_one_russia"], filt=WAR))
 b(F("RUS_RS_vozhd", "Культ Вождя", "Портреты Таборицкого — в каждом доме.", "support_fascism", 6, 8, "add_political_power = 100\n\t\t\tadd_war_support = 0.05", [PATH[0]]))
 b(F("RUS_RS_berlin_axis", "Ось Москва — Берлин", "Национальная Россия и национал-социалистическая Германия — союзники против большевизма и плутократий.", "generic_major_alliance", 6, 9,
     "rus_black_join_germany = yes", ["RUS_RS_vozhd"], avail="country_exists = GER\n\t\t\tGER = { has_government = fascism }"))
@@ -239,8 +239,79 @@ b(F("RUS_RS_tokyo_pact", "Пакт с Токио", "Мир на Дальнем �
 b(F("RUS_RS_great_russia", "Великая Россия", "От Балтики до Тихого океана.", "generic_more_territorial_claims", 11, 9, "add_stability = 0.05\n\t\t\tadd_war_support = 0.10\n\t\t\t" + mil(2), ["RUS_RS_reclaim_borderlands"], filt=IND))
 b(F("RUS_RS_return_of_the_tsar", "Возвращение царя", "Николай II вступает в Москву под звон колоколов.", "generic_political_pressure", 14, 8, "add_stability = 0.10\n\t\t\tadd_political_power = 100", [PATH[1]]))
 b(F("RUS_RS_coronation", "Коронация в Успенском соборе", "Венчание на царство вновь объединяет Церковь, армию и народ.", "generic_national_unity", 14, 9, "add_stability = 0.10\n\t\t\tadd_war_support = 0.05\n\t\t\tadd_political_power = 150", ["RUS_RS_return_of_the_tsar"]))
-b(F("RUS_RS_royal_cousins", "Царственные кузены", "Николай II — двоюродный брат британского короля Георга. Лондон готов говорить с Империей.", "generic_scientific_exchange", 14, 10,
+b(F("RUS_RS_royal_cousins", "Царственные кузены", "Николай II — двоюродный брат британского короля Георга. Лондон готов говорить с Империей.", "generic_scientific_exchange", 16, 10,
     "if = {\n\t\t\t\tlimit = { country_exists = ENG }\n\t\t\t\tadd_opinion_modifier = { target = ENG modifier = rus_ideological_friend }\n\t\t\t\tENG = { add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend } }\n\t\t\t}\n\t\t\tadd_political_power = 50", ["RUS_RS_coronation"]))
+
+# путь монархии: самодержавие или «фасадная демократия» с Правительствующим Сенатом
+MON = ["RUS_RS_autocracy_forever", "RUS_RS_facade_democracy"]
+b(F(MON[0], "Незыблемость самодержавия", "Никаких дум и советов: государь правит сам, как правили его предки. Министры отвечают только перед престолом.", "generic_political_pressure", 12, 10,
+    "set_country_flag = rus_tsar_autocracy\n\t\t\tadd_political_power = 100\n\t\t\tadd_stability = 0.05", ["RUS_RS_coronation"], [MON[1]], ai="factor = 1"))
+b(F("RUS_RS_okhrana", "Охранное отделение", "Жандармы и охранка возвращаются: всякая крамола будет выкорчевана.", "generic_police_action", 12, 11,
+    "add_ideas = rus_rs_okhrana_idea", [MON[0]]))
+b(F(MON[1], "Фасадная демократия", "Дума и Государственный совет распущены навсегда. Вместо них — Правительствующий Сенат: выборы проводятся, но списки утверждает Его Величество.", "generic_democracy_drift", 14, 10,
+    "rus_cw2_facade_democracy = yes", ["RUS_RS_coronation"], [MON[0]], ai="factor = 2"))
+b(F("RUS_RS_governing_senate", "Правительствующий Сенат", "Первые «выборы» в Сенат: губернаторы знают, кого выбрать. Победителя решает государь.", "generic_political_pressure", 14, 11,
+    "add_political_power = 50\n\t\t\tcountry_event = { id = rus_cw2.70 days = 1 }", [MON[1]]))
+
+# послевоенное строительство — экономика, армия, авиация (красные и Российское государство)
+def postwar(add, P, root, x0, names):
+    cols = []
+    for k, (col, items) in enumerate(names):
+        x = x0 + 3 * k; prev = root
+        for j, (suf, n, d, icon, eff, filt) in enumerate(items):
+            fid = f"{P}_pw_{suf}"
+            add(F(fid, n, d, icon, x, 7 + j, eff, [prev], filt=filt, cost=7))
+            prev = fid
+RR_PW = [
+ ("eco", [("restoration", "Восстановление народного хозяйства", "Разрушенные войной заводы и мосты восстанавливают субботники и трудармии.", "generic_construct_civ_factory",
+           civ(2) + "\n\t\t\tadd_stability = 0.05", IND),
+          ("goelro", "План ГОЭЛРО", "Электрификация всей страны: районные электростанции и новые линии от Волги до Урала.", "generic_construct_infrastructure",
+           "every_owned_state = {\n\t\t\t\tlimit = { is_core_of = ROOT state_population_k > 1500 }\n\t\t\t\tadd_building_construction = { type = infrastructure level = 1 instant_build = yes }\n\t\t\t}\n\t\t\t" + tech("industry", "RUS_RR_pw_goelro"), IND),
+          ("ural", "Урало-Кузнецкий комбинат", "Магнитка, Кузбасс и Свердловск — новая кузница социализма в глубине страны.", "generic_construct_mil_factory", mil(3), IND),
+          ("siberia", "Освоение Сибири", "Комсомольцы едут строить заводы и города от Тюмени до Красноярска.", "generic_production", civ(2) + "\n\t\t\tadd_manpower = 30000", IND)]),
+ ("army", [("rkka", "Реорганизация РККА", "Отряды гражданской войны сводятся в регулярную армию с единым уставом.", "generic_army_doctrines",
+            "army_experience = 50\n\t\t\tremove_ideas = rus_red_guard_idea", ARMY),
+           ("cadres", "Кадровая армия", "Красные командиры учатся в академиях, а не только в боях.", "generic_army_doctrines",
+            tech("land_doctrine", "RUS_RR_pw_cadres", 0.5, 2) + "\n\t\t\tarmy_experience = 25", ARMY),
+           ("mechanization", "Мотомеханизация", "Конница уступает место танкам и грузовикам.", "generic_army_motorized",
+            tech("armor", "RUS_RR_pw_mechanization", 0.5, 2) + "\n\t\t\t" + tech("motorized_equipment", "RUS_RR_pw_mechanization", 0.5, 1), ARMY),
+           ("deep_battle", "Глубокая операция", "Тухачевский и Триандафиллов: удар на всю глубину обороны противника.", "generic_army_tanks",
+            tech("land_doctrine", "RUS_RR_pw_deep_battle", 0.75, 1) + "\n\t\t\tarmy_experience = 50", ARMY)]),
+ ("air", [("air_fleet", "Красный воздушный флот", "Авиаотряды гражданской войны становятся военно-воздушными силами.", "generic_air_doctrines",
+           "air_experience = 50\n\t\t\tcapital_scope = { add_building_construction = { type = air_base level = 2 instant_build = yes } }", "FOCUS_FILTER_AIR_XP"),
+          ("tsagi", "ЦАГИ", "Центральный аэрогидродинамический институт: Туполев, Поликарпов и молодые конструкторы.", "generic_air_fighter",
+           tech("light_fighter", "RUS_RR_pw_tsagi", 0.5, 2), "FOCUS_FILTER_RESEARCH"),
+          ("bombers", "Тяжёлые бомбардировщики", "Гигантские машины Туполева будут нести бомбы до любой столицы.", "generic_air_bomber",
+           tech("cat_strategic_bomber", "RUS_RR_pw_bombers", 0.5, 1) + "\n\t\t\t" + tech("air_equipment", "RUS_RR_pw_bombers", 0.25, 1), "FOCUS_FILTER_RESEARCH"),
+          ("osoaviakhim", "Осоавиахим", "Аэроклубы в каждом городе: молодёжь учится летать и прыгать с парашютом.", "generic_air_doctrines",
+           "air_experience = 75\n\t\t\tadd_manpower = 10000", "FOCUS_FILTER_AIR_XP")]),
+]
+RS_PW = [
+ ("eco", [("reconstruction", "Восстановление державы", "Казённые подряды и частный капитал поднимают разрушенное хозяйство.", "generic_construct_civ_factory",
+           civ(2) + "\n\t\t\tadd_stability = 0.05", IND),
+          ("railways", "Великий Сибирский путь", "Второй путь Транссиба и новые рокады связывают страну.", "generic_construct_infrastructure",
+           "every_owned_state = {\n\t\t\t\tlimit = { is_core_of = ROOT state_population_k > 1500 }\n\t\t\t\tadd_building_construction = { type = infrastructure level = 1 instant_build = yes }\n\t\t\t}\n\t\t\t" + tech("industry", "RUS_RS_pw_railways"), IND),
+          ("donbass", "Донбасс и Урал", "Уголь Донбасса и руда Урала — основа национальной промышленности.", "generic_construct_mil_factory", mil(3), IND),
+          ("corporations", "Корпоративное хозяйство", "Промышленники и рабочие — в единых корпорациях под надзором государства.", "generic_production", civ(2) + "\n\t\t\tadd_political_power = 50", IND)]),
+ ("army", [("national_army", "Русская армия", "Добровольческие части, казаки и легионы сводятся в единую армию.", "generic_army_doctrines",
+            "army_experience = 50\n\t\t\tremove_ideas = rus_black_legion_idea", ARMY),
+           ("cossack_reform", "Казачья реформа", "Войсковые круги снова выставляют полки по старому положению.", "generic_army_motorized",
+            "add_manpower = 40000\n\t\t\t" + tech("land_doctrine", "RUS_RS_pw_cossack_reform", 0.5, 1), ARMY),
+           ("armor", "Бронетанковые войска", "Танки — главная ударная сила новой армии.", "generic_army_tanks",
+            tech("armor", "RUS_RS_pw_armor", 0.5, 2) + "\n\t\t\t" + tech("motorized_equipment", "RUS_RS_pw_armor", 0.5, 1), ARMY),
+           ("staff_academy", "Николаевская академия", "Академия Генерального штаба снова открывает двери.", "generic_army_doctrines",
+            tech("land_doctrine", "RUS_RS_pw_staff_academy", 0.75, 1) + "\n\t\t\tarmy_experience = 50", ARMY)]),
+ ("air", [("air_force", "Императорский воздушный флот", "Авиаотряды белых армий становятся военно-воздушными силами.", "generic_air_doctrines",
+           "air_experience = 50\n\t\t\tcapital_scope = { add_building_construction = { type = air_base level = 2 instant_build = yes } }", "FOCUS_FILTER_AIR_XP"),
+          ("sikorsky", "Возвращение Сикорского", "Игорь Сикорский и инженеры-эмигранты возвращаются в Россию.", "generic_air_fighter",
+           tech("light_fighter", "RUS_RS_pw_sikorsky", 0.5, 2), "FOCUS_FILTER_RESEARCH"),
+          ("ilya_muromets", "Новые «Ильи Муромцы»", "Наследники первого в мире бомбардировщика.", "generic_air_bomber",
+           tech("cat_strategic_bomber", "RUS_RS_pw_ilya_muromets", 0.5, 1) + "\n\t\t\t" + tech("air_equipment", "RUS_RS_pw_ilya_muromets", 0.25, 1), "FOCUS_FILTER_RESEARCH"),
+          ("aero_clubs", "Аэроклубы", "Молодёжь Национального Союза учится летать.", "generic_air_doctrines",
+           "air_experience = 75\n\t\t\tadd_manpower = 10000", "FOCUS_FILTER_AIR_XP")]),
+]
+postwar(r, "RUS_RR", "RUS_RR_soviet_russia", 18, RR_PW)
+postwar(b, "RUS_RS", "RUS_RS_one_russia", 19, RS_PW)
 
 SEPT = []
 t_ = SEPT.append
@@ -307,8 +378,10 @@ RIGHT_GEN = ["RUS_pyotr_wrangel", "RUS_pyotr_krasnov", "RUS_alexander_kutepov", 
              "RUS_anton_turkul", "RUS_andrey_shkuro", "RUS_grigory_semyonov", "RUS_alexander_rodzyanko"]
 # Урал — красные (Свердловск); юг и Поволжье — чёрные (Ростов)
 RED_STATES = [653, 398, 399, 651, 652, 572, 400]
-# Российское государство (тег RSG): восток Украины, Дон, Кубань, Ставрополье, Северный Кавказ, Волга от Астрахани до Казани
-BLK_STATES = [218, 238, 234, 235, 227, 228, 245, 221, 232, 233, 821, 827, 828, 236, 237, 217, 239, 829, 251, 250, 249]
+# Российское государство (тег RSG): восток Украины, Крым, Дон, Кубань, Ставрополье, Северный Кавказ,
+# Поволжье от Астрахани до Казани и Чебоксар (Балаково, Ахтубинск, Михайловка, Пенза, Марий Эл)
+BLK_STATES = [218, 238, 234, 235, 227, 228, 245, 221, 232, 233, 821, 827, 828, 236, 237, 217, 239, 829, 251, 250, 249,
+              137, 401, 402, 265, 255, 256, 833]
 def move(ch):
     # персонаж Республики переходит к повстанцам (скоуп: страна-повстанец)
     return f"""		SOV = {{
@@ -444,6 +517,8 @@ rus_start_three_way_civil_war = {{
 	rus_denikin_seizes_power = yes
 	# в тот же день — Российское государство
 	rus_start_black_uprising = yes
+	# Сибирь — красным, Дальний Восток — Свободной России, флот — тем, кто держит порт (tools/cw2.py)
+	rus_cw2_start = yes
 	country_event = {{ id = rus_civilwar.2 days = 1 }}
 }}
 
@@ -726,6 +801,12 @@ country_event = {
 		ai_chance = { base = 0 }
 		event_target:rus_black_state = { change_tag_from = ROOT }
 	}
+	option = {
+		name = rus_civilwar.5.e
+		trigger = { country_exists = FER FER = { has_country_flag = rus_fer_free } }
+		ai_chance = { base = 0 }
+		FER = { change_tag_from = ROOT }
+	}
 }
 
 """ + e[z:]
@@ -735,7 +816,8 @@ L["rus_civilwar.30.d"] = "На параде Победы на Красной п�
 L["rus_civilwar.30.a"] = "Вечная память Вождю."
 L["rus_civilwar.5.b"] = "Возглавить красных: играть за Советскую Россию"
 L["rus_civilwar.5.c"] = "Возглавить Национальный Союз: играть за Российское государство"
-L["rus_civilwar.1.tt"] = "В тот же день от России отделится §OРоссийское государство§! Национального Союза и объявит войну всем, а через несколько дней восстанут §Yнациональные окраины§!."
+L["rus_civilwar.5.e"] = "Уехать во Владивосток: играть за Дальневосточную Россию"
+L["rus_civilwar.1.tt"] = "В тот же день от России отделится §OРоссийское государство§! Национального Союза и объявит войну всем. Урал и Сибирь уйдут к §RСоветской России§!, Дальний Восток — к §GДальневосточному правительству Свободной России§!. Через несколько дней восстанут §Yнациональные окраины§!."
 L["rus_civilwar.40.a"] = "ОК"
 OA = f"{M}/common/on_actions/RUS_on_actions.txt"
 o = open(OA, encoding="utf-8").read()
@@ -748,8 +830,11 @@ open(OA, "w", encoding="utf-8").write(o)
 # =====================================================================
 # Ополчения, национальные восстания и решения гражданской войны
 # =====================================================================
-SEP = [("UKR", 60), ("BLR", 40), ("GEO", 70), ("ARM", 50), ("AZR", 60), ("KAZ", 50), ("UZB", 50)]
-SEPFLAG = {"UKR": "ukr", "BLR": "blr", "GEO": "geo", "ARM": "arm", "AZR": "azr", "KAZ": "alash", "UZB": "turk"}
+# Украина, Закавказье и Бухара восстают всегда (100%), остальные — с шансом. Бухара — раньше Узбекистана (общий штат 830)
+SEP = [("UKR", 100), ("BLR", 40), ("GEO", 100), ("ARM", 100), ("AZR", 100), ("KAZ", 50), ("BUK", 100), ("UZB", 50)]
+SEPFLAG = {"UKR": "ukr", "BLR": "blr", "GEO": "geo", "ARM": "arm", "AZR": "azr", "KAZ": "alash", "UZB": "turk", "BUK": "turk"}
+# особая настройка после восстания: гетман, демократии Закавказья, эмир (tools/cw2.py)
+SEPEXTRA = {"UKR": "rus_cw2_ukr_hetmanate", "GEO": "rus_cw2_geo_republic", "ARM": "rus_cw2_arm_republic", "AZR": "rus_cw2_azr_republic", "BUK": "rus_cw2_buk_emirate"}
 def militia_in(state_scope, owner, per_k, mx, name):
     # число дивизий по населению штата: 1 на per_k тысяч жителей, от 1 до mx
     return f"""{state_scope} = {{
@@ -768,7 +853,6 @@ TPL = """	if = {{
 		set_country_flag = rus_tpl_{flag}
 		division_template = {{
 			name = "{name}"
-			is_locked = yes
 			regiments = {{
 				infantry = {{ x = 0 y = 0 }}
 				infantry = {{ x = 0 y = 1 }}
@@ -786,6 +870,7 @@ fx += "rus_sep_militia_template = {\n" + TPL.format(flag="sep_militia", name="Na
 fx += """
 # Вызывается в скоупе вышедшей национальной страны
 rus_separatist_rise = {
+	set_country_flag = rus_sep_risen
 	load_focus_tree = { tree = rus_separatist_focus keep_completed = no }
 	rus_sep_militia_template = yes
 	add_manpower = 20000
@@ -812,6 +897,15 @@ rus_separatist_rise = {
 rus_national_uprisings = {
 """
 for t, ch_ in SEP:
+    ext = f"\n\t\t{t} = {{ {SEPEXTRA[t]} = yes }}" if t in SEPEXTRA else ""
+    if ch_ >= 100:
+        fx += f"""	if = {{
+		limit = {{ any_owned_state = {{ is_core_of = {t} }} NOT = {{ country_exists = {t} }} }}
+		release = {t}
+		{t} = {{ rus_separatist_rise = yes }}{ext}
+	}}
+"""
+        continue
     fx += f"""	if = {{
 		limit = {{ any_owned_state = {{ is_core_of = {t} }} NOT = {{ country_exists = {t} }} }}
 		random_list = {{
@@ -825,7 +919,7 @@ for t, ch_ in SEP:
 		}}
 	}}
 """
-fx += "}\n"
+fx += "\t# Кавказская коалиция и союз Украины с Беларусью\n\trus_cw2_sep_alliances = yes\n}\n"
 EFF_ = f"{M}/common/scripted_effects/RUS_civil_war_effects.txt"
 open(EFF_, "a", encoding="utf-8").write(fx)
 se = open(SE, encoding="utf-8").read()

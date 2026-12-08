@@ -122,6 +122,12 @@ country_event = {
 		ai_chance = { base = 0 }
 		event_target:rus_black_state = { change_tag_from = ROOT }
 	}
+	option = {
+		name = rus_civilwar.5.e
+		trigger = { country_exists = FER FER = { has_country_flag = rus_fer_free } }
+		ai_chance = { base = 0 }
+		FER = { change_tag_from = ROOT }
+	}
 }
 
 # Скрытое: национальные восстания на окраинах
@@ -132,7 +138,7 @@ country_event = {
 
 	immediate = {
 		every_country = {
-			limit = { rus_is_russian_gov = yes }
+			limit = { tag = SOV }
 			rus_national_uprisings = yes
 		}
 		country_event = { id = rus_civilwar.11 days = 1 }
@@ -163,6 +169,7 @@ country_event = {
 	option = {
 		name = rus_civilwar.20.a
 		rus_denikin_takes_power = yes
+		rus_cw2_after_victory = yes
 	}
 }
 
@@ -177,6 +184,7 @@ country_event = {
 	option = {
 		name = rus_civilwar.21.a
 		set_country_flag = rus_red_victory
+		rus_cw2_after_victory = yes
 		add_stability = 0.15
 		set_politics = { ruling_party = communism elections_allowed = no }
 	}
@@ -193,6 +201,7 @@ country_event = {
 	option = {
 		name = rus_civilwar.22.a
 		set_country_flag = rus_black_victory
+		rus_cw2_after_victory = yes
 		add_stability = 0.15
 		set_politics = { ruling_party = fascism elections_allowed = no }
 	}

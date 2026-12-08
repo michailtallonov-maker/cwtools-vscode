@@ -1,0 +1,94 @@
+ideas = {
+	country = {
+		rus_fer_provisional_duma_idea = {
+			picture = rus_federal_state
+			allowed = { original_tag = FER }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+		rus_rs_okhrana_idea = {
+			picture = rus_denikin_regime
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.1
+				political_power_gain = 0.1
+				drift_defence_factor = 0.25
+			}
+		}
+		rus_rs_facade_democracy_idea = {
+			picture = rus_ministerial_leapfrog
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.05
+				democratic_drift = 0.02
+			}
+		}
+		rus_senate_monarchists = {
+			picture = rus_patriot_national_power
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.1
+			}
+		}
+		rus_senate_octobrists = {
+			picture = rus_kadet_modern_state
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+				consumer_goods_factor = -0.03
+			}
+		}
+		rus_senate_national_union = {
+			picture = rus_black_legion_idea
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.1
+				conscription_factor = 0.1
+			}
+		}
+		rus_senate_progressists = {
+			picture = rus_economic_giant
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.05
+				stability_factor = 0.02
+			}
+		}
+		rus_jap_resource_concession = {
+			picture = rus_foreign_concessions
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
+			removal_cost = -1
+			modifier = {
+				local_resources_factor = -0.15
+			}
+		}
+		rus_jap_factory_concession = {
+			picture = rus_foreign_concessions
+			allowed = { OR = { original_tag = SOV original_tag = RSG } }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.1
+			}
+		}
+		rus_jap_concession_gain = {
+			picture = rus_foreign_concessions
+			allowed = { original_tag = JAP }
+			removal_cost = -1
+			modifier = {
+				local_resources_factor = 0.05
+				industrial_capacity_factory = 0.03
+			}
+		}
+	}
+}

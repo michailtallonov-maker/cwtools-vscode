@@ -1,0 +1,52 @@
+# Фракции второй гражданской войны (генерируется tools/cw2.py)
+faction_template_rus_comintern = {
+	name = RUS_faction_comintern
+	manifest = faction_manifest_spread_of_communism
+	icon = GFX_faction_logo_comintern
+	goals = {
+		faction_goal_a_large_faction
+		faction_goal_defeat_of_fascism
+	}
+	default_rules = {
+		joining_rule_communist_only
+		change_leader_rule_never
+		faction_peace_rule_puppeting_focus
+		war_declaration_rule_faction_leader_only
+	}
+}
+
+faction_template_rus_caucasus = {
+	name = RUS_faction_caucasus
+	manifest = faction_manifest_defense_of_democracy
+	icon = GFX_faction_logo_generic_democratic
+	goals = {
+		faction_goal_a_large_faction
+		faction_goal_defeat_of_fascism
+	}
+	default_rules = {
+		joining_rule_non_fascist
+		joining_rule_non_communist
+		change_leader_rule_never
+		dismissal_rule_ideology_fascist
+		dismissal_rule_ideology_communist
+		faction_peace_rule_liberation_focus
+		government_in_exile_allowed
+		war_declaration_rule_faction_leader_only
+	}
+}
+
+faction_template_rus_ukr_blr = {
+	name = RUS_faction_ukr_blr
+	manifest = faction_manifest_protector_of_peace
+	icon = GFX_faction_logo_generic
+	goals = {
+		faction_goal_guardians_of_peace
+		faction_goal_a_large_faction
+	}
+	default_rules = {
+		change_leader_rule_never
+		faction_peace_rule_liberation_focus
+		government_in_exile_allowed
+		war_declaration_rule_faction_leader_only
+	}
+}

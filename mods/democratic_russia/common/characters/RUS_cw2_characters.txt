@@ -1,0 +1,128 @@
+characters = {
+	RUS_fer_provisional_duma = {
+		name = RUS_fer_provisional_duma
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_fer_provisional_duma.dds"
+				small = "gfx/leaders/RUS/small/RUS_fer_provisional_duma.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	RUS_vasily_boldyrev = {
+		name = RUS_vasily_boldyrev
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_vasily_boldyrev.dds"
+				small = "gfx/leaders/RUS/small/RUS_vasily_boldyrev.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	RUS_fer_dalrevkom = {
+		name = RUS_fer_dalrevkom
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_fer_dalrevkom.dds"
+				small = "gfx/leaders/RUS/small/RUS_fer_dalrevkom.dds"
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	VLA_RUS_umezu_yoshijiro = {
+		name = VLA_RUS_umezu_yoshijiro
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/VLA_RUS_umezu_yoshijiro.dds"
+				small = "gfx/leaders/RUS/small/VLA_RUS_umezu_yoshijiro.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	UKR_RUS_pavlo_skoropadsky = {
+		name = UKR_RUS_pavlo_skoropadsky
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/UKR_RUS_pavlo_skoropadsky.dds"
+				small = "gfx/leaders/RUS/small/UKR_RUS_pavlo_skoropadsky.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	GEO_RUS_noe_zhordania = {
+		name = GEO_RUS_noe_zhordania
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/GEO_RUS_noe_zhordania.dds"
+				small = "gfx/leaders/RUS/small/GEO_RUS_noe_zhordania.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ARM_RUS_hovhannes_kajaznuni = {
+		name = ARM_RUS_hovhannes_kajaznuni
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/ARM_RUS_hovhannes_kajaznuni.dds"
+				small = "gfx/leaders/RUS/small/ARM_RUS_hovhannes_kajaznuni.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	AZR_RUS_mahammad_amin_rasulzade = {
+		name = AZR_RUS_mahammad_amin_rasulzade
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/AZR_RUS_mahammad_amin_rasulzade.dds"
+				small = "gfx/leaders/RUS/small/AZR_RUS_mahammad_amin_rasulzade.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	BUK_RUS_alim_khan = {
+		name = BUK_RUS_alim_khan
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/BUK_RUS_alim_khan.dds"
+				small = "gfx/leaders/RUS/small/BUK_RUS_alim_khan.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

@@ -77,11 +77,7 @@ for root, _, files in os.walk(f"{M}/common"):
             n += s.count(OLD); open(p, "w", encoding="utf-8").write(s.replace(OLD, NEW))
 print("rsg: tag RSG, allowed widened:", n)
 
-# национальные восстания — и в землях Российского государства
-EP = f"{M}/events/RUS_civil_war.txt"
-e = open(EP, encoding="utf-8-sig").read()
-e = e.replace("limit = { original_tag = SOV }\n\t\t\trus_national_uprisings = yes", "limit = { rus_is_russian_gov = yes }\n\t\t\trus_national_uprisings = yes")
-open(EP, "w", encoding="utf-8").write(e)
+# национальные восстания — только в землях Республики (см. tools/cw2.py): Российское государство сохраняет восток Украины
 
 # уборка: генераторы, вырезающие и вставляющие блоки, оставляют растущие пустые строки
 for root, _, files in os.walk(M):

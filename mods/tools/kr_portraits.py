@@ -109,6 +109,16 @@ P = {
  "RUS_andrey_vlasov": (f"{KR}/leaders/RUS/RUS_andrey_vlasov.png", f"{KR}/interface/advisors/RUS/RUS_andrey_vlasov.png"),
  "RUS_bronislav_kaminski": (f"{KX}/leaders/RUS/Portrait_RUS_Bronislav_Kaminski.png", f"{KX}/interface/ministers/RUS/RUS_Bronislav_Kaminski.png"),
  "RUS_konstantin_voskoboinik": (None, f"{KX}/interface/ministers/RUS/RUS_Konstantin_Voskoboinik.png"),
+ # вторая гражданская война: Дальний Восток, Приморье, сепаратисты
+ "RUS_fer_provisional_duma": (f"{KX}/leaders/RUS/Portrait_RUS_The_Senate.png", None),
+ "RUS_vasily_boldyrev": (f"{KR}/leaders/RUS/RUS_vasily_boldyrev_civilian.png", None),
+ "RUS_fer_dalrevkom": (f"{KX}/leaders/RUS/Portrait_RUS_Sovnarkom.png", None),
+ "VLA_RUS_umezu_yoshijiro": (f"{KR}/leaders/JAP/JAP_umezu_yoshijiro.png", None),
+ "UKR_RUS_pavlo_skoropadsky": (f"{KR}/leaders/UKR/UKR_pavlo_skoropadskyi_civilian.png", None),
+ "GEO_RUS_noe_zhordania": (f"{KR}/leaders/GEO/GEO_noe_zhordania.png", None),
+ "ARM_RUS_hovhannes_kajaznuni": (f"{KR}/leaders/ARM/ARM_hovhannes_kajaznuni.png", None),
+ "AZR_RUS_mahammad_amin_rasulzade": (f"{KR}/leaders/AZR/AZR_mahammad_amin_rasulzade.png", None),
+ "BUK_RUS_alim_khan": (f"{KR}/leaders/BUK/BUK_mohammed_alim_khan.png", None),
  # присланные изображения
  "RUS_sergey_taboritsky": (f"{HERE}/portraits_src/taboritsky.jpg", None),
  "RUS_state_council": (f"{HERE}/portraits_src/winter_palace.jpg", None),

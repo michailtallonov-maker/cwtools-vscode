@@ -666,15 +666,8 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = rus_cwlore.72.a
-		ai_chance = { base = 60 }
 		add_political_power = 100
 		add_popularity = { ideology = neutrality popularity = 0.05 }
-	}
-	option = {
-		name = rus_cwlore.72.b
-		ai_chance = { base = 40 }
-		add_stability = 0.05
-		add_popularity = { ideology = democratic popularity = 0.05 }
 	}
 }
 
