@@ -652,6 +652,7 @@ rus_cw2_ukr_hetmanate = {
 	promote_character = UKR_RUS_pavlo_skoropadsky
 }
 rus_cw2_geo_republic = {
+	load_focus_tree = { tree = rus_georgia_focus keep_completed = no }
 	set_politics = { ruling_party = democratic elections_allowed = yes }
 	set_popularities = {
 		democratic = 65

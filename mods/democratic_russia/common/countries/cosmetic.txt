@@ -1947,3 +1947,14 @@ RUS_BUKHARA_EMIRATE = {
 	color_ui = rgb { 90 170 120 }
 }
 # --- конец ---
+
+# --- РДФР: Грузия ---
+RUS_TRANSCAUCASIA = {
+	color = rgb { 150 60 60 }
+	color_ui = rgb { 200 110 110 }
+}
+RUS_RED_GEORGIA = {
+	color = rgb { 170 20 40 }
+	color_ui = rgb { 220 70 90 }
+}
+# --- конец Грузии ---

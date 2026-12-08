@@ -1,0 +1,50 @@
+characters = {
+	GEO_RUS_joseph_dzhugashvili = {
+		name = GEO_RUS_joseph_dzhugashvili
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/GEO_RUS_joseph_dzhugashvili.dds"
+				small = "gfx/leaders/RUS/small/GEO_RUS_joseph_dzhugashvili.dds"
+			}
+		}
+		country_leader = {
+			ideology = stalinism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	GEO_RUS_giorgi_mazniashvili = {
+		name = GEO_RUS_giorgi_mazniashvili
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/GEO_RUS_giorgi_mazniashvili.dds"
+				small = "gfx/leaders/RUS/small/GEO_RUS_giorgi_mazniashvili.dds"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	GEO_RUS_kakutsa_cholokashvili = {
+		name = GEO_RUS_kakutsa_cholokashvili
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/GEO_RUS_kakutsa_cholokashvili.dds"
+				small = "gfx/leaders/RUS/small/GEO_RUS_kakutsa_cholokashvili.dds"
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}
+}

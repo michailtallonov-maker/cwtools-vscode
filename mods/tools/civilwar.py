@@ -39,9 +39,13 @@ ARMY, IND, WAR = "FOCUS_FILTER_ARMY_XP", "FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_
 # Идеи
 # =====================================================================
 IDEAS = {
- "rus_red_split": ("Расколотое движение", "rus_army_disarray",
-    "После провала Октября большевики раскололись на враждующие фракции. Отряды не подчиняются центру, комиссары спорят с командирами, каждая губерния воюет сама по себе.",
-    [("army_org_factor", -0.12), ("political_power_gain", -0.25), ("stability_factor", -0.10), ("command_power_gain_mult", -0.25), ("max_planning_factor", -0.10), ("conscription_factor", -0.10)]),
+ "rus_red_split": ("Разделённые левые", "rus_army_disarray",
+    "Троцкисты, зиновьевцы, бухаринцы, левые эсеры и анархисты воюют под одним красным знаменем, но не доверяют друг другу. Отряды не подчиняются центру, комиссары спорят с командирами, каждая губерния воюет сама по себе. Фокус «Объединение левых» смягчит раскол, победа в войне — покончит с ним.",
+    [("army_org_factor", -0.15), ("army_attack_factor", -0.10), ("army_defence_factor", -0.10), ("command_power_gain_mult", -0.25), ("max_planning_factor", -0.15),
+     ("political_power_gain", -0.20), ("stability_factor", -0.10), ("conscription_factor", -0.10)]),
+ "rus_red_split_truce": ("Разделённые левые: перемирие фракций", "rus_army_disarray",
+    "Фракции договорились не воевать друг с другом, пока идёт война, но единого командования всё ещё нет.",
+    [("army_org_factor", -0.07), ("army_attack_factor", -0.05), ("command_power_gain_mult", -0.10), ("max_planning_factor", -0.05), ("political_power_gain", -0.10)]),
  "rus_rr_world_revolution": ("Перманентная революция", "rus_red_guard_idea",
     "Революция не может остановиться на границах России. Партия Троцкого готовит восстания по всему миру.",
     [("justify_war_goal_time", -0.50), ("army_attack_factor", 0.05), ("war_support_factor", 0.10), ("consumer_goods_factor", 0.05)]),
@@ -171,15 +175,15 @@ r(F("RUS_RR_frunze_doctrine", "Единая военная доктрина", "�
 r(F("RUS_RR_march_on_moscow", "На Москву!", "Освободим столицу от буржуазного правительства.", "generic_occupy_states_ongoing_war", 8, 4, "add_war_support = 0.15\n\t\t\tarmy_experience = 25", ["RUS_RR_armored_trains", "RUS_RR_frunze_doctrine"], filt=WAR))
 # промышленность и единство
 r(F("RUS_RR_war_communism", "Военный коммунизм", "Всё для фронта, всё для победы.", "generic_construct_mil_factory", 13, 1, mil(2), ["RUS_RR_second_october"], filt=IND))
-r(F("RUS_RR_unite_left", "Объединение левых", "Троцкисты, зиновьевцы и бухаринцы забывают споры перед лицом общего врага.", "generic_national_unity", 16, 1,
-    "add_stability = 0.05\n\t\t\tadd_political_power = 50", ["RUS_RR_second_october"], cost=7))
+r(F("RUS_RR_unite_left", "Объединение левых", "Троцкисты, зиновьевцы и бухаринцы забывают споры перед лицом общего врага: «Разделённые левые» сменяются перемирием фракций.", "generic_national_unity", 16, 1,
+    "add_stability = 0.05\n\t\t\tadd_political_power = 50\n\t\t\tif = {\n\t\t\t\tlimit = { has_idea = rus_red_split }\n\t\t\t\tswap_ideas = { remove_idea = rus_red_split add_idea = rus_red_split_truce }\n\t\t\t}", ["RUS_RR_second_october"], cost=7))
 r(F("RUS_RR_nationalization", "Национализация заводов", "Фабрики — рабочим!", "generic_production", 12, 2, civ(1) + "\n\t\t\t" + mil(1), ["RUS_RR_war_communism"], filt=IND))
 r(F("RUS_RR_prodrazverstka", "Продразвёрстка", "Хлеб для армии и городов — любой ценой.", "generic_trade", 14, 2, "add_manpower = 30000\n\t\t\tadd_stability = -0.05\n\t\t\tadd_political_power = 75", ["RUS_RR_war_communism"]))
 r(F("RUS_RR_international_brigades", "Интернациональные бригады", "Пролетарии всех стран идут нам на помощь.", "generic_alliance", 16, 2, "add_manpower = 50000\n\t\t\tarmy_experience = 25", ["RUS_RR_unite_left"], filt=ARMY))
 r(F("RUS_RR_red_arsenals", "Красные арсеналы", "Тула и Сормово работают круглые сутки.", "generic_construct_mil_factory", 13, 3, mil(2) + "\n\t\t\t" + eq("infantry_equipment_1", 3000), ["RUS_RR_nationalization", "RUS_RR_prodrazverstka"], filt=IND))
 # после войны
 r(F("RUS_RR_soviet_russia", "Советская Россия", "Победа! Вся Россия — Советская Республика.", "support_communism", 10, 6,
-    "add_stability = 0.15\n\t\t\tadd_political_power = 150\n\t\t\tremove_ideas = rus_red_guard_idea\n\t\t\tremove_ideas = rus_red_split\n\t\t\tremove_ideas = rus_second_civil_war_idea", avail=ONLY))
+    "add_stability = 0.15\n\t\t\tadd_political_power = 150\n\t\t\tremove_ideas = rus_red_guard_idea\n\t\t\tremove_ideas = rus_red_split\n\t\t\tremove_ideas = rus_red_split_truce\n\t\t\tremove_ideas = rus_second_civil_war_idea", avail=ONLY))
 r(F("RUS_RR_party_congress", "Съезд партии", "Делегаты съезжаются в Москву. Кто поведёт революцию дальше: Троцкий, Зиновьев или Бухарин?", "generic_political_pressure", 10, 7,
     "add_political_power = 100", ["RUS_RR_soviet_russia"]))
 CL = ["RUS_RR_permanent_revolution", "RUS_RR_party_center", "RUS_RR_party_right"]
@@ -418,7 +422,7 @@ def setup(kind):
 		}}
 		add_ideas = {idea}
 		add_ideas = rus_second_civil_war_idea
-""" + "".join(f"\t\trecruit_character = {c}\n" for c in chs)
+""" + ("\t\tadd_ideas = rus_red_split\n" if kind == "red" else "") + "".join(f"\t\trecruit_character = {c}\n" for c in chs)
     s += move(leader) + "".join(move(g) for g in gens)
     s += f"\t\tpromote_character = {leader}\n"
     return s + "\t}\n"

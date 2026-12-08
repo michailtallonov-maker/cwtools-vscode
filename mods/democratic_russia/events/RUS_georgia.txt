@@ -1,0 +1,65 @@
+add_namespace = rus_geo
+
+country_event = {
+	id = rus_geo.1
+	title = rus_geo.1.t
+	desc = rus_geo.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_geo.1.a
+		ai_chance = { base = 70
+			modifier = { factor = 2 is_in_faction_with = FROM }
+			modifier = { factor = 0 has_government = communism } }
+		FROM = { country_event = { id = rus_geo.2 days = 1 } }
+		FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+	}
+	option = {
+		name = rus_geo.1.b
+		ai_chance = { base = 30 }
+		FROM = { country_event = { id = rus_geo.3 days = 1 } }
+	}
+}
+
+country_event = {
+	id = rus_geo.2
+	title = rus_geo.2.t
+	desc = rus_geo.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_geo.2.a
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = rus_geo.3
+	title = rus_geo.3.t
+	desc = rus_geo.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_geo.3.a
+		ai_chance = { base = 50 }
+		create_wargoal = { type = annex_everything target = FROM }
+	}
+	option = {
+		name = rus_geo.3.b
+		ai_chance = { base = 50 }
+		add_political_power = 25
+		set_country_flag = rus_geo_fed_refused
+	}
+}
+
+country_event = {
+	id = rus_geo.10
+	title = rus_geo.10.t
+	desc = rus_geo.10.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = rus_geo.10.a
+		rus_geo_koba_takes_power = yes
+	}
+}

@@ -53,6 +53,7 @@ rus_start_three_way_civil_war = {
 		}
 		add_ideas = rus_red_guard_idea
 		add_ideas = rus_second_civil_war_idea
+		add_ideas = rus_red_split
 		recruit_character = RUS_grigory_zinoviev
 		recruit_character = RUS_nikolai_bukharin
 		recruit_character = RUS_karl_radek
@@ -394,6 +395,7 @@ rus_setup_rebels = {
 		}
 		add_ideas = rus_red_guard_idea
 		add_ideas = rus_second_civil_war_idea
+		add_ideas = rus_red_split
 		recruit_character = RUS_grigory_zinoviev
 		recruit_character = RUS_nikolai_bukharin
 		recruit_character = RUS_karl_radek

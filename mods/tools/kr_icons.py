@@ -279,6 +279,30 @@ I.update({
  "RUS_RS_pw_ilya_muromets": "KR:generic_air_bomber_new", "RUS_RS_pw_aero_clubs": "KR:generic_air_command",
 })
 
+# --- Грузия ---
+I.update({
+ "GEO_independence": "KR:Georgia_Flag_icon", "GEO_peoples_guard": "KX:GEO_power_to_the_guard",
+ "GEO_mountain_riflemen": "KR:GEO_soldier", "GEO_tsarist_officers": "KX:GEO_Georgian_Knight",
+ "GEO_pass_fortifications": "KX:GEO_Tower_of_Tbilisi", "GEO_batumi_artillery": "KR:GEO_Artillery_Tactics",
+ "GEO_defend_motherland": "KX:GEO_Defending_the_Motherland", "GEO_georgian_army": "KR:georgian_army",
+ "GEO_land_reform": "KX:GEO_Enforce_Wealth_Distribution", "GEO_chiatura": "KX:GEO_Expanding_the_States_Capabilities",
+ "GEO_batumi_port": "KR:georgian_navy", "GEO_tiflis_workshops": "KX:GEO_Loyal_Workers_Make_Loyal_Soldiers",
+ "GEO_baku_transit": "KX:GEO_Seize_Azerbaijani_Resources", "GEO_georgian_industry": "KX:GEO_Industrialize_the_Countryside",
+ "GEO_wine_and_tea": "KR:GEO_wine", "GEO_coalition_leader": "KX:GEO_Caucasian_Strength",
+ "GEO_entente_help": "KX:GEO_dawn_of_orient", "GEO_turkish_treaty": "KX:GEO_We_Kneel_To_No_Other_Nation",
+ "GEO_emigre_volunteers": "KX:GEO_Uniting_the_People", "GEO_peace_with_republic": "KX:GEO_resist_russian_influence",
+ "GEO_constituent_assembly": "KX:GEO_Mensheviks", "GEO_future_of_caucasus": "KR:GEO_road_to_national_democracy",
+ "GEO_tiflis_conference": "KX:GEO_National_Coalition", "GEO_federal_treaty": "KX:GEO_Socialist_Federalists",
+ "GEO_transcaucasian_federation": "KX:GEO_Transcaucasian_Union", "GEO_common_seim": "KX:GEO_Promoting_Georgian_Culture",
+ "GEO_federal_army": "KX:GEO_Caucasian_Hegemon", "GEO_baku_oil": "KX:GEO_target_edp",
+ "GEO_caucasian_shield": "KX:GEO_Blue_Horns", "GEO_north_caucasus": "KX:GEO_Strike_the_Don_Kuban_Union",
+ "GEO_bolshevik_underground": "KX:GEO_communists", "GEO_return_of_koba": "KX:GEO_Jugashvili_is_Georgia",
+ "GEO_koba_coup": "KX:GEO_class_warfare", "GEO_end_mensheviks": "KX:GEO_End_Menshevicks",
+ "GEO_red_industrialization": "KX:GEO_Colectivize_the_farms", "GEO_peace_with_trotsky": "KX:GEO_Redefine_Georgian_Socialism",
+ "GEO_red_caucasus": "KX:GEO_Expanding_the_Motherland", "GEO_man_of_steel": "KX:GEO_Loyalty_or_Fear",
+ "GEO_road_to_moscow": "KX:GEO_Root_Out_Resistance_Military",
+})
+
 def find(ref):
     src, stem = ref.split(":", 1)
     for ext in (".png", ".dds", ".tga"):

@@ -119,6 +119,9 @@ P = {
  "ARM_RUS_hovhannes_kajaznuni": (f"{KR}/leaders/ARM/ARM_hovhannes_kajaznuni.png", None),
  "AZR_RUS_mahammad_amin_rasulzade": (f"{KR}/leaders/AZR/AZR_mahammad_amin_rasulzade.png", None),
  "BUK_RUS_alim_khan": (f"{KR}/leaders/BUK/BUK_mohammed_alim_khan.png", None),
+ "GEO_RUS_joseph_dzhugashvili": (f"{KX}/leaders/GEO/Portrait_GEO_Ioseb_Jughashvili_KX.png", None),
+ "GEO_RUS_giorgi_mazniashvili": (f"{KX}/leaders/GEO/Portrait_GEO_Giorgi_Mazniashvili.png", None),
+ "GEO_RUS_kakutsa_cholokashvili": (f"{KX}/leaders/GEO/Portrait_GEO_Kakutsa_Cholokashvili.png", None),
  # присланные изображения
  "RUS_sergey_taboritsky": (f"{HERE}/portraits_src/taboritsky.jpg", None),
  "RUS_state_council": (f"{HERE}/portraits_src/winter_palace.jpg", None),

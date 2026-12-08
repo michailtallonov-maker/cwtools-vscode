@@ -1,0 +1,41 @@
+# Грузия во второй гражданской войне (генерируется tools/georgia.py)
+# Закавказская федерация
+rus_geo_federation = {
+	set_country_flag = rus_geo_federation
+	set_cosmetic_tag = RUS_TRANSCAUCASIA
+	add_ideas = geo_federation_idea
+	add_stability = 0.05
+	every_owned_state = {
+		limit = { OR = { is_core_of = ARM is_core_of = AZR } }
+		add_core_of = GEO
+	}
+}
+# Переворот Кобы
+rus_geo_koba_takes_power = {
+	set_country_flag = rus_geo_koba
+	set_cosmetic_tag = RUS_RED_GEORGIA
+	set_politics = { ruling_party = communism elections_allowed = no }
+	set_popularities = {
+		communism = 60
+		democratic = 25
+		neutrality = 10
+		fascism = 5
+	}
+	set_party_name = { ideology = communism long_name = GEO_bolsheviks_long name = GEO_bolsheviks }
+	if = {
+		limit = { NOT = { has_character = GEO_RUS_joseph_dzhugashvili } }
+		recruit_character = GEO_RUS_joseph_dzhugashvili
+	}
+	promote_character = GEO_RUS_joseph_dzhugashvili
+	# демократическая коалиция распадается
+	if = {
+		limit = { is_faction_leader = yes }
+		dismantle_faction = yes
+	}
+	else_if = {
+		limit = { is_in_faction = yes }
+		leave_faction = yes
+	}
+	add_stability = -0.10
+	add_war_support = 0.10
+}

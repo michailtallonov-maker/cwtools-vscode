@@ -154,6 +154,10 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.05
 			add_political_power = 50
+			if = {
+				limit = { has_idea = rus_red_split }
+				swap_ideas = { remove_idea = rus_red_split add_idea = rus_red_split_truce }
+			}
 		}
 	}
 	focus = {
@@ -242,6 +246,7 @@ focus_tree = {
 			add_political_power = 150
 			remove_ideas = rus_red_guard_idea
 			remove_ideas = rus_red_split
+			remove_ideas = rus_red_split_truce
 			remove_ideas = rus_second_civil_war_idea
 		}
 	}

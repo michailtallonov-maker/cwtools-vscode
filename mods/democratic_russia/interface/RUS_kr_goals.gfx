@@ -316,6 +316,162 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/rus_kr/generic_truck_russian.dds"
 	}
 	spriteType = {
+		name = "GFX_goal_rus_kr_geo_artillery_tactics"
+		texturefile = "gfx/interface/goals/rus_kr/geo_artillery_tactics.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_blue_horns"
+		texturefile = "gfx/interface/goals/rus_kr/geo_blue_horns.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_caucasian_hegemon"
+		texturefile = "gfx/interface/goals/rus_kr/geo_caucasian_hegemon.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_caucasian_strength"
+		texturefile = "gfx/interface/goals/rus_kr/geo_caucasian_strength.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_class_warfare"
+		texturefile = "gfx/interface/goals/rus_kr/geo_class_warfare.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_colectivize_the_farms"
+		texturefile = "gfx/interface/goals/rus_kr/geo_colectivize_the_farms.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_communists"
+		texturefile = "gfx/interface/goals/rus_kr/geo_communists.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_dawn_of_orient"
+		texturefile = "gfx/interface/goals/rus_kr/geo_dawn_of_orient.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_defending_the_motherland"
+		texturefile = "gfx/interface/goals/rus_kr/geo_defending_the_motherland.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_end_menshevicks"
+		texturefile = "gfx/interface/goals/rus_kr/geo_end_menshevicks.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_enforce_wealth_distribution"
+		texturefile = "gfx/interface/goals/rus_kr/geo_enforce_wealth_distribution.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_expanding_the_motherland"
+		texturefile = "gfx/interface/goals/rus_kr/geo_expanding_the_motherland.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_expanding_the_states_capabilities"
+		texturefile = "gfx/interface/goals/rus_kr/geo_expanding_the_states_capabilities.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_georgian_knight"
+		texturefile = "gfx/interface/goals/rus_kr/geo_georgian_knight.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_industrialize_the_countryside"
+		texturefile = "gfx/interface/goals/rus_kr/geo_industrialize_the_countryside.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_jugashvili_is_georgia"
+		texturefile = "gfx/interface/goals/rus_kr/geo_jugashvili_is_georgia.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_loyal_workers_make_loyal_soldiers"
+		texturefile = "gfx/interface/goals/rus_kr/geo_loyal_workers_make_loyal_soldiers.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_loyalty_or_fear"
+		texturefile = "gfx/interface/goals/rus_kr/geo_loyalty_or_fear.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_mensheviks"
+		texturefile = "gfx/interface/goals/rus_kr/geo_mensheviks.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_national_coalition"
+		texturefile = "gfx/interface/goals/rus_kr/geo_national_coalition.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_power_to_the_guard"
+		texturefile = "gfx/interface/goals/rus_kr/geo_power_to_the_guard.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_promoting_georgian_culture"
+		texturefile = "gfx/interface/goals/rus_kr/geo_promoting_georgian_culture.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_redefine_georgian_socialism"
+		texturefile = "gfx/interface/goals/rus_kr/geo_redefine_georgian_socialism.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_resist_russian_influence"
+		texturefile = "gfx/interface/goals/rus_kr/geo_resist_russian_influence.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_road_to_national_democracy"
+		texturefile = "gfx/interface/goals/rus_kr/geo_road_to_national_democracy.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_root_out_resistance_military"
+		texturefile = "gfx/interface/goals/rus_kr/geo_root_out_resistance_military.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_seize_azerbaijani_resources"
+		texturefile = "gfx/interface/goals/rus_kr/geo_seize_azerbaijani_resources.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_socialist_federalists"
+		texturefile = "gfx/interface/goals/rus_kr/geo_socialist_federalists.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_soldier"
+		texturefile = "gfx/interface/goals/rus_kr/geo_soldier.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_strike_the_don_kuban_union"
+		texturefile = "gfx/interface/goals/rus_kr/geo_strike_the_don_kuban_union.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_target_edp"
+		texturefile = "gfx/interface/goals/rus_kr/geo_target_edp.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_tower_of_tbilisi"
+		texturefile = "gfx/interface/goals/rus_kr/geo_tower_of_tbilisi.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_transcaucasian_union"
+		texturefile = "gfx/interface/goals/rus_kr/geo_transcaucasian_union.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_uniting_the_people"
+		texturefile = "gfx/interface/goals/rus_kr/geo_uniting_the_people.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_we_kneel_to_no_other_nation"
+		texturefile = "gfx/interface/goals/rus_kr/geo_we_kneel_to_no_other_nation.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_geo_wine"
+		texturefile = "gfx/interface/goals/rus_kr/geo_wine.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_georgia_flag_icon"
+		texturefile = "gfx/interface/goals/rus_kr/georgia_flag_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_georgian_army"
+		texturefile = "gfx/interface/goals/rus_kr/georgian_army.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_rus_kr_georgian_navy"
+		texturefile = "gfx/interface/goals/rus_kr/georgian_navy.dds"
+	}
+	spriteType = {
 		name = "GFX_goal_rus_kr_great_science"
 		texturefile = "gfx/interface/goals/rus_kr/great_science.dds"
 	}

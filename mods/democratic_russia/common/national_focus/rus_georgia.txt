@@ -1,0 +1,640 @@
+focus_tree = {
+	id = rus_georgia_focus
+
+	country = {
+		factor = 0
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1300 }
+
+	focus = {
+		id = GEO_independence
+		icon = GFX_goal_rus_kr_georgia_flag_icon
+		x = 9
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			add_war_support = 0.10
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = GEO_peoples_guard
+		icon = GFX_goal_rus_kr_geo_power_to_the_guard
+		x = 1
+		y = 1
+		cost = 7
+		prerequisite = { focus = GEO_independence }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = geo_peoples_guard_idea
+			add_manpower = 15000
+		}
+	}
+	focus = {
+		id = GEO_mountain_riflemen
+		icon = GFX_goal_rus_kr_geo_soldier
+		x = 0
+		y = 2
+		cost = 7
+		prerequisite = { focus = GEO_peoples_guard }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = { name = GEO_mountain_riflemen bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = GEO_tsarist_officers
+		icon = GFX_goal_rus_kr_geo_georgian_knight
+		x = 2
+		y = 2
+		cost = 7
+		prerequisite = { focus = GEO_peoples_guard }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 30
+			if = {
+				limit = { NOT = { has_character = GEO_RUS_giorgi_mazniashvili } }
+				recruit_character = GEO_RUS_giorgi_mazniashvili
+			}
+			if = {
+				limit = { NOT = { has_character = GEO_RUS_kakutsa_cholokashvili } }
+				recruit_character = GEO_RUS_kakutsa_cholokashvili
+			}
+		}
+	}
+	focus = {
+		id = GEO_pass_fortifications
+		icon = GFX_goal_rus_kr_geo_tower_of_tbilisi
+		x = 0
+		y = 3
+		cost = 7
+		prerequisite = { focus = GEO_mountain_riflemen }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_core_of = ROOT }
+				add_building_construction = { type = bunker level = 2 province = { all_provinces = yes limit_to_border = yes } instant_build = yes }
+			}
+			add_ideas = geo_mountain_fortress_idea
+		}
+	}
+	focus = {
+		id = GEO_batumi_artillery
+		icon = GFX_goal_rus_kr_geo_artillery_tactics
+		x = 2
+		y = 3
+		cost = 7
+		prerequisite = { focus = GEO_tsarist_officers }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 250 producer = ROOT }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = ROOT }
+		}
+	}
+	focus = {
+		id = GEO_defend_motherland
+		icon = GFX_goal_rus_kr_geo_defending_the_motherland
+		x = 1
+		y = 4
+		cost = 7
+		prerequisite = { focus = GEO_pass_fortifications }
+		prerequisite = { focus = GEO_batumi_artillery }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = geo_defend_motherland_idea
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2000 producer = ROOT }
+		}
+	}
+	focus = {
+		id = GEO_georgian_army
+		icon = GFX_goal_rus_kr_georgian_army
+		x = 1
+		y = 5
+		cost = 7
+		prerequisite = { focus = GEO_defend_motherland }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 50
+			add_tech_bonus = { name = GEO_georgian_army bonus = 0.5 uses = 1 category = infantry_weapons }
+			add_manpower = 20000
+		}
+	}
+	focus = {
+		id = GEO_land_reform
+		icon = GFX_goal_rus_kr_geo_enforce_wealth_distribution
+		x = 5
+		y = 1
+		cost = 7
+		prerequisite = { focus = GEO_independence }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+	focus = {
+		id = GEO_chiatura
+		icon = GFX_goal_rus_kr_geo_expanding_the_states_capabilities
+		x = 4
+		y = 2
+		cost = 7
+		prerequisite = { focus = GEO_land_reform }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			231 = { add_resource = { type = steel amount = 12 } }
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = GEO_batumi_port
+		icon = GFX_goal_rus_kr_georgian_navy
+		x = 6
+		y = 2
+		cost = 7
+		prerequisite = { focus = GEO_land_reform }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			231 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = GEO_tiflis_workshops
+		icon = GFX_goal_rus_kr_geo_loyal_workers_make_loyal_soldiers
+		x = 4
+		y = 3
+		cost = 7
+		prerequisite = { focus = GEO_chiatura }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 producer = ROOT }
+		}
+	}
+	focus = {
+		id = GEO_baku_transit
+		icon = GFX_goal_rus_kr_geo_seize_azerbaijani_resources
+		x = 6
+		y = 3
+		cost = 7
+		prerequisite = { focus = GEO_batumi_port }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = GEO_georgian_industry
+		icon = GFX_goal_rus_kr_geo_industrialize_the_countryside
+		x = 5
+		y = 4
+		cost = 7
+		prerequisite = { focus = GEO_tiflis_workshops }
+		prerequisite = { focus = GEO_baku_transit }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = GEO_wine_and_tea
+		icon = GFX_goal_rus_kr_geo_wine
+		x = 5
+		y = 5
+		cost = 7
+		prerequisite = { focus = GEO_georgian_industry }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = geo_export_idea
+		}
+	}
+	focus = {
+		id = GEO_coalition_leader
+		icon = GFX_goal_rus_kr_geo_caucasian_strength
+		x = 16
+		y = 1
+		cost = 7
+		prerequisite = { focus = GEO_independence }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_war_support = 0.05
+			if = {
+				limit = { is_in_faction = no }
+				create_faction_from_template = faction_template_rus_caucasus
+			}
+			if = {
+				limit = { is_faction_leader = yes }
+				every_country = {
+					limit = { OR = { tag = ARM tag = AZR } exists = yes is_in_faction = no NOT = { has_war_with = ROOT } }
+					ROOT = { add_to_faction = PREV }
+				}
+			}
+		}
+	}
+	focus = {
+		id = GEO_entente_help
+		icon = GFX_goal_rus_kr_geo_dawn_of_orient
+		x = 15
+		y = 2
+		cost = 7
+		prerequisite = { focus = GEO_coalition_leader }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2500 producer = ROOT }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 producer = ROOT }
+			every_country = {
+				limit = { OR = { tag = ENG tag = FRA } exists = yes }
+				add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend }
+			}
+		}
+	}
+	focus = {
+		id = GEO_turkish_treaty
+		icon = GFX_goal_rus_kr_geo_we_kneel_to_no_other_nation
+		x = 17
+		y = 2
+		cost = 7
+		prerequisite = { focus = GEO_coalition_leader }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = TUR }
+				diplomatic_relation = { country = TUR relation = non_aggression_pact active = yes }
+				TUR = { add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend } }
+			}
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = GEO_emigre_volunteers
+		icon = GFX_goal_rus_kr_geo_uniting_the_people
+		x = 15
+		y = 3
+		cost = 7
+		prerequisite = { focus = GEO_entente_help }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_manpower = 20000
+			army_experience = 20
+		}
+	}
+	focus = {
+		id = GEO_peace_with_republic
+		icon = GFX_goal_rus_kr_geo_resist_russian_influence
+		x = 17
+		y = 3
+		cost = 7
+		prerequisite = { focus = GEO_turkish_treaty }
+		available = {
+			OR = {
+				NOT = { country_exists = SOV }
+				SOV = { has_war_with = RSG }
+				NOT = { has_war_with = SOV }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { has_war_with = SOV }
+				white_peace = SOV
+			}
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = GEO_constituent_assembly
+		icon = GFX_goal_rus_kr_geo_mensheviks
+		x = 9
+		y = 1
+		cost = 7
+		prerequisite = { focus = GEO_independence }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+		}
+	}
+	focus = {
+		id = GEO_future_of_caucasus
+		icon = GFX_goal_rus_kr_geo_road_to_national_democracy
+		x = 9
+		y = 2
+		cost = 7
+		prerequisite = { focus = GEO_constituent_assembly }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = GEO_tiflis_conference
+		icon = GFX_goal_rus_kr_geo_national_coalition
+		x = 8
+		y = 3
+		cost = 7
+		prerequisite = { focus = GEO_future_of_caucasus }
+		mutually_exclusive = { focus = GEO_bolshevik_underground }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+	focus = {
+		id = GEO_federal_treaty
+		icon = GFX_goal_rus_kr_geo_socialist_federalists
+		x = 8
+		y = 4
+		cost = 7
+		prerequisite = { focus = GEO_tiflis_conference }
+		available = {
+			any_country = {
+				OR = { tag = ARM tag = AZR }
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_country = {
+				limit = { OR = { tag = ARM tag = AZR } exists = yes NOT = { has_war_with = ROOT } }
+				country_event = { id = rus_geo.1 days = 1 }
+			}
+		}
+	}
+	focus = {
+		id = GEO_transcaucasian_federation
+		icon = GFX_goal_rus_kr_geo_transcaucasian_union
+		x = 8
+		y = 5
+		cost = 7
+		prerequisite = { focus = GEO_federal_treaty }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GEO_federation_tt
+				NOT = { country_exists = ARM }
+				NOT = { country_exists = AZR }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			rus_geo_federation = yes
+		}
+	}
+	focus = {
+		id = GEO_common_seim
+		icon = GFX_goal_rus_kr_geo_promoting_georgian_culture
+		x = 7
+		y = 6
+		cost = 7
+		prerequisite = { focus = GEO_transcaucasian_federation }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 100
+		}
+	}
+	focus = {
+		id = GEO_federal_army
+		icon = GFX_goal_rus_kr_geo_caucasian_hegemon
+		x = 9
+		y = 6
+		cost = 7
+		prerequisite = { focus = GEO_transcaucasian_federation }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 50
+			add_manpower = 40000
+			add_tech_bonus = { name = GEO_federal_army bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = GEO_baku_oil
+		icon = GFX_goal_rus_kr_geo_target_edp
+		x = 7
+		y = 7
+		cost = 7
+		prerequisite = { focus = GEO_common_seim }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = GEO_caucasian_shield
+		icon = GFX_goal_rus_kr_geo_blue_horns
+		x = 9
+		y = 7
+		cost = 7
+		prerequisite = { focus = GEO_federal_army }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_core_of = ROOT }
+				add_building_construction = { type = bunker level = 2 province = { all_provinces = yes limit_to_border = yes } instant_build = yes }
+			}
+			add_ideas = geo_caucasian_shield_idea
+		}
+	}
+	focus = {
+		id = GEO_north_caucasus
+		icon = GFX_goal_rus_kr_geo_strike_the_don_kuban_union
+		x = 8
+		y = 8
+		cost = 7
+		prerequisite = { focus = GEO_baku_oil }
+		prerequisite = { focus = GEO_caucasian_shield }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = RSG }
+				create_wargoal = { type = take_state_focus target = RSG generator = { 821 827 828 232 } }
+			}
+			add_war_support = 0.10
+		}
+	}
+	focus = {
+		id = GEO_bolshevik_underground
+		icon = GFX_goal_rus_kr_geo_communists
+		x = 12
+		y = 3
+		cost = 7
+		prerequisite = { focus = GEO_future_of_caucasus }
+		mutually_exclusive = { focus = GEO_tiflis_conference }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.15 }
+			add_stability = -0.05
+		}
+	}
+	focus = {
+		id = GEO_return_of_koba
+		icon = GFX_goal_rus_kr_geo_jugashvili_is_georgia
+		x = 12
+		y = 4
+		cost = 7
+		prerequisite = { focus = GEO_bolshevik_underground }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_character = GEO_RUS_joseph_dzhugashvili } }
+				recruit_character = GEO_RUS_joseph_dzhugashvili
+			}
+			add_popularity = { ideology = communism popularity = 0.15 }
+		}
+	}
+	focus = {
+		id = GEO_koba_coup
+		icon = GFX_goal_rus_kr_geo_class_warfare
+		x = 12
+		y = 5
+		cost = 7
+		prerequisite = { focus = GEO_return_of_koba }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = rus_geo.10 days = 1 }
+		}
+	}
+	focus = {
+		id = GEO_end_mensheviks
+		icon = GFX_goal_rus_kr_geo_end_menshevicks
+		x = 11
+		y = 6
+		cost = 7
+		prerequisite = { focus = GEO_koba_coup }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 100
+			if = {
+				limit = { has_character = GEO_RUS_noe_zhordania }
+				retire_character = GEO_RUS_noe_zhordania
+			}
+			remove_ideas = geo_peoples_guard_idea
+		}
+	}
+	focus = {
+		id = GEO_red_industrialization
+		icon = GFX_goal_rus_kr_geo_colectivize_the_farms
+		x = 13
+		y = 6
+		cost = 7
+		prerequisite = { focus = GEO_koba_coup }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = GEO_peace_with_trotsky
+		icon = GFX_goal_rus_kr_geo_redefine_georgian_socialism
+		x = 15
+		y = 6
+		cost = 7
+		prerequisite = { focus = GEO_koba_coup }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { event_target:rus_red_state = { exists = yes } has_war_with = event_target:rus_red_state }
+				white_peace = event_target:rus_red_state
+			}
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = GEO_red_caucasus
+		icon = GFX_goal_rus_kr_geo_expanding_the_motherland
+		x = 12
+		y = 7
+		cost = 7
+		prerequisite = { focus = GEO_end_mensheviks }
+		prerequisite = { focus = GEO_red_industrialization }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_country = {
+				limit = { OR = { tag = ARM tag = AZR } exists = yes NOT = { has_government = communism } }
+				ROOT = { create_wargoal = { type = annex_everything target = PREV } }
+			}
+			add_war_support = 0.10
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = GEO_man_of_steel
+		icon = GFX_goal_rus_kr_geo_loyalty_or_fear
+		x = 12
+		y = 8
+		cost = 7
+		prerequisite = { focus = GEO_red_caucasus }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = geo_man_of_steel_idea
+		}
+	}
+	focus = {
+		id = GEO_road_to_moscow
+		icon = GFX_goal_rus_kr_geo_root_out_resistance_military
+		x = 12
+		y = 9
+		cost = 7
+		prerequisite = { focus = GEO_man_of_steel }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = RSG }
+				create_wargoal = { type = take_state_focus target = RSG generator = { 821 827 828 232 235 234 } }
+			}
+			add_war_support = 0.10
+		}
+	}
+}

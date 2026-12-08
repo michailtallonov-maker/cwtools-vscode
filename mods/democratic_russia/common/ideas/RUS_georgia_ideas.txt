@@ -1,0 +1,71 @@
+ideas = {
+	country = {
+		geo_peoples_guard_idea = {
+			picture = rus_defenders_of_the_republic
+			allowed = { original_tag = GEO }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				conscription_factor = 0.1
+			}
+		}
+		geo_mountain_fortress_idea = {
+			picture = rus_general_staff_idea
+			allowed = { original_tag = GEO }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.1
+				dig_in_speed_factor = 0.25
+			}
+		}
+		geo_defend_motherland_idea = {
+			picture = rus_army_of_the_republic
+			allowed = { original_tag = GEO }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+				war_support_factor = 0.1
+				max_dig_in = 3
+			}
+		}
+		geo_export_idea = {
+			picture = rus_foreign_concessions
+			allowed = { original_tag = GEO }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				political_power_gain = 0.1
+			}
+		}
+		geo_federation_idea = {
+			picture = rus_federal_state
+			allowed = { original_tag = GEO }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				production_speed_buildings_factor = 0.1
+				conscription_factor = 0.05
+			}
+		}
+		geo_caucasian_shield_idea = {
+			picture = rus_general_staff_idea
+			allowed = { original_tag = GEO }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.1
+				army_org_factor = 0.05
+			}
+		}
+		geo_man_of_steel_idea = {
+			picture = rus_red_guard_idea
+			allowed = { original_tag = GEO }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.15
+				stability_factor = 0.1
+				army_attack_factor = 0.05
+				research_speed_factor = -0.03
+			}
+		}
+	}
+}

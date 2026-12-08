@@ -156,6 +156,12 @@ country_event = {
 		name = rus_civilwar.11.a
 		add_war_support = 0.05
 	}
+	option = {
+		name = rus_civilwar.11.b
+		trigger = { country_exists = GEO GEO = { has_country_flag = rus_sep_risen } }
+		ai_chance = { base = 0 }
+		GEO = { change_tag_from = ROOT }
+	}
 }
 
 # Победа Республики — военная диктатура Деникина
