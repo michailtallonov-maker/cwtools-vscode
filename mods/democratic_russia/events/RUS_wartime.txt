@@ -22,12 +22,19 @@ country_event = {
 		has_country_flag = rus_elections_postponed
 		NOT = { has_country_flag = rus_postwar_election_scheduled }
 		NOT = { any_enemy_country = { is_major = yes } }
+		NOT = { has_game_rule = { rule = RUS_postwar_elections option = NONE } }
 	}
 	mean_time_to_happen = { days = 1 }
 	immediate = {
 		clr_country_flag = rus_elections_postponed
 		set_country_flag = rus_postwar_election_scheduled
-		country_event = { id = rus_wartime.3 days = 182 }
+		if = {
+			limit = { has_game_rule = { rule = RUS_postwar_elections option = THREE_MONTHS } }
+			country_event = { id = rus_wartime.3 days = 91 }
+		}
+		else = {
+			country_event = { id = rus_wartime.3 days = 182 }
+		}
 		rus_campaign_reset = yes
 		country_event = { id = rus_campaign_start.1 days = 1 }
 		country_event = rus_wartime.4

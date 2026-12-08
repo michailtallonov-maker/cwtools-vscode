@@ -265,7 +265,7 @@ rus_cw2_start = {
 	}
 	# Монголия присоединяет Туву, обе выходят из Союза свободных народов
 	if = {
-		limit = { country_exists = MON country_exists = TAN }
+		limit = { country_exists = MON country_exists = TAN has_game_rule = { rule = RUS_mongolia_tuva option = ANNEX } }
 		if = {
 			limit = { TAN = { is_subject_of = SOV } }
 			end_puppet = TAN
@@ -748,6 +748,14 @@ rus_cw2_jap_roll = {
 	else = {
 		JAP = { clr_country_flag = rus_jap_will_return }
 	}
+	if = {
+		limit = { has_game_rule = { rule = RUS_japan_return option = ALWAYS } }
+		JAP = { set_country_flag = rus_jap_will_return }
+	}
+	if = {
+		limit = { has_game_rule = { rule = RUS_japan_return option = NEVER } }
+		JAP = { clr_country_flag = rus_jap_will_return }
+	}
 	JAP = { country_event = { id = rus_cw2.50 days = 3 } }
 }
 # Япония возвращает побережье (скоуп JAP, FROM — русский победитель); Северный Сахалин остаётся Японии
@@ -874,6 +882,15 @@ rus_cw2_buk_emirate = {
 
 # Союзы восставших (скоуп — Республика, в конце национальных восстаний)
 rus_cw2_sep_alliances = {
+	if = {
+		limit = { has_game_rule = { rule = RUS_cw_coalitions option = NONE } }
+		set_global_flag = rus_east_formed
+		set_global_flag = rus_turkestan_formed
+		if = {
+			limit = { country_exists = GEO GEO = { has_country_flag = rus_sep_risen } }
+			set_global_flag = rus_caucasus_formed
+		}
+	}
 	if = {
 		limit = {
 			NOT = { has_global_flag = rus_caucasus_formed }
@@ -1153,14 +1170,29 @@ rus_cw2_sep_alliances = {
 			NOT = { has_global_flag = rus_caucasus_war }
 		}
 		set_global_flag = rus_caucasus_war
+		if = {
+			limit = { has_game_rule = { rule = RUS_caucasus_peace option = DAYS_300 } }
+			set_global_flag = rus_caucasus_war_long
+		}
+		if = {
+			limit = { has_game_rule = { rule = RUS_caucasus_peace option = NEVER } }
+			set_global_flag = rus_caucasus_no_peace
+		}
 	}
-	rus_cw2_lock_factions = yes
+	if = {
+		limit = { has_game_rule = { rule = RUS_cw_coalitions option = REGIONAL } }
+		rus_cw2_lock_factions = yes
+	}
 }
 
 # Восстание Кавказа в землях Российского государства (скоуп RSG)
 rus_caucasus_uprisings = {
 	if = {
-		limit = { any_owned_state = { is_core_of = GEO } NOT = { country_exists = GEO } }
+		limit = { has_game_rule = { rule = RUS_cw_uprisings option = NONE } }
+		set_global_flag = rus_no_uprisings
+	}
+	if = {
+		limit = { NOT = { has_global_flag = rus_no_uprisings } any_owned_state = { is_core_of = GEO } NOT = { country_exists = GEO } }
 		release = GEO
 		GEO = {
 			rus_separatist_rise = yes
@@ -1168,7 +1200,7 @@ rus_caucasus_uprisings = {
 		}
 	}
 	if = {
-		limit = { any_owned_state = { is_core_of = ARM } NOT = { country_exists = ARM } }
+		limit = { NOT = { has_global_flag = rus_no_uprisings } any_owned_state = { is_core_of = ARM } NOT = { country_exists = ARM } }
 		release = ARM
 		ARM = {
 			rus_separatist_rise = yes
@@ -1176,7 +1208,7 @@ rus_caucasus_uprisings = {
 		}
 	}
 	if = {
-		limit = { any_owned_state = { is_core_of = AZR } NOT = { country_exists = AZR } }
+		limit = { NOT = { has_global_flag = rus_no_uprisings } any_owned_state = { is_core_of = AZR } NOT = { country_exists = AZR } }
 		release = AZR
 		AZR = {
 			rus_separatist_rise = yes

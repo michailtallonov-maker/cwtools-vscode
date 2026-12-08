@@ -1,0 +1,88 @@
+add_namespace = rus_extra_elections
+
+# Скрытое: каждый июнь — внеочередные выборы, если их требует правило «как часто выборы»
+country_event = {
+	id = rus_extra_elections.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		country_event = { id = rus_extra_elections.1 days = 365 }
+		if = {
+			limit = {
+				tag = SOV
+				NOT = { has_country_flag = rus_denikin_regime }
+				NOT = { has_country_flag = rus_second_civil_war }
+				NOT = { has_country_flag = rus_state_council }
+				has_country_flag = rus_first_election_done
+				OR = {
+					AND = { has_game_rule = { rule = RUS_election_frequency option = TWO } date > 1939.5.10 date < 1939.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = TWO } date > 1943.5.10 date < 1943.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = TWO } date > 1947.5.10 date < 1947.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = TWO } date > 1951.5.10 date < 1951.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = TWO } date > 1955.5.10 date < 1955.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = TWO } date > 1959.5.10 date < 1959.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = TWO } date > 1963.5.10 date < 1963.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = TWO } date > 1967.5.10 date < 1967.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1938.5.10 date < 1938.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1939.5.10 date < 1939.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1940.5.10 date < 1940.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1942.5.10 date < 1942.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1943.5.10 date < 1943.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1944.5.10 date < 1944.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1946.5.10 date < 1946.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1947.5.10 date < 1947.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1948.5.10 date < 1948.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1950.5.10 date < 1950.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1951.5.10 date < 1951.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1952.5.10 date < 1952.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1954.5.10 date < 1954.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1955.5.10 date < 1955.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1956.5.10 date < 1956.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1958.5.10 date < 1958.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1959.5.10 date < 1959.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1960.5.10 date < 1960.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1962.5.10 date < 1962.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1963.5.10 date < 1963.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1964.5.10 date < 1964.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1966.5.10 date < 1966.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1967.5.10 date < 1967.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1968.5.10 date < 1968.7.20 }
+					AND = { has_game_rule = { rule = RUS_election_frequency option = ONE } date > 1970.5.10 date < 1970.7.20 }
+				}
+			}
+			if = {
+				limit = {
+					any_enemy_country = { is_major = yes }
+					has_game_rule = { rule = RUS_wartime_elections option = POSTPONE }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = rus_elections_postponed } NOT = { has_country_flag = rus_postwar_election_scheduled } }
+					set_country_flag = rus_elections_postponed
+					rus_campaign_reset = yes
+					country_event = rus_wartime.1
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_country_flag = rus_postwar_election_scheduled } }
+				country_event = rus_elections.0
+			}
+		}
+	}
+}
+
+# Скрытое: война окончена, а послевоенных выборов по правилу нет — выборы по обычному графику
+country_event = {
+	id = rus_extra_elections.2
+	hidden = yes
+	trigger = {
+		tag = SOV
+		has_country_flag = rus_elections_postponed
+		NOT = { has_country_flag = rus_postwar_election_scheduled }
+		NOT = { any_enemy_country = { is_major = yes } }
+		has_game_rule = { rule = RUS_postwar_elections option = NONE }
+	}
+	mean_time_to_happen = { days = 1 }
+	immediate = {
+		clr_country_flag = rus_elections_postponed
+	}
+}

@@ -21,12 +21,14 @@ rus_has_majority = {
 }
 
 
+
 # Сезон предвыборной кампании (генерируется tools/campaigns.py)
 rus_campaign_season = {
 	custom_trigger_tooltip = {
 		tooltip = rus_campaign_season_tt
 		OR = {
 			has_country_flag = rus_postwar_election_scheduled
+			rus_campaign_season_extra = yes
 			AND = {
 				NOT = { has_country_flag = rus_elections_postponed }
 				OR = {
@@ -62,3 +64,54 @@ rus_is_russian_gov = {
 		original_tag = RSG
 	}
 }
+
+# Дополнительные выборы (pathrules): сезон кампании перед внеочередными выборами по правилу «как часто выборы»
+rus_campaign_season_extra = {
+	NOT = { has_country_flag = rus_elections_postponed }
+	OR = {
+			AND = {
+				has_game_rule = { rule = RUS_election_frequency option = TWO }
+				OR = {
+					AND = { date > 1938.11.30 date < 1939.6.2 }
+					AND = { date > 1942.11.30 date < 1943.6.2 }
+					AND = { date > 1946.11.30 date < 1947.6.2 }
+					AND = { date > 1950.11.30 date < 1951.6.2 }
+					AND = { date > 1954.11.30 date < 1955.6.2 }
+					AND = { date > 1958.11.30 date < 1959.6.2 }
+					AND = { date > 1962.11.30 date < 1963.6.2 }
+					AND = { date > 1966.11.30 date < 1967.6.2 }
+				}
+			}
+			AND = {
+				has_game_rule = { rule = RUS_election_frequency option = ONE }
+				OR = {
+					AND = { date > 1937.11.30 date < 1938.6.2 }
+					AND = { date > 1938.11.30 date < 1939.6.2 }
+					AND = { date > 1939.11.30 date < 1940.6.2 }
+					AND = { date > 1941.11.30 date < 1942.6.2 }
+					AND = { date > 1942.11.30 date < 1943.6.2 }
+					AND = { date > 1943.11.30 date < 1944.6.2 }
+					AND = { date > 1945.11.30 date < 1946.6.2 }
+					AND = { date > 1946.11.30 date < 1947.6.2 }
+					AND = { date > 1947.11.30 date < 1948.6.2 }
+					AND = { date > 1949.11.30 date < 1950.6.2 }
+					AND = { date > 1950.11.30 date < 1951.6.2 }
+					AND = { date > 1951.11.30 date < 1952.6.2 }
+					AND = { date > 1953.11.30 date < 1954.6.2 }
+					AND = { date > 1954.11.30 date < 1955.6.2 }
+					AND = { date > 1955.11.30 date < 1956.6.2 }
+					AND = { date > 1957.11.30 date < 1958.6.2 }
+					AND = { date > 1958.11.30 date < 1959.6.2 }
+					AND = { date > 1959.11.30 date < 1960.6.2 }
+					AND = { date > 1961.11.30 date < 1962.6.2 }
+					AND = { date > 1962.11.30 date < 1963.6.2 }
+					AND = { date > 1963.11.30 date < 1964.6.2 }
+					AND = { date > 1965.11.30 date < 1966.6.2 }
+					AND = { date > 1966.11.30 date < 1967.6.2 }
+					AND = { date > 1967.11.30 date < 1968.6.2 }
+					AND = { date > 1969.11.30 date < 1970.6.2 }
+				}
+			}
+	}
+}
+# Конец дополнительных выборов

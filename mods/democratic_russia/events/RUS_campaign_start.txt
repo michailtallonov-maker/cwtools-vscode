@@ -18,6 +18,22 @@ country_event = {
 	}
 	immediate = {
 		set_country_flag = rus_campaign_started
+		if = {
+			limit = { has_game_rule = { rule = RUS_party_congresses option = ON } }
+			if = {
+				limit = { has_country_flag = rus_first_election_done }
+				country_event = { id = rus_congress.1 days = 3 }
+				country_event = { id = rus_congress.2 days = 6 }
+				country_event = { id = rus_congress.3 days = 9 }
+				country_event = { id = rus_congress.4 days = 12 }
+			}
+			else = {
+				country_event = { id = rus_congress.1 days = 103 }
+				country_event = { id = rus_congress.2 days = 106 }
+				country_event = { id = rus_congress.3 days = 109 }
+				country_event = { id = rus_congress.4 days = 112 }
+			}
+		}
 		if = { limit = { date < 1940.11.1 NOT = { has_completed_focus = RUS_vote_1937 } } complete_national_focus = RUS_vote_1937 }
 		if = { limit = { date > 1940.11.1 date < 1944.11.1 NOT = { has_completed_focus = RUS_vote_1941 } } complete_national_focus = RUS_vote_1941 }
 		if = { limit = { date > 1944.11.1 NOT = { has_completed_focus = RUS_vote_1945 } } complete_national_focus = RUS_vote_1945 }

@@ -384,7 +384,10 @@ focus_tree = {
 		prerequisite = { focus = RUS_RR_party_congress }
 		mutually_exclusive = { focus = RUS_RR_party_center focus = RUS_RR_party_right }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 2 }
+		ai_will_do = { factor = 2 
+			modifier = { factor = 0 OR = { has_game_rule = { rule = RUS_ai_red_clique option = ZINOVIEV } has_game_rule = { rule = RUS_ai_red_clique option = BUKHARIN } } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_red_clique option = TROTSKY } }
+		}
 		completion_reward = {
 			country_event = { id = rus_cwlore.52 days = 1 }
 			rus_red_clique_left = yes
@@ -399,7 +402,10 @@ focus_tree = {
 		prerequisite = { focus = RUS_RR_party_congress }
 		mutually_exclusive = { focus = RUS_RR_permanent_revolution focus = RUS_RR_party_right }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 1 
+			modifier = { factor = 0 OR = { has_game_rule = { rule = RUS_ai_red_clique option = TROTSKY } has_game_rule = { rule = RUS_ai_red_clique option = BUKHARIN } } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_red_clique option = ZINOVIEV } }
+		}
 		completion_reward = {
 			country_event = { id = rus_cwlore.53 days = 1 }
 			rus_red_clique_center = yes
@@ -414,7 +420,10 @@ focus_tree = {
 		prerequisite = { focus = RUS_RR_party_congress }
 		mutually_exclusive = { focus = RUS_RR_permanent_revolution focus = RUS_RR_party_center }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 1 
+			modifier = { factor = 0 OR = { has_game_rule = { rule = RUS_ai_red_clique option = TROTSKY } has_game_rule = { rule = RUS_ai_red_clique option = ZINOVIEV } } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_red_clique option = BUKHARIN } }
+		}
 		completion_reward = {
 			country_event = { id = rus_cwlore.54 days = 1 }
 			rus_red_clique_right = yes

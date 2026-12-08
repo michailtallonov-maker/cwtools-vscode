@@ -162,6 +162,8 @@ rus_caucasus_front_category = {
 		allowed = { OR = { original_tag = SOV original_tag = RSG original_tag = FER original_tag = GEO original_tag = ARM original_tag = AZR } }
 		activation = {
 			has_global_flag = rus_caucasus_war
+			NOT = { has_global_flag = rus_caucasus_no_peace }
+			NOT = { has_global_flag = rus_caucasus_war_long }
 			NOT = { has_global_flag = rus_caucasus_peace }
 		}
 		available = {
@@ -174,6 +176,28 @@ rus_caucasus_front_category = {
 		is_good = no
 		fire_only_once = yes
 		days_mission_timeout = 150
+		timeout_effect = {
+			rus_cw2_caucasus_peace = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	rus_caucasus_deadline_long = {
+		icon = generic_prepare_civil_war
+		allowed = { OR = { original_tag = SOV original_tag = RSG original_tag = FER original_tag = GEO original_tag = ARM original_tag = AZR } }
+		activation = {
+			has_global_flag = rus_caucasus_war_long
+			NOT = { has_global_flag = rus_caucasus_peace }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = rus_caucasus_deadline_tt
+				always = no
+			}
+		}
+		cancel_trigger = { has_global_flag = rus_caucasus_peace }
+		is_good = no
+		fire_only_once = yes
+		days_mission_timeout = 300
 		timeout_effect = {
 			rus_cw2_caucasus_peace = yes
 		}

@@ -1,0 +1,403 @@
+# Правила пути России (генерируется tools/pathrules.py)
+RUS_election_frequency = {
+	name = "RUS_election_frequency_NAME"
+	desc = "RUS_election_frequency_DESC"
+	group = "RULE_GROUP_GAMEPLAY"
+	default = {
+		name = FOUR
+		text = "RUS_election_frequency_FOUR"
+		desc = "RUS_election_frequency_FOUR_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = TWO
+		text = "RUS_election_frequency_TWO"
+		desc = "RUS_election_frequency_TWO_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = ONE
+		text = "RUS_election_frequency_ONE"
+		desc = "RUS_election_frequency_ONE_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_postwar_elections = {
+	name = "RUS_postwar_elections_NAME"
+	desc = "RUS_postwar_elections_DESC"
+	group = "RULE_GROUP_GAMEPLAY"
+	default = {
+		name = SIX_MONTHS
+		text = "RUS_postwar_elections_SIX_MONTHS"
+		desc = "RUS_postwar_elections_SIX_MONTHS_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = THREE_MONTHS
+		text = "RUS_postwar_elections_THREE_MONTHS"
+		desc = "RUS_postwar_elections_THREE_MONTHS_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = NONE
+		text = "RUS_postwar_elections_NONE"
+		desc = "RUS_postwar_elections_NONE_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_party_congresses = {
+	name = "RUS_party_congresses_NAME"
+	desc = "RUS_party_congresses_DESC"
+	group = "RULE_GROUP_GAMEPLAY"
+	default = {
+		name = ON
+		text = "RUS_party_congresses_ON"
+		desc = "RUS_party_congresses_ON_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = OFF
+		text = "RUS_party_congresses_OFF"
+		desc = "RUS_party_congresses_OFF_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_cw_uprisings = {
+	name = "RUS_cw_uprisings_NAME"
+	desc = "RUS_cw_uprisings_DESC"
+	group = "RULE_GROUP_GAMEPLAY"
+	default = {
+		name = DYNAMIC
+		text = "RUS_cw_uprisings_DYNAMIC"
+		desc = "RUS_cw_uprisings_DYNAMIC_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = ALL
+		text = "RUS_cw_uprisings_ALL"
+		desc = "RUS_cw_uprisings_ALL_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = NONE
+		text = "RUS_cw_uprisings_NONE"
+		desc = "RUS_cw_uprisings_NONE_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_cw_coalitions = {
+	name = "RUS_cw_coalitions_NAME"
+	desc = "RUS_cw_coalitions_DESC"
+	group = "RULE_GROUP_GAMEPLAY"
+	default = {
+		name = REGIONAL
+		text = "RUS_cw_coalitions_REGIONAL"
+		desc = "RUS_cw_coalitions_REGIONAL_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = REGIONAL_FREE
+		text = "RUS_cw_coalitions_REGIONAL_FREE"
+		desc = "RUS_cw_coalitions_REGIONAL_FREE_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = NONE
+		text = "RUS_cw_coalitions_NONE"
+		desc = "RUS_cw_coalitions_NONE_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_caucasus_peace = {
+	name = "RUS_caucasus_peace_NAME"
+	desc = "RUS_caucasus_peace_DESC"
+	group = "RULE_GROUP_GAMEPLAY"
+	default = {
+		name = DAYS_150
+		text = "RUS_caucasus_peace_DAYS_150"
+		desc = "RUS_caucasus_peace_DAYS_150_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DAYS_300
+		text = "RUS_caucasus_peace_DAYS_300"
+		desc = "RUS_caucasus_peace_DAYS_300_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = NEVER
+		text = "RUS_caucasus_peace_NEVER"
+		desc = "RUS_caucasus_peace_NEVER_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_mongolia_tuva = {
+	name = "RUS_mongolia_tuva_NAME"
+	desc = "RUS_mongolia_tuva_DESC"
+	group = "RULE_GROUP_GAMEPLAY"
+	default = {
+		name = ANNEX
+		text = "RUS_mongolia_tuva_ANNEX"
+		desc = "RUS_mongolia_tuva_ANNEX_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = STAY
+		text = "RUS_mongolia_tuva_STAY"
+		desc = "RUS_mongolia_tuva_STAY_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_rsg_foreign_aid = {
+	name = "RUS_rsg_foreign_aid_NAME"
+	desc = "RUS_rsg_foreign_aid_DESC"
+	group = "RULE_GROUP_GAMEPLAY"
+	default = {
+		name = ON
+		text = "RUS_rsg_foreign_aid_ON"
+		desc = "RUS_rsg_foreign_aid_ON_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = OFF
+		text = "RUS_rsg_foreign_aid_OFF"
+		desc = "RUS_rsg_foreign_aid_OFF_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_japan_primorye = {
+	name = "RUS_japan_primorye_NAME"
+	desc = "RUS_japan_primorye_DESC"
+	group = "RULE_GROUP_GAMEPLAY"
+	default = {
+		name = DYNAMIC
+		text = "RUS_japan_primorye_DYNAMIC"
+		desc = "RUS_japan_primorye_DYNAMIC_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = ALWAYS
+		text = "RUS_japan_primorye_ALWAYS"
+		desc = "RUS_japan_primorye_ALWAYS_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = NEVER
+		text = "RUS_japan_primorye_NEVER"
+		desc = "RUS_japan_primorye_NEVER_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_japan_return = {
+	name = "RUS_japan_return_NAME"
+	desc = "RUS_japan_return_DESC"
+	group = "RULE_GROUP_GAMEPLAY"
+	default = {
+		name = DYNAMIC
+		text = "RUS_japan_return_DYNAMIC"
+		desc = "RUS_japan_return_DYNAMIC_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = ALWAYS
+		text = "RUS_japan_return_ALWAYS"
+		desc = "RUS_japan_return_ALWAYS_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = NEVER
+		text = "RUS_japan_return_NEVER"
+		desc = "RUS_japan_return_NEVER_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_ai_republic_after_cw = {
+	name = "RUS_ai_republic_after_cw_NAME"
+	desc = "RUS_ai_republic_after_cw_DESC"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = RANDOM
+		text = "RUS_ai_republic_after_cw_RANDOM"
+		desc = "RUS_ai_republic_after_cw_RANDOM_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = ELECTIONS
+		text = "RUS_ai_republic_after_cw_ELECTIONS"
+		desc = "RUS_ai_republic_after_cw_ELECTIONS_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DICTATORSHIP
+		text = "RUS_ai_republic_after_cw_DICTATORSHIP"
+		desc = "RUS_ai_republic_after_cw_DICTATORSHIP_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_ai_red_clique = {
+	name = "RUS_ai_red_clique_NAME"
+	desc = "RUS_ai_red_clique_DESC"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = RANDOM
+		text = "RUS_ai_red_clique_RANDOM"
+		desc = "RUS_ai_red_clique_RANDOM_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = TROTSKY
+		text = "RUS_ai_red_clique_TROTSKY"
+		desc = "RUS_ai_red_clique_TROTSKY_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = ZINOVIEV
+		text = "RUS_ai_red_clique_ZINOVIEV"
+		desc = "RUS_ai_red_clique_ZINOVIEV_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = BUKHARIN
+		text = "RUS_ai_red_clique_BUKHARIN"
+		desc = "RUS_ai_red_clique_BUKHARIN_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_ai_rsg_path = {
+	name = "RUS_ai_rsg_path_NAME"
+	desc = "RUS_ai_rsg_path_DESC"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = RANDOM
+		text = "RUS_ai_rsg_path_RANDOM"
+		desc = "RUS_ai_rsg_path_RANDOM_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = TABORITSKY
+		text = "RUS_ai_rsg_path_TABORITSKY"
+		desc = "RUS_ai_rsg_path_TABORITSKY_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = AUTOCRACY
+		text = "RUS_ai_rsg_path_AUTOCRACY"
+		desc = "RUS_ai_rsg_path_AUTOCRACY_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = FACADE
+		text = "RUS_ai_rsg_path_FACADE"
+		desc = "RUS_ai_rsg_path_FACADE_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_ai_fer_government = {
+	name = "RUS_ai_fer_government_NAME"
+	desc = "RUS_ai_fer_government_DESC"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = RANDOM
+		text = "RUS_ai_fer_government_RANDOM"
+		desc = "RUS_ai_fer_government_RANDOM_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = KADETS
+		text = "RUS_ai_fer_government_KADETS"
+		desc = "RUS_ai_fer_government_KADETS_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DALREVKOM
+		text = "RUS_ai_fer_government_DALREVKOM"
+		desc = "RUS_ai_fer_government_DALREVKOM_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_ai_fer_path = {
+	name = "RUS_ai_fer_path_NAME"
+	desc = "RUS_ai_fer_path_DESC"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = RANDOM
+		text = "RUS_ai_fer_path_RANDOM"
+		desc = "RUS_ai_fer_path_RANDOM_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = REPUBLIC
+		text = "RUS_ai_fer_path_REPUBLIC"
+		desc = "RUS_ai_fer_path_REPUBLIC_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = SIBERIA
+		text = "RUS_ai_fer_path_SIBERIA"
+		desc = "RUS_ai_fer_path_SIBERIA_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_ai_georgia_path = {
+	name = "RUS_ai_georgia_path_NAME"
+	desc = "RUS_ai_georgia_path_DESC"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = RANDOM
+		text = "RUS_ai_georgia_path_RANDOM"
+		desc = "RUS_ai_georgia_path_RANDOM_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = FEDERATION
+		text = "RUS_ai_georgia_path_FEDERATION"
+		desc = "RUS_ai_georgia_path_FEDERATION_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = KOBA
+		text = "RUS_ai_georgia_path_KOBA"
+		desc = "RUS_ai_georgia_path_KOBA_DESC"
+		allow_achievements = yes
+	}
+}
+
+RUS_ai_caucasus_unity = {
+	name = "RUS_ai_caucasus_unity_NAME"
+	desc = "RUS_ai_caucasus_unity_DESC"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = RANDOM
+		text = "RUS_ai_caucasus_unity_RANDOM"
+		desc = "RUS_ai_caucasus_unity_RANDOM_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = ACCEPT
+		text = "RUS_ai_caucasus_unity_ACCEPT"
+		desc = "RUS_ai_caucasus_unity_ACCEPT_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = REFUSE
+		text = "RUS_ai_caucasus_unity_REFUSE"
+		desc = "RUS_ai_caucasus_unity_REFUSE_DESC"
+		allow_achievements = yes
+	}
+}
+

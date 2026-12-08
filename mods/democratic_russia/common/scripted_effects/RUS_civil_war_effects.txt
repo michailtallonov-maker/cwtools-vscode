@@ -824,6 +824,12 @@ rus_separatist_rise = {
 # Федеративный закон снижает шанс восстания, победа сепаратистов на выборах в автономии — удваивает.
 rus_national_uprisings = {
 	if = {
+		limit = { NOT = { has_game_rule = { rule = RUS_cw_uprisings option = NONE } } }
+		rus_national_uprisings_all = yes
+	}
+}
+rus_national_uprisings_all = {
+	if = {
 		limit = { any_owned_state = { is_core_of = UKR } NOT = { country_exists = UKR } }
 		release = UKR
 		UKR = { rus_separatist_rise = yes }
@@ -838,7 +844,7 @@ rus_national_uprisings = {
 				release = BLR
 				BLR = { rus_separatist_rise = yes }
 			}
-			60 = { }
+			60 = { modifier = { factor = 0 has_game_rule = { rule = RUS_cw_uprisings option = ALL } } }
 		}
 	}
 	if = {
@@ -868,7 +874,7 @@ rus_national_uprisings = {
 				release = KAZ
 				KAZ = { rus_separatist_rise = yes }
 			}
-			50 = { }
+			50 = { modifier = { factor = 0 has_game_rule = { rule = RUS_cw_uprisings option = ALL } } }
 		}
 	}
 	if = {
@@ -886,7 +892,7 @@ rus_national_uprisings = {
 				release = UZB
 				UZB = { rus_separatist_rise = yes }
 			}
-			50 = { }
+			50 = { modifier = { factor = 0 has_game_rule = { rule = RUS_cw_uprisings option = ALL } } }
 		}
 	}
 	# Кавказская коалиция и союз Украины с Беларусью

@@ -1,0 +1,225 @@
+add_namespace = rus_congress
+
+country_event = {
+	id = rus_congress.1
+	title = rus_congress.1.t
+	desc = rus_congress.1.d
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+	option = {
+		name = rus_congress.1.a
+		ai_chance = { base = 70 modifier = { factor = 0 has_country_flag = rus_kadets_term_limited } }
+		add_political_power = 10
+	}
+	option = {
+		name = rus_congress.1.c1
+		trigger = {
+			check_variable = { rus_kadets_leader < 1 }
+			check_variable = { rus_kadets_leader > -3 }
+		}
+		ai_chance = { base = 10 }
+		rus_kadets_choose_1 = yes
+	}
+	option = {
+		name = rus_congress.1.c2
+		trigger = {
+			check_variable = { rus_kadets_leader < 2 }
+			check_variable = { rus_kadets_leader > -2 }
+		}
+		ai_chance = { base = 10 }
+		rus_kadets_choose_2 = yes
+	}
+	option = {
+		name = rus_congress.1.c3
+		trigger = {
+			check_variable = { rus_kadets_leader < 3 }
+			check_variable = { rus_kadets_leader > -1 }
+		}
+		ai_chance = { base = 10 }
+		rus_kadets_choose_3 = yes
+	}
+	option = {
+		name = rus_congress.1.c4
+		trigger = {
+			check_variable = { rus_kadets_leader < 4 }
+			check_variable = { rus_kadets_leader > 0 }
+		}
+		ai_chance = { base = 10 }
+		rus_kadets_choose_4 = yes
+	}
+	option = {
+		name = rus_congress.1.c5
+		trigger = {
+			check_variable = { rus_kadets_leader < 5 }
+			check_variable = { rus_kadets_leader > 1 }
+		}
+		ai_chance = { base = 10 }
+		rus_kadets_choose_5 = yes
+	}
+	option = {
+		name = rus_congress.1.c6
+		trigger = {
+			check_variable = { rus_kadets_leader < 6 }
+			check_variable = { rus_kadets_leader > 2 }
+		}
+		ai_chance = { base = 10 }
+		rus_kadets_choose_6 = yes
+	}
+}
+
+country_event = {
+	id = rus_congress.2
+	title = rus_congress.2.t
+	desc = rus_congress.2.d
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+	option = {
+		name = rus_congress.2.a
+		ai_chance = { base = 70 modifier = { factor = 0 has_country_flag = rus_esers_term_limited } }
+		add_political_power = 10
+	}
+	option = {
+		name = rus_congress.2.c1
+		trigger = {
+			check_variable = { rus_esers_leader < 1 }
+			check_variable = { rus_esers_leader > -3 }
+		}
+		ai_chance = { base = 10 }
+		rus_esers_choose_1 = yes
+	}
+	option = {
+		name = rus_congress.2.c2
+		trigger = {
+			check_variable = { rus_esers_leader < 2 }
+			check_variable = { rus_esers_leader > -2 }
+		}
+		ai_chance = { base = 10 }
+		rus_esers_choose_2 = yes
+	}
+	option = {
+		name = rus_congress.2.c3
+		trigger = {
+			check_variable = { rus_esers_leader < 3 }
+			check_variable = { rus_esers_leader > -1 }
+		}
+		ai_chance = { base = 10 }
+		rus_esers_choose_3 = yes
+	}
+	option = {
+		name = rus_congress.2.c4
+		trigger = {
+			check_variable = { rus_esers_leader < 4 }
+			check_variable = { rus_esers_leader > 0 }
+		}
+		ai_chance = { base = 10 }
+		rus_esers_choose_4 = yes
+	}
+	option = {
+		name = rus_congress.2.c5
+		trigger = {
+			check_variable = { rus_esers_leader < 5 }
+			check_variable = { rus_esers_leader > 1 }
+		}
+		ai_chance = { base = 10 }
+		rus_esers_choose_5 = yes
+	}
+}
+
+country_event = {
+	id = rus_congress.3
+	title = rus_congress.3.t
+	desc = rus_congress.3.d
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+	option = {
+		name = rus_congress.3.a
+		ai_chance = { base = 70 modifier = { factor = 0 has_country_flag = rus_agrarians_term_limited } }
+		add_political_power = 10
+	}
+	option = {
+		name = rus_congress.3.c1
+		trigger = {
+			check_variable = { rus_agrarians_leader < 1 }
+			check_variable = { rus_agrarians_leader > -3 }
+		}
+		ai_chance = { base = 10 }
+		rus_agrarians_choose_1 = yes
+	}
+	option = {
+		name = rus_congress.3.c2
+		trigger = {
+			check_variable = { rus_agrarians_leader < 2 }
+			check_variable = { rus_agrarians_leader > -2 }
+		}
+		ai_chance = { base = 10 }
+		rus_agrarians_choose_2 = yes
+	}
+	option = {
+		name = rus_congress.3.c3
+		trigger = {
+			check_variable = { rus_agrarians_leader < 3 }
+			check_variable = { rus_agrarians_leader > -1 }
+		}
+		ai_chance = { base = 10 }
+		rus_agrarians_choose_3 = yes
+	}
+	option = {
+		name = rus_congress.3.c4
+		trigger = {
+			check_variable = { rus_agrarians_leader < 4 }
+			check_variable = { rus_agrarians_leader > 0 }
+		}
+		ai_chance = { base = 10 }
+		rus_agrarians_choose_4 = yes
+	}
+}
+
+country_event = {
+	id = rus_congress.4
+	title = rus_congress.4.t
+	desc = rus_congress.4.d
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+	option = {
+		name = rus_congress.4.a
+		ai_chance = { base = 70 modifier = { factor = 0 has_country_flag = rus_patriots_term_limited } }
+		add_political_power = 10
+	}
+	option = {
+		name = rus_congress.4.c1
+		trigger = {
+			check_variable = { rus_patriots_leader < 1 }
+			check_variable = { rus_patriots_leader > -3 }
+		}
+		ai_chance = { base = 10 }
+		rus_patriots_choose_1 = yes
+	}
+	option = {
+		name = rus_congress.4.c2
+		trigger = {
+			check_variable = { rus_patriots_leader < 2 }
+			check_variable = { rus_patriots_leader > -2 }
+		}
+		ai_chance = { base = 10 }
+		rus_patriots_choose_2 = yes
+	}
+	option = {
+		name = rus_congress.4.c3
+		trigger = {
+			check_variable = { rus_patriots_leader < 3 }
+			check_variable = { rus_patriots_leader > -1 }
+		}
+		ai_chance = { base = 10 }
+		rus_patriots_choose_3 = yes
+	}
+	option = {
+		name = rus_congress.4.c4
+		trigger = {
+			check_variable = { rus_patriots_leader < 4 }
+			check_variable = { rus_patriots_leader > 0 }
+		}
+		ai_chance = { base = 10 }
+		rus_patriots_choose_4 = yes
+	}
+}
+

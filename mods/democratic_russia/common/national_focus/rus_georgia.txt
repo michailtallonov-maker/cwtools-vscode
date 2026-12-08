@@ -375,7 +375,10 @@ focus_tree = {
 		prerequisite = { focus = GEO_future_of_caucasus }
 		mutually_exclusive = { focus = GEO_bolshevik_underground }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 3 
+			modifier = { factor = 0 has_game_rule = { rule = RUS_ai_georgia_path option = KOBA } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_georgia_path option = FEDERATION } }
+		}
 		completion_reward = {
 			add_political_power = 50
 			add_popularity = { ideology = democratic popularity = 0.05 }
@@ -512,7 +515,10 @@ focus_tree = {
 		prerequisite = { focus = GEO_future_of_caucasus }
 		mutually_exclusive = { focus = GEO_tiflis_conference }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 1 
+			modifier = { factor = 0 has_game_rule = { rule = RUS_ai_georgia_path option = FEDERATION } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_georgia_path option = KOBA } }
+		}
 		completion_reward = {
 			add_popularity = { ideology = communism popularity = 0.15 }
 			add_stability = -0.05

@@ -32,7 +32,10 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = rus_cw2.11.a
-		ai_chance = { base = 70 }
+		ai_chance = { base = 70 
+			modifier = { factor = 0 has_game_rule = { rule = RUS_ai_fer_government option = DALREVKOM } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_fer_government option = KADETS } }
+		}
 		set_country_flag = rus_fer_democracy
 		set_party_name = { ideology = democratic long_name = FER_east_kadets_long name = FER_east_kadets }
 		set_politics = { ruling_party = democratic elections_allowed = yes }
@@ -43,7 +46,10 @@ country_event = {
 	}
 	option = {
 		name = rus_cw2.11.b
-		ai_chance = { base = 30 }
+		ai_chance = { base = 30 
+			modifier = { factor = 0 has_game_rule = { rule = RUS_ai_fer_government option = KADETS } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_fer_government option = DALREVKOM } }
+		}
 		country_event = { id = rus_cw2.12 }
 	}
 }
@@ -68,13 +74,19 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = rus_cw2.20.a
-		ai_chance = { base = 80 }
+		ai_chance = { base = 80 
+			modifier = { factor = 0 has_game_rule = { rule = RUS_japan_primorye option = NEVER } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_japan_primorye option = ALWAYS } }
+		}
 		rus_cw2_japan_junta = yes
 	}
 	option = {
 		name = rus_cw2.20.b
 		ai_chance = { base = 20
-			modifier = { add = 60 FER = { has_country_flag = rus_fer_us_friend } } }
+			modifier = { add = 60 FER = { has_country_flag = rus_fer_us_friend } } 
+			modifier = { factor = 0 has_game_rule = { rule = RUS_japan_primorye option = ALWAYS } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_japan_primorye option = NEVER } }
+		}
 		add_political_power = 25
 	}
 }
@@ -147,7 +159,10 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = rus_cw2.40.a
-		ai_chance = { base = 90 }
+		ai_chance = { base = 90 
+			modifier = { factor = 0 has_game_rule = { rule = RUS_rsg_foreign_aid option = OFF } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_rsg_foreign_aid option = ON } }
+		}
 		send_equipment = { equipment = infantry_equipment amount = 3000 target = RSG }
 		send_equipment = { equipment = artillery_equipment amount = 150 target = RSG }
 		RSG = { add_opinion_modifier = { target = ROOT modifier = rus_ideological_friend } }
@@ -155,7 +170,10 @@ country_event = {
 	}
 	option = {
 		name = rus_cw2.40.b
-		ai_chance = { base = 10 }
+		ai_chance = { base = 10 
+			modifier = { factor = 0 has_game_rule = { rule = RUS_rsg_foreign_aid option = ON } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_rsg_foreign_aid option = OFF } }
+		}
 	}
 }
 
@@ -277,12 +295,18 @@ country_event = {
 		ai_chance = { base = 35
 			modifier = { factor = 2 SOV = { has_country_flag = rus_federal_law } }
 			modifier = { factor = 0 has_government = communism }
-			modifier = { factor = 0 has_country_flag = rus_geo_federation } }
+			modifier = { factor = 0 has_country_flag = rus_geo_federation } 
+			modifier = { factor = 0 has_game_rule = { rule = RUS_ai_caucasus_unity option = REFUSE } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_caucasus_unity option = ACCEPT } }
+		}
 		SOV = { annex_country = { target = ROOT transfer_troops = yes } country_event = { id = rus_cw2.81 days = 1 } }
 	}
 	option = {
 		name = rus_cw2.80.b
-		ai_chance = { base = 65 }
+		ai_chance = { base = 65 
+			modifier = { factor = 0 has_game_rule = { rule = RUS_ai_caucasus_unity option = ACCEPT } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_caucasus_unity option = REFUSE } }
+		}
 		SOV = { country_event = { id = rus_cw2.82 days = 1 } }
 	}
 }

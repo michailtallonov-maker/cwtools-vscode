@@ -528,6 +528,11 @@ focus_tree = {
 			NOT = { has_war_with = SOV }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_game_rule = { rule = RUS_ai_fer_path option = SIBERIA } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_fer_path option = REPUBLIC } }
+		}
 		completion_reward = {
 			remove_ideas = fer_armed_neutrality_idea
 			remove_ideas = rus_fer_temporary_independence
@@ -578,6 +583,11 @@ focus_tree = {
 		prerequisite = { focus = FER_russian_question }
 		mutually_exclusive = { focus = FER_with_republic }
 		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_game_rule = { rule = RUS_ai_fer_path option = REPUBLIC } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_fer_path option = SIBERIA } }
+		}
 		completion_reward = {
 			add_ideas = fer_regionalism_idea
 			add_stability = 0.05

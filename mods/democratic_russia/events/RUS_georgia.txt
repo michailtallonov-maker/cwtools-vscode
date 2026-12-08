@@ -10,13 +10,19 @@ country_event = {
 		name = rus_geo.1.a
 		ai_chance = { base = 70
 			modifier = { factor = 2 is_in_faction_with = FROM }
-			modifier = { factor = 0 has_government = communism } }
+			modifier = { factor = 0 has_government = communism } 
+			modifier = { factor = 0 has_game_rule = { rule = RUS_ai_caucasus_unity option = REFUSE } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_caucasus_unity option = ACCEPT } }
+		}
 		FROM = { country_event = { id = rus_geo.2 days = 1 } }
 		FROM = { annex_country = { target = ROOT transfer_troops = yes } }
 	}
 	option = {
 		name = rus_geo.1.b
-		ai_chance = { base = 30 }
+		ai_chance = { base = 30 
+			modifier = { factor = 0 has_game_rule = { rule = RUS_ai_caucasus_unity option = ACCEPT } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_caucasus_unity option = REFUSE } }
+		}
 		FROM = { country_event = { id = rus_geo.3 days = 1 } }
 	}
 }

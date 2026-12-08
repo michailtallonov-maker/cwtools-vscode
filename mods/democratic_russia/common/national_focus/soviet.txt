@@ -558,6 +558,11 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = RUS_return_to_normalcy }
 		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_game_rule = { rule = RUS_ai_republic_after_cw option = DICTATORSHIP } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_republic_after_cw option = ELECTIONS } }
+		}
 		completion_reward = {
 			rus_cw2_restore_elections = yes
 			clr_country_flag = rus_denikin_regime
