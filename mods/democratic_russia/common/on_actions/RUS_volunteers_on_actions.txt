@@ -1,0 +1,12 @@
+# Генерируется tools/volunteers.py
+on_actions = {
+	# ROOT — отправитель, FROM — получатель
+	on_send_volunteers = {
+		effect = {
+			if = {
+				limit = { FROM = { rus_volunteers_forbidden_from_root = yes } }
+				country_event = { id = rus_volunteers.1 days = 1 }
+			}
+		}
+	}
+}

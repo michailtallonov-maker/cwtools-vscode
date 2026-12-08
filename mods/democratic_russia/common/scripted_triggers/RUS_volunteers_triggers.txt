@@ -1,0 +1,33 @@
+# Генерируется tools/volunteers.py
+# Сторона второй гражданской войны (Республика, Советская Россия, Российское государство, Дальний Восток)
+rus_cw_side = {
+	OR = {
+		original_tag = SOV
+		original_tag = RSG
+		original_tag = FER
+	}
+	has_global_flag = rus_civil_war_happened
+	NOT = { has_global_flag = rus_cw_over }
+}
+
+# Скоуп — получатель, ROOT — отправитель: идеологии несовместимы
+rus_volunteers_forbidden_from_root = {
+	rus_cw_side = yes
+	OR = {
+		AND = {
+			ROOT = { has_government = fascism }
+			NOT = { has_government = fascism }
+		}
+		AND = {
+			ROOT = { has_government = communism }
+			NOT = { has_government = communism }
+		}
+		AND = {
+			ROOT = { has_government = democratic }
+			OR = {
+				has_government = fascism
+				has_government = communism
+			}
+		}
+	}
+}
