@@ -42,7 +42,10 @@ rus_civil_war_category = {
 		}
 		available = {
 			has_war = yes
-			FROM = { NOT = { has_state_flag = rus_militia_raised } }
+			custom_trigger_tooltip = {
+				tooltip = rus_cw_raise_militia_once_tt
+				NOT = { has_country_flag = rus_militia_raised_year }
+			}
 		}
 		complete_effect = {
 			custom_effect_tooltip = rus_cw_raise_militia_tt
@@ -60,6 +63,7 @@ rus_civil_war_category = {
 					}
 				}
 				FROM = { set_state_flag = { flag = rus_militia_raised days = 365 } }
+				set_country_flag = { flag = rus_militia_raised_year days = 365 }
 			}
 			add_stability = -0.01
 		}

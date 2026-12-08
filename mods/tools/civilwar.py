@@ -1017,7 +1017,10 @@ dec = f"""rus_civil_war_category = {{
 		}}
 		available = {{
 			has_war = yes
-			FROM = {{ NOT = {{ has_state_flag = rus_militia_raised }} }}
+			custom_trigger_tooltip = {{
+				tooltip = rus_cw_raise_militia_once_tt
+				NOT = {{ has_country_flag = rus_militia_raised_year }}
+			}}
 		}}
 		complete_effect = {{
 			custom_effect_tooltip = rus_cw_raise_militia_tt
@@ -1025,6 +1028,7 @@ dec = f"""rus_civil_war_category = {{
 				rus_militia_template = yes
 				{militia_in("FROM", "ROOT", 700, 6, "Opolchenie")}
 				FROM = {{ set_state_flag = {{ flag = rus_militia_raised days = 365 }} }}
+				set_country_flag = {{ flag = rus_militia_raised_year days = 365 }}
 			}}
 			add_stability = -0.01
 		}}
@@ -1042,7 +1046,8 @@ L.update({
  "rus_cw_economic_mobilization_desc": "Заводы переходят на военные заказы: +10% к выпуску, +25% к постройке военных заводов на 180 дней.",
  "rus_cw_raise_militia": "Призыв ополчения: [FROM.GetName]",
  "rus_cw_raise_militia_desc": "Местные дружины из пяти батальонов. Чем больше жителей в регионе, тем больше дивизий.",
- "rus_cw_raise_militia_tt": "В регионе появляются дивизии §Yополчения§! (5 пехотных батальонов): 1 дивизия на 700 тыс. жителей, от 1 до 6. Повторно — через год.",
+ "rus_cw_raise_militia_tt": "В регионе появляются дивизии §Yополчения§! (5 пехотных батальонов): 1 дивизия на 700 тыс. жителей, от 1 до 6. Следующий призыв ополчения — в любом регионе — только через год.",
+ "rus_cw_raise_militia_once_tt": "С прошлого призыва ополчения прошёл год (призыв — не чаще раза в год)",
 })
 
 # =====================================================================
