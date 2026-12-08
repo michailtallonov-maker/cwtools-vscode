@@ -215,6 +215,26 @@ for t in ("ARM", "AZR"):
                   f"\tif = {{\n\t\tlimit = {{ NOT = {{ has_global_flag = rus_no_uprisings }} any_owned_state = {{ is_core_of = {t} }} NOT = {{ country_exists = {t} }} }}\n\t\trelease = {t}\n\t\t{t} = {{\n\t\t\trus_separatist_rise = yes", 1)
 wr(CE, e)
 
+# коалиции без запрета: после вступления запрет не ставится
+e = rd(CE)
+e = rep(e, "PREV = { set_rule = { can_join_factions = no } }",
+        f"if = {{ limit = {{ {rule('RUS_cw_coalitions', 'REGIONAL')} }} PREV = {{ set_rule = {{ can_join_factions = no }} }} }}", e.count("PREV = { set_rule = { can_join_factions = no } }"))
+wr(CE, e)
+# «мир на Кавказе: никогда» — категория с таймером не показывается
+CC = "common/decisions/categories/RUS_cw2_categories.txt"
+c = rd(CC)
+c = rep(c, "\t\thas_global_flag = rus_caucasus_war\n\t\tNOT = { has_global_flag = rus_caucasus_peace }\n",
+        "\t\thas_global_flag = rus_caucasus_war\n\t\tNOT = { has_global_flag = rus_caucasus_peace }\n\t\tNOT = { has_global_flag = rus_caucasus_no_peace }\n")
+wr(CC, c)
+# «без восстаний» — нет и события о восстаниях
+EC = "events/RUS_civil_war.txt"
+c = rd(EC)
+i = c.index("\tid = rus_civilwar.11\n")
+j = c.index("\tis_triggered_only = yes\n", i) + len("\tis_triggered_only = yes\n")
+if "RUS_cw_uprisings" not in c[i:j + 200]:
+    c = c[:j] + f"\ttrigger = {{ NOT = {{ {rule('RUS_cw_uprisings', 'NONE')} }} }}\n" + c[j:]
+wr(EC, c)
+
 # второй таймер Кавказа (300 дней) и «никогда»
 CD = "common/decisions/RUS_cw2_decisions.txt"
 d = rd(CD)
@@ -270,7 +290,7 @@ conds = []
 for opt in ("TWO", "ONE"):
     for y in YEARS:
         if extra(y, opt): conds.append(f"AND = {{ {rule('RUS_election_frequency', opt)} date > {y}.5.10 date < {y}.7.20 }}")
-ev += "\t\tif = {\n\t\t\tlimit = {\n\t\t\t\ttag = SOV\n\t\t\t\tNOT = { has_country_flag = rus_denikin_regime }\n\t\t\t\tNOT = { has_country_flag = rus_second_civil_war }\n\t\t\t\tNOT = { has_country_flag = rus_state_council }\n\t\t\t\thas_country_flag = rus_first_election_done\n\t\t\t\tOR = {\n" + \
+ev += "\t\tif = {\n\t\t\tlimit = {\n\t\t\t\ttag = SOV\n\t\t\t\tNOT = { has_country_flag = rus_denikin_regime }\n\t\t\t\tNOT = { has_country_flag = rus_second_civil_war }\n\t\t\t\tNOT = { has_country_flag = rus_state_council }\n\t\t\t\thas_country_flag = rus_first_election_done\n\t\t\t\trus_parliament_active = yes\n\t\t\t\thas_elections = yes\n\t\t\t\tOR = {\n" + \
       "".join(f"\t\t\t\t\t{x}\n" for x in conds) + "\t\t\t\t}\n\t\t\t}\n"
 ev += f"""			if = {{
 				limit = {{

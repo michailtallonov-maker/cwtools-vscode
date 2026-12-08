@@ -14,6 +14,8 @@ country_event = {
 				NOT = { has_country_flag = rus_second_civil_war }
 				NOT = { has_country_flag = rus_state_council }
 				has_country_flag = rus_first_election_done
+				rus_parliament_active = yes
+				has_elections = yes
 				OR = {
 					AND = { has_game_rule = { rule = RUS_election_frequency option = TWO } date > 1939.5.10 date < 1939.7.20 }
 					AND = { has_game_rule = { rule = RUS_election_frequency option = TWO } date > 1943.5.10 date < 1943.7.20 }

@@ -919,7 +919,7 @@ rus_cw2_sep_alliances = {
 				PREV = {
 					PREV = { set_rule = { can_join_factions = yes } }
 					add_to_faction = PREV
-					PREV = { set_rule = { can_join_factions = no } }
+					if = { limit = { has_game_rule = { rule = RUS_cw_coalitions option = REGIONAL } } PREV = { set_rule = { can_join_factions = no } } }
 				}
 			}
 			country_event = { id = rus_cw2.32 days = 1 }
@@ -953,7 +953,7 @@ rus_cw2_sep_alliances = {
 				PREV = {
 					PREV = { set_rule = { can_join_factions = yes } }
 					add_to_faction = PREV
-					PREV = { set_rule = { can_join_factions = no } }
+					if = { limit = { has_game_rule = { rule = RUS_cw_coalitions option = REGIONAL } } PREV = { set_rule = { can_join_factions = no } } }
 				}
 			}
 			country_event = { id = rus_cw2.32 days = 1 }
@@ -987,7 +987,7 @@ rus_cw2_sep_alliances = {
 				PREV = {
 					PREV = { set_rule = { can_join_factions = yes } }
 					add_to_faction = PREV
-					PREV = { set_rule = { can_join_factions = no } }
+					if = { limit = { has_game_rule = { rule = RUS_cw_coalitions option = REGIONAL } } PREV = { set_rule = { can_join_factions = no } } }
 				}
 			}
 			country_event = { id = rus_cw2.32 days = 1 }
@@ -1021,7 +1021,7 @@ rus_cw2_sep_alliances = {
 				PREV = {
 					PREV = { set_rule = { can_join_factions = yes } }
 					add_to_faction = PREV
-					PREV = { set_rule = { can_join_factions = no } }
+					if = { limit = { has_game_rule = { rule = RUS_cw_coalitions option = REGIONAL } } PREV = { set_rule = { can_join_factions = no } } }
 				}
 			}
 			country_event = { id = rus_cw2.35 days = 1 }
@@ -1055,7 +1055,7 @@ rus_cw2_sep_alliances = {
 				PREV = {
 					PREV = { set_rule = { can_join_factions = yes } }
 					add_to_faction = PREV
-					PREV = { set_rule = { can_join_factions = no } }
+					if = { limit = { has_game_rule = { rule = RUS_cw_coalitions option = REGIONAL } } PREV = { set_rule = { can_join_factions = no } } }
 				}
 			}
 			country_event = { id = rus_cw2.35 days = 1 }
@@ -1089,7 +1089,7 @@ rus_cw2_sep_alliances = {
 				PREV = {
 					PREV = { set_rule = { can_join_factions = yes } }
 					add_to_faction = PREV
-					PREV = { set_rule = { can_join_factions = no } }
+					if = { limit = { has_game_rule = { rule = RUS_cw_coalitions option = REGIONAL } } PREV = { set_rule = { can_join_factions = no } } }
 				}
 			}
 			country_event = { id = rus_cw2.36 days = 1 }
@@ -1123,7 +1123,7 @@ rus_cw2_sep_alliances = {
 				PREV = {
 					PREV = { set_rule = { can_join_factions = yes } }
 					add_to_faction = PREV
-					PREV = { set_rule = { can_join_factions = no } }
+					if = { limit = { has_game_rule = { rule = RUS_cw_coalitions option = REGIONAL } } PREV = { set_rule = { can_join_factions = no } } }
 				}
 			}
 			country_event = { id = rus_cw2.36 days = 1 }
@@ -1157,7 +1157,7 @@ rus_cw2_sep_alliances = {
 				PREV = {
 					PREV = { set_rule = { can_join_factions = yes } }
 					add_to_faction = PREV
-					PREV = { set_rule = { can_join_factions = no } }
+					if = { limit = { has_game_rule = { rule = RUS_cw_coalitions option = REGIONAL } } PREV = { set_rule = { can_join_factions = no } } }
 				}
 			}
 			country_event = { id = rus_cw2.36 days = 1 }

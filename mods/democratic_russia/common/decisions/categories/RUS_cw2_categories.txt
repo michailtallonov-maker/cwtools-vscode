@@ -38,6 +38,7 @@ rus_caucasus_front_category = {
 	visible = {
 		has_global_flag = rus_caucasus_war
 		NOT = { has_global_flag = rus_caucasus_peace }
+		NOT = { has_global_flag = rus_caucasus_no_peace }
 	}
 	priority = 99
 }
