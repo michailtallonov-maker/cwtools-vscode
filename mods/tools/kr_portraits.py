@@ -196,26 +196,6 @@ for f in glob.glob(f"{M}/common/characters/*.txt"):
 print(f"kr_portraits: {len(done)} portraits, {n} characters patched, missing sources {len(miss)}")
 for x in miss: print("  MISSING", x)
 
-# Ванильные портреты СССР (GFX_...): часть из них есть только в дополнении No Step Back, и без него персонаж
-# остаётся без портрета. Поэтому персонажу с ванильным спрайтом ставится файл мода (KR/KX или нарисованный), если он есть.
-# Варианты персонажа (instance) не используются: файлы персонажей правят на месте и другие генераторы
-# (military.py вставляет роли между маркерами), и разделение на варианты ломало их структуру.
-fixed, keep = [], []
-for f in glob.glob(f"{M}/common/characters/*.txt"):
-    s = open(f, encoding="utf-8-sig").read()
-    def blk2(m):
-        cid, b = m.group(1), m.group(2)
-        pm = re.search(r"\n\t\tportraits = \{.*?\n\t\t\}", b, re.S)
-        if not pm or "GFX_" not in pm.group(0): return m.group(0)
-        fb = pm.group(0)
-        if os.path.exists(f"{LD}/{cid}.dds"):
-            fb = re.sub(r'large = ("[^"]*"|\S+)', f'large = "gfx/leaders/RUS/{cid}.dds"', fb)
-        if os.path.exists(f"{SD}/{cid}.dds"):
-            fb = re.sub(r'small = ("[^"]*"|\S+)', f'small = "gfx/leaders/RUS/small/{cid}.dds"', fb)
-            if "small = " not in fb:   # значка не было — добавить
-                fb = re.sub(r'(\n(\t+)large = [^\n]+)', lambda m: m.group(1) + f'\n{m.group(2)}small = "gfx/leaders/RUS/small/{cid}.dds"', fb)
-        (keep if "GFX_" in fb else fixed).append(cid)
-        return f"\t{cid} = {{\n{b.replace(pm.group(0), fb)}\n\t}}"
-    s2 = re.sub(r'^\t(\w+) = \{\n(.*?)\n\t\}', blk2, s, flags=re.S | re.M)
-    if s2 != s: open(f, "w", encoding="utf-8").write(s2)
-print("kr_portraits: vanilla sprites replaced by mod files", len(fixed), "; still vanilla", keep)
+# Персонажи с ванильными портретами СССР (GFX_..., в том числе из дополнения No Step Back) их и сохраняют:
+# это настоящие портреты, а в KR/KX для части из них ничего нет. Варианты персонажа (instance) не используются:
+# файлы персонажей правят на месте и другие генераторы, и разделение на варианты ломало их структуру.
