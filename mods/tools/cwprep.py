@@ -175,7 +175,7 @@ rus_cwprep_category = {{
 	}}
 """
 RIVAL_NAMES = {"red": "Левые готовятся", "republic": "Правительство готовится", "black": "Правые готовятся"}
-RIVAL_ICON = {"red": "generic_communism", "republic": "generic_democracy", "black": "generic_fascism"}
+RIVAL_ICON = {"red": "generic_ignite_civil_war", "republic": "generic_political_discourse", "black": "generic_prepare_civil_war"}
 # Таймеры соперников: цепочка из 5 одноразовых миссий по 40 дней на сторону (k-я активируется, когда закончилась k-1-я).
 # Не самоповторяющаяся миссия: повторная активация той же миссии в момент истечения роняла игру.
 RIVAL_N = 5

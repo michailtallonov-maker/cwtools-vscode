@@ -18,7 +18,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_republic_1 = {
 		priority = 10
-		icon = generic_democracy
+		icon = generic_political_discourse
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_republic }
@@ -43,7 +43,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_republic_2 = {
 		priority = 10
-		icon = generic_democracy
+		icon = generic_political_discourse
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_republic }
@@ -68,7 +68,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_republic_3 = {
 		priority = 10
-		icon = generic_democracy
+		icon = generic_political_discourse
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_republic }
@@ -93,7 +93,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_republic_4 = {
 		priority = 10
-		icon = generic_democracy
+		icon = generic_political_discourse
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_republic }
@@ -118,7 +118,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_republic_5 = {
 		priority = 10
-		icon = generic_democracy
+		icon = generic_political_discourse
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_republic }
@@ -143,7 +143,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_red_1 = {
 		priority = 10
-		icon = generic_communism
+		icon = generic_ignite_civil_war
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_red }
@@ -168,7 +168,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_red_2 = {
 		priority = 10
-		icon = generic_communism
+		icon = generic_ignite_civil_war
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_red }
@@ -193,7 +193,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_red_3 = {
 		priority = 10
-		icon = generic_communism
+		icon = generic_ignite_civil_war
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_red }
@@ -218,7 +218,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_red_4 = {
 		priority = 10
-		icon = generic_communism
+		icon = generic_ignite_civil_war
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_red }
@@ -243,7 +243,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_red_5 = {
 		priority = 10
-		icon = generic_communism
+		icon = generic_ignite_civil_war
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_red }
@@ -268,7 +268,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_black_1 = {
 		priority = 10
-		icon = generic_fascism
+		icon = generic_prepare_civil_war
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_black }
@@ -293,7 +293,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_black_2 = {
 		priority = 10
-		icon = generic_fascism
+		icon = generic_prepare_civil_war
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_black }
@@ -318,7 +318,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_black_3 = {
 		priority = 10
-		icon = generic_fascism
+		icon = generic_prepare_civil_war
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_black }
@@ -343,7 +343,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_black_4 = {
 		priority = 10
-		icon = generic_fascism
+		icon = generic_prepare_civil_war
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_black }
@@ -368,7 +368,7 @@ rus_cwprep_category = {
 	}
 	rus_cwprep_rival_black_5 = {
 		priority = 10
-		icon = generic_fascism
+		icon = generic_prepare_civil_war
 		allowed = { original_tag = SOV }
 		visible = {
 			NOT = { has_country_flag = rus_side_black }
