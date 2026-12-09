@@ -148,7 +148,7 @@ def small_from_large(im):
 
 LD = f"{M}/gfx/leaders/RUS"; SD = f"{LD}/small"
 os.makedirs(SD, exist_ok=True)
-done, miss = {}, []
+done, real, miss = {}, {}, []
 for cid, (lg, sm) in P.items():
     icon = bool(lg) and lg.startswith("ICON:")
     if icon: lg = lg[5:]
@@ -171,6 +171,7 @@ for cid, (lg, sm) in P.items():
     if S is not None:
         S.save(f"{SD}/{cid}.dds")
     done[cid] = (L is not None, S is not None)
+    real[cid] = (L is not None and not icon, sm is not None or (icon and S is not None))
 
 # Госсовет: и картинка события «Убийство Керенского» — Зимний дворец
 wp = Image.open(f"{HERE}/portraits_src/winter_palace.jpg")
@@ -183,8 +184,12 @@ for f in glob.glob(f"{M}/common/characters/*.txt"):
     def blk(m):
         global n
         cid, b = m.group(1), m.group(2)
-        if cid not in done or "GFX_" in b: return m.group(0)
+        if cid not in done: return m.group(0)
         hasL, hasS = done[cid]
+        if "GFX_" in b:
+            # есть ванильный портрет: KR/KX берём только настоящие (большой портрет не из увеличенного значка),
+            # значок советника — если в KR/KX он есть; остальное остаётся ванильным
+            hasL, hasS = real[cid]
         if hasL: b = re.sub(r'large = ("[^"]*"|\S+)', f'large = "gfx/leaders/RUS/{cid}.dds"', b)
         if hasS: b = re.sub(r'small = ("[^"]*"|\S+)', f'small = "gfx/leaders/RUS/small/{cid}.dds"', b)
         if hasS and "small = " not in b:   # значка не было (например, генерал-советник) — добавить
@@ -196,6 +201,6 @@ for f in glob.glob(f"{M}/common/characters/*.txt"):
 print(f"kr_portraits: {len(done)} portraits, {n} characters patched, missing sources {len(miss)}")
 for x in miss: print("  MISSING", x)
 
-# Персонажи с ванильными портретами СССР (GFX_..., в том числе из дополнения No Step Back) их и сохраняют:
-# это настоящие портреты, а в KR/KX для части из них ничего нет. Варианты персонажа (instance) не используются:
+# Приоритет портретов: KR/KX -> ванильный (GFX_..., в том числе из No Step Back) -> нарисованный.
+# Ванильный большой портрет заменяется только настоящим портретом KR/KX, а не увеличенным значком. Варианты персонажа (instance) не используются:
 # файлы персонажей правят на месте и другие генераторы, и разделение на варианты ломало их структуру.
