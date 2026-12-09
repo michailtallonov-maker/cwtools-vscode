@@ -129,6 +129,23 @@ P = {
  # присланные изображения
  "RUS_sergey_taboritsky": (f"{HERE}/portraits_src/taboritsky.jpg", None),
  "RUS_state_council": (f"{HERE}/portraits_src/winter_palace.jpg", None),
+ # фото из Википедии / Wikimedia Commons (общественное достояние) — тем, у кого нет портрета ни в KR/KX, ни в ванилле
+ "RUS_nikolai_yudenich": (f"{HERE}/portraits_src/yudenich.jpg", None),
+ "RUS_andrei_shingarev": (f"{HERE}/portraits_src/shingarev.jpg", None),
+ "RUS_alexander_chayanov": (f"{HERE}/portraits_src/chayanov.jpg", None),
+ "RUS_alexander_chelintsev": (f"{HERE}/portraits_src/chelintsev.jpg", None),
+ "RUS_nikolai_makarov": (f"{HERE}/portraits_src/makarov.jpg", None),
+ "RUS_sergey_maslov": (f"{HERE}/portraits_src/maslov.jpg", None),   # в моде — Семён Леонтьевич Маслов
+ "RUS_pavel_ryabushinsky": (f"{HERE}/portraits_src/ryabushinsky.jpg", None),
+ "RUS_sergey_prokopovich": (f"{HERE}/portraits_src/prokopovich.jpg", None),
+ "TAN_RUS_donggak_kuular": (f"{HERE}/portraits_src/kuular.jpg", None),
+ "TAN_RUS_buyan_badyrgy": (f"{HERE}/portraits_src/badyrgy.jpg", None),
+}
+# приближение: область исходного фото (x0, y0, x1, y1) вокруг лица, вырезается до подгонки под рамку
+CROP = {
+ "RUS_nikolai_yudenich": (110, 50, 390, 427),
+ "RUS_pavel_ryabushinsky": (120, 110, 380, 460),
+ "TAN_RUS_donggak_kuular": (215, 15, 355, 203),
 }
 
 LW, LH, SW, SH = 156, 210, 65, 67
@@ -158,6 +175,7 @@ for cid, (lg, sm) in P.items():
     L = S = None
     if lg:
         src = Image.open(lg)
+        if cid in CROP: src = src.crop(CROP[cid])
         if icon:   # только значок советника: вырезать фото из карточки и увеличить
             src = src.convert("RGBA").crop((17, 10, 47, 51)).resize((112, 152), Image.BICUBIC)
             src = src.filter(ImageFilter.SMOOTH).filter(ImageFilter.UnsharpMask(2, 80, 2))
@@ -190,6 +208,8 @@ for f in glob.glob(f"{M}/common/characters/*.txt"):
             # есть ванильный портрет: KR/KX берём только настоящие (большой портрет не из увеличенного значка),
             # значок советника — если в KR/KX он есть; остальное остаётся ванильным
             hasL, hasS = real[cid]
+            # большой портрет заменён, а ванильного значка нет — значок из того же портрета (как и без GFX)
+            if hasL and not re.search(r'small = GFX_', b): hasS = done[cid][1]
         if hasL: b = re.sub(r'large = ("[^"]*"|\S+)', f'large = "gfx/leaders/RUS/{cid}.dds"', b)
         if hasS: b = re.sub(r'small = ("[^"]*"|\S+)', f'small = "gfx/leaders/RUS/small/{cid}.dds"', b)
         if hasS and "small = " not in b:   # значка не было (например, генерал-советник) — добавить

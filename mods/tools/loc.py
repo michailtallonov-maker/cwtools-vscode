@@ -35,7 +35,7 @@ add("RUS_faction_free_peoples", "Союз Свободных Народов")
 add("RUS_faction_csto", "Организация Договора о Коллективной Безопасности")
 
 # Персонажи
-for k,v in {"pavel_milyukov":"Павел Милюков","alexander_kerensky":"Александр Керенский","sergey_maslov":"Сергей Маслов",
+for k,v in {"pavel_milyukov":"Павел Милюков","alexander_kerensky":"Александр Керенский","sergey_maslov":"Семён Маслов",
             "vasily_shulgin":"Василий Шульгин","konstantin_rodzaevsky":"Константин Родзаевский","leon_trotsky":"Лев Троцкий",
             "anton_denikin":"Антон Деникин","mikhail_tukhachevsky":"Михаил Тухачевский","pyotr_krasnov":"Пётр Краснов",
             "nikolai_golovin":"Николай Головин","alexander_kolchak":"Александр Колчак","alexander_nemitts":"Александр Немитц"}.items():

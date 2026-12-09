@@ -24,7 +24,7 @@ POOLS = {
    ("RUS_mark_vishnyak", "Марк Вишняк", "rus_jurist", dict(bg=DEM, body="suit", body_col=(40,40,45), hair="short", hair_col=(50,45,40), facial=["small_mustache"], facial_col=(50,45,40), glasses="round")),
  ]),
  "agrarians": ("moderatism", [
-   ("RUS_sergey_maslov", "Сергей Маслов", "rus_agrarian_reformer", None),
+   ("RUS_sergey_maslov", "Семён Маслов", "rus_agrarian_reformer", None),
    ("RUS_alexander_chayanov", "Александр Чаянов", "rus_economist", dict(bg=NEU, body="suit", body_col=(70,60,45), hair="short", hair_col=(60,50,40), facial=["mustache"], facial_col=(60,50,40), glasses="round", tie=(40,80,40))),
    ("RUS_nikolai_kondratiev", "Николай Кондратьев", "rus_economist", dict(bg=NEU, body="suit", body_col=(55,55,50), hair="swept", hair_col=(45,40,35), tie=(40,80,40))),
    ("RUS_alexander_chelintsev", "Александр Челинцев", "rus_agrarian_reformer", dict(bg=NEU, body="suit", body_col=(75,65,50), hair="receding", hair_col=(100,90,80), facial=["short_beard","mustache"], facial_col=(110,100,90))),

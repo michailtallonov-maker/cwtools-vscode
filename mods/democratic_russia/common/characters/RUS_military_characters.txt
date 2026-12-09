@@ -226,6 +226,7 @@ characters = {
 		portraits = {
 			army = {
 				large = "gfx/leaders/RUS/RUS_semyon_budyonny.dds"
+				small = "gfx/leaders/RUS/small/RUS_semyon_budyonny.dds"
 			}
 		}
 		corps_commander = {
@@ -251,6 +252,7 @@ characters = {
 		portraits = {
 			army = {
 				large = "gfx/leaders/RUS/RUS_ivan_chernyakhovsky.dds"
+				small = "gfx/leaders/RUS/small/RUS_ivan_chernyakhovsky.dds"
 			}
 		}
 		corps_commander = {
