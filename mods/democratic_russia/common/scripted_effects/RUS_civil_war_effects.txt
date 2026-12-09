@@ -167,8 +167,11 @@ rus_start_three_way_civil_war = {
 		}
 		promote_character = RUS_leon_trotsky
 	}
-	# Деникин распускает Государственный совет и берёт власть
-	rus_denikin_seizes_power = yes
+	# Деникин распускает Государственный совет и берёт власть (если ещё не взял за 5 дней до войны)
+	if = {
+		limit = { NOT = { has_country_flag = rus_denikin_regime } }
+		rus_denikin_seizes_power = yes
+	}
 	# в тот же день — Российское государство
 	rus_start_black_uprising = yes
 	# Сибирь — красным, Дальний Восток — Свободной России, флот — тем, кто держит порт (tools/cw2.py)
@@ -176,6 +179,8 @@ rus_start_three_way_civil_war = {
 	# национальные земли — всем трём сторонам, на землях автономий — претензии (tools/cwcores.py)
 	rus_cw_cores_and_claims = yes
 	country_event = { id = rus_civilwar.2 days = 1 }
+	# подготовка (tools/cwprep.py): банк — выбранной стороне, соперникам — их подготовка, игрока — за выбранную сторону
+	rus_cwprep_deliver = yes
 }
 
 rus_start_black_uprising = {
@@ -383,7 +388,10 @@ rus_start_black_uprising = {
 		RSG = { country_event = { id = rus_civilwar.40 days = 7 } }
 	}
 	country_event = { id = rus_civilwar.10 days = 3 }
-	country_event = { id = rus_civilwar.5 days = 1 }
+	if = {
+		limit = { NOT = { has_country_flag = rus_side_chosen } }
+		country_event = { id = rus_civilwar.5 days = 1 }
+	}
 }
 
 # Страховка: повторная настройка повстанцев (если не сработала при расколе)

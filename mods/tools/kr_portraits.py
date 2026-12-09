@@ -123,6 +123,9 @@ P = {
  "GEO_RUS_giorgi_mazniashvili": (f"{KX}/leaders/GEO/Portrait_GEO_Giorgi_Mazniashvili.png", None),
  "GEO_RUS_kakutsa_cholokashvili": (f"{KX}/leaders/GEO/Portrait_GEO_Kakutsa_Cholokashvili.png", None),
  "RUS_lavr_kornilov": (f"{KR}/leaders/RUS/RUS_lavr_kornilov.png", f"{KR}/interface/advisors/RUS/RUS_lavr_kornilov.png"),
+ # у них в характерах ванильный портрет из No Step Back — это запасной вариант без дополнения
+ "RUS_konstantin_voskoboinik": ("ICON:" + f"{KX}/interface/ministers/RUS/RUS_Konstantin_Voskoboinik.png", f"{KX}/interface/ministers/RUS/RUS_Konstantin_Voskoboinik.png"),
+ "RUS_alexander_rodzyanko": ("ICON:" + f"{KR}/interface/advisors/RUS/RUS_aleksandr_rodzyanko.png", f"{KR}/interface/advisors/RUS/RUS_aleksandr_rodzyanko.png"),
  # присланные изображения
  "RUS_sergey_taboritsky": (f"{HERE}/portraits_src/taboritsky.jpg", None),
  "RUS_state_council": (f"{HERE}/portraits_src/winter_palace.jpg", None),
@@ -180,7 +183,7 @@ for f in glob.glob(f"{M}/common/characters/*.txt"):
     def blk(m):
         global n
         cid, b = m.group(1), m.group(2)
-        if cid not in done: return m.group(0)
+        if cid not in done or "GFX_" in b: return m.group(0)
         hasL, hasS = done[cid]
         if hasL: b = re.sub(r'large = ("[^"]*"|\S+)', f'large = "gfx/leaders/RUS/{cid}.dds"', b)
         if hasS: b = re.sub(r'small = ("[^"]*"|\S+)', f'small = "gfx/leaders/RUS/small/{cid}.dds"', b)
@@ -192,3 +195,32 @@ for f in glob.glob(f"{M}/common/characters/*.txt"):
     if s2 != s: open(f, "w", encoding="utf-8").write(s2)
 print(f"kr_portraits: {len(done)} portraits, {n} characters patched, missing sources {len(miss)}")
 for x in miss: print("  MISSING", x)
+
+# Ванильные портреты из дополнения No Step Back (GFX_...): без дополнения их нет, и персонаж остаётся без портрета.
+# Такой персонаж получает два варианта (instance): с дополнением — ванильный портрет, без — наш файл.
+DLC = 'has_dlc = "No Step Back"'
+inst = []
+for f in glob.glob(f"{M}/common/characters/*.txt"):
+    s = open(f, encoding="utf-8-sig").read()
+    def blk2(m):
+        cid, b = m.group(1), m.group(2)
+        if "instance = {" in b:   # уже разделён прошлым запуском: пересобрать из варианта с дополнением
+            im = re.search(r'\t\tinstance = \{\n\t\t\tallowed = \{ ' + re.escape(DLC) + r' \}\n(.*?)\n\t\t\}\n\t\tinstance = \{', b, re.S)
+            if not im: return m.group(0)
+            b = "\n".join(l[1:] if l.startswith("\t") else l for l in im.group(1).split("\n"))
+        pm = re.search(r"\n\t\tportraits = \{.*?\n\t\t\}", b, re.S)
+        if not pm or "GFX_" not in pm.group(0): return m.group(0)
+        need = ([f"{LD}/{cid}.dds"] if "large =" in pm.group(0) else []) + ([f"{SD}/{cid}.dds"] if "small =" in pm.group(0) else [])
+        if not all(os.path.exists(x) for x in need):
+            print("  NO FALLBACK", cid); return m.group(0)
+        fb = re.sub(r'large = ("[^"]*"|\S+)', f'large = "gfx/leaders/RUS/{cid}.dds"', pm.group(0))
+        fb = re.sub(r'small = ("[^"]*"|\S+)', f'small = "gfx/leaders/RUS/small/{cid}.dds"', fb)
+        ind = lambda t: "\n".join(("\t" + l) if l.strip() else l for l in t.split("\n"))
+        a = ind(b)
+        c = ind(b.replace(pm.group(0), fb))
+        inst.append(cid)
+        return (f"\t{cid} = {{\n\t\tinstance = {{\n\t\t\tallowed = {{ {DLC} }}\n{a}\n\t\t}}\n"
+                f"\t\tinstance = {{\n\t\t\tallowed = {{ NOT = {{ {DLC} }} }}\n{c}\n\t\t}}\n\t}}")
+    s2 = re.sub(r'^\t(\w+) = \{\n(.*?)\n\t\}', blk2, s, flags=re.S | re.M)
+    if s2 != s: open(f, "w", encoding="utf-8").write(s2)
+print("kr_portraits: DLC instances", len(inst), inst)

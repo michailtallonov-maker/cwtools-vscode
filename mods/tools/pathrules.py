@@ -173,6 +173,7 @@ choice("RUS_ai_red_clique", {"TROTSKY": ["RUS_RR_permanent_revolution"], "ZINOVI
                              "BUKHARIN": ["RUS_RR_party_right"]}, "focus", FOC + "rus_communist.txt")
 choice("RUS_ai_rsg_path", {"TABORITSKY": ["RUS_RS_fascist_state"], "AUTOCRACY": ["RUS_RS_restore_monarchy", "RUS_RS_autocracy_forever"],
                            "FACADE": ["RUS_RS_restore_monarchy", "RUS_RS_facade_democracy"]}, "focus", FOC + "rus_fascist.txt")
+choice("RUS_ai_rsg_path", {"TABORITSKY": ["rus_civilwar.31.a"], "AUTOCRACY": ["rus_civilwar.31.b"], "FACADE": ["rus_civilwar.31.b"]}, "event", "events/RUS_civil_war.txt")
 choice("RUS_ai_fer_path", {"REPUBLIC": ["FER_with_republic"], "SIBERIA": ["FER_siberian_republic"]}, "focus", FOC + "rus_fer.txt")
 choice("RUS_ai_georgia_path", {"FEDERATION": ["GEO_tiflis_conference"], "KOBA": ["GEO_bolshevik_underground"]}, "focus", FOC + "rus_georgia.txt")
 choice("RUS_ai_fer_government", {"KADETS": ["rus_cw2.11.a"], "DALREVKOM": ["rus_cw2.11.b"]}, "event", "events/RUS_cw2.txt")

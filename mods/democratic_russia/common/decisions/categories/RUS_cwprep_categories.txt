@@ -1,0 +1,17 @@
+# Генерируется tools/cwprep.py
+rus_cwprep_category = {
+	icon = GFX_decision_category_generic_crisis
+	picture = GFX_decision_cat_picture_spr_the_inevitable_civil_war
+	allowed = { original_tag = SOV }
+	visible = {
+		has_country_flag = rus_cw_prep_active
+		NOT = { has_country_flag = rus_second_civil_war }
+	}
+	priority = 110
+}
+rus_sep_militia_category = {
+	icon = generic_political_actions
+	allowed = { OR = { original_tag = UKR original_tag = BLR original_tag = GEO original_tag = ARM original_tag = AZR original_tag = KAZ original_tag = UZB original_tag = BUK } }
+	visible = { has_country_flag = rus_sep_risen }
+	priority = 100
+}

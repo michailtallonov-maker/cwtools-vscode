@@ -1,197 +1,424 @@
 characters = {
 	RUS_grigory_zinoviev = {
-		name = RUS_grigory_zinoviev
-		portraits = {
-			civilian = {
-				large = "gfx/leaders/RUS/RUS_grigory_zinoviev.dds"
-				small = "gfx/leaders/RUS/small/RUS_grigory_zinoviev.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_grigory_zinoviev
+			portraits = {
+				civilian = {
+					large = GFX_portrait_SOV_grigory_zinovyev
+				}
+				army = {
+					large = GFX_portrait_SOV_grigory_zinovyev
+				}
 			}
-			army = {
-				large = "gfx/leaders/RUS/RUS_grigory_zinoviev.dds"
-				small = "gfx/leaders/RUS/small/RUS_grigory_zinoviev.dds"
+			country_leader = {
+				ideology = leninism
+				expire = "1965.1.1.1"
+				id = -1
+				traits = {  }
 			}
 		}
-		country_leader = {
-			ideology = leninism
-			expire = "1965.1.1.1"
-			id = -1
-			traits = {  }
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_grigory_zinoviev
+			portraits = {
+				civilian = {
+					large = "gfx/leaders/RUS/RUS_grigory_zinoviev.dds"
+				}
+				army = {
+					large = "gfx/leaders/RUS/RUS_grigory_zinoviev.dds"
+				}
+			}
+			country_leader = {
+				ideology = leninism
+				expire = "1965.1.1.1"
+				id = -1
+				traits = {  }
+			}
 		}
 	}
 	RUS_nikolai_bukharin = {
-		name = RUS_nikolai_bukharin
-		portraits = {
-			civilian = {
-				large = "gfx/leaders/RUS/RUS_nikolai_bukharin.dds"
-				small = "gfx/leaders/RUS/small/RUS_nikolai_bukharin.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_nikolai_bukharin
+			portraits = {
+				civilian = {
+					large = GFX_portrait_SOV_nikolay_bukharin
+					small = GFX_idea_SOV_nikolay_bukharin
+				}
+				army = {
+					large = GFX_portrait_SOV_nikolay_bukharin
+					small = GFX_idea_SOV_nikolay_bukharin
+				}
 			}
-			army = {
-				large = "gfx/leaders/RUS/RUS_nikolai_bukharin.dds"
-				small = "gfx/leaders/RUS/small/RUS_nikolai_bukharin.dds"
+			country_leader = {
+				ideology = marxism
+				expire = "1965.1.1.1"
+				id = -1
+				traits = {  }
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_nikolai_bukharin_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { marxist_philosopher }
+				ai_will_do = { base = 1 }
 			}
 		}
-		country_leader = {
-			ideology = marxism
-			expire = "1965.1.1.1"
-			id = -1
-			traits = {  }
-		}
-		advisor = {
-			slot = political_advisor
-			idea_token = RUS_nikolai_bukharin_political_advisor
-			cost = 150
-			allowed = { OR = { original_tag = SOV original_tag = RSG } }
-			traits = { marxist_philosopher }
-			ai_will_do = { base = 1 }
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_nikolai_bukharin
+			portraits = {
+				civilian = {
+					large = "gfx/leaders/RUS/RUS_nikolai_bukharin.dds"
+					small = "gfx/leaders/RUS/small/RUS_nikolai_bukharin.dds"
+				}
+				army = {
+					large = "gfx/leaders/RUS/RUS_nikolai_bukharin.dds"
+					small = "gfx/leaders/RUS/small/RUS_nikolai_bukharin.dds"
+				}
+			}
+			country_leader = {
+				ideology = marxism
+				expire = "1965.1.1.1"
+				id = -1
+				traits = {  }
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_nikolai_bukharin_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { marxist_philosopher }
+				ai_will_do = { base = 1 }
+			}
 		}
 	}
 	RUS_karl_radek = {
-		name = RUS_karl_radek
-		portraits = {
-			civilian = {
-				small = "gfx/leaders/RUS/small/RUS_karl_radek.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_karl_radek
+			portraits = {
+				civilian = {
+					small = GFX_idea_SOV_karl_radek
+				}
+				army = {
+					small = GFX_idea_SOV_karl_radek
+				}
 			}
-			army = {
-				small = "gfx/leaders/RUS/small/RUS_karl_radek.dds"
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_karl_radek_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { international_revolutionary }
+				ai_will_do = { base = 1 }
 			}
 		}
-		advisor = {
-			slot = political_advisor
-			idea_token = RUS_karl_radek_political_advisor
-			cost = 150
-			allowed = { OR = { original_tag = SOV original_tag = RSG } }
-			traits = { international_revolutionary }
-			ai_will_do = { base = 1 }
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_karl_radek
+			portraits = {
+				civilian = {
+					small = "gfx/leaders/RUS/small/RUS_karl_radek.dds"
+				}
+				army = {
+					small = "gfx/leaders/RUS/small/RUS_karl_radek.dds"
+				}
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_karl_radek_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { international_revolutionary }
+				ai_will_do = { base = 1 }
+			}
 		}
 	}
 	RUS_yevgeny_preobrazhensky = {
-		name = RUS_yevgeny_preobrazhensky
-		portraits = {
-			civilian = {
-				small = "gfx/leaders/RUS/small/RUS_yevgeny_preobrazhensky.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_yevgeny_preobrazhensky
+			portraits = {
+				civilian = {
+					small = GFX_idea_SOV_yevgeny_preobrazhensky
+				}
+				army = {
+					small = GFX_idea_SOV_yevgeny_preobrazhensky
+				}
 			}
-			army = {
-				small = "gfx/leaders/RUS/small/RUS_yevgeny_preobrazhensky.dds"
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_yevgeny_preobrazhensky_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { soviet_economist }
+				ai_will_do = { base = 1 }
 			}
 		}
-		advisor = {
-			slot = political_advisor
-			idea_token = RUS_yevgeny_preobrazhensky_political_advisor
-			cost = 150
-			allowed = { OR = { original_tag = SOV original_tag = RSG } }
-			traits = { soviet_economist }
-			ai_will_do = { base = 1 }
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_yevgeny_preobrazhensky
+			portraits = {
+				civilian = {
+					small = "gfx/leaders/RUS/small/RUS_yevgeny_preobrazhensky.dds"
+				}
+				army = {
+					small = "gfx/leaders/RUS/small/RUS_yevgeny_preobrazhensky.dds"
+				}
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_yevgeny_preobrazhensky_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { soviet_economist }
+				ai_will_do = { base = 1 }
+			}
 		}
 	}
 	RUS_alexei_rykov = {
-		name = RUS_alexei_rykov
-		portraits = {
-			civilian = {
-				large = "gfx/leaders/RUS/RUS_alexei_rykov.dds"
-				small = "gfx/leaders/RUS/small/RUS_alexei_rykov.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_alexei_rykov
+			portraits = {
+				civilian = {
+					large = GFX_portrait_SOV_aleksey_rykov
+					small = GFX_idea_SOV_aleksey_rykov
+				}
+				army = {
+					large = GFX_portrait_SOV_aleksey_rykov
+					small = GFX_idea_SOV_aleksey_rykov
+				}
 			}
-			army = {
-				large = "gfx/leaders/RUS/RUS_alexei_rykov.dds"
-				small = "gfx/leaders/RUS/small/RUS_alexei_rykov.dds"
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_alexei_rykov_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { silent_workhorse }
+				ai_will_do = { base = 1 }
 			}
 		}
-		advisor = {
-			slot = political_advisor
-			idea_token = RUS_alexei_rykov_political_advisor
-			cost = 150
-			allowed = { OR = { original_tag = SOV original_tag = RSG } }
-			traits = { silent_workhorse }
-			ai_will_do = { base = 1 }
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_alexei_rykov
+			portraits = {
+				civilian = {
+					large = "gfx/leaders/RUS/RUS_alexei_rykov.dds"
+					small = "gfx/leaders/RUS/small/RUS_alexei_rykov.dds"
+				}
+				army = {
+					large = "gfx/leaders/RUS/RUS_alexei_rykov.dds"
+					small = "gfx/leaders/RUS/small/RUS_alexei_rykov.dds"
+				}
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_alexei_rykov_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { silent_workhorse }
+				ai_will_do = { base = 1 }
+			}
 		}
 	}
 	RUS_mikhail_tomsky = {
-		name = RUS_mikhail_tomsky
-		portraits = {
-			civilian = {
-				small = "gfx/leaders/RUS/small/RUS_mikhail_tomsky.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_mikhail_tomsky
+			portraits = {
+				civilian = {
+					small = GFX_idea_SOV_mikhail_tomsky
+				}
+				army = {
+					small = GFX_idea_SOV_mikhail_tomsky
+				}
 			}
-			army = {
-				small = "gfx/leaders/RUS/small/RUS_mikhail_tomsky.dds"
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_mikhail_tomsky_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { left_trade_unionist }
+				ai_will_do = { base = 1 }
 			}
 		}
-		advisor = {
-			slot = political_advisor
-			idea_token = RUS_mikhail_tomsky_political_advisor
-			cost = 150
-			allowed = { OR = { original_tag = SOV original_tag = RSG } }
-			traits = { left_trade_unionist }
-			ai_will_do = { base = 1 }
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_mikhail_tomsky
+			portraits = {
+				civilian = {
+					small = "gfx/leaders/RUS/small/RUS_mikhail_tomsky.dds"
+				}
+				army = {
+					small = "gfx/leaders/RUS/small/RUS_mikhail_tomsky.dds"
+				}
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_mikhail_tomsky_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { left_trade_unionist }
+				ai_will_do = { base = 1 }
+			}
 		}
 	}
 	RUS_kliment_voroshilov = {
-		name = RUS_kliment_voroshilov
-		portraits = {
-			civilian = {
-				large = "gfx/leaders/RUS/RUS_kliment_voroshilov.dds"
-				small = "gfx/leaders/RUS/small/RUS_kliment_voroshilov.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_kliment_voroshilov
+			portraits = {
+				civilian = {
+					large = GFX_portrait_SOV_kliment_voroshilov
+					small = GFX_idea_kliment_voroshilov
+				}
+				army = {
+					large = GFX_portrait_SOV_kliment_voroshilov
+					small = GFX_idea_kliment_voroshilov
+				}
 			}
-			army = {
-				large = "gfx/leaders/RUS/RUS_kliment_voroshilov.dds"
-				small = "gfx/leaders/RUS/small/RUS_kliment_voroshilov.dds"
+			field_marshal = {
+				traits = { old_guard politically_connected }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 2
+			}
+			advisor = {
+				slot = army_chief
+				idea_token = RUS_kliment_voroshilov_army_chief
+				cost = 100
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { army_chief_drill_2 }
+				ai_will_do = { base = 1 }
 			}
 		}
-		field_marshal = {
-			traits = { old_guard politically_connected }
-			skill = 2
-			attack_skill = 2
-			defense_skill = 2
-			planning_skill = 2
-			logistics_skill = 2
-		}
-		advisor = {
-			slot = army_chief
-			idea_token = RUS_kliment_voroshilov_army_chief
-			cost = 100
-			allowed = { OR = { original_tag = SOV original_tag = RSG } }
-			traits = { army_chief_drill_2 }
-			ai_will_do = { base = 1 }
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_kliment_voroshilov
+			portraits = {
+				civilian = {
+					large = "gfx/leaders/RUS/RUS_kliment_voroshilov.dds"
+					small = "gfx/leaders/RUS/small/RUS_kliment_voroshilov.dds"
+				}
+				army = {
+					large = "gfx/leaders/RUS/RUS_kliment_voroshilov.dds"
+					small = "gfx/leaders/RUS/small/RUS_kliment_voroshilov.dds"
+				}
+			}
+			field_marshal = {
+				traits = { old_guard politically_connected }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 2
+			}
+			advisor = {
+				slot = army_chief
+				idea_token = RUS_kliment_voroshilov_army_chief
+				cost = 100
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { army_chief_drill_2 }
+				ai_will_do = { base = 1 }
+			}
 		}
 	}
 	RUS_vasily_blyukher = {
-		name = RUS_vasily_blyukher
-		portraits = {
-			civilian = {
-				large = "gfx/leaders/RUS/RUS_vasily_blyukher.dds"
-				small = "gfx/leaders/RUS/small/RUS_vasily_blyukher.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_vasily_blyukher
+			portraits = {
+				civilian = {
+					large = GFX_portrait_SOV_blyukher
+					small = GFX_portrait_SOV_blyukher_small
+				}
+				army = {
+					large = GFX_portrait_SOV_blyukher
+					small = GFX_portrait_SOV_blyukher_small
+				}
 			}
-			army = {
-				large = "gfx/leaders/RUS/RUS_vasily_blyukher.dds"
-				small = "gfx/leaders/RUS/small/RUS_vasily_blyukher.dds"
+			field_marshal = {
+				traits = { career_officer }
+				skill = 4
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 3
 			}
 		}
-		field_marshal = {
-			traits = { career_officer }
-			skill = 4
-			attack_skill = 4
-			defense_skill = 3
-			planning_skill = 3
-			logistics_skill = 3
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_vasily_blyukher
+			portraits = {
+				civilian = {
+					large = "gfx/leaders/RUS/RUS_vasily_blyukher.dds"
+					small = "gfx/leaders/RUS/small/RUS_vasily_blyukher.dds"
+				}
+				army = {
+					large = "gfx/leaders/RUS/RUS_vasily_blyukher.dds"
+					small = "gfx/leaders/RUS/small/RUS_vasily_blyukher.dds"
+				}
+			}
+			field_marshal = {
+				traits = { career_officer }
+				skill = 4
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 3
+			}
 		}
 	}
 	RUS_vitaly_primakov = {
-		name = RUS_vitaly_primakov
-		portraits = {
-			civilian = {
-				large = "gfx/leaders/RUS/RUS_vitaly_primakov.dds"
-				small = "gfx/leaders/RUS/small/RUS_vitaly_primakov.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_vitaly_primakov
+			portraits = {
+				civilian = {
+					large = GFX_portrait_SOV_vasily_primakov
+					small = GFX_portrait_SOV_vasily_primakov_small
+				}
+				army = {
+					large = GFX_portrait_SOV_vasily_primakov
+					small = GFX_portrait_SOV_vasily_primakov_small
+				}
 			}
-			army = {
-				large = "gfx/leaders/RUS/RUS_vitaly_primakov.dds"
-				small = "gfx/leaders/RUS/small/RUS_vitaly_primakov.dds"
+			corps_commander = {
+				traits = { cavalry_officer cavalry_leader }
+				skill = 3
+				attack_skill = 4
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 2
 			}
 		}
-		corps_commander = {
-			traits = { cavalry_officer cavalry_leader }
-			skill = 3
-			attack_skill = 4
-			defense_skill = 2
-			planning_skill = 2
-			logistics_skill = 2
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_vitaly_primakov
+			portraits = {
+				civilian = {
+					large = "gfx/leaders/RUS/RUS_vitaly_primakov.dds"
+					small = "gfx/leaders/RUS/small/RUS_vitaly_primakov.dds"
+				}
+				army = {
+					large = "gfx/leaders/RUS/RUS_vitaly_primakov.dds"
+					small = "gfx/leaders/RUS/small/RUS_vitaly_primakov.dds"
+				}
+			}
+			corps_commander = {
+				traits = { cavalry_officer cavalry_leader }
+				skill = 3
+				attack_skill = 4
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 2
+			}
 		}
 	}
 	RUS_iona_yakir = {
@@ -274,60 +501,129 @@ characters = {
 		}
 	}
 	RUS_alexander_kazembek = {
-		name = RUS_alexander_kazembek
-		portraits = {
-			civilian = {
-				small = "gfx/leaders/RUS/small/RUS_alexander_kazembek.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_alexander_kazembek
+			portraits = {
+				civilian = {
+					small = GFX_idea_SOV_aleksandr_kazembek
+				}
+				army = {
+					small = GFX_idea_SOV_aleksandr_kazembek
+				}
 			}
-			army = {
-				small = "gfx/leaders/RUS/small/RUS_alexander_kazembek.dds"
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_alexander_kazembek_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { mladorossi_theorist }
+				ai_will_do = { base = 1 }
 			}
 		}
-		advisor = {
-			slot = political_advisor
-			idea_token = RUS_alexander_kazembek_political_advisor
-			cost = 150
-			allowed = { OR = { original_tag = SOV original_tag = RSG } }
-			traits = { mladorossi_theorist }
-			ai_will_do = { base = 1 }
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_alexander_kazembek
+			portraits = {
+				civilian = {
+					small = "gfx/leaders/RUS/small/RUS_alexander_kazembek.dds"
+				}
+				army = {
+					small = "gfx/leaders/RUS/small/RUS_alexander_kazembek.dds"
+				}
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_alexander_kazembek_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { mladorossi_theorist }
+				ai_will_do = { base = 1 }
+			}
 		}
 	}
 	RUS_anastasy_vonsyatsky = {
-		name = RUS_anastasy_vonsyatsky
-		portraits = {
-			civilian = {
-				small = "gfx/leaders/RUS/small/RUS_anastasy_vonsyatsky.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_anastasy_vonsyatsky
+			portraits = {
+				civilian = {
+					small = GFX_idea_SOV_anastasy_vonsyatsky
+				}
+				army = {
+					small = GFX_idea_SOV_anastasy_vonsyatsky
+				}
 			}
-			army = {
-				small = "gfx/leaders/RUS/small/RUS_anastasy_vonsyatsky.dds"
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_anastasy_vonsyatsky_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { fascist_demagogue }
+				ai_will_do = { base = 1 }
 			}
 		}
-		advisor = {
-			slot = political_advisor
-			idea_token = RUS_anastasy_vonsyatsky_political_advisor
-			cost = 150
-			allowed = { OR = { original_tag = SOV original_tag = RSG } }
-			traits = { fascist_demagogue }
-			ai_will_do = { base = 1 }
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_anastasy_vonsyatsky
+			portraits = {
+				civilian = {
+					small = "gfx/leaders/RUS/small/RUS_anastasy_vonsyatsky.dds"
+				}
+				army = {
+					small = "gfx/leaders/RUS/small/RUS_anastasy_vonsyatsky.dds"
+				}
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_anastasy_vonsyatsky_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { fascist_demagogue }
+				ai_will_do = { base = 1 }
+			}
 		}
 	}
 	RUS_nikolay_ustryalov = {
-		name = RUS_nikolay_ustryalov
-		portraits = {
-			civilian = {
-				small = "gfx/leaders/RUS/small/RUS_nikolay_ustryalov.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_nikolay_ustryalov
+			portraits = {
+				civilian = {
+					small = GFX_idea_SOV_nikolay_ustryalov
+				}
+				army = {
+					small = GFX_idea_SOV_nikolay_ustryalov
+				}
 			}
-			army = {
-				small = "gfx/leaders/RUS/small/RUS_nikolay_ustryalov.dds"
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_nikolay_ustryalov_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { political_chameleon }
+				ai_will_do = { base = 1 }
 			}
 		}
-		advisor = {
-			slot = political_advisor
-			idea_token = RUS_nikolay_ustryalov_political_advisor
-			cost = 150
-			allowed = { OR = { original_tag = SOV original_tag = RSG } }
-			traits = { political_chameleon }
-			ai_will_do = { base = 1 }
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_nikolay_ustryalov
+			portraits = {
+				civilian = {
+					small = "gfx/leaders/RUS/small/RUS_nikolay_ustryalov.dds"
+				}
+				army = {
+					small = "gfx/leaders/RUS/small/RUS_nikolay_ustryalov.dds"
+				}
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = RUS_nikolay_ustryalov_political_advisor
+				cost = 150
+				allowed = { OR = { original_tag = SOV original_tag = RSG } }
+				traits = { political_chameleon }
+				ai_will_do = { base = 1 }
+			}
 		}
 	}
 	RUS_boris_shteifon = {
@@ -387,66 +683,137 @@ characters = {
 		}
 	}
 	RUS_andrey_vlasov = {
-		name = RUS_andrey_vlasov
-		portraits = {
-			civilian = {
-				large = "gfx/leaders/RUS/RUS_andrey_vlasov.dds"
-				small = "gfx/leaders/RUS/small/RUS_andrey_vlasov.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_andrey_vlasov
+			portraits = {
+				civilian = {
+					large = GFX_portrait_SOV_andrey_vlasov
+				}
+				army = {
+					large = GFX_portrait_SOV_andrey_vlasov
+				}
 			}
-			army = {
-				large = "gfx/leaders/RUS/RUS_andrey_vlasov.dds"
-				small = "gfx/leaders/RUS/small/RUS_andrey_vlasov.dds"
+			corps_commander = {
+				traits = { infantry_officer }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 2
 			}
 		}
-		corps_commander = {
-			traits = { infantry_officer }
-			skill = 3
-			attack_skill = 3
-			defense_skill = 3
-			planning_skill = 3
-			logistics_skill = 2
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_andrey_vlasov
+			portraits = {
+				civilian = {
+					large = "gfx/leaders/RUS/RUS_andrey_vlasov.dds"
+				}
+				army = {
+					large = "gfx/leaders/RUS/RUS_andrey_vlasov.dds"
+				}
+			}
+			corps_commander = {
+				traits = { infantry_officer }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 2
+			}
 		}
 	}
 	RUS_bronislav_kaminski = {
-		name = RUS_bronislav_kaminski
-		portraits = {
-			civilian = {
-				large = "gfx/leaders/RUS/RUS_bronislav_kaminski.dds"
-				small = "gfx/leaders/RUS/small/RUS_bronislav_kaminski.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_bronislav_kaminski
+			portraits = {
+				civilian = {
+					large = GFX_portrait_SOV_bronislav_kaminski
+					small = GFX_portrait_SOV_bronislav_kaminski_small
+				}
+				army = {
+					large = GFX_portrait_SOV_bronislav_kaminski
+					small = GFX_portrait_SOV_bronislav_kaminski_small
+				}
 			}
-			army = {
-				large = "gfx/leaders/RUS/RUS_bronislav_kaminski.dds"
-				small = "gfx/leaders/RUS/small/RUS_bronislav_kaminski.dds"
+			corps_commander = {
+				traits = { harsh_leader }
+				skill = 2
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 1
+				logistics_skill = 2
 			}
 		}
-		corps_commander = {
-			traits = { harsh_leader }
-			skill = 2
-			attack_skill = 3
-			defense_skill = 2
-			planning_skill = 1
-			logistics_skill = 2
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_bronislav_kaminski
+			portraits = {
+				civilian = {
+					large = "gfx/leaders/RUS/RUS_bronislav_kaminski.dds"
+					small = "gfx/leaders/RUS/small/RUS_bronislav_kaminski.dds"
+				}
+				army = {
+					large = "gfx/leaders/RUS/RUS_bronislav_kaminski.dds"
+					small = "gfx/leaders/RUS/small/RUS_bronislav_kaminski.dds"
+				}
+			}
+			corps_commander = {
+				traits = { harsh_leader }
+				skill = 2
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 1
+				logistics_skill = 2
+			}
 		}
 	}
 	RUS_konstantin_voskoboinik = {
-		name = RUS_konstantin_voskoboinik
-		portraits = {
-			civilian = {
-				large = GFX_portrait_SOV_konstantin_voskoboinik
-				small = "gfx/leaders/RUS/small/RUS_konstantin_voskoboinik.dds"
+		instance = {
+			allowed = { has_dlc = "No Step Back" }
+			name = RUS_konstantin_voskoboinik
+			portraits = {
+				civilian = {
+					large = GFX_portrait_SOV_konstantin_voskoboinik
+					small = GFX_portrait_SOV_konstantin_voskoboinik_small
+				}
+				army = {
+					large = GFX_portrait_SOV_konstantin_voskoboinik
+					small = GFX_portrait_SOV_konstantin_voskoboinik_small
+				}
 			}
-			army = {
-				large = GFX_portrait_SOV_konstantin_voskoboinik
-				small = "gfx/leaders/RUS/small/RUS_konstantin_voskoboinik.dds"
+			corps_commander = {
+				traits = { trickster }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 2
 			}
 		}
-		corps_commander = {
-			traits = { trickster }
-			skill = 2
-			attack_skill = 2
-			defense_skill = 3
-			planning_skill = 2
-			logistics_skill = 2
+		instance = {
+			allowed = { NOT = { has_dlc = "No Step Back" } }
+			name = RUS_konstantin_voskoboinik
+			portraits = {
+				civilian = {
+					large = "gfx/leaders/RUS/RUS_konstantin_voskoboinik.dds"
+					small = "gfx/leaders/RUS/small/RUS_konstantin_voskoboinik.dds"
+				}
+				army = {
+					large = "gfx/leaders/RUS/RUS_konstantin_voskoboinik.dds"
+					small = "gfx/leaders/RUS/small/RUS_konstantin_voskoboinik.dds"
+				}
+			}
+			corps_commander = {
+				traits = { trickster }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 2
+			}
 		}
 	}
 	RUS_sergey_taboritsky = {

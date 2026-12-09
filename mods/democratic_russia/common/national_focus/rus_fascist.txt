@@ -261,6 +261,7 @@ focus_tree = {
 				tooltip = RUS_vozhd_dead_tt
 				has_country_flag = rus_vozhd_dead
 			}
+			NOT = { has_country_flag = rus_wrangel_regent }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 2 

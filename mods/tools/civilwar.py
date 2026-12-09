@@ -245,7 +245,7 @@ PATH = ["RUS_RS_fascist_state", "RUS_RS_restore_monarchy"]
 VOZHD_DEAD = "custom_trigger_tooltip = {\n\t\t\t\ttooltip = RUS_vozhd_dead_tt\n\t\t\t\thas_country_flag = rus_vozhd_dead\n\t\t\t}"
 L["RUS_vozhd_dead_tt"] = "Вождь Родзаевский умер, и вопрос о власти открыт"
 b(F(PATH[0], "Национальное государство", "Наследником Вождя становится Сергей Таборицкий — старый соратник Родзаевского. Российское государство остаётся фашистским.", "support_fascism", 7, 7,
-    "rus_black_fascist_path = yes", ["RUS_RS_one_russia"], [PATH[1]], avail=VOZHD_DEAD, ai="factor = 2"))
+    "rus_black_fascist_path = yes", ["RUS_RS_one_russia"], [PATH[1]], avail=VOZHD_DEAD + "\n\t\t\tNOT = { has_country_flag = rus_wrangel_regent }", ai="factor = 2"))
 b(F(PATH[1], "Земский собор", "Как в 1613 году, в Москве созван Земский собор. В этом мире Романовы пережили революцию — и собор призывает Николая II вернуться на престол.", "generic_political_pressure", 13, 7,
     "rus_black_monarchy_path = yes", ["RUS_RS_one_russia"], [PATH[0]], avail=VOZHD_DEAD, ai="factor = 1"))
 b(F("RUS_RS_reclaim_borderlands", "Собрать земли", "Украина, Кавказ и Туркестан — неотделимые части России.", "generic_occupy_states_ongoing_war", 10, 8,
@@ -533,8 +533,11 @@ rus_start_three_way_civil_war = {{
 		fascism = 16
 		neutrality = 4
 	}}
-{split("communism", 0.25, RED_STATES, "Советская Россия: Урал")}{setup("red")}	# Деникин распускает Государственный совет и берёт власть
-	rus_denikin_seizes_power = yes
+{split("communism", 0.25, RED_STATES, "Советская Россия: Урал")}{setup("red")}	# Деникин распускает Государственный совет и берёт власть (если ещё не взял за 5 дней до войны)
+	if = {{
+		limit = {{ NOT = {{ has_country_flag = rus_denikin_regime }} }}
+		rus_denikin_seizes_power = yes
+	}}
 	# в тот же день — Российское государство
 	rus_start_black_uprising = yes
 	# Сибирь — красным, Дальний Восток — Свободной России, флот — тем, кто держит порт (tools/cw2.py)
@@ -542,6 +545,8 @@ rus_start_three_way_civil_war = {{
 	# национальные земли — всем трём сторонам, на землях автономий — претензии (tools/cwcores.py)
 	rus_cw_cores_and_claims = yes
 	country_event = {{ id = rus_civilwar.2 days = 1 }}
+	# подготовка (tools/cwprep.py): банк — выбранной стороне, соперникам — их подготовка, игрока — за выбранную сторону
+	rus_cwprep_deliver = yes
 }}
 
 rus_start_black_uprising = {{
@@ -596,7 +601,10 @@ rus_start_black_uprising = {{
 		RSG = {{ country_event = {{ id = rus_civilwar.40 days = 7 }} }}
 	}}
 	country_event = {{ id = rus_civilwar.10 days = 3 }}
-	country_event = {{ id = rus_civilwar.5 days = 1 }}
+	if = {{
+		limit = {{ NOT = {{ has_country_flag = rus_side_chosen }} }}
+		country_event = {{ id = rus_civilwar.5 days = 1 }}
+	}}
 }}
 """
 eff += "\n# Страховка: повторная настройка повстанцев (если не сработала при расколе)\nrus_setup_rebels = {\n" + setup("red") + "\tif = {\n\t\tlimit = { country_exists = RSG RSG = { NOT = { has_country_flag = rus_black_rebels } } }\n\t\tRSG = {\n" + setup_rsg() + "\t\t}\n\t}\n}\n"
@@ -749,6 +757,48 @@ country_event = {
 		}
 		add_stability = -0.10
 		add_war_support = 0.05
+		country_event = { id = rus_civilwar.31 days = 5 }
+	}
+}
+
+# Кто наследует Вождю: переворот Таборицкого или регентство Врангеля и возвращение монархии
+country_event = {
+	id = rus_civilwar.31
+	title = rus_civilwar.31.t
+	desc = rus_civilwar.31.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = rus_vozhd_dead
+		NOT = { has_completed_focus = RUS_RS_fascist_state }
+		NOT = { has_completed_focus = RUS_RS_restore_monarchy }
+	}
+
+	option = {
+		name = rus_civilwar.31.a
+		ai_chance = { base = 2 }
+		if = {
+			limit = { has_character = RUS_boris_shteifon }
+			retire_character = RUS_boris_shteifon
+		}
+		complete_national_focus = RUS_RS_fascist_state
+	}
+	option = {
+		name = rus_civilwar.31.b
+		ai_chance = { base = 1 }
+		set_country_flag = rus_wrangel_regent
+		if = {
+			limit = { NOT = { has_character = RUS_pyotr_wrangel } }
+			recruit_character = RUS_pyotr_wrangel
+		}
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+		add_popularity = { ideology = neutrality popularity = 0.30 }
+		promote_character = RUS_pyotr_wrangel
+		if = {
+			limit = { has_character = RUS_boris_shteifon }
+			retire_character = RUS_boris_shteifon
+		}
+		custom_effect_tooltip = rus_civilwar.31.b_tt
 	}
 }
 
@@ -845,6 +895,11 @@ open(EP, "w", encoding="utf-8").write(e)
 L["rus_civilwar.30.t"] = "Смерть Вождя"
 L["rus_civilwar.30.d"] = "На параде Победы на Красной площади в автомобиль Вождя бросили бомбу. Константин Родзаевский, тяжело раненный, промучился неделю — врачи боролись за его жизнь, но заражение крови оказалось сильнее. Вождь Национального Союза умер, не оставив наследника.\\n\\nВременно власть принял генерал §YБорис Штейфон§!. В Национальном Союзе раскол: одни требуют передать власть §YСергею Таборицкому§!, другие — созвать §YЗемский собор§! и вернуть на престол Николая II."
 L["rus_civilwar.30.a"] = "Вечная память Вождю."
+L["rus_civilwar.31.t"] = "Наследство Вождя"
+L["rus_civilwar.31.d"] = "Генерал §YБорис Штейфон§! правит всего несколько дней, а Москва уже полна слухов. Чернорубашечники §YСергея Таборицкого§! заняли Лубянку и требуют передать власть «старому соратнику Вождя». Офицеры и казачьи атаманы стоят за §YПетра Врангеля§!: барон обещает созвать Земский собор и вернуть на престол Николая II.\\n\\nШтейфон не удержит власть. Вопрос лишь в том, кому он её отдаст."
+L["rus_civilwar.31.a"] = "Таборицкий берёт власть: Национальное государство"
+L["rus_civilwar.31.b"] = "Врангель — регент: монархия будет восстановлена"
+L["rus_civilwar.31.b_tt"] = "§YПётр Врангель§! становится регентом. Откроется фокус §Y«Земский собор»§!: Николай II вернётся на престол. Путь Таборицкого будет закрыт."
 L["rus_civilwar.5.b"] = "Возглавить красных: играть за Советскую Россию"
 L["rus_civilwar.5.c"] = "Возглавить Национальный Союз: играть за Российское государство"
 L["rus_civilwar.5.e"] = "Уехать во Владивосток: играть за Дальневосточную Россию"

@@ -160,11 +160,6 @@ I = {
  "RUS_join_allies": "KR:RUS_franco_russian_treaty",
  "RUS_csto_expansion": "KR:generic_carrying_the_weight_of_the_world",
  # --- Республика: кризис и гражданская война ---
- "RUS_red_threat": "KX:RUS_Revolutionary_Front",
- "RUS_national_union_rises": "KX:RUS_Revive_Blackhundredists",
- "RUS_workers_soviets": "KX:RUS_Empower_Urban_Soviets",
- "RUS_march_on_petrograd": "KX:RUS_Panic_In_Petrograd",
- "RUS_army_split": "KX:RUS_Combat_Army_Mutiny",
  "RUS_the_last_end": "KR:generic_destruction_civil_war",
  "RUS_defend_the_republic": "KX:RUS_Rally_Republicans",
  "RUS_call_denikin": "KR:RUS_denikin",

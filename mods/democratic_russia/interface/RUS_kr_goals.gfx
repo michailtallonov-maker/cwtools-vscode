@@ -624,10 +624,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/rus_kr/rus_chernovs_address.dds"
 	}
 	spriteType = {
-		name = "GFX_goal_rus_kr_rus_combat_army_mutiny"
-		texturefile = "gfx/interface/goals/rus_kr/rus_combat_army_mutiny.dds"
-	}
-	spriteType = {
 		name = "GFX_goal_rus_kr_rus_communism_marches_through_planet"
 		texturefile = "gfx/interface/goals/rus_kr/rus_communism_marches_through_planet.dds"
 	}
@@ -690,10 +686,6 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_empower_aristocratic_senate"
 		texturefile = "gfx/interface/goals/rus_kr/rus_empower_aristocratic_senate.dds"
-	}
-	spriteType = {
-		name = "GFX_goal_rus_kr_rus_empower_urban_soviets"
-		texturefile = "gfx/interface/goals/rus_kr/rus_empower_urban_soviets.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_entrench_kadets"
@@ -856,10 +848,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/rus_kr/rus_order_before_liberty.dds"
 	}
 	spriteType = {
-		name = "GFX_goal_rus_kr_rus_panic_in_petrograd"
-		texturefile = "gfx/interface/goals/rus_kr/rus_panic_in_petrograd.dds"
-	}
-	spriteType = {
 		name = "GFX_goal_rus_kr_rus_parallel_natsgvardiya"
 		texturefile = "gfx/interface/goals/rus_kr/rus_parallel_natsgvardiya.dds"
 	}
@@ -964,20 +952,12 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/rus_kr/rus_retain_supreme_command.dds"
 	}
 	spriteType = {
-		name = "GFX_goal_rus_kr_rus_revive_blackhundredists"
-		texturefile = "gfx/interface/goals/rus_kr/rus_revive_blackhundredists.dds"
-	}
-	spriteType = {
 		name = "GFX_goal_rus_kr_rus_revive_national_identity"
 		texturefile = "gfx/interface/goals/rus_kr/rus_revive_national_identity.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_revolutionary_democracy"
 		texturefile = "gfx/interface/goals/rus_kr/rus_revolutionary_democracy.dds"
-	}
-	spriteType = {
-		name = "GFX_goal_rus_kr_rus_revolutionary_front"
-		texturefile = "gfx/interface/goals/rus_kr/rus_revolutionary_front.dds"
 	}
 	spriteType = {
 		name = "GFX_goal_rus_kr_rus_rural_electro"

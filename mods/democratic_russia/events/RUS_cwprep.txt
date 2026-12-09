@@ -1,0 +1,229 @@
+# Генерируется tools/cwprep.py
+add_namespace = rus_cwprep
+
+country_event = {
+	id = rus_cwprep.1
+	title = rus_cwprep.1.t
+	desc = rus_cwprep.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cwprep.1.a
+		ai_chance = { base = 100 }
+		set_country_flag = rus_side_republic
+		custom_effect_tooltip = rus_cwprep.1.a_tt
+		rus_cwprep_begin = yes
+	}
+	option = {
+		name = rus_cwprep.1.b
+		ai_chance = { base = 0 }
+		set_country_flag = rus_side_red
+		custom_effect_tooltip = rus_cwprep.1.b_tt
+		rus_cwprep_begin = yes
+	}
+	option = {
+		name = rus_cwprep.1.c
+		ai_chance = { base = 0 }
+		set_country_flag = rus_side_black
+		custom_effect_tooltip = rus_cwprep.1.c_tt
+		rus_cwprep_begin = yes
+	}
+}
+
+country_event = {
+	id = rus_cwprep.2
+	title = rus_cwprep.2.t
+	desc = rus_cwprep.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cwprep.2.a
+		add_ideas = rus_red_agitation
+		add_popularity = { ideology = communism popularity = 0.06 }
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = rus_cwprep.3
+	title = rus_cwprep.3.t
+	desc = rus_cwprep.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cwprep.3.a
+		add_ideas = rus_national_union_marches
+		add_popularity = { ideology = fascism popularity = 0.06 }
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = rus_cwprep.4
+	title = rus_cwprep.4.t
+	desc = rus_cwprep.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cwprep.4.a
+		add_popularity = { ideology = communism popularity = 0.05 }
+		add_stability = -0.05
+		add_political_power = -30
+	}
+}
+
+country_event = {
+	id = rus_cwprep.5
+	title = rus_cwprep.5.t
+	desc = rus_cwprep.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cwprep.5.a
+		add_popularity = { ideology = fascism popularity = 0.05 }
+		add_stability = -0.05
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cwprep.6
+	title = rus_cwprep.6.t
+	desc = rus_cwprep.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cwprep.6.a
+		custom_effect_tooltip = RUS_army_split_tt
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = rus_cwprep.7
+	title = rus_cwprep.7.t
+	desc = rus_cwprep.7.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cwprep.7.a
+		if = {
+			limit = { NOT = { has_country_flag = rus_denikin_regime } }
+			rus_denikin_seizes_power = yes
+		}
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = rus_cwprep.10
+	title = rus_cwprep.10.t
+	desc = rus_cwprep.10.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = rus_cwprep.10.a
+		add_political_power = 50
+	}
+}
+
+# Красные партизаны: 5–7 дивизий по 4 пехотных батальона в разных штатах
+country_event = {
+	id = rus_cwprep.20
+	title = rus_cwprep.20.t
+	desc = rus_cwprep.20.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+		NOT = { has_global_flag = rus_cw_over }
+		NOT = { has_country_flag = rus_red_rebels }
+		event_target:rus_red_state = { exists = yes has_war_with = ROOT }
+		check_variable = { rus_partisan_waves < 4 }
+	}
+	immediate = {
+		add_to_variable = { rus_partisan_waves = 1 }
+		event_target:rus_red_state = {
+		rus_cwprep_partisan_template = yes
+		random_state = {
+			limit = {
+				is_owned_and_controlled_by = ROOT
+				NOT = { has_state_flag = rus_partisan_tmp }
+				state_population_k > 300
+			}
+			set_state_flag = rus_partisan_tmp
+			create_unit = { division = "division_template = \"Krasnye partizany\" start_experience_factor = 0.1 start_equipment_factor = 0.8" owner = PREV count = 1 allow_spawning_on_enemy_provs = yes }
+		}
+		random_state = {
+			limit = {
+				is_owned_and_controlled_by = ROOT
+				NOT = { has_state_flag = rus_partisan_tmp }
+				state_population_k > 300
+			}
+			set_state_flag = rus_partisan_tmp
+			create_unit = { division = "division_template = \"Krasnye partizany\" start_experience_factor = 0.1 start_equipment_factor = 0.8" owner = PREV count = 1 allow_spawning_on_enemy_provs = yes }
+		}
+		random_state = {
+			limit = {
+				is_owned_and_controlled_by = ROOT
+				NOT = { has_state_flag = rus_partisan_tmp }
+				state_population_k > 300
+			}
+			set_state_flag = rus_partisan_tmp
+			create_unit = { division = "division_template = \"Krasnye partizany\" start_experience_factor = 0.1 start_equipment_factor = 0.8" owner = PREV count = 1 allow_spawning_on_enemy_provs = yes }
+		}
+		random_state = {
+			limit = {
+				is_owned_and_controlled_by = ROOT
+				NOT = { has_state_flag = rus_partisan_tmp }
+				state_population_k > 300
+			}
+			set_state_flag = rus_partisan_tmp
+			create_unit = { division = "division_template = \"Krasnye partizany\" start_experience_factor = 0.1 start_equipment_factor = 0.8" owner = PREV count = 1 allow_spawning_on_enemy_provs = yes }
+		}
+		random_state = {
+			limit = {
+				is_owned_and_controlled_by = ROOT
+				NOT = { has_state_flag = rus_partisan_tmp }
+				state_population_k > 300
+			}
+			set_state_flag = rus_partisan_tmp
+			create_unit = { division = "division_template = \"Krasnye partizany\" start_experience_factor = 0.1 start_equipment_factor = 0.8" owner = PREV count = 1 allow_spawning_on_enemy_provs = yes }
+		}
+		random = {
+			chance = 50
+			random_state = {
+			limit = {
+				is_owned_and_controlled_by = ROOT
+				NOT = { has_state_flag = rus_partisan_tmp }
+				state_population_k > 300
+			}
+			set_state_flag = rus_partisan_tmp
+			create_unit = { division = "division_template = \"Krasnye partizany\" start_experience_factor = 0.1 start_equipment_factor = 0.8" owner = PREV count = 1 allow_spawning_on_enemy_provs = yes }
+		}
+		}
+		random = {
+			chance = 50
+			random_state = {
+			limit = {
+				is_owned_and_controlled_by = ROOT
+				NOT = { has_state_flag = rus_partisan_tmp }
+				state_population_k > 300
+			}
+			set_state_flag = rus_partisan_tmp
+			create_unit = { division = "division_template = \"Krasnye partizany\" start_experience_factor = 0.1 start_equipment_factor = 0.8" owner = PREV count = 1 allow_spawning_on_enemy_provs = yes }
+		}
+		}
+		}
+		every_state = {
+			limit = { has_state_flag = rus_partisan_tmp }
+			clr_state_flag = rus_partisan_tmp
+		}
+		country_event = { id = rus_cwprep.20 days = 90 random_days = 20 }
+	}
+	option = {
+		name = rus_cwprep.20.a
+		add_stability = -0.03
+	}
+}
+

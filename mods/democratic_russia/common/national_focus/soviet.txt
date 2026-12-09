@@ -78,6 +78,8 @@ focus_tree = {
 		completion_reward = {
 			add_stability = -0.05
 			add_war_support = 0.05
+			custom_effect_tooltip = RUS_shadows_of_october_tt
+			country_event = rus_cwprep.1
 			mark_focus_tree_layout_dirty = yes
 		}
 	}
@@ -322,91 +324,331 @@ focus_tree = {
 	}
 
 	focus = {
-		id = RUS_red_threat
-		icon = GFX_goal_rus_kr_rus_revolutionary_front
-		x = 11
-		y = 2
-		cost = 7
-		prerequisite = { focus = RUS_shadows_of_october }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_ideas = rus_red_agitation
-			add_popularity = { ideology = communism popularity = 0.08 }
-			add_stability = -0.03
-		}
-	}
-
-	focus = {
-		id = RUS_national_union_rises
-		icon = GFX_goal_rus_kr_rus_revive_blackhundredists
-		x = 11
-		y = 3
-		cost = 7
-		prerequisite = { focus = RUS_red_threat }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_ideas = rus_national_union_marches
-			add_popularity = { ideology = fascism popularity = 0.08 }
-			add_stability = -0.03
-		}
-	}
-
-	focus = {
-		id = RUS_workers_soviets
-		icon = GFX_goal_rus_kr_rus_empower_urban_soviets
-		x = 11
-		y = 4
-		cost = 7
-		prerequisite = { focus = RUS_national_union_rises }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_popularity = { ideology = communism popularity = 0.08 }
-			add_stability = -0.05
-			add_political_power = -50
-		}
-	}
-
-	focus = {
-		id = RUS_march_on_petrograd
-		icon = GFX_goal_rus_kr_rus_panic_in_petrograd
-		x = 11
-		y = 5
-		cost = 7
-		prerequisite = { focus = RUS_workers_soviets }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_popularity = { ideology = fascism popularity = 0.08 }
-			add_stability = -0.05
-			add_war_support = 0.05
-		}
-	}
-
-	focus = {
-		id = RUS_army_split
-		icon = GFX_goal_rus_kr_rus_combat_army_mutiny
-		x = 11
-		y = 6
-		cost = 7
-		prerequisite = { focus = RUS_march_on_petrograd }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_stability = -0.05
-			add_war_support = 0.05
-			custom_effect_tooltip = RUS_army_split_tt
-			country_event = rus_cwlore.90
-		}
-	}
-
-	focus = {
 		id = RUS_the_last_end
 		icon = GFX_goal_rus_kr_generic_destruction_civil_war
 		x = 11
-		y = 7
+		y = 2
 		cost = 5
-		prerequisite = { focus = RUS_army_split }
+		prerequisite = { focus = RUS_shadows_of_october }
+		available = {
+			has_country_flag = rus_second_civil_war
+		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
-			country_event = rus_civilwar.1
+			add_war_support = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_REP_officer_loyalty
+		icon = GFX_goal_generic_army_doctrines
+		x = 14
+		y = 2
+		cost = 4.29
+		prerequisite = { focus = RUS_shadows_of_october }
+		allow_branch = {
+			has_country_flag = rus_side_republic
+			NOT = { has_completed_focus = RUS_return_to_normalcy }
+		}
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			army_experience = 15
+			custom_effect_tooltip = RUS_PREP_REP_officer_loyalty_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_xp = 15 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_REP_petrograd_garrison
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 14
+		y = 3
+		cost = 4.29
+		prerequisite = { focus = RUS_PREP_REP_officer_loyalty }
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = RUS_PREP_REP_petrograd_garrison_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_elite = 1 }
+				add_to_variable = { rus_prep_mp = 25 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_REP_gold_reserve
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 14
+		y = 4
+		cost = 4.29
+		prerequisite = { focus = RUS_PREP_REP_petrograd_garrison }
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			custom_effect_tooltip = RUS_PREP_REP_gold_reserve_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_civ = 2 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_REP_cadet_schools
+		icon = GFX_goal_generic_small_arms
+		x = 14
+		y = 5
+		cost = 4.29
+		prerequisite = { focus = RUS_PREP_REP_gold_reserve }
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = RUS_PREP_REP_cadet_schools_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_inf = 3 }
+				add_to_variable = { rus_prep_xp = 15 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_REP_emergency_powers
+		icon = GFX_goal_generic_political_pressure
+		x = 14
+		y = 6
+		cost = 4.29
+		prerequisite = { focus = RUS_PREP_REP_cadet_schools }
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_war_support = 0.05
+			custom_effect_tooltip = RUS_PREP_REP_emergency_powers_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_mil = 2 }
+				add_to_variable = { rus_prep_elite = 1 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_RED_underground_cells
+		icon = GFX_goal_support_communism
+		x = 14
+		y = 2
+		cost = 4.29
+		prerequisite = { focus = RUS_shadows_of_october }
+		allow_branch = {
+			has_country_flag = rus_side_red
+			NOT = { has_completed_focus = RUS_return_to_normalcy }
+		}
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.03 }
+			custom_effect_tooltip = RUS_PREP_RED_underground_cells_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_mp = 20 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_RED_red_guard
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 14
+		y = 3
+		cost = 4.29
+		prerequisite = { focus = RUS_PREP_RED_underground_cells }
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = RUS_PREP_RED_red_guard_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_elite = 1 }
+				add_to_variable = { rus_prep_xp = 10 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_RED_ural_workers
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 14
+		y = 4
+		cost = 4.29
+		prerequisite = { focus = RUS_PREP_RED_red_guard }
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = RUS_PREP_RED_ural_workers_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_mil = 2 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_RED_arms_caches
+		icon = GFX_goal_generic_small_arms
+		x = 14
+		y = 5
+		cost = 4.29
+		prerequisite = { focus = RUS_PREP_RED_ural_workers }
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = RUS_PREP_RED_arms_caches_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_inf = 4 }
+				add_to_variable = { rus_prep_art = 2 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_RED_revcom
+		icon = GFX_goal_generic_propaganda
+		x = 14
+		y = 6
+		cost = 4.29
+		prerequisite = { focus = RUS_PREP_RED_arms_caches }
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = RUS_PREP_RED_revcom_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_elite = 1 }
+				add_to_variable = { rus_prep_civ = 2 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_BLK_blackshirts
+		icon = GFX_goal_support_fascism
+		x = 14
+		y = 2
+		cost = 4.29
+		prerequisite = { focus = RUS_shadows_of_october }
+		allow_branch = {
+			has_country_flag = rus_side_black
+			NOT = { has_completed_focus = RUS_return_to_normalcy }
+		}
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.03 }
+			custom_effect_tooltip = RUS_PREP_BLK_blackshirts_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_mp = 20 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_BLK_cossack_atamans
+		icon = GFX_goal_generic_army_doctrines
+		x = 14
+		y = 3
+		cost = 4.29
+		prerequisite = { focus = RUS_PREP_BLK_blackshirts }
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = RUS_PREP_BLK_cossack_atamans_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_elite = 1 }
+				add_to_variable = { rus_prep_xp = 10 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_BLK_officer_union
+		icon = GFX_goal_generic_national_unity
+		x = 14
+		y = 4
+		cost = 4.29
+		prerequisite = { focus = RUS_PREP_BLK_cossack_atamans }
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = RUS_PREP_BLK_officer_union_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_xp = 15 }
+				add_to_variable = { rus_prep_mp = 10 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_BLK_don_arsenal
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 14
+		y = 5
+		cost = 4.29
+		prerequisite = { focus = RUS_PREP_BLK_officer_union }
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = RUS_PREP_BLK_don_arsenal_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_mil = 2 }
+				add_to_variable = { rus_prep_inf = 3 }
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_PREP_BLK_vozhd_order
+		icon = GFX_goal_generic_dangerous_deal
+		x = 14
+		y = 6
+		cost = 4.29
+		prerequisite = { focus = RUS_PREP_BLK_don_arsenal }
+		available = {
+			NOT = { has_country_flag = rus_second_civil_war }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = RUS_PREP_BLK_vozhd_order_tt
+			hidden_effect = {
+				add_to_variable = { rus_prep_elite = 1 }
+				add_to_variable = { rus_prep_civ = 2 }
+			}
 		}
 	}
 
@@ -414,7 +656,7 @@ focus_tree = {
 		id = RUS_defend_the_republic
 		icon = GFX_goal_rus_kr_rus_rally_republicans
 		x = 11
-		y = 8
+		y = 3
 		cost = 5
 		prerequisite = { focus = RUS_the_last_end }
 		available = {
@@ -432,7 +674,7 @@ focus_tree = {
 		id = RUS_call_denikin
 		icon = GFX_goal_rus_kr_rus_denikin
 		x = 10
-		y = 9
+		y = 4
 		cost = 5
 		prerequisite = { focus = RUS_defend_the_republic }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -449,7 +691,7 @@ focus_tree = {
 		id = RUS_arm_the_volunteers
 		icon = GFX_goal_rus_kr_rus_arm_the_combat_squads
 		x = 12
-		y = 9
+		y = 4
 		cost = 5
 		prerequisite = { focus = RUS_defend_the_republic }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -463,7 +705,7 @@ focus_tree = {
 		id = RUS_total_mobilization
 		icon = GFX_goal_rus_kr_generic_army_mass_assault
 		x = 11
-		y = 10
+		y = 5
 		cost = 5
 		prerequisite = { focus = RUS_call_denikin }
 		prerequisite = { focus = RUS_arm_the_volunteers }
@@ -478,7 +720,7 @@ focus_tree = {
 		id = RUS_military_dictatorship
 		icon = GFX_goal_rus_kr_rus_denikin_2
 		x = 11
-		y = 11
+		y = 6
 		cost = 5
 		prerequisite = { focus = RUS_total_mobilization }
 		available = {
@@ -495,7 +737,7 @@ focus_tree = {
 		id = RUS_order_and_unity
 		icon = GFX_goal_rus_kr_rus_solidify_power
 		x = 10
-		y = 12
+		y = 7
 		cost = 7
 		prerequisite = { focus = RUS_military_dictatorship }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -509,7 +751,7 @@ focus_tree = {
 		id = RUS_reclaim_borderlands
 		icon = GFX_goal_rus_kr_rus_localize_pockets_rebellion
 		x = 12
-		y = 12
+		y = 7
 		cost = 7
 		prerequisite = { focus = RUS_military_dictatorship }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
@@ -532,7 +774,7 @@ focus_tree = {
 		id = RUS_return_to_normalcy
 		icon = GFX_goal_rus_kr_rus_republic_victorious
 		x = 11
-		y = 13
+		y = 8
 		cost = 10
 		prerequisite = { focus = RUS_order_and_unity focus = RUS_reclaim_borderlands }
 		available = {
@@ -554,7 +796,7 @@ focus_tree = {
 		id = RUS_restore_elections
 		icon = GFX_goal_rus_kr_rus_restore_duma
 		x = 11
-		y = 14
+		y = 9
 		cost = 10
 		prerequisite = { focus = RUS_return_to_normalcy }
 		search_filters = { FOCUS_FILTER_POLITICAL }

@@ -1,0 +1,83 @@
+{
+ "republic": [
+  [
+   "RUS_PREP_REP_officer_loyalty",
+   "generic_army_doctrines",
+   "army_experience = 15\n\t\t\tcustom_effect_tooltip = RUS_PREP_REP_officer_loyalty_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_xp = 15 }\n\t\t\t}"
+  ],
+  [
+   "RUS_PREP_REP_petrograd_garrison",
+   "generic_allies_build_infantry",
+   "custom_effect_tooltip = RUS_PREP_REP_petrograd_garrison_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_elite = 1 }\n\t\t\t\tadd_to_variable = { rus_prep_mp = 25 }\n\t\t\t}"
+  ],
+  [
+   "RUS_PREP_REP_gold_reserve",
+   "generic_construct_civ_factory",
+   "add_political_power = 75\n\t\t\tcustom_effect_tooltip = RUS_PREP_REP_gold_reserve_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_civ = 2 }\n\t\t\t}"
+  ],
+  [
+   "RUS_PREP_REP_cadet_schools",
+   "generic_small_arms",
+   "custom_effect_tooltip = RUS_PREP_REP_cadet_schools_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_inf = 3 }\n\t\t\t\tadd_to_variable = { rus_prep_xp = 15 }\n\t\t\t}"
+  ],
+  [
+   "RUS_PREP_REP_emergency_powers",
+   "generic_political_pressure",
+   "add_war_support = 0.05\n\t\t\tcustom_effect_tooltip = RUS_PREP_REP_emergency_powers_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_mil = 2 }\n\t\t\t\tadd_to_variable = { rus_prep_elite = 1 }\n\t\t\t}"
+  ]
+ ],
+ "red": [
+  [
+   "RUS_PREP_RED_underground_cells",
+   "support_communism",
+   "add_popularity = { ideology = communism popularity = 0.03 }\n\t\t\tcustom_effect_tooltip = RUS_PREP_RED_underground_cells_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_mp = 20 }\n\t\t\t}"
+  ],
+  [
+   "RUS_PREP_RED_red_guard",
+   "generic_allies_build_infantry",
+   "custom_effect_tooltip = RUS_PREP_RED_red_guard_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_elite = 1 }\n\t\t\t\tadd_to_variable = { rus_prep_xp = 10 }\n\t\t\t}"
+  ],
+  [
+   "RUS_PREP_RED_ural_workers",
+   "generic_construct_mil_factory",
+   "custom_effect_tooltip = RUS_PREP_RED_ural_workers_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_mil = 2 }\n\t\t\t}"
+  ],
+  [
+   "RUS_PREP_RED_arms_caches",
+   "generic_small_arms",
+   "custom_effect_tooltip = RUS_PREP_RED_arms_caches_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_inf = 4 }\n\t\t\t\tadd_to_variable = { rus_prep_art = 2 }\n\t\t\t}"
+  ],
+  [
+   "RUS_PREP_RED_revcom",
+   "generic_propaganda",
+   "custom_effect_tooltip = RUS_PREP_RED_revcom_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_elite = 1 }\n\t\t\t\tadd_to_variable = { rus_prep_civ = 2 }\n\t\t\t}"
+  ]
+ ],
+ "black": [
+  [
+   "RUS_PREP_BLK_blackshirts",
+   "support_fascism",
+   "add_popularity = { ideology = fascism popularity = 0.03 }\n\t\t\tcustom_effect_tooltip = RUS_PREP_BLK_blackshirts_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_mp = 20 }\n\t\t\t}"
+  ],
+  [
+   "RUS_PREP_BLK_cossack_atamans",
+   "generic_army_doctrines",
+   "custom_effect_tooltip = RUS_PREP_BLK_cossack_atamans_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_elite = 1 }\n\t\t\t\tadd_to_variable = { rus_prep_xp = 10 }\n\t\t\t}"
+  ],
+  [
+   "RUS_PREP_BLK_officer_union",
+   "generic_national_unity",
+   "custom_effect_tooltip = RUS_PREP_BLK_officer_union_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_xp = 15 }\n\t\t\t\tadd_to_variable = { rus_prep_mp = 10 }\n\t\t\t}"
+  ],
+  [
+   "RUS_PREP_BLK_don_arsenal",
+   "generic_construct_mil_factory",
+   "custom_effect_tooltip = RUS_PREP_BLK_don_arsenal_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_mil = 2 }\n\t\t\t\tadd_to_variable = { rus_prep_inf = 3 }\n\t\t\t}"
+  ],
+  [
+   "RUS_PREP_BLK_vozhd_order",
+   "generic_dangerous_deal",
+   "custom_effect_tooltip = RUS_PREP_BLK_vozhd_order_tt\n\t\t\thidden_effect = {\n\t\t\t\tadd_to_variable = { rus_prep_elite = 1 }\n\t\t\t\tadd_to_variable = { rus_prep_civ = 2 }\n\t\t\t}"
+  ]
+ ]
+}

@@ -40,6 +40,57 @@ country_event = {
 		}
 		add_stability = -0.10
 		add_war_support = 0.05
+		country_event = { id = rus_civilwar.31 days = 5 }
+	}
+}
+
+# Кто наследует Вождю: переворот Таборицкого или регентство Врангеля и возвращение монархии
+country_event = {
+	id = rus_civilwar.31
+	title = rus_civilwar.31.t
+	desc = rus_civilwar.31.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = rus_vozhd_dead
+		NOT = { has_completed_focus = RUS_RS_fascist_state }
+		NOT = { has_completed_focus = RUS_RS_restore_monarchy }
+	}
+
+	option = {
+		name = rus_civilwar.31.a
+		ai_chance = { base = 2 
+			modifier = { factor = 0 OR = { has_game_rule = { rule = RUS_ai_rsg_path option = AUTOCRACY } has_game_rule = { rule = RUS_ai_rsg_path option = FACADE } } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_rsg_path option = TABORITSKY } }
+		}
+		if = {
+			limit = { has_character = RUS_boris_shteifon }
+			retire_character = RUS_boris_shteifon
+		}
+		complete_national_focus = RUS_RS_fascist_state
+	}
+	option = {
+		name = rus_civilwar.31.b
+		ai_chance = { base = 1 
+			modifier = { factor = 0 has_game_rule = { rule = RUS_ai_rsg_path option = TABORITSKY } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_rsg_path option = AUTOCRACY } }
+		
+			modifier = { factor = 0 has_game_rule = { rule = RUS_ai_rsg_path option = TABORITSKY } }
+			modifier = { factor = 20 has_game_rule = { rule = RUS_ai_rsg_path option = FACADE } }
+		}
+		set_country_flag = rus_wrangel_regent
+		if = {
+			limit = { NOT = { has_character = RUS_pyotr_wrangel } }
+			recruit_character = RUS_pyotr_wrangel
+		}
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+		add_popularity = { ideology = neutrality popularity = 0.30 }
+		promote_character = RUS_pyotr_wrangel
+		if = {
+			limit = { has_character = RUS_boris_shteifon }
+			retire_character = RUS_boris_shteifon
+		}
+		custom_effect_tooltip = rus_civilwar.31.b_tt
 	}
 }
 

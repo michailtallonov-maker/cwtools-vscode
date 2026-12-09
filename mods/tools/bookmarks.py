@@ -6,7 +6,7 @@ M, V = sys.argv[1], sys.argv[2]
 
 IDEAS = ["rus_february_legacy", "rus_fragile_republic", "rus_civil_war_scars"]
 # пути: демократия (Учредительное собрание), красные, чёрные
-FOCUSES = ["RUS_constituent_assembly", "RUS_red_threat", "RUS_national_union_rises"]
+FOCUSES = ["RUS_constituent_assembly", "RUS_shadows_of_october", "RUS_PREP_RED_underground_cells"]
 
 def block(hist):
     return (f'\t\t"SOV"={{\n\t\t\thistory = "{hist}"\n\t\t\tideology = democratic\n'

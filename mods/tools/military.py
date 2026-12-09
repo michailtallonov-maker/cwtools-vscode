@@ -257,5 +257,16 @@ open(HF, "w", encoding="utf-8").write(h)
 # ---------------- локализация и портреты ----------------
 for lang in ("russian", "english"):
     w(f"localisation/{lang}/rus_military_l_{lang}.yml", f"l_{lang}:\n" + "".join(f' {k}:0 "{v}"\n' for k, v in L.items()), bom=True)
+# запасные портреты для тех, у кого ванильный портрет из дополнения No Step Back (без него — пусто);
+# tools/kr_portraits.py делает два варианта персонажа: с дополнением — ванильный, без — этот
+gen("RUS_pavel_rybalko", 801, cap="peaked", hair_col=(70,55,40))
+gen("RUS_filipp_oktyabrsky", 802, body="navy", cap="peaked", hair_col=(60,50,45))
+gen("RUS_sergey_gorshkov", 803, body="navy", hair="swept", hair_col=(45,35,30))
+gen("RUS_alexander_seversky", 804, body="suit", hair="swept", hair_col=(40,35,30), facial=["small_mustache"])
+gen("RUS_sergey_khudyakov", 805, hair="short", hair_col=(60,50,40))
+gen("RUS_alexander_golovanov", 806, hair="swept", hair_col=(50,40,30))
+gen("RUS_alexander_novikov", 807, hair="short", hair_col=(55,45,35))
+gen("RUS_sergey_rudenko", 808, hair="swept", hair_col=(45,38,30))
+gen("RUS_nikolay_kuznetsov", 809, body="navy", hair="short", hair_col=(50,40,32))
 json.dump(GEN_SPECS, open(f"{TOOLS}/military_portraits.json", "w"), ensure_ascii=False, indent=1)
 print("military: units", len(UNITS), "advisors-only", len(ADV_ONLY), "advisor roles", sum(len(v) for v in ADV.values()), "generated portraits", len(GEN_SPECS))

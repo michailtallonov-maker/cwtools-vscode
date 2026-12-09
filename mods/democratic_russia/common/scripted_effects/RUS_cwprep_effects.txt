@@ -1,0 +1,2491 @@
+# Генерируется tools/cwprep.py
+rus_cwprep_elite_template = {
+	if = {
+		limit = { NOT = { has_country_flag = rus_tpl_cwprep_elite } }
+		set_country_flag = rus_tpl_cwprep_elite
+		division_template = {
+			name = "Gvardeiskaya diviziya"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = {
+				recon = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				engineer = { x = 0 y = 2 }
+			}
+		}
+	}
+}
+rus_cwprep_partisan_template = {
+	if = {
+		limit = { NOT = { has_country_flag = rus_tpl_cwprep_partisan } }
+		set_country_flag = rus_tpl_cwprep_partisan
+		division_template = {
+			name = "Krasnye partizany"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+			}
+		}
+	}
+}
+
+# Выбор стороны в событии «Тени Октября» (скоуп: SOV)
+rus_cwprep_begin = {
+	set_country_flag = rus_side_chosen
+	set_country_flag = rus_cw_prep_active
+	set_country_flag = rus_cw_countdown_start
+	set_global_flag = rus_cw_prep_started
+	mark_focus_tree_layout_dirty = yes
+	country_event = { id = rus_cwprep.2 days = 30 }
+	country_event = { id = rus_cwprep.3 days = 60 }
+	country_event = { id = rus_cwprep.4 days = 100 }
+	country_event = { id = rus_cwprep.5 days = 140 }
+	country_event = { id = rus_cwprep.6 days = 165 }
+	country_event = { id = rus_cwlore.90 days = 180 }
+	country_event = { id = rus_cwprep.7 days = 195 }
+}
+
+# В день начала войны (скоуп: SOV, вызывается из rus_start_three_way_civil_war)
+rus_cwprep_deliver = {
+	clr_country_flag = rus_cw_prep_active
+	# банк — выбранной стороне
+	if = {
+		limit = { has_country_flag = rus_side_republic always = yes }
+		if = {
+			limit = { check_variable = { rus_prep_civ > 0 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 1 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 2 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 3 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 4 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 5 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 6 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 7 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 8 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 9 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 10 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 11 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 12 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 13 } }
+			SOV = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 0 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 1 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 2 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 3 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 4 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 5 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 6 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 7 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 8 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 9 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 10 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 11 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 12 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 13 } }
+			SOV = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 0 } }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 1 } }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 2 } }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 3 } }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 4 } }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 5 } }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 6 } }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 7 } }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 0 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 1 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 2 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 3 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 4 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 5 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 6 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 7 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 8 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 9 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 10 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 11 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 12 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 13 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 14 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 15 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 16 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 17 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 18 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 19 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 20 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 21 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 22 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 23 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 24 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 25 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 26 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 27 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 28 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 29 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 0 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 1 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 2 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 3 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 4 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 5 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 6 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 7 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 8 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 9 } }
+			SOV = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 0 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 5 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 10 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 15 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 20 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 25 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 30 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 35 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 40 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 45 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 50 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 55 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 60 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 65 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 70 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 75 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 80 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 85 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 90 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 95 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 100 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 105 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 110 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 115 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 120 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 125 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 130 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 135 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 140 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 145 } }
+			SOV = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 0 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 5 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 10 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 15 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 20 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 25 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 30 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 35 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 40 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 45 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 50 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 55 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 60 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 65 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 70 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 75 } }
+			SOV = {
+				army_experience = 5
+			}
+		}
+	}
+	if = {
+		limit = { has_country_flag = rus_side_red event_target:rus_red_state = { exists = yes } }
+		if = {
+			limit = { check_variable = { rus_prep_civ > 0 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 1 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 2 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 3 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 4 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 5 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 6 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 7 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 8 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 9 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 10 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 11 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 12 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 13 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 0 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 1 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 2 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 3 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 4 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 5 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 6 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 7 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 8 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 9 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 10 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 11 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 12 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 13 } }
+			event_target:rus_red_state = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 0 } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 1 } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 2 } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 3 } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 4 } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 5 } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 6 } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 7 } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 0 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 1 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 2 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 3 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 4 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 5 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 6 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 7 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 8 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 9 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 10 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 11 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 12 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 13 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 14 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 15 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 16 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 17 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 18 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 19 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 20 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 21 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 22 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 23 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 24 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 25 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 26 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 27 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 28 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 29 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 0 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 1 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 2 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 3 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 4 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 5 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 6 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 7 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 8 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 9 } }
+			event_target:rus_red_state = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 0 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 5 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 10 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 15 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 20 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 25 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 30 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 35 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 40 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 45 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 50 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 55 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 60 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 65 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 70 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 75 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 80 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 85 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 90 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 95 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 100 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 105 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 110 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 115 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 120 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 125 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 130 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 135 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 140 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 145 } }
+			event_target:rus_red_state = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 0 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 5 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 10 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 15 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 20 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 25 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 30 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 35 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 40 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 45 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 50 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 55 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 60 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 65 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 70 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 75 } }
+			event_target:rus_red_state = {
+				army_experience = 5
+			}
+		}
+	}
+	if = {
+		limit = { has_country_flag = rus_side_black country_exists = RSG }
+		if = {
+			limit = { check_variable = { rus_prep_civ > 0 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 1 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 2 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 3 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 4 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 5 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 6 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 7 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 8 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 9 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 10 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 11 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 12 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_civ > 13 } }
+			RSG = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 0 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 1 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 2 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 3 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 4 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 5 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 6 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 7 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 8 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 9 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 10 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 11 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 12 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mil > 13 } }
+			RSG = {
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 0 } }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 1 } }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 2 } }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 3 } }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 4 } }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 5 } }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 6 } }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_elite > 7 } }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 0 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 1 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 2 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 3 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 4 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 5 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 6 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 7 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 8 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 9 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 10 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 11 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 12 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 13 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 14 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 15 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 16 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 17 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 18 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 19 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 20 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 21 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 22 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 23 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 24 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 25 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 26 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 27 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 28 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_inf > 29 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 0 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 1 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 2 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 3 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 4 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 5 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 6 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 7 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 8 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_art > 9 } }
+			RSG = {
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 }
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 0 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 5 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 10 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 15 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 20 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 25 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 30 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 35 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 40 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 45 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 50 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 55 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 60 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 65 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 70 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 75 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 80 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 85 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 90 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 95 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 100 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 105 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 110 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 115 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 120 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 125 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 130 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 135 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 140 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_mp > 145 } }
+			RSG = {
+				add_manpower = 5000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 0 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 5 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 10 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 15 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 20 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 25 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 30 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 35 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 40 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 45 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 50 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 55 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 60 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 65 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 70 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_xp > 75 } }
+			RSG = {
+				army_experience = 5
+			}
+		}
+	}
+	# подготовка соперников
+	if = {
+		limit = { NOT = { has_country_flag = rus_side_republic } }
+		if = {
+			limit = { check_variable = { rus_prep_rival_republic > 0 } always = yes }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_republic > 1 } always = yes }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_republic > 2 } always = yes }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_republic > 3 } always = yes }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_republic > 4 } always = yes }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_republic > 5 } always = yes }
+			SOV = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_country_flag = rus_side_red } }
+		if = {
+			limit = { check_variable = { rus_prep_rival_red > 0 } event_target:rus_red_state = { exists = yes } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_red > 1 } event_target:rus_red_state = { exists = yes } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_red > 2 } event_target:rus_red_state = { exists = yes } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_red > 3 } event_target:rus_red_state = { exists = yes } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_red > 4 } event_target:rus_red_state = { exists = yes } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_red > 5 } event_target:rus_red_state = { exists = yes } }
+			event_target:rus_red_state = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_country_flag = rus_side_black } }
+		if = {
+			limit = { check_variable = { rus_prep_rival_black > 0 } country_exists = RSG }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_black > 1 } country_exists = RSG }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_black > 2 } country_exists = RSG }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_black > 3 } country_exists = RSG }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_black > 4 } country_exists = RSG }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+		if = {
+			limit = { check_variable = { rus_prep_rival_black > 5 } country_exists = RSG }
+			RSG = {
+				rus_cwprep_elite_template = yes
+						capital_scope = { create_unit = { division = "division_template = \"Gvardeiskaya diviziya\" start_experience_factor = 0.6 start_equipment_factor = 1.0" owner = PREV count = 1 } }
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 }
+						add_manpower = 10000
+			}
+		}
+	}
+	# красные партизаны в тылу Республики и Российского государства
+	country_event = { id = rus_cwprep.20 days = 45 }
+	if = {
+		limit = { country_exists = RSG }
+		RSG = { country_event = { id = rus_cwprep.20 days = 60 } }
+	}
+	# игрок сразу переходит за выбранную сторону
+	if = {
+		limit = {
+			is_ai = no
+			has_country_flag = rus_side_red
+			event_target:rus_red_state = { exists = yes }
+		}
+		event_target:rus_red_state = {
+			change_tag_from = ROOT
+			country_event = { id = rus_cwprep.10 }
+		}
+	}
+	else_if = {
+		limit = {
+			is_ai = no
+			has_country_flag = rus_side_black
+			country_exists = RSG
+		}
+		RSG = {
+			change_tag_from = ROOT
+			country_event = { id = rus_cwprep.10 }
+		}
+	}
+}

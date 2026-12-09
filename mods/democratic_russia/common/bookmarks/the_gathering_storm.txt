@@ -211,8 +211,8 @@ bookmarks = {
 			}
 			focuses = {
 				RUS_constituent_assembly
-				RUS_red_threat
-				RUS_national_union_rises
+				RUS_shadows_of_october
+				RUS_PREP_RED_underground_cells
 			}
 		}
 		"---"={
