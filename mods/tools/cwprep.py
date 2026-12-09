@@ -10,8 +10,8 @@
   (до 10 гражданских и 10 военных заводов), до 5 элитных дивизий (6 пехоты + 1 артиллерия,
   поддержка: конная разведка, артиллерия, инженеры). Всё копится в «банке» (переменные SOV)
   и передаётся выбранной стороне в день начала войны.
-* Две другие стороны тоже готовятся: 40-дневные миссии «Левые/Правительство/Правые готовятся»,
-  перезапускаются по истечении, пропадают с началом войны; за каждый цикл сторона получает подкрепления.
+* Две другие стороны тоже готовятся: 40-дневные миссии «Левые/Правительство/Правые готовятся»
+  (цепочка из 5 одноразовых миссий: по истечении появляется следующая), пропадают с началом войны; за каждый цикл сторона получает подкрепления.
 * Если игрок выбрал красных или чёрных, в день начала войны его сразу переключает на эту страну.
 * Красные партизаны: во время войны в Республике и Российском государстве каждые ~90 дней
   восстают 5–7 дивизий (4 пехотных батальона) в разных густонаселённых штатах.
@@ -162,7 +162,9 @@ rus_cwprep_category = {{
 		icon = generic_civil_support
 		allowed = {{ original_tag = SOV }}
 		activation = {{ has_country_flag = rus_cw_countdown_start }}
-		available = {{ always = no }}
+		available = {{
+			hidden_trigger = {{ always = no }}
+		}}
 		is_good = no
 		fire_only_once = yes
 		days_mission_timeout = 200
@@ -170,36 +172,44 @@ rus_cwprep_category = {{
 			clr_country_flag = rus_cw_countdown_start
 			country_event = rus_civilwar.1
 		}}
-		ai_will_do = {{ factor = 1 }}
 	}}
 """
 RIVAL_NAMES = {"red": "Левые готовятся", "republic": "Правительство готовится", "black": "Правые готовятся"}
 RIVAL_ICON = {"red": "generic_communism", "republic": "generic_democracy", "black": "generic_fascism"}
+# Таймеры соперников: цепочка из 5 одноразовых миссий по 40 дней на сторону (k-я активируется, когда закончилась k-1-я).
+# Не самоповторяющаяся миссия: повторная активация той же миссии в момент истечения роняла игру.
+RIVAL_N = 5
 for side in SIDES:
-    dec += f"""	rus_cwprep_rival_{side} = {{
+    for k in range(1, RIVAL_N + 1):
+        dec += f"""	rus_cwprep_rival_{side}_{k} = {{
+		priority = 10
 		icon = {RIVAL_ICON[side]}
 		allowed = {{ original_tag = SOV }}
+		visible = {{
+			NOT = {{ has_country_flag = rus_side_{side} }}
+		}}
 		activation = {{
 			has_country_flag = rus_cw_prep_active
 			NOT = {{ has_country_flag = rus_side_{side} }}
 			NOT = {{ has_country_flag = rus_second_civil_war }}
-			NOT = {{ has_country_flag = rus_rival_{side}_cd }}
+			check_variable = {{ rus_prep_rival_{side} = {k - 1} }}
 		}}
-		available = {{ always = no }}
+		available = {{
+			hidden_trigger = {{ always = no }}
+		}}
 		is_good = no
+		fire_only_once = yes
 		days_mission_timeout = 40
 		cancel_trigger = {{ has_country_flag = rus_second_civil_war }}
 		timeout_effect = {{
 			custom_effect_tooltip = rus_cwprep_rival_{side}_tt
 			add_to_variable = {{ rus_prep_rival_{side} = 1 }}
-			set_country_flag = {{ flag = rus_rival_{side}_cd days = 1 }}
 		}}
-		ai_will_do = {{ factor = 1 }}
 	}}
 """
-    L[f"rus_cwprep_rival_{side}"] = RIVAL_NAMES[side]
-    L[f"rus_cwprep_rival_{side}_desc"] = (f"{SIDES[side][1]} тоже готовится к войне. Каждые §Y40 дней§! подготовки дают этой стороне "
-                                         "в начале войны §Rэлитную дивизию, 1500 винтовок и 10 тыс. человек§!.")
+        L[f"rus_cwprep_rival_{side}_{k}"] = RIVAL_NAMES[side]
+        L[f"rus_cwprep_rival_{side}_{k}_desc"] = (f"{SIDES[side][1]} тоже готовится к войне. Каждые §Y40 дней§! подготовки дают этой стороне "
+                                                  "в начале войны §Rэлитную дивизию, 1500 винтовок и 10 тыс. человек§!.")
     L[f"rus_cwprep_rival_{side}_tt"] = f"§R{SIDES[side][1]}§! получит в начале войны элитную дивизию, 1500 винтовок и 10 тыс. человек."
 
 dec += f"""
