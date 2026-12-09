@@ -342,7 +342,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_REP_officer_loyalty
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_goal_rus_kr_rus_solemn_oath_russia
 		x = 14
 		y = 2
 		cost = 4.29
@@ -366,7 +366,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_REP_petrograd_garrison
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_goal_rus_kr_generic_army_soldier_2
 		x = 14
 		y = 3
 		cost = 4.29
@@ -386,7 +386,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_REP_gold_reserve
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_goal_rus_kr_generic_seize_money
 		x = 14
 		y = 4
 		cost = 4.29
@@ -406,7 +406,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_REP_cadet_schools
-		icon = GFX_goal_generic_small_arms
+		icon = GFX_goal_rus_kr_rus_junkers_guards_school
 		x = 14
 		y = 5
 		cost = 4.29
@@ -426,7 +426,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_REP_emergency_powers
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_rus_kr_rus_emergency_powers
 		x = 14
 		y = 6
 		cost = 4.29
@@ -447,7 +447,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_RED_underground_cells
-		icon = GFX_goal_support_communism
+		icon = GFX_goal_rus_kr_rus_revolutionary_front
 		x = 14
 		y = 2
 		cost = 4.29
@@ -471,7 +471,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_RED_red_guard
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_goal_rus_kr_generic_red_guard
 		x = 14
 		y = 3
 		cost = 4.29
@@ -491,7 +491,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_RED_ural_workers
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_goal_rus_kr_rus_complexes_urals
 		x = 14
 		y = 4
 		cost = 4.29
@@ -510,7 +510,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_RED_arms_caches
-		icon = GFX_goal_generic_small_arms
+		icon = GFX_goal_rus_kr_rus_ingraining_combat_squads
 		x = 14
 		y = 5
 		cost = 4.29
@@ -530,7 +530,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_RED_revcom
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_goal_rus_kr_rus_panic_in_petrograd
 		x = 14
 		y = 6
 		cost = 4.29
@@ -550,7 +550,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_BLK_blackshirts
-		icon = GFX_goal_support_fascism
+		icon = GFX_goal_rus_kr_rus_revive_blackhundredists
 		x = 14
 		y = 2
 		cost = 4.29
@@ -574,7 +574,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_BLK_cossack_atamans
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_goal_rus_kr_rus_black_horse
 		x = 14
 		y = 3
 		cost = 4.29
@@ -594,7 +594,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_BLK_officer_union
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_goal_rus_kr_rus_deal_with_conservative_officers
 		x = 14
 		y = 4
 		cost = 4.29
@@ -614,7 +614,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_BLK_don_arsenal
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_goal_rus_kr_rus_order_workshops
 		x = 14
 		y = 5
 		cost = 4.29
@@ -634,7 +634,7 @@ focus_tree = {
 
 	focus = {
 		id = RUS_PREP_BLK_vozhd_order
-		icon = GFX_goal_generic_dangerous_deal
+		icon = GFX_goal_rus_kr_rus_true_heir_of_vozhd
 		x = 14
 		y = 6
 		cost = 4.29

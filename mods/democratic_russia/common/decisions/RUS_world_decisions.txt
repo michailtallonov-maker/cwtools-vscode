@@ -3,6 +3,10 @@ rus_protection_category = {
 		icon = generic_army_support
 		cost = 50
 		targets = { POL EST LAT LIT ROM YUG CZE }
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			OR = { has_government = democratic has_government = neutrality }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -61,6 +65,10 @@ rus_protection_category = {
 		icon = generic_prepare_civil_war
 		cost = 100
 		targets = { MAN POL ROM FIN EST LAT TUR PER AFG SIK MON LIT }
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			OR = { has_government = democratic has_government = neutrality }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -117,6 +125,14 @@ rus_foreign_policy_category = {
 		icon = generic_industry
 		cost = 50
 		days_re_enable = 120
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			original_tag = SOV
+			OR = { has_government = democratic has_government = neutrality }
+			NOT = { has_country_flag = rus_second_civil_war }
+			NOT = { has_country_flag = rus_denikin_regime }
+			OR = { has_country_flag = rus_csto has_country_flag = rus_joined_allies has_country_flag = rus_torch_of_liberty }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -146,6 +162,14 @@ rus_foreign_policy_category = {
 		icon = generic_military
 		cost = 25
 		days_re_enable = 90
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			original_tag = SOV
+			OR = { has_government = democratic has_government = neutrality }
+			NOT = { has_country_flag = rus_second_civil_war }
+			NOT = { has_country_flag = rus_denikin_regime }
+			OR = { has_country_flag = rus_csto has_country_flag = rus_joined_allies has_country_flag = rus_torch_of_liberty }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -169,6 +193,14 @@ rus_foreign_policy_category = {
 		icon = generic_industry
 		cost = 50
 		days_re_enable = 120
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			original_tag = SOV
+			OR = { has_government = democratic has_government = neutrality }
+			NOT = { has_country_flag = rus_second_civil_war }
+			NOT = { has_country_flag = rus_denikin_regime }
+			OR = { has_country_flag = rus_csto has_country_flag = rus_joined_allies has_country_flag = rus_torch_of_liberty }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -198,6 +230,14 @@ rus_foreign_policy_category = {
 		icon = generic_military
 		cost = 25
 		days_re_enable = 90
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			original_tag = SOV
+			OR = { has_government = democratic has_government = neutrality }
+			NOT = { has_country_flag = rus_second_civil_war }
+			NOT = { has_country_flag = rus_denikin_regime }
+			OR = { has_country_flag = rus_csto has_country_flag = rus_joined_allies has_country_flag = rus_torch_of_liberty }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -221,6 +261,14 @@ rus_foreign_policy_category = {
 		icon = generic_industry
 		cost = 50
 		days_re_enable = 120
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			original_tag = SOV
+			OR = { has_government = democratic has_government = neutrality }
+			NOT = { has_country_flag = rus_second_civil_war }
+			NOT = { has_country_flag = rus_denikin_regime }
+			OR = { has_country_flag = rus_csto has_country_flag = rus_joined_allies has_country_flag = rus_torch_of_liberty }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -250,6 +298,14 @@ rus_foreign_policy_category = {
 		icon = generic_military
 		cost = 25
 		days_re_enable = 90
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			original_tag = SOV
+			OR = { has_government = democratic has_government = neutrality }
+			NOT = { has_country_flag = rus_second_civil_war }
+			NOT = { has_country_flag = rus_denikin_regime }
+			OR = { has_country_flag = rus_csto has_country_flag = rus_joined_allies has_country_flag = rus_torch_of_liberty }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -273,6 +329,14 @@ rus_foreign_policy_category = {
 		icon = generic_industry
 		cost = 50
 		days_re_enable = 120
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			original_tag = SOV
+			OR = { has_government = democratic has_government = neutrality }
+			NOT = { has_country_flag = rus_second_civil_war }
+			NOT = { has_country_flag = rus_denikin_regime }
+			OR = { has_country_flag = rus_csto has_country_flag = rus_joined_allies has_country_flag = rus_torch_of_liberty }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -302,6 +366,14 @@ rus_foreign_policy_category = {
 		icon = generic_military
 		cost = 25
 		days_re_enable = 90
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			original_tag = SOV
+			OR = { has_government = democratic has_government = neutrality }
+			NOT = { has_country_flag = rus_second_civil_war }
+			NOT = { has_country_flag = rus_denikin_regime }
+			OR = { has_country_flag = rus_csto has_country_flag = rus_joined_allies has_country_flag = rus_torch_of_liberty }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -325,6 +397,14 @@ rus_foreign_policy_category = {
 		icon = generic_industry
 		cost = 50
 		days_re_enable = 120
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			original_tag = SOV
+			OR = { has_government = democratic has_government = neutrality }
+			NOT = { has_country_flag = rus_second_civil_war }
+			NOT = { has_country_flag = rus_denikin_regime }
+			OR = { has_country_flag = rus_csto has_country_flag = rus_joined_allies has_country_flag = rus_torch_of_liberty }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -354,6 +434,14 @@ rus_foreign_policy_category = {
 		icon = generic_military
 		cost = 25
 		days_re_enable = 90
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			original_tag = SOV
+			OR = { has_government = democratic has_government = neutrality }
+			NOT = { has_country_flag = rus_second_civil_war }
+			NOT = { has_country_flag = rus_denikin_regime }
+			OR = { has_country_flag = rus_csto has_country_flag = rus_joined_allies has_country_flag = rus_torch_of_liberty }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -376,6 +464,14 @@ rus_foreign_policy_category = {
 	rus_fp_guarantee = {
 		icon = generic_army_support
 		cost = 25
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			original_tag = SOV
+			OR = { has_government = democratic has_government = neutrality }
+			NOT = { has_country_flag = rus_second_civil_war }
+			NOT = { has_country_flag = rus_denikin_regime }
+			OR = { has_country_flag = rus_csto has_country_flag = rus_joined_allies has_country_flag = rus_torch_of_liberty }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -397,6 +493,14 @@ rus_foreign_policy_category = {
 		icon = generic_army_support
 		cost = 35
 		days_re_enable = 180
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			original_tag = SOV
+			OR = { has_government = democratic has_government = neutrality }
+			NOT = { has_country_flag = rus_second_civil_war }
+			NOT = { has_country_flag = rus_denikin_regime }
+			OR = { has_country_flag = rus_csto has_country_flag = rus_joined_allies has_country_flag = rus_torch_of_liberty }
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -421,6 +525,10 @@ rus_foreign_policy_category = {
 		cost = 50
 		days_re_enable = 180
 		visible = { is_faction_leader = yes }
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			is_faction_leader = yes
+		}
 		target_trigger = {
 			FROM = {
 				exists = yes

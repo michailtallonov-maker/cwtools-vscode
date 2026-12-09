@@ -3,6 +3,11 @@ rus_nationalization_category = {
 	rus_cw_nationalize_state = {
 		icon = generic_nationalism
 		cost = 50
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			has_global_flag = rus_civil_war_happened
+			rus_is_russian_gov = yes
+		}
 		state_target = yes
 		target_trigger = {
 			FROM = {

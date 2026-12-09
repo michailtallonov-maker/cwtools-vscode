@@ -339,6 +339,25 @@ I.update({
  "GEO_road_to_moscow": "KX:GEO_Root_Out_Resistance_Military",
 })
 
+I.update({
+ # --- подготовка к гражданской войне (tools/cwprep_focuses.json) ---
+ "RUS_PREP_REP_officer_loyalty": "KX:RUS_Solemn_Oath_Russia",
+ "RUS_PREP_REP_petrograd_garrison": "KR:generic_army_soldier_2",
+ "RUS_PREP_REP_gold_reserve": "KR:generic_seize_money",
+ "RUS_PREP_REP_cadet_schools": "KX:RUS_Junkers_Guards_School",
+ "RUS_PREP_REP_emergency_powers": "KX:RUS_Emergency_Powers",
+ "RUS_PREP_RED_underground_cells": "KX:RUS_Revolutionary_Front",
+ "RUS_PREP_RED_red_guard": "KR:generic_red_guard",
+ "RUS_PREP_RED_ural_workers": "KX:RUS_Complexes_Urals",
+ "RUS_PREP_RED_arms_caches": "KX:RUS_Ingraining_Combat_Squads",
+ "RUS_PREP_RED_revcom": "KX:RUS_Panic_In_Petrograd",
+ "RUS_PREP_BLK_blackshirts": "KX:RUS_Revive_Blackhundredists",
+ "RUS_PREP_BLK_cossack_atamans": "KX:RUS_Black_Horse",
+ "RUS_PREP_BLK_officer_union": "KX:RUS_Deal_With_Conservative_Officers",
+ "RUS_PREP_BLK_don_arsenal": "KX:RUS_Order_Workshops",
+ "RUS_PREP_BLK_vozhd_order": "KX:RUS_True_Heir_Of_Vozhd",
+})
+
 def find(ref):
     src, stem = ref.split(":", 1)
     for ext in (".png", ".dds", ".tga"):

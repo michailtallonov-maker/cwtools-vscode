@@ -2,9 +2,9 @@
 RUS_fascists_help_rsg = {
 	allowed = { always = yes }
 	enable = {
-		has_government = fascism
 		has_global_flag = rus_civil_war_happened
 		NOT = { has_global_flag = rus_cw_over }
+		has_government = fascism
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
@@ -37,9 +37,9 @@ RUS_fascists_help_rsg = {
 RUS_communists_help_reds = {
 	allowed = { always = yes }
 	enable = {
-		has_government = communism
 		has_global_flag = rus_civil_war_happened
 		NOT = { has_global_flag = rus_cw_over }
+		has_government = communism
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
@@ -67,9 +67,9 @@ RUS_communists_help_reds = {
 RUS_democracies_shun_rsg = {
 	allowed = { always = yes }
 	enable = {
-		has_government = democratic
 		has_global_flag = rus_civil_war_happened
 		NOT = { has_global_flag = rus_cw_over }
+		has_government = democratic
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {

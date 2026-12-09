@@ -32,6 +32,15 @@ rus_civil_war_category = {
 	rus_cw_raise_militia = {
 		icon = generic_prepare_civil_war
 		cost = 25
+		# перебор целей только когда решение видимо (tools/optimize.py)
+		target_root_trigger = {
+			OR = {
+				AND = { tag = SOV has_country_flag = rus_second_civil_war }
+				has_country_flag = rus_red_rebels
+				has_country_flag = rus_black_rebels
+			}
+			has_war = yes
+		}
 		state_target = yes
 		target_trigger = {
 			FROM = {
