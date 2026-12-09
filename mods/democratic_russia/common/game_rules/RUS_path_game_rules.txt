@@ -1,7 +1,6 @@
 # Правила пути России (генерируется tools/pathrules.py)
 RUS_election_frequency = {
 	name = "RUS_election_frequency_NAME"
-	desc = "RUS_election_frequency_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = FOUR
@@ -25,7 +24,6 @@ RUS_election_frequency = {
 
 RUS_postwar_elections = {
 	name = "RUS_postwar_elections_NAME"
-	desc = "RUS_postwar_elections_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = SIX_MONTHS
@@ -49,7 +47,6 @@ RUS_postwar_elections = {
 
 RUS_party_congresses = {
 	name = "RUS_party_congresses_NAME"
-	desc = "RUS_party_congresses_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = ON
@@ -67,7 +64,6 @@ RUS_party_congresses = {
 
 RUS_cw_uprisings = {
 	name = "RUS_cw_uprisings_NAME"
-	desc = "RUS_cw_uprisings_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = DYNAMIC
@@ -91,7 +87,6 @@ RUS_cw_uprisings = {
 
 RUS_cw_coalitions = {
 	name = "RUS_cw_coalitions_NAME"
-	desc = "RUS_cw_coalitions_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = REGIONAL
@@ -115,7 +110,6 @@ RUS_cw_coalitions = {
 
 RUS_caucasus_peace = {
 	name = "RUS_caucasus_peace_NAME"
-	desc = "RUS_caucasus_peace_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = DAYS_150
@@ -139,7 +133,6 @@ RUS_caucasus_peace = {
 
 RUS_mongolia_tuva = {
 	name = "RUS_mongolia_tuva_NAME"
-	desc = "RUS_mongolia_tuva_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = ANNEX
@@ -157,7 +150,6 @@ RUS_mongolia_tuva = {
 
 RUS_rsg_foreign_aid = {
 	name = "RUS_rsg_foreign_aid_NAME"
-	desc = "RUS_rsg_foreign_aid_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = ON
@@ -175,7 +167,6 @@ RUS_rsg_foreign_aid = {
 
 RUS_japan_primorye = {
 	name = "RUS_japan_primorye_NAME"
-	desc = "RUS_japan_primorye_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = DYNAMIC
@@ -199,7 +190,6 @@ RUS_japan_primorye = {
 
 RUS_japan_return = {
 	name = "RUS_japan_return_NAME"
-	desc = "RUS_japan_return_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = DYNAMIC
@@ -223,7 +213,6 @@ RUS_japan_return = {
 
 RUS_ai_republic_after_cw = {
 	name = "RUS_ai_republic_after_cw_NAME"
-	desc = "RUS_ai_republic_after_cw_DESC"
 	group = "RULE_GROUP_AI_BEHAVIOR"
 	default = {
 		name = RANDOM
@@ -247,7 +236,6 @@ RUS_ai_republic_after_cw = {
 
 RUS_ai_red_clique = {
 	name = "RUS_ai_red_clique_NAME"
-	desc = "RUS_ai_red_clique_DESC"
 	group = "RULE_GROUP_AI_BEHAVIOR"
 	default = {
 		name = RANDOM
@@ -277,7 +265,6 @@ RUS_ai_red_clique = {
 
 RUS_ai_rsg_path = {
 	name = "RUS_ai_rsg_path_NAME"
-	desc = "RUS_ai_rsg_path_DESC"
 	group = "RULE_GROUP_AI_BEHAVIOR"
 	default = {
 		name = RANDOM
@@ -307,7 +294,6 @@ RUS_ai_rsg_path = {
 
 RUS_ai_fer_government = {
 	name = "RUS_ai_fer_government_NAME"
-	desc = "RUS_ai_fer_government_DESC"
 	group = "RULE_GROUP_AI_BEHAVIOR"
 	default = {
 		name = RANDOM
@@ -331,7 +317,6 @@ RUS_ai_fer_government = {
 
 RUS_ai_fer_path = {
 	name = "RUS_ai_fer_path_NAME"
-	desc = "RUS_ai_fer_path_DESC"
 	group = "RULE_GROUP_AI_BEHAVIOR"
 	default = {
 		name = RANDOM
@@ -355,7 +340,6 @@ RUS_ai_fer_path = {
 
 RUS_ai_georgia_path = {
 	name = "RUS_ai_georgia_path_NAME"
-	desc = "RUS_ai_georgia_path_DESC"
 	group = "RULE_GROUP_AI_BEHAVIOR"
 	default = {
 		name = RANDOM
@@ -379,7 +363,6 @@ RUS_ai_georgia_path = {
 
 RUS_ai_caucasus_unity = {
 	name = "RUS_ai_caucasus_unity_NAME"
-	desc = "RUS_ai_caucasus_unity_DESC"
 	group = "RULE_GROUP_AI_BEHAVIOR"
 	default = {
 		name = RANDOM

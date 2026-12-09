@@ -47,7 +47,7 @@ RULES = [
 ]
 out = ["# Игровые правила мода «Демократическая Россия»\n"]
 for rid, grp, name, desc, opts in RULES:
-    s = f"{rid} = {{\n\tname = \"{rid}_NAME\"\n\tdesc = \"{rid}_DESC\"\n\tgroup = \"{grp}\"\n"
+    s = f"{rid} = {{\n\tname = \"{rid}_NAME\"\n\tgroup = \"{grp}\"\n"
     for i,(on, ot, od) in enumerate(opts):
         kw = "default" if i == 0 else "option"
         s += f"\t{kw} = {{\n\t\tname = {on}\n\t\ttext = \"{rid}_{on}\"\n\t\tdesc = \"{rid}_{on}_DESC\"\n\t\tallow_achievements = yes\n\t}}\n"

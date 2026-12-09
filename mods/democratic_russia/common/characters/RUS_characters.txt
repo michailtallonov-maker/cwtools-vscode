@@ -72,130 +72,63 @@ characters = {
 
 	# Национальный Союз
 	RUS_konstantin_rodzaevsky = {
-		instance = {
-			allowed = { has_dlc = "No Step Back" }
-			name = RUS_konstantin_rodzaevsky
-			portraits = {
-				civilian = {
-					large = GFX_portrait_SOV_konstantin_rodzayevsky
-					small = GFX_idea_konstantin_rodzaevsky
-				}
-			}
-			country_leader = {
-				ideology = fascism_ideology
-				expire = "1965.1.1.1"
-				id = -1
+		name = RUS_konstantin_rodzaevsky
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_konstantin_rodzaevsky.dds"
+				small = "gfx/leaders/RUS/small/RUS_konstantin_rodzaevsky.dds"
 			}
 		}
-		instance = {
-			allowed = { NOT = { has_dlc = "No Step Back" } }
-			name = RUS_konstantin_rodzaevsky
-			portraits = {
-				civilian = {
-					large = "gfx/leaders/RUS/RUS_konstantin_rodzaevsky.dds"
-					small = "gfx/leaders/RUS/small/RUS_konstantin_rodzaevsky.dds"
-				}
-			}
-			country_leader = {
-				ideology = fascism_ideology
-				expire = "1965.1.1.1"
-				id = -1
-			}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
 		}
 	}
 
 	# Коммунисты России
 	RUS_leon_trotsky = {
-		instance = {
-			allowed = { has_dlc = "No Step Back" }
-			name = RUS_leon_trotsky
-			portraits = {
-				civilian = {
-					large = GFX_portrait_SOV_lev_trotsky
-					small = GFX_idea_SOV_lev_trotsky
-				}
-			}
-			country_leader = {
-				ideology = marxism
-				expire = "1965.1.1.1"
-				id = -1
+		name = RUS_leon_trotsky
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_leon_trotsky.dds"
+				small = "gfx/leaders/RUS/small/RUS_leon_trotsky.dds"
 			}
 		}
-		instance = {
-			allowed = { NOT = { has_dlc = "No Step Back" } }
-			name = RUS_leon_trotsky
-			portraits = {
-				civilian = {
-					large = "gfx/leaders/RUS/RUS_leon_trotsky.dds"
-					small = "gfx/leaders/RUS/small/RUS_leon_trotsky.dds"
-				}
-			}
-			country_leader = {
-				ideology = marxism
-				expire = "1965.1.1.1"
-				id = -1
-			}
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
 		}
 	}
 
 	# Военная диктатура
 	RUS_anton_denikin = {
-		instance = {
-			allowed = { has_dlc = "No Step Back" }
-			name = RUS_anton_denikin
-			portraits = {
-				civilian = {
-					large = GFX_portrait_SOV_anton_denikin
-					small = GFX_idea_SOV_anton_denikin
-				}
-				army = {
-					large = GFX_portrait_SOV_anton_denikin
-					small = GFX_idea_SOV_anton_denikin
-				}
+		name = RUS_anton_denikin
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/RUS/RUS_anton_denikin.dds"
+				small = "gfx/leaders/RUS/small/RUS_anton_denikin.dds"
 			}
-			country_leader = {
-				ideology = despotism
-				expire = "1965.1.1.1"
-				id = -1
-				traits = { rus_supreme_ruler }
+			army = {
+				large = "gfx/leaders/RUS/RUS_anton_denikin.dds"
+				small = "gfx/leaders/RUS/small/RUS_anton_denikin.dds"
 			}
-			field_marshal = {
-				traits = { defensive_doctrine old_guard }
-				skill = 4
-				attack_skill = 3
-				defense_skill = 4
-				planning_skill = 4
-				logistics_skill = 3
-			}
-			}
-		instance = {
-			allowed = { NOT = { has_dlc = "No Step Back" } }
-			name = RUS_anton_denikin
-			portraits = {
-				civilian = {
-					large = GFX_portrait_SOV_anton_denikin
-					small = GFX_idea_SOV_anton_denikin
-				}
-				army = {
-					large = GFX_portrait_SOV_anton_denikin
-					small = GFX_idea_SOV_anton_denikin
-				}
-			}
-			country_leader = {
-				ideology = despotism
-				expire = "1965.1.1.1"
-				id = -1
-				traits = { rus_supreme_ruler }
-			}
-			field_marshal = {
-				traits = { defensive_doctrine old_guard }
-				skill = 4
-				attack_skill = 3
-				defense_skill = 4
-				planning_skill = 4
-				logistics_skill = 3
-			}
-			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = { rus_supreme_ruler }
+		}
+		field_marshal = {
+			traits = { defensive_doctrine old_guard }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+		}
 		# --- роли (military.py) ---
 		advisor = {
 			slot = army_chief
@@ -211,42 +144,21 @@ characters = {
 	### Генералы ###
 
 	RUS_mikhail_tukhachevsky = {
-		instance = {
-			allowed = { has_dlc = "No Step Back" }
-			name = RUS_mikhail_tukhachevsky
-			portraits = {
-				army = {
-					large = GFX_portrait_SOV_mikhail_tukhachevsky
-					small = GFX_idea_mikhail_tukhachevsky
-				}
+		name = RUS_mikhail_tukhachevsky
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_mikhail_tukhachevsky.dds"
+				small = "gfx/leaders/RUS/small/RUS_mikhail_tukhachevsky.dds"
 			}
-			corps_commander = {
-				traits = { offensive_doctrine }
-				skill = 4
-				attack_skill = 4
-				defense_skill = 2
-				planning_skill = 4
-				logistics_skill = 3
-			}
-			}
-		instance = {
-			allowed = { NOT = { has_dlc = "No Step Back" } }
-			name = RUS_mikhail_tukhachevsky
-			portraits = {
-				army = {
-					large = GFX_portrait_SOV_mikhail_tukhachevsky
-					small = GFX_idea_mikhail_tukhachevsky
-				}
-			}
-			corps_commander = {
-				traits = { offensive_doctrine }
-				skill = 4
-				attack_skill = 4
-				defense_skill = 2
-				planning_skill = 4
-				logistics_skill = 3
-			}
-			}
+		}
+		corps_commander = {
+			traits = { offensive_doctrine }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 3
+		}
 		# --- роли (military.py) ---
 		advisor = {
 			slot = army_chief
@@ -260,41 +172,20 @@ characters = {
 	}
 
 	RUS_pyotr_krasnov = {
-		instance = {
-			allowed = { has_dlc = "No Step Back" }
-			name = RUS_pyotr_krasnov
-			portraits = {
-				army = {
-					large = GFX_portrait_SOV_pyotr_krasnov
-					small = GFX_idea_SOV_pyotr_krasnov
-				}
-			}
-			corps_commander = {
-				traits = { cavalry_officer }
-				skill = 3
-				attack_skill = 3
-				defense_skill = 2
-				planning_skill = 2
-				logistics_skill = 3
+		name = RUS_pyotr_krasnov
+		portraits = {
+			army = {
+				large = "gfx/leaders/RUS/RUS_pyotr_krasnov.dds"
+				small = "gfx/leaders/RUS/small/RUS_pyotr_krasnov.dds"
 			}
 		}
-		instance = {
-			allowed = { NOT = { has_dlc = "No Step Back" } }
-			name = RUS_pyotr_krasnov
-			portraits = {
-				army = {
-					large = "gfx/leaders/RUS/RUS_pyotr_krasnov.dds"
-					small = "gfx/leaders/RUS/small/RUS_pyotr_krasnov.dds"
-				}
-			}
-			corps_commander = {
-				traits = { cavalry_officer }
-				skill = 3
-				attack_skill = 3
-				defense_skill = 2
-				planning_skill = 2
-				logistics_skill = 3
-			}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
 		}
 	}
 

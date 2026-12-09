@@ -2,7 +2,6 @@
 
 RUS_ai_civil_war = {
 	name = "RUS_ai_civil_war_NAME"
-	desc = "RUS_ai_civil_war_DESC"
 	group = "RULE_GROUP_AI_BEHAVIOR"
 	default = {
 		name = NO_CIVIL_WAR
@@ -26,7 +25,6 @@ RUS_ai_civil_war = {
 
 RUS_ai_alliance = {
 	name = "RUS_ai_alliance_NAME"
-	desc = "RUS_ai_alliance_DESC"
 	group = "RULE_GROUP_AI_BEHAVIOR"
 	default = {
 		name = RANDOM
@@ -50,7 +48,6 @@ RUS_ai_alliance = {
 
 RUS_elections = {
 	name = "RUS_elections_NAME"
-	desc = "RUS_elections_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = DYNAMIC
@@ -86,7 +83,6 @@ RUS_elections = {
 
 RUS_reforms = {
 	name = "RUS_reforms_NAME"
-	desc = "RUS_reforms_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = DYNAMIC
@@ -110,7 +106,6 @@ RUS_reforms = {
 
 RUS_civil_war_interventions = {
 	name = "RUS_civil_war_interventions_NAME"
-	desc = "RUS_civil_war_interventions_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = ON
@@ -128,7 +123,6 @@ RUS_civil_war_interventions = {
 
 RUS_autonomies = {
 	name = "RUS_autonomies_NAME"
-	desc = "RUS_autonomies_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = DYNAMIC
@@ -152,7 +146,6 @@ RUS_autonomies = {
 
 RUS_wartime_elections = {
 	name = "RUS_wartime_elections_NAME"
-	desc = "RUS_wartime_elections_DESC"
 	group = "RULE_GROUP_GAMEPLAY"
 	default = {
 		name = POSTPONE

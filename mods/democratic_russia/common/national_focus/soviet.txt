@@ -2101,7 +2101,7 @@ focus_tree = {
 		prerequisite = { focus = RUS_nikolaev_shipyards }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_tech_bonus = { name = RUS_cruiser_program bonus = 0.5 uses = 2 category = cl_tech category = ca_tech }
+			add_tech_bonus = { name = RUS_cruiser_program bonus = 0.5 uses = 2 category = ca_tech }
 		}
 	}
 

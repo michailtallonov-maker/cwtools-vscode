@@ -116,7 +116,7 @@ RULES = [
 ]
 out = "# Правила пути России (генерируется tools/pathrules.py)\n"
 for rid, grp, name, desc, opts in RULES:
-    out += f'{rid} = {{\n\tname = "{rid}_NAME"\n\tdesc = "{rid}_DESC"\n\tgroup = "{grp}"\n'
+    out += f'{rid} = {{\n\tname = "{rid}_NAME"\n\tgroup = "{grp}"\n'
     for i, (on, ot, od) in enumerate(opts):
         out += f'\t{"default" if i == 0 else "option"} = {{\n\t\tname = {on}\n\t\ttext = "{rid}_{on}"\n\t\tdesc = "{rid}_{on}_DESC"\n\t\tallow_achievements = yes\n\t}}\n'
         L[f"{rid}_{on}"] = ot; L[f"{rid}_{on}_DESC"] = od or ot

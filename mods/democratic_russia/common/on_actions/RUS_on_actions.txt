@@ -1,7 +1,7 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			rus_game_setup = yes
+			SOV = { rus_game_setup = yes }
 			SOV = {
 				country_event = { id = rus_flavor.1 days = 1 }
 				country_event = { id = rus_campaign_start.1 days = 335 } # 1 декабря 1936

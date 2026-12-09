@@ -310,7 +310,7 @@ a(F("RUS_pacific_fleet", G+"generic_navy_doctrines_tactics", NX+4, 1, "navy_expe
 a(F("RUS_nikolaev_shipyards", G+"generic_production", NX+1, 2, dock(2)+"\n\t\t\t"+dock(1), pre=["RUS_baltic_fleet","RUS_black_sea_fleet"], filt=IND))
 a(F("RUS_northern_fleet", G+"generic_navy_doctrines_tactics", NX+4, 2, "navy_experience = 15\n\t\t\t"+nbase(213,3134,3)+"\n\t\t\t"+dock(1), pre=["RUS_pacific_fleet"], filt=NAV))
 a(F("RUS_destroyer_program", G+"generic_navy_doctrines_tactics", NX, 3, "add_tech_bonus = { name = RUS_destroyer_program bonus = 0.5 uses = 2 category = dd_tech }", pre=["RUS_nikolaev_shipyards"], filt=RES))
-a(F("RUS_cruiser_program", G+"generic_navy_doctrines_tactics", NX+2, 3, "add_tech_bonus = { name = RUS_cruiser_program bonus = 0.5 uses = 2 category = cl_tech category = ca_tech }", pre=["RUS_nikolaev_shipyards"], filt=RES))
+a(F("RUS_cruiser_program", G+"generic_navy_doctrines_tactics", NX+2, 3, "add_tech_bonus = { name = RUS_cruiser_program bonus = 0.5 uses = 2 category = ca_tech }", pre=["RUS_nikolaev_shipyards"], filt=RES))
 a(F("RUS_submarine_program", G+"generic_navy_doctrines_tactics", NX+4, 3, "add_tech_bonus = { name = RUS_submarine_program bonus = 0.5 uses = 2 category = ss_tech }", pre=["RUS_northern_fleet"], filt=RES))
 a(F("RUS_dreadnought_revival", G+"generic_navy_doctrines_tactics", NX+1, 4, "add_tech_bonus = { name = RUS_dreadnought_revival bonus = 0.5 uses = 2 category = bb_tech }\n\t\t\t"+dock(2), pre=["RUS_destroyer_program","RUS_cruiser_program"], filt=RES))
 a(F("RUS_naval_aviation", G+"generic_air_bomber", NX+3, 4, "add_tech_bonus = { name = RUS_naval_aviation bonus = 0.5 uses = 2 category = cv_tech }\n\t\t\tair_experience = 15", pre=["RUS_cruiser_program","RUS_submarine_program"], filt=AIR))
